@@ -9373,7 +9373,7 @@ async function clsDetail(code,t,fail,pick){
   const k0=pick&&d.kinds.some(x=>x.k+"|"+x.m===pick)?pick:d.kinds[0]?d.kinds[0].k+"|"+d.kinds[0].m:"";
   el.innerHTML=`<div class="clsdet"><h3 class="tc-h3">${esc(d.title)} のランキング</h3>
     ${d.kinds.length?`<label>種類<select id="clsKind">${d.kinds.map(x=>`<option value="${esc(x.k+"|"+x.m)}"${x.k+"|"+x.m===k0?" selected":""}>${esc(clsKindName(x.k).replace(/《[^》]*》/g,""))}・${x.m==="ta"?"タイムアタック":"サドンデス"}（${x.n}人）</option>`).join("")}</select></label><table class="clstb"><thead><tr><th>順位</th><th>ニックネーム</th><th>名前のメモ</th><th>ベスト</th><th>日にち</th></tr></thead><tbody id="clsBoard"></tbody></table>`:`<p class="note">まだ記録がありません。児童が、算数の単元を1つ、または計算の学年をえらんで、タイムアタックかサドンデスをすると のります。</p>`}
-    <h3 class="tc-h3">メンバー（${d.members.length}人）</h3><p class="note">名前のメモは、この端末の中だけに保存されます（サーバーには送りません）。</p>
+    <h3 class="tc-h3">メンバー（${d.members.length}人）</h3>
     <table class="clstb"><thead><tr><th>ニックネーム</th><th>名前のメモ</th><th>入った日</th><th></th></tr></thead><tbody>${d.members.map(x=>`<tr><td>${esc(x.emoji)} ${esc(x.nick)}</td><td><input type="text" class="clsmemo" data-mid="${x.mid}" value="${nm(x.mid)}" maxlength="20" aria-label="${esc(x.nick)} の名前のメモ"></td><td>${clsDay(x.joined)}</td><td><button class="tc-btn sub" data-kick="${x.mid}">外す</button></td></tr>`).join("")}</tbody></table></div>`;
   el.querySelectorAll(".clsmemo").forEach(i=>i.onchange=()=>{ const all=clsMemo(), o=all[code]||{}; const v=i.value.trim().slice(0,20); if(v) o[i.dataset.mid]=v; else delete o[i.dataset.mid]; all[code]=o; store.set(CL.MEMO,all); });
   el.querySelectorAll("[data-kick]").forEach(b=>b.onclick=async()=>{ const x=d.members.find(y=>y.mid===b.dataset.kick);
