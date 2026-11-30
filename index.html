@@ -85,6 +85,7 @@ body.lesson .hx{display:none!important}
 body.lesson .logo{pointer-events:none}
 #hRec b{font-size:18px}
 #hRec .art{width:24px;height:24px}
+#hRec .hrst{width:22px;height:22px;vertical-align:-4px;margin-right:2px}
 .hbtn,header .logo{white-space:nowrap}
 @media (max-width:430px){.slot,.slot .art{width:38px;height:38px}.stamp .slots{gap:4px}.stamp .sico,.stamp .sico .art{width:36px;height:36px}.stamp{gap:8px} header{padding:6px 8px;gap:6px} header .logo{font-size:19px;letter-spacing:.02em;padding:0 2px} .hbtn{padding:0 8px;font-size:15px;gap:4px} .hbtn.snd{padding:0}}
 /* ===== 全体 ===== */
@@ -608,7 +609,7 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .rhrib{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:#d8563f;color:#fff;font-weight:800;font-size:16px;line-height:1;padding:8px 22px;white-space:nowrap;border-radius:4px;box-shadow:0 3px 0 #9c3324;
   clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%)}
 .rhbig{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1}
-.rhstar{font-size:56px;color:#ffc61a;-webkit-text-stroke:3px #a36a00;paint-order:stroke fill;transform:rotate(-10deg);display:inline-block}
+.rhstar{width:62px;height:62px;transform:rotate(-10deg);display:inline-block;filter:drop-shadow(0 3px 0 rgba(122,90,46,.45))}
 .rhnum{font-size:72px;font-weight:800;color:var(--ink);letter-spacing:-1px}
 .rhsub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .rhchips{display:flex;justify-content:center;gap:10px;width:100%}
@@ -625,7 +626,7 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .rhtrack span.on{background:#ffd23d;border-color:#a36a00}
 .rhtrack span em{position:absolute;top:24px;font-style:normal;font-size:12px;font-weight:800;white-space:nowrap}
 @media (min-width:760px){.rechero{grid-template-columns:auto 1fr;align-items:center;padding:26px 130px 22px 110px;gap:14px 34px}.rhprop{width:120px;height:120px}.rhprop.p2{width:136px;height:136px}
-  .rhchips{gap:22px}.rhchip b{width:104px;height:104px;font-size:44px}.rhchip span{font-size:14px;padding:4px 12px}.rhnum{font-size:92px}.rhstar{font-size:72px}.rhsign{padding:24px 34px 12px}.rhgoal{grid-column:1/-1}}
+  .rhchips{gap:22px}.rhchip b{width:104px;height:104px;font-size:44px}.rhchip span{font-size:14px;padding:4px 12px}.rhnum{font-size:92px}.rhstar{width:82px;height:82px}.rhsign{padding:24px 34px 12px}.rhgoal{grid-column:1/-1}}
 @media (min-width:900px){.rsjs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 16px;align-items:start}.rsjs>.rsj[data-sj=sansu]{grid-row:1/span 6}.rsjs>.rsj:only-child{grid-column:1/-1}}
 .rec2 .book,.rec2 .recmore{background:var(--pp);border:3px solid var(--pl);border-radius:16px;box-shadow:0 3px 0 var(--pl)}
 .rec2 .book{padding:8px 14px}
@@ -651,8 +652,8 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
   background-image:repeating-linear-gradient(90deg,transparent 0 10px,rgba(122,90,46,.35) 10px 18px);background-size:100% 3px;background-repeat:no-repeat;background-position:0 50%}
 .rtrail i{position:absolute;left:-2px;top:-2px;bottom:-2px;border-radius:12px;border:2px solid #a36a00;background:linear-gradient(180deg,#ffe98a,#ffbf2e)}
 .rtrail i.z{display:none}
-.rflag{position:absolute;top:-24px;margin-left:-5px;font-style:normal;font-size:24px;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
-.rgoal{position:absolute;right:-36px;top:-9px;font-style:normal;font-size:28px;line-height:1;filter:grayscale(1) opacity(.45)}
+.rflag{position:absolute;top:-25px;margin-left:-6px;width:28px;height:28px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.rgoal{position:absolute;right:-38px;top:-8px;width:32px;height:32px;filter:grayscale(1) opacity(.45)}
 .rtrail.full .rgoal{filter:none}.rtrail.full .rflag{display:none}
 .rtrail.full i{background:linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff);border-color:#6a4fb0}
 .rtags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:800}
@@ -2439,7 +2440,7 @@ const TX={
  "rec2.c.any":["★を とった","★を とった"],"rec2.c.gold":["金《きん》の 単元《たんげん》","きんの たんげん"],"rec2.c.niji":["にじの 単元《たんげん》","にじの たんげん"],
  "rec2.prog":["教科《きょうか》ごとの すすみぐあい","きょうかごとの すすみぐあい"],"rec2.gn":[g=>`${g}年《ねん》`,g=>`${g}ねん`],"rec2.gall":["ぜんぶ"],"rec2.gme":["じぶん"],"rec2.gpick":["見《み》る 学年《がくねん》を えらぶ","みる がくねんを えらぶ"],
  "rec2.t.gold":[(a,b)=>`金《きん》 ${a} / ${b}`,(a,b)=>`きん ${a} / ${b}`],"rec2.t.niji":[(a,b)=>`にじ ${a} / ${b}`],"rec2.t.n":[n=>`単元《たんげん》 ${n}こ`,n=>`たんげん ${n}こ`],
- "rec2.lg.g":["金《きん》＝いつものの ★が 3つ","きん＝いつものの ★が 3つ"],"rec2.lg.n":["にじ＝★9こ ぜんぶ"],
+ "rec2.lg.g":["金《きん》＝どれかの あそびかたで ★3つ","きん＝どれかの あそびかたで ★3つ"],"rec2.lg.n":["にじ＝★9こ ぜんぶ"],
  "rec2.other":[n=>`ほかの 学年《がくねん》で とった ★：${n}こ`,n=>`ほかの がくねんで とった ★：${n}こ`],
  "rec2.more":["とった ★を 単元《たんげん》ごとに 見《み》る","とった ★を たんげんごとに みる"],
  "rec2.goal":[(n,k)=>`つぎの きせかえまで あと ★${n}こ`],"rec2.goal.done":["★の きせかえを ぜんぶ もらったよ！"],
@@ -3058,7 +3059,7 @@ function drawHeader(){
   const c=document.getElementById("hSound"), l=document.getElementById("licLink"), gb=document.getElementById("hGrade"), rb=document.getElementById("hRec");
   if(l){ l.textContent=T("ft.lic"); l.hidden=!!window.LESSON; }
   if(gb){ gb.innerHTML=(ui.grade?`<b>${ui.grade}年《ねん》</b>`:T("h.gradepick"))+ic("chevron-down"); gb.setAttribute("aria-label",T("h.gradeq")); }
-  if(rb){ rb.innerHTML=`${msvg(3)}<b id="hRecN">${medalTotal()}</b>${T("h.rec")}`; rb.setAttribute("aria-label",T("rec.t")); }
+  if(rb){ rb.innerHTML=`<img class="hrst" src="vendor/img/fluent-emoji/star_flat.svg" alt="" aria-hidden="true"><b id="hRecN">${starTotal()}</b>${T("h.rec")}`; rb.setAttribute("aria-label",T("rec.t")); }
   const fb=document.getElementById("hFg");
   if(fb){ fb.classList.toggle("hidden",FGFIX!==null); fb.innerHTML=`${T("fg.t")}<b>${T(fgOn()?"fg.on":"fg.off")}</b>`; fb.setAttribute("aria-pressed",fgOn()); fb.setAttribute("aria-label",T("fg.t")+" "+T(fgOn()?"fg.on":"fg.off")); }
   if(c){ c.classList.toggle("hidden",SND_DEAD); c.innerHTML=ic(SND?"volume-2":"volume-x"); c.setAttribute("aria-label",T(SND?"snd.off":"snd.on")); c.title=T(SND?"snd.off":"snd.on"); c.setAttribute("aria-pressed",SND); }
@@ -3309,7 +3310,10 @@ let timerId=0;
 function stopTimer(){ clearInterval(timerId); timerId=0; }
 function bests(){ return store.get("mh_best",{}); }
 function medalTotal(){ return Object.values(bests()).reduce((n,b)=>n+(b.medal||0),0); }
-function refreshMedals(){ const n=document.getElementById("hRecN"); if(n) n.textContent=medalTotal(); }
+/* 右上の「きろく」の 数：あつめた ★（どうじょうの ★の ごうけい。きろくの 画面の 大きい 数と 同じ recStat）。2026-11-30：前は メダルの ごうけい（medalTotal）だった。
+   はじめの 1回は 単元の データ（UREADY）より 先に よばれるので、その ときだけ 記録の ★を そのまま 足す */
+function starTotal(){ const b=bests(); try{ return recStat(UREADY,b).got; }catch(e){ const c=v=>Math.min(3,Math.max(0,v|0)); return Object.keys(b).reduce((n,k)=>k.startsWith("u:")&&b[k]?n+c(b[k].medal)+c(b[k].ta)+c(b[k].sd):n,0); } }
+function refreshMedals(){ const n=document.getElementById("hRecN"); if(n) n.textContent=starTotal(); }
 /* 画面を寝かせない（先生の部屋画面だけ。対応していない端末や失敗したときは、なにもしない） */
 let WL=null, WLS=0;                          // WLS：0 まだ／1 取れた／2 取れなかった（文言は、取れたときだけ「暗くならない」と言う）
 const wlText=()=>WLS===1?"画面《がめん》が暗《くら》くならないようにしています。":WLS===2?"この端末《たんまつ》では、画面《がめん》が暗《くら》くなるのを止《と》められませんでした。端末《たんまつ》の設定《せってい》で、スリープまでの時間《じかん》を長《なが》めにしてください。":"";
@@ -4236,7 +4240,7 @@ function uSpStar(p,spr){
   const id=p.u.ids[0], u=UBY[id], ch=!!p.u.choice, tier=uTier(u,ch), cap=uCap(u,ch,1);
   const stars=p.sm==="ta"?(spr&&spr.counted?ustTA(tier,p.ok+p.ng,p.ok,p.el,cap):0):ustSD(tier,p.ok,cap);
   const all=bests(), key="u:"+id, prev=all[key]||{score:0,medal:0}, was=ustClamp(prev[p.sm]);
-  if(stars>was){ all[key]={...prev,[p.sm]:stars}; store.set("mh_best",all); }
+  if(stars>was){ all[key]={...prev,[p.sm]:stars}; store.set("mh_best",all); refreshMedals(); }      // 右上の ★の 数も すぐ 直す
   return {stars,up:stars>was,was,tier,cap};
 }
 /* ★の もらいかた（算数の 単元。その回の タイプと あそびかたで 出す） */
@@ -4252,10 +4256,13 @@ const spFmtMS=sec=>sec>=60?T("ust.ms",Math.floor(sec/60),sec%60):T("ust.s",sec);
 /* じっせき（きろくの 上）：★の ごうけい・金／にじの 単元・教科ごとの すすみぐあい。数えるのは どうじょうの ★だけ（うでだめしの ★は 入れない）。
    金＝いつものの ★3、にじ＝★9こ（算数だけ）。まとまりの 色は 中の 単元が ぜんぶ 金／ぜんぶ にじ の とき（算数の へやの タイルと 同じ きまり） */
 const REC_GOALS=[10,30,60,100,150];      // ★の ごうけいで もらえる きせかえ（ひろば公開の あとだけ 出す）
-function recStat(us,b){ let got=0,max=0,any=0,gold=0,niji=0;
-  for(const u of us){ const s=uStars(u.id,b), n=s.n+s.ta+s.sd, mx=uIsMath(u.id)?9:3; got+=n; max+=mx; if(n) any++; if(s.n>=3) gold++; if(mx===9&&n>=9) niji++; }
-  return {got,max,any,gold,niji,n:us.length}; }
-const recCls=st=>st.n&&st.max===st.n*9&&st.niji>=st.n?" niji":st.n&&st.gold>=st.n?" gold":"";
+/* 金・にじの 数えかたは、子どもが どうじょうで 見る 色と そろえる（じぶんで きまりを 作らない）：
+   ・単元の 金／にじ ＝ 単元カードの ふちの 色（uGlow）。2026-11-26 から 金は「どれかの あそびかたで ★3」
+   ・まとまりの 金 ＝ 算数の どうじょうの タイル（renderSubjRoom の srgold）と 同じ「中の 単元が ぜんぶ いつものの ★3」（goldN） */
+function recStat(us,b){ let got=0,max=0,any=0,gold=0,goldN=0,niji=0;
+  for(const u of us){ const s=uStars(u.id,b), n=s.n+s.ta+s.sd, mx=uIsMath(u.id)?9:3, gl=uGlow(u.id,b); got+=n; max+=mx; if(n) any++; if(gl) gold++; if(s.n>=3) goldN++; if(gl===" urainbow") niji++; }
+  return {got,max,any,gold,goldN,niji,n:us.length}; }
+const recCls=st=>st.n&&st.got>=st.max&&st.max===st.n*9?" niji":st.n&&st.goldN>=st.n?" gold":"";
 function recHero(b){
   const all=recStat(UREADY,b);
   let goal="";
@@ -4263,7 +4270,7 @@ function recHero(b){
     goal=`<div class="rhgoal"><div class="gt">${nx?T("rec2.goal",nx-all.got):T("rec2.goal.done")}</div><div class="rhtrack" aria-hidden="true"><i style="width:${Math.min(100,all.got/top*100)}%"></i>${REC_GOALS.map(v=>`<span class="${all.got>=v?"on":""}" style="left:${v/top*100}%">${all.got>=v?"✓":""}<em>★${v}</em></span>`).join("")}</div></div>`; }
   const chip=(c,n,k)=>`<div class="rhchip ${c}"><b>${n}</b><span>${T(k)}</span></div>`;
   return `<div class="rechero"><img class="rhprop p1" src="vendor/img/island/telescope-256.webp" alt="" aria-hidden="true"><img class="rhprop p2" src="vendor/img/island/rainbow-256.webp" alt="" aria-hidden="true">
-    <div class="rhsign"><span class="rhrib">${T("rec2.star")}</span><div class="rhbig"><span class="rhstar" aria-hidden="true">★</span><span class="rhnum">${all.got}</span></div><small class="rhsub">${T("rec2.star.d")}</small></div>
+    <div class="rhsign"><span class="rhrib">${T("rec2.star")}</span><div class="rhbig"><img class="rhstar" src="vendor/img/fluent-emoji/star_flat.svg" alt="" aria-hidden="true"><span class="rhnum">${all.got}</span></div><small class="rhsub">${T("rec2.star.d")}</small></div>
     <div class="rhchips">${chip("",all.any,"rec2.c.any")}${chip("gold",all.gold,"rec2.c.gold")}${chip("niji",all.niji,"rec2.c.niji")}</div>${goal}</div>`;
 }
 let REC_G=null;      // きろくで 見ている 学年（null＝じぶんの 学年、0＝ぜんぶ）。画面の 中の ボタンで かえる。右上の 学年は かえない
@@ -4277,7 +4284,7 @@ function recProg(b){
     const items=sj==="sansu"&&typeof siGroups==="function"?siGroups(g).map(x=>{ const t=recStat(x.units,b); if(!t.n) return ""; const m=SI_MARK[x.id]||"・";
       return `<span class="ritem${recCls(t)||(t.got?"":" none")}" style="--p:${Math.round(t.got/t.max*100)}"><span class="rring"><span class="rmk${m.length>=3?" l3":""}" aria-hidden="true">${m}</span></span><b>${siName(x.t)}</b><span>${T("ust.sum",t.got,t.max)}</span></span>`; }).join(""):"";
     return `<button type="button" class="rsj" data-sj="${sj}" style="border-left-color:${SUBJ[k].fg}"><span class="rsjh"><span class="sico" style="background:${SUBJ[k].bg}" aria-hidden="true">${svgU(DOOR_ART[k])}</span><span class="rsjn">${subjN(k)}</span><span class="rsjv">★ <b>${st.got}</b> / ${st.max}</span><span class="rsjgo" aria-hidden="true">›</span></span>
-      <span class="rtrail${st.got>=st.max?" full":""}" aria-hidden="true"><i class="${w?"":"z"}" style="width:calc(${w}% + 4px)"></i><em class="rflag" style="left:${w}%">🚩</em><em class="rgoal">👑</em></span>
+      <span class="rtrail${st.got>=st.max?" full":""}" aria-hidden="true"><i class="${w?"":"z"}" style="width:calc(${w}% + 4px)"></i><img class="rflag" style="left:${w}%" src="vendor/img/fluent-emoji/triangular_flag_flat.svg" alt=""><img class="rgoal" src="vendor/img/fluent-emoji/crown_flat.svg" alt=""></span>
       <span class="rtags"><span class="rtag">${T("rec2.t.n",st.n)}</span><span class="rtag gold">${T("rec2.t.gold",st.gold,st.n)}</span>${sj==="sansu"?`<span class="rtag niji">${T("rec2.t.niji",st.niji,st.n)}</span>`:""}</span>
       ${items?`<span class="ritems">${items}</span>`:""}</button>`; }).join("");
   const other=recStat(UREADY,b).got-inG;
