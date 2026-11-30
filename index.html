@@ -2598,7 +2598,8 @@ const TX={
  "col.soon":["もうすぐ くるよ！ たのしみに まっててね"],"col.soon.b":["じゅんびちゅう"],
  "col.name":["じぶんの ひろば"],
  "col.door.d":[n=>`どんぐり ${n}こ`],"col.door.new":["あたらしい！"],
- "col.shop":["おみせ"],"col.hud.home":["ひろば"],"col.hud.mate":["なかま"],"col.hud.me":["きせかえ"],"col.hud.me.d":["ぼうし・もちもの"],"col.hud.deco":["もようがえ"],"col.hud.deco.d":["かう・おく"],"col.hud.close":["とじる"],"col.hud.can":[n=>`できた ${n}こ`],"col.hud.help":["ひろばの きまり"],
+ "col.shop":["おみせ"],"col.hud.home":["ひろば"],"col.hud.mate":["なかま"],"col.hud.me":["きせかえ"],"col.hud.me.d":["ぼうし・もちもの"],"col.hud.deco":["もようがえ"],"col.hud.deco.d":["かう・おく"],"col.hud.close":["とじる"],"col.hud.can":[n=>`できた ${n}こ`],"col.hud.help":["ひろばの きまり"],"col.hud.tan":["たんけんに いく"],"col.hud.tan.d":["ボスバトル"],
+ "col.hud.h.tan":["たんけん"],"col.hud.h.tan.d":["ひろばから ボスバトルの たんけんに 出《で》かけられるよ。問題《もんだい》に 正解《せいかい》して ステージの ボスを おいはらうと、つぎの ステージが ひらいて、ボスずかんが ふえるよ。","ひろばから ボスバトルの たんけんに でかけられるよ。もんだいに せいかいして ステージの ボスを おいはらうと、つぎの ステージが ひらいて、ボスずかんが ふえるよ。"],
  "col.hud.tk.ok":[n=>`めいろの ミニゲーム・チケット ${n}まい`],"col.hud.tk.left":[n=>`「できた」 あと ${n}こで チケット 1まい`],
  "col.hud.h.st":["ほし"],"col.hud.h.st.d":["どうじょうの 1回《かい》の とっくんで たくさん 正解《せいかい》すると もらえる、うでまえの しるし。","どうじょうの 1かいの とっくんで たくさん せいかいすると もらえる、うでまえの しるし。"],
  "col.hud.h.ac":["どんぐり"],"col.hud.h.ac.d":["どうじょうで とっくんすると もらえる おこづかい。おみせで かざりや きせかえを 買《か》えるよ。","どうじょうで とっくんすると もらえる おこづかい。おみせで かざりや きせかえを かえるよ。"],
@@ -3364,7 +3365,7 @@ function renderHome(){
   setLG(ui.grade);
   if(COLOK) m1HomeCheck();      // 100マス計算から もどったとき：どんぐり（オフでは 何もしない。授業モードは 記録だけ）
   const b=bests(), easy=easyG(LG), zones=homeZones();
-  const btl=`<section class="zone s-btl"><h2>${ic("swords")}${T("home.battle")}</h2><div class="tiles">${SOLOMODES.map(m=>modeTile(m,b)).join("")}</div></section>`;
+  const btl=`<section class="zone s-btl"><h2>${ic("swords")}${T("home.battle")}</h2><div class="tiles">${SOLOMODES.filter(m=>!(m.solo&&colTanken())).map(m=>modeTile(m,b)).join("")}</div></section>`;      // ステージ版の ボスバトルは ひろばの「たんけん」から（ひろばを つかう 端末だけ）
   app.innerHTML=`<div class="home${easy?" easy":""}">
     ${easy?`<div class="guide">${mbs("n")}<span class="say">${T("home.guide")}</span></div>`:""}
     ${COLOK?colDoor():""}
@@ -4178,6 +4179,8 @@ function colSetOn(v){ colSetCfg({on:v?1:0}); }
 /* チケットの 1日の つかえる数：端末の せってい(tk)と リンクの tk の 小さいほう。0 なら ひろばたんけんは 出さない */
 let TKH=null, EX=null, EXLAST=null;
 const colTkLimit=()=>{ const c=store.get(COLCFG,null); return COL.tkLimit(c&&typeof c.tk==="number"?c.tk:undefined,TKH); };
+/* たんけん＝ひとりで ボスバトル（ステージ版）。ひろばの 公開と いっしょに 出す（2026-11-30 ユーザー決定）。ひろばを つかわない 端末（先生の オフ）では ホームの 今までの ボスバトルの まま */
+const colTanken=()=>SGOPEN&&colMode()==="on";
 const TKOPEN=window.TANKEN_PUBLIC===true;      // たんけん・チケットは じゅんびちゅう（ボスバトルを 入れる 案も ある）
 const colTkOn=()=>TKOPEN&&colMode()==="on"&&UNITS_OK&&colTkLimit()>0;
 /* オフが勝つ：端末のオフ、またはリンクの col=0 のどちらかでオフ。リンクの col=1 では オンにならない */
@@ -4266,7 +4269,7 @@ function hbDraw(first){
   const pane=HS.shop?"shop":HS.pane, tk=colTkOn()?COL.tkState(S,today,colTkLimit()):null, pick=pane==="mate"?"":mkPickHtml(S);
   const paneHtml=pane==="shop"?`<section class="shop" id="shopBox"><h3>${T("col.shop")}</h3><div class="pills stabs" role="group" aria-label="${esc(T("col.kz.tabs"))}">${["d","k"].map(k=>`<button type="button" class="pill small${HS.tab===k?" on":""}" data-stab="${k}" aria-pressed="${HS.tab===k}">${T("col.kz.tab."+k)}</button>`).join("")}</div>${HS.tab==="k"?kzShopHtml(S,bal):shop}</section>`
     :pane==="mate"?`${mkPickHtml(S)}${mkRowHtml(S)}${mkZkHtml(S)}`:pane==="me"?sbHtml(S,bal):pane==="ya"?`${done}${yaHtml(S)}<p class="note">${T("col.local")}</p>`
-    :pane==="help"?`<h3>${T("col.hud.help")}</h3><dl class="hhelp">${[["st","★"],["ac",acornSvg("ac")],["can","✅"]].concat(tk?[["tk",svgU("h-ticket")]]:[]).map(([k,i])=>`<dt><i aria-hidden="true">${i}</i>${T("col.hud.h."+k)}</dt><dd>${T("col.hud.h."+k+".d")}</dd>`).join("")}</dl>`:"";
+    :pane==="help"?`<h3>${T("col.hud.help")}</h3><dl class="hhelp">${[["st","★"],["ac",acornSvg("ac")],["can","✅"]].concat(colTanken()?[["tan",svgU("a-boss")]]:[],tk?[["tk",svgU("h-ticket")]]:[]).map(([k,i])=>`<dt><i aria-hidden="true">${i}</i>${T("col.hud.h."+k)}</dt><dd>${T("col.hud.h."+k+".d")}</dd>`).join("")}</dl>`:"";
   const nb=(k,icon,label,dot)=>`<button type="button" class="hnb${(pane||"home")===k?" on":""}" data-pane="${k}" aria-pressed="${(pane||"home")===k}">${icon}<span>${label}</span>${dot?`<i class="dot" aria-hidden="true"></i>`:""}</button>`;
   root.className="hb hbg t"+S.theme+(pane?" open":"")+(sel?" placing":""); root.style.top=(document.querySelector("header")||{offsetHeight:0}).offsetHeight+"px";
   root.innerHTML=`<div class="isle" id="hbIsle"></div>
@@ -4281,6 +4284,7 @@ function hbDraw(first){
     </div>
     <div class="hud rt">
       ${tk?`<button type="button" class="hrb go" id="hbTk"${tk.ok?"":" disabled"}>${svgU("h-door")}<span><b>${T("col.tk.go")}</b><small>${tk.ok?T("col.hud.tk.ok",tk.n):tk.why==="none"?T("col.hud.tk.left",Math.max(1,COL.TK_STARS-S.tk.star)):T("col.tk.day")}</small></span></button>`:""}
+      ${colTanken()?`<button type="button" class="hrb go" id="hbBoss">${svgU("a-boss")}<span><b>${T("col.hud.tan")}</b><small>${T("col.hud.tan.d")}</small></span></button>`:""}
       <button type="button" class="hrb" data-pane="shop"><i aria-hidden="true">${ic("pencil")}</i><span><b>${T("col.hud.deco")}</b><small>${T("col.hud.deco.d")}</small></span></button>
       ${S.sb.c?`<button type="button" class="hrb" data-pane="me"><i aria-hidden="true">👕</i><span><b>${T("col.hud.me")}</b><small>${T("col.hud.me.d")}</small></span></button>`:""}
       <button type="button" class="hrb" data-pane="ya"><i aria-hidden="true">${ic("trophy")}</i><span><b>${T("col.ya.t")}</b></span></button>
@@ -4302,6 +4306,7 @@ function hbDraw(first){
   if(q("#hbX")) q("#hbX").onclick=()=>{ HS.shop=false; HS.pane=null; hbDraw(false); const f=app.querySelector('.hnb[data-pane="home"]'); if(f) f.focus({preventScroll:true}); };
   q("#hbZk").onclick=()=>go("#zukan");
   if(q("#hbTk")) q("#hbTk").onclick=()=>go("#tanken");
+  if(q("#hbBoss")) q("#hbBoss").onclick=()=>go("#modesetup?m=sboss");
   if(q("#hbStore")) q("#hbStore").onclick=()=>{ COL.unplace(S,HS.sel); HS.sel=null; colSave(); hbDraw(false); };
   if(q("#hbCancel")) q("#hbCancel").onclick=()=>{ HS.sel=null; hbDraw(false); };
   mkBind(root,S); sbBind(root,S);
