@@ -633,7 +633,11 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .rechead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 4px}
 .rechead h3{margin:0;background:#d8563f;color:#fff;font-size:17px;line-height:1.3;padding:6px 20px 6px 14px;border-radius:4px;box-shadow:0 3px 0 #9c3324;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%)}
 .rechead h3 rt{color:#fff}
-.rechead small{font-size:14px;font-weight:800;color:var(--pb);background:#fff;border:2px solid var(--pl);border-radius:999px;padding:2px 12px}
+.recgs{display:flex;flex-wrap:wrap;gap:8px 6px;margin:10px 0 6px}
+.recg{position:relative;min-width:52px;min-height:44px;padding:4px 12px;font:inherit;font-weight:800;font-size:16px;line-height:1.2;color:var(--ink);background:#fff;border:3px solid var(--edge);border-radius:14px;box-shadow:0 3px 0 var(--edge);cursor:pointer}
+.recg.on{background:#ffd23d;transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.recg i{display:block;font-style:normal;font-size:10px;font-weight:800;color:#8a3b00;line-height:1}
+.recg em{position:absolute;right:-6px;top:-9px;font-style:normal;font-size:16px;color:#ffb21f;-webkit-text-stroke:1px #a36a00}
 .reclegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);padding:2px 0 10px}
 .reclegend i{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:4px;border:2px solid #a36a00;background:#ffd23d}
 .reclegend i.nj{border-color:#6a4fb0;background:conic-gradient(#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d)}
@@ -2375,13 +2379,13 @@ const TX={
  "rec.total":["メダルの ごうけい"],
  "rec2.star":["あつめた ★"],"rec2.star.d":["どうじょうの ★の ごうけい"],
  "rec2.c.any":["★を とった","★を とった"],"rec2.c.gold":["金《きん》の 単元《たんげん》","きんの たんげん"],"rec2.c.niji":["にじの 単元《たんげん》","にじの たんげん"],
- "rec2.prog":["教科《きょうか》ごとの すすみぐあい","きょうかごとの すすみぐあい"],"rec2.g":[g=>`${g}年《ねん》の 単元《たんげん》`,g=>`${g}ねんの たんげん`],"rec2.gall":["ぜんぶの 学年《がくねん》","ぜんぶの がくねん"],
+ "rec2.prog":["教科《きょうか》ごとの すすみぐあい","きょうかごとの すすみぐあい"],"rec2.gn":[g=>`${g}年《ねん》`,g=>`${g}ねん`],"rec2.gall":["ぜんぶ"],"rec2.gme":["じぶん"],"rec2.gpick":["見《み》る 学年《がくねん》を えらぶ","みる がくねんを えらぶ"],
  "rec2.t.gold":[(a,b)=>`金《きん》 ${a} / ${b}`,(a,b)=>`きん ${a} / ${b}`],"rec2.t.niji":[(a,b)=>`にじ ${a} / ${b}`],"rec2.t.n":[n=>`単元《たんげん》 ${n}こ`,n=>`たんげん ${n}こ`],
  "rec2.lg.g":["金《きん》＝いつものの ★が 3つ","きん＝いつものの ★が 3つ"],"rec2.lg.n":["にじ＝★9こ ぜんぶ"],
  "rec2.other":[n=>`ほかの 学年《がくねん》で とった ★：${n}こ`,n=>`ほかの がくねんで とった ★：${n}こ`],
  "rec2.more":["とった ★を 単元《たんげん》ごとに 見《み》る","とった ★を たんげんごとに みる"],
  "rec2.goal":[(n,k)=>`つぎの きせかえまで あと ★${n}こ`],"rec2.goal.done":["★の きせかえを ぜんぶ もらったよ！"],
- "rec.book":["ゲームごとの スタンプ"],
+ "rec.book":["ゲームの メダル"],
  "rec.battle":[n=>`たいせんの メダル：${n}こ`],
  "rec.unit":["たんげん"],"rec.unit.none":["まだ たんげん れんしゅうを していません"],"u.best":[n=>`○ ${n}こ`],
  "rec.none":["まだ あそんでいません","まだ あそんでないよ"],
@@ -4163,9 +4167,10 @@ function recHero(b){
     <div class="rhsign"><span class="rhrib">${T("rec2.star")}</span><div class="rhbig"><span class="rhstar" aria-hidden="true">★</span><span class="rhnum">${all.got}</span></div><small class="rhsub">${T("rec2.star.d")}</small></div>
     <div class="rhchips">${chip("",all.any,"rec2.c.any")}${chip("gold",all.gold,"rec2.c.gold")}${chip("niji",all.niji,"rec2.c.niji")}</div>${goal}</div>`;
 }
+let REC_G=null;      // きろくで 見ている 学年（null＝じぶんの 学年、0＝ぜんぶ）。画面の 中の ボタンで かえる。右上の 学年は かえない
 function recProg(b){
   if(!UNITS_OK) return "";
-  const g=ui.grade||0, subs=[["sansu","math"],["kokugo","jp"],...(window.RIKA_PUBLIC?[["rika","rika"]]:[]),["shakai","soc"],["eigo","eng"]];
+  const g=REC_G==null?(ui.grade||0):REC_G, gs=[...new Set(UREADY.map(u=>u.g))].sort((x,y)=>x-y), subs=[["sansu","math"],["kokugo","jp"],...(window.RIKA_PUBLIC?[["rika","rika"]]:[]),["shakai","soc"],["eigo","eng"]];
   let inG=0;
   const rows=subs.map(([sj,k])=>{
     const us=UREADY.filter(u=>u.subj===sj&&(!g||u.g===g)); if(!us.length) return "";
@@ -4177,7 +4182,11 @@ function recProg(b){
       <span class="rtags"><span class="rtag">${T("rec2.t.n",st.n)}</span><span class="rtag gold">${T("rec2.t.gold",st.gold,st.n)}</span>${sj==="sansu"?`<span class="rtag niji">${T("rec2.t.niji",st.niji,st.n)}</span>`:""}</span>
       ${items?`<span class="ritems">${items}</span>`:""}</button>`; }).join("");
   const other=recStat(UREADY,b).got-inG;
-  return `<div class="recprog"><div class="rechead"><h3>${T("rec2.prog")}</h3><small>${g?T("rec2.g",g):T("rec2.gall")}</small></div><div class="reclegend"><span><i></i>${T("rec2.lg.g")}</span><span><i class="nj"></i>${T("rec2.lg.n")}</span></div>${rows}${g&&other>0?`<div class="note" style="padding:0 0 12px">${T("rec2.other",other)}</div>`:""}</div>`;
+  return `<div class="recprog"><div class="rechead"><h3>${T("rec2.prog")}</h3></div><div class="recgs" role="group" aria-label="${T("rec2.gpick")}">${[0,...gs].map(v=>{ const has=v&&UREADY.some(u=>u.g===v&&uStarSum(u.id,b)>0); return `<button type="button" class="recg${v===g?" on":""}" data-g="${v}" aria-pressed="${v===g}">${v?T("rec2.gn",v):T("rec2.gall")}${v&&v===(ui.grade||0)?`<i>${T("rec2.gme")}</i>`:""}${has?`<em aria-hidden="true">★</em>`:""}</button>`; }).join("")}</div><div class="reclegend"><span><i></i>${T("rec2.lg.g")}</span><span><i class="nj"></i>${T("rec2.lg.n")}</span></div>${rows}${g&&other>0?`<div class="note" style="padding:0 0 12px">${T("rec2.other",other)}</div>`:""}</div>`;
+}
+function recBind(){
+  app.querySelectorAll(".rsj").forEach(e=>e.onclick=()=>go("#units?kid=1&subj="+e.dataset.sj));
+  app.querySelectorAll(".recg").forEach(e=>e.onclick=()=>{ REC_G=+e.dataset.g; const box=app.querySelector(".recprog"); if(!box) return; box.outerHTML=recProg(bests()); recBind(); const on=app.querySelector(".recg.on"); if(on) on.focus(); });
 }
 function renderRecord(msg){
   setLG(ui.grade);
@@ -4204,7 +4213,7 @@ function renderRecord(msg){
     ${COLOK?colBackupHtml():""}
     ${moveAgainHtml()}
   </div>`;
-  app.querySelectorAll(".rsj").forEach(e=>e.onclick=()=>go("#units?kid=1&subj="+e.dataset.sj));
+  recBind();
   colBackupBind();
   $("#bkMake").onclick=()=>{ $("#bkCode").textContent=bkMake(); $("#bkOut").classList.remove("hidden"); };
   $("#bkCopy").onclick=()=>navigator.clipboard?.writeText($("#bkCode").textContent).then(()=>$("#bkCopy").textContent=T("r.copied"),()=>{});
