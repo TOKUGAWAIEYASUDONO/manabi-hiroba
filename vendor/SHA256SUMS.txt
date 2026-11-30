@@ -1,4 +1,4 @@
-3edaa88defdd5f020b72b3c311713621a38ddb49eea29f07f21d134f573cf1ff  THIRD-PARTY-LICENSES.txt
+0440c7498a97f7cd1a20e8ea0a4d7345a46f9c116e9dd55c789bcd8dad2705d9  THIRD-PARTY-LICENSES.txt
 c7d7a3ed97c241bd0766e5b6400d0091c53af83e47206fb454494a2da605c75d  audio/bgm-adventure.mp3
 df6cc9aab9a5165e0a410180217ba115bd2cc26e1405b812a756f0639e7153da  audio/bgm-ending.mp3
 a6957f1bcc1380fb5b1610fff824d03d5ebbf23df88ce4313b30df4dee64925f  audio/click.mp3
@@ -328,6 +328,7 @@ e847c61c2bfe56ede838b7957bb349a0c65b96e6fd8c9cd6780aad7dd7e4a77a  img/space/bg-m
 296ad1bfbdb073be66520dbfaf0567b77582878e414ea768fc384991280e6b0c  img/space/bg-space-norocket.webp
 38193893543297eb62551690baca1e7ba913bdd17d869852e612f940e281a518  img/space/bg-star-sea-norocket-v2.webp
 9a495aeef477ace1b03bd755622186f71aa2605c7c35ca41c9a2d0a797410bc0  img/space/bg-upper-sky-norocket.webp
+642ac77527e9e96191a44d4bcaf4f2b2ae0093fd8a46c4f0e0dc59bd04993fce  img/tanken/map-a.webp
 2dd6e2628b03e5acd1ce1ce5cf8a27afae81c866318374876b6d6ad37574c754  img/teacher/island-s.webp
 144567001d80fa429bcec7738db19a1bf1cf527e9bf28b52bbe058c0346b210d  img/teacher/mode-boss.webp
 8c362224c63f58fd22af34804729123ca6619e8d4be832e03df3a300f7a0b8b1  img/teacher/mode-chest.webp

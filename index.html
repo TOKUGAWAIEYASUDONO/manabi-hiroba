@@ -1303,18 +1303,19 @@ body[data-sg="s"] .sgsel h2{color:#fff;text-shadow:0 2px 0 #1b1530}body[data-sg=
 .tn-n.on .tn-nm,.tn-n:focus-visible .tn-nm{background:#ffd43b}.tn-n:focus{outline:none}
 .tn-n.rp .tn-nm{border-color:#c98a12;background:#fff3b8}
 .tn-ok{position:absolute;right:14%;top:12%;width:30px;height:30px;border-radius:50%;background:#2e9b5b;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;border:3px solid #fff}
-.tn-boat{position:absolute;transform:translate(-190%,-40%);font-size:clamp(26px,3.2vw,44px);pointer-events:none;transition:left .8s ease,top .8s ease;animation:tnBob 2.4s ease-in-out infinite;filter:drop-shadow(0 3px 0 rgba(0,60,90,.3))}
+.tn-pin{position:absolute;left:50%;top:-6%;transform:translateX(-50%);font-style:normal;font-size:clamp(20px,2.4vw,30px);color:#ffd43b;-webkit-text-stroke:2px #5b3a22;animation:tnBob 1s ease-in-out infinite}
+.tnk:not(.noart) .tn-n.lock::before{content:"";position:absolute;inset:-32% -38% -22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.94) 58%,rgba(255,255,255,.6) 78%,rgba(255,255,255,0));pointer-events:none}
 @keyframes tnBob{50%{margin-top:-6px}}
-@media (prefers-reduced-motion:reduce){.tn-n .sg-art,.tn-boat{animation:none!important;transition:none}}
+@media (prefers-reduced-motion:reduce){.tn-n .sg-art,.tn-pin{animation:none!important;transition:none}}
 .tn-ttl{display:flex;align-items:center;gap:8px;background:#fffdf6;border:3px solid var(--edge);border-radius:16px;padding:4px 14px 4px 8px;box-shadow:0 4px 0 var(--edge);min-height:52px;font-size:18px}.tn-ttl .art{width:36px;height:36px}
 .tnk .hq svg{width:22px;height:22px}
 .tn-hint{position:absolute;z-index:3;left:50%;top:74px;transform:translateX(-50%);margin:0;background:rgba(255,253,246,.92);border-radius:999px;padding:4px 16px;font-weight:800;white-space:nowrap}
-.tn-rare{position:absolute;z-index:3;left:10px;bottom:10px;width:min(430px,calc(100% - 20px));margin:0;box-shadow:0 4px 0 #c98a12}
+.tn-rare{position:absolute;z-index:3;right:10px;bottom:10px;width:min(400px,calc(100% - 20px));margin:0;padding:8px 10px;gap:4px 10px;box-shadow:0 4px 0 #c98a12}.tn-rare b{font-size:16px}.tn-rare .btn{margin:0}
 .tn-card{position:absolute;z-index:4;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 20px));display:flex;background:#fffdf6;border:4px solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .tn-cp{flex:0 0 42%;min-height:150px;background:#888 center/cover;position:relative}.tn-cp .sg-art{position:absolute;left:50%;bottom:8%;height:70%;transform:translateX(-50%)}.tn-cp .sg-art.sil{filter:brightness(0) opacity(.4)}
 .tn-ci{flex:1;padding:10px 14px;display:grid;gap:2px;align-content:center}.tn-ci small{font-weight:800;font-size:13px}.tn-ci b{font-size:22px}
 .tn-cb{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.tn-cb .btn{margin:0;display:inline-flex;align-items:center;gap:6px}
-@media (max-width:899px){.tn-n{width:17%}.tn-nm b{font-size:13px}.tn-ttl b{font-size:15px}.tn-hint{top:70px}.tnk .hsheet{left:0;right:0;top:30%;bottom:0;width:auto;border-radius:18px 18px 0 0}}
+@media (max-width:899px){.tn-n{width:17%}.tn-nm b{font-size:13px}.tn-ttl b{display:none}.tn-ttl{padding:4px 8px}.tn-hint{top:70px}.tnk .hsheet{left:0;right:0;top:30%;bottom:0;width:auto;border-radius:18px 18px 0 0}}
 body[data-tan="1"]{background:#1d3b3a}
 .tanset .tn-ban{position:relative;min-height:190px;border:4px solid var(--edge);border-radius:20px;overflow:hidden;background:#888 center/cover;box-shadow:0 5px 0 var(--edge);display:flex;align-items:flex-end}
 .tanset .tn-ban .sg-art{position:absolute;right:6%;bottom:22%;height:62%}.tanset .tn-ban .sg-art.sil{filter:brightness(0) opacity(.4)}
@@ -4628,7 +4629,7 @@ function exItems(S){ return ["h-school"].concat(COL.parts(S).filter(p=>p.have).m
 /* ----- たんけんの ちず（2026-11-30）：ひろばの さんばしから 船で ボスの 島を めぐる。島＝ひとりで ボスバトル（ステージ版）の ステージ。
    島を えらぶ → 教科を えらぶ（#modesetup?m=sboss&st=）→ バトル（#mode…&st=）。レアボスの 支払いは ここで（前は sgSelect）。チケットは つかわない。
    TN_AT：地図の 絵（vendor/img/tanken/map-a.webp、1536×1024）の 上の 島の まん中（％）。絵を かえたら ここも 合わせる ----- */
-const TN_MAP="vendor/img/tanken/map-a.webp?v=1", TN_AT=[[24,66],[42,80],[55,52],[73,68],[66,26],[88,24]], TN_HOME=[8,86];
+const TN_MAP="vendor/img/tanken/map-a.webp?v=1", TN_AT=[[14.3,59],[47.3,54.5],[23,32.5],[51.2,21],[71.2,37.5],[84.6,16]], TN_HOME=[25,81];      // 森 → おかし → 竹林 → おまつり → 雲 → お城（絵の 点線の 順）
 let TN={sel:null,rare:false,zk:false};
 function tanMap(){
   setLG(ui.grade); TN={sel:null,rare:sgBz().rp>0,zk:false};
@@ -4642,15 +4643,15 @@ function tanDraw(first){
   const node=st=>{ const open=st<=B.o, seen=B.s.includes("b"+(st+1)), rp=B.rp===st+1, [x,y]=TN_AT[st];
     return `<button type="button" class="tn-n${open?"":" lock"}${seen?" seen":""}${rp?" rp":""}${sel===st?" on":""}" data-st="${st}" style="left:${x}%;top:${y}%" aria-pressed="${sel===st}">
       <span class="tn-isl" style="background-image:url(${SG_IMG}stage${st+1}.webp)"></span>${sgImg((rp?"r":"b")+(st+1),seen&&!rp?1:0,open&&(seen||rp)?"":"sil")}
-      <span class="tn-nm">${open?"":ic("lock")}<small>${T("sg.stn",st+1)}</small><b>${sgStName(st)}</b></span>${seen?`<i class="tn-ok" aria-hidden="true">✓</i>`:""}</button>`; };
-  const way=[TN_HOME].concat(TN_AT).map(([x,y])=>x*15.36+","+y*10.24).join(" "), bt=sel!==null?TN_AT[sel]:TN_AT[cur];
+      <span class="tn-nm">${open?"":ic("lock")}<small>${T("sg.stn",st+1)}</small><b>${sgStName(st)}</b></span>${seen?`<i class="tn-ok" aria-hidden="true">✓</i>`:""}${st===cur&&!seen&&sel===null?`<i class="tn-pin" aria-hidden="true">▼</i>`:""}</button>`; };
+  const way=[TN_HOME].concat(TN_AT).map(([x,y])=>x*15.36+","+y*10.24).join(" ");
   const card=sel===null?"":(()=>{ const st=sel, seen=B.s.includes("b"+(st+1)), rp=B.rp===st+1, rare=rp||(TN.rare&&!B.rp);
     return `<div class="tn-card" role="dialog" aria-label="${esc(sgStName(st))}"><div class="tn-cp" style="background-image:url(${SG_IMG}stage${st+1}.webp)">${sgImg((rare?"r":"b")+(st+1),0,rare?(B.s.includes("r"+(st+1))?"":"sil"):seen?"":"sil")}</div>
       <div class="tn-ci"><small>${T("sg.stn",st+1)}</small><b>${sgStName(st)}</b><span class="note">${rare?T("tn.rare.go"):seen?T("sg.seen",sgName("b"+(st+1))):T("tn.new")}</span>
       <div class="tn-cb"><button type="button" class="btn" id="tnGo">${ic("play")}${T("tn.go")}</button><button type="button" class="btn sub s" id="tnNo">${T("col.cancel")}</button></div></div></div>`; })();
   root.innerHTML=`<div class="tn-vp"><div class="tn-st"><img class="tn-bg" src="${TN_MAP}" alt="" decoding="async" draggable="false">
       <svg class="tn-way" viewBox="0 0 1536 1024" aria-hidden="true"><polyline points="${way}"/></svg>
-      ${[0,1,2,3,4,5].map(node).join("")}<span class="tn-boat" style="left:${bt[0]}%;top:${bt[1]}%" aria-hidden="true">⛵</span></div></div>
+      ${[0,1,2,3,4,5].map(node).join("")}</div></div>
     <div class="hud tl"><button class="back" onclick="go('#hiroba')">${BK()}</button><span class="tn-ttl">${svgU("a-boss")}<b>${T("tn.t")}</b></span></div>
     <div class="hud tr"><span class="acn" aria-label="${esc(T("col.door.d",bal))}">${acornSvg()}<b>${bal}</b></span><button type="button" class="hq" id="tnZk" aria-label="${esc(T("sg.zukan"))}" aria-expanded="${TN.zk}">${ic("book-open")}</button></div>
     ${sel===null&&!TN.zk?`<p class="tn-hint" role="status">${TN.msg||T("tn.hint")}</p><div class="tn-rare sg-rare"><div><b>${T("sg.rare.t")}</b><span class="note">${B.rp?T("sg.rare.paid"):T("sg.rare.d",COL.BZ_RARE)}</span></div>
