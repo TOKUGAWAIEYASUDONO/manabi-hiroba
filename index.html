@@ -635,6 +635,15 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .ucard.urainbow[aria-checked=true]{background:linear-gradient(#e1f0e3,#e1f0e3) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d) border-box;background-size:100% 100%,200% 100%}
 @keyframes urb{from{background-position:0 0,0 0}to{background-position:0 0,-200% 0}}
 @media (prefers-reduced-motion:reduce){.ucard.urainbow{animation:none}}
+/* 算数の へやの まとまりの タイル：中の 単元が ぜんぶ 金／ぜんぶ 虹色に なったら タイルの 色が かわる（動くのは ふちの 色だけ） */
+.up.si.sroom .sritem.srgold{background:#fff6d6;box-shadow:inset 0 0 0 3px #e0a100}
+.up.si.sroom .sritem.srgold .srmark{background:#ffd95a;color:#7a4b00;border-color:#b57f00}
+.up.si.sroom .sritem.srrainbow{border:4px solid transparent;
+  background:linear-gradient(135deg,#ffe9e9,#fff3d6 22%,#fffbd0 40%,#e2f7e0 58%,#dfeeff 78%,#efe3ff) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d) border-box;
+  background-size:100% 100%,200% 100%;animation:urb 6s linear infinite}
+.up.si.sroom .sritem.srrainbow .srmark{background:linear-gradient(135deg,#ff6b6b,#ffb13d 30%,#5fd068 60%,#4aa8ff 80%,#a56bff);color:#fff;border-color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.up.si.sroom .sritem.srrainbow .td,.up.si.sroom .sritem.srgold .td{color:#5b4a3a}
+@media (prefers-reduced-motion:reduce){.up.si.sroom .sritem.srrainbow{animation:none}}
 .ucard.ulock{opacity:.6;background:#f1f1ee;cursor:default;box-shadow:0 4px 0 var(--line);border-color:var(--line)}
 .ucard.ulock:active{transform:none;box-shadow:0 4px 0 var(--line)}
 .ulockn{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.4}
@@ -8786,6 +8795,8 @@ function renderSubjRoom(q){
   const items=gs.map(x=>{ const el=tile("sritem",mark(x.id),siName(x.t),T("sr.n",x.units.length)+(x.tools.length?"＋"+x.tools.map(t=>siName(t.t)).join("・"):""),()=>go(`#subj?s=sansu&item=${x.id}`));
     const got=x.units.reduce((n,u)=>n+uStarSum(u.id,bb),0), max=x.units.length*9, td=el.querySelector(".td");      // まとまりの ★の ようす（ぜんぶで 👑）
     if(td&&max) td.append(h("br"),h("span",{class:"ustsum",text:T("ust.sum",got,max)+(got>=max?" 👑":"")}));
+    /* まとまりの 色がわり：中の 単元が ぜんぶ 虹色（★9こ）＝ 虹色の タイル、ぜんぶ いつものの ★3＝ 金の タイル（単元カードの uGlow と 同じ 2だんかい） */
+    if(max){ if(got>=max) el.classList.add("srrainbow"); else if(x.units.every(u=>uStars(u.id,bb).n>=3)) el.classList.add("srgold"); }
     return el; });
   const tools=tk.map(t=>tile("srtool",(tkIco[t.id]||(()=>mark("")))(),siName(t.t),siName(t.d),()=>t.go.startsWith("url:")?(location.href=t.go.slice(4)):go(t.go)));
   app.replaceChildren(h("div",{class:"up kid si sroom"},
