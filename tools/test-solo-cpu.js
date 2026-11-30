@@ -3,6 +3,7 @@
 // index.html の 本物の CPUの 部分（「CPU の動き」〜 drawSide の まえ）と すごろくの raceMove を とり出し、
 // 「はやい子」「ふつうの子」「ゆっくりの子」の まねを して 何回も あそばせて しらべる。
 //  1) つよさ レベル：1位で 上がる・3位／4位で 下がる・2位は そのまま・上と下で とまる・こわれた 値は はじめの レベル
+//  1b) 単元ごとに べつの レベル（えらぶ じゅんばんが ちがっても 同じ 単元なら 同じ）
 //  2) CPUは その子の ペースに あわせる（はやい子には はやく、ゆっくりの子には ゆっくり）
 //  3) 20回 つづけて あそぶと、どの子も 1位は 25〜65%（かんたんすぎず、むずかしすぎない）・4位は 30% 以下
 //  4) 前より むずかしい：はやい子の 1位が 前の しくみ（90%以上）より へる
@@ -29,7 +30,7 @@ vm.runInContext(`
   let M=null; function modeFinish(){}
   ${raceSrc}
   ${cpuSrc}
-  this.api={store,mkBots,botTick,cpuLv,cpuLvSet,raceMove,setM:m=>{M=m},getM:()=>M,LVK:CPU_LVK,LV0:CPU_LV0,GOAL};
+  this.api={store,cpuKey,mkBots,botTick,cpuLv,cpuLvSet,raceMove,setM:m=>{M=m},getM:()=>M,LVK:CPU_LVK,LV0:CPU_LV0,GOAL};
 `, ctx);
 const A = ctx.api;
 
@@ -83,6 +84,15 @@ t('つよさ レベル：1位で 上がる・3位／4位で 下がる・2位は 
   for (let i = 0; i < 40; i++) A.cpuLvSet('race', 4); assert.strictEqual(A.cpuLv('race'), 0);
   A.store.m.mh_cpulv = JSON.stringify({ chest: 99, race: 'x' });
   assert.strictEqual(A.cpuLv('chest'), A.LV0); assert.strictEqual(A.cpuLv('race'), A.LV0);
+});
+
+t('単元ごとに べつの レベル（えらぶ じゅんばんが ちがっても 同じ 単元なら 同じ）', () => {
+  A.store.m = {};
+  const k1 = A.cpuKey('chest', 'unit', 3, ['m3-wari', 'm3-kake']), k2 = A.cpuKey('chest', 'unit', 3, ['m3-kake', 'm3-wari']);
+  const k3 = A.cpuKey('chest', 'unit', 3, ['m3-kake']), k4 = A.cpuKey('race', 'unit', 3, ['m3-kake']), k5 = A.cpuKey('chest', 'calc', 3, []), k6 = A.cpuKey('chest', 'calc', 4, []);
+  assert.strictEqual(k1, k2); assert.strictEqual(new Set([k1, k3, k4, k5, k6]).size, 5);
+  A.cpuLvSet(k1, 1); A.cpuLvSet(k1, 1);
+  assert.strictEqual(A.cpuLv(k2), A.LV0 + 2); assert.strictEqual(A.cpuLv(k3), A.LV0); assert.strictEqual(A.cpuLv(k4), A.LV0); assert.strictEqual(A.cpuLv(k5), A.LV0);
 });
 
 t('CPUは その子の ペースに あわせる（はやい子の あいては はやく うごく）', () => {

@@ -5122,8 +5122,8 @@ function renderMode(q){
   if(m.solo&&SGOPEN&&!q.has("st")) return sgSelect(q,m,x,g);      // ひとりで ボスバトル（ステージ版）：さきに ステージを えらぶ
   M={m,x,g,t,task,rule,unitQs,unitIndex:0,ev:evOf(rule),ok:0,ng:0,chg:0,clean:true,misses:[],missObjs:[],phase:"q",end:Date.now()+t*1000,
      me:{n:T("b.me"),e:(l=>l[rnd(l.length)][1])(NICK_ANI.filter(a=>!BOTS.some(b=>b.e===a[1]))),v:0,me:true,...(mkAvMine()||{})},
-     bots:m.solo?[]:mkBots(m.id,g,rule),
-     over:false,t0:Date.now(),rw:0};
+     bots:m.solo?[]:mkBots(cpuKey(m.id,x.id,g,unitIds),g,rule),
+     over:false,t0:Date.now(),rw:0,lvKey:cpuKey(m.id,x.id,g,unitIds)};
   if(m.solo&&SGOPEN){ const st=Math.min(sgBz().o,Math.max(0,+q.get("st")|0)), rare=sgBz().rp===st+1;
     M.sg=true; M.sbRare=rare; M.sb=COOP.soloStage({g,easy:rule==="easy",t,stage:st,rare}); M.sb.begin(Date.now()); M.end=M.sb.ae; }
   else if(m.solo){ M.sb=COOP.soloBoss({g,easy:rule==="easy",t}); M.sb.begin(Date.now()); M.end=M.sb.ae; }
@@ -5309,13 +5309,16 @@ function raceRoll(nd,bonus,title,first){
 /* ふつうのルール（2026-11-30 つよく した）：CPUは「その子の ペース」に あわせて うごく。
    その子が 3問 正解して ごほうびを もらうまでの 時間（はかった 平均）を もとに、CPUの つぎの 番までの 時間を きめる。
    はやく こたえる子には はやい CPU、ゆっくりの子には ゆっくりの CPU。そのうえで「つよさ レベル」（CPU_LVK）で 強さを かえる。
-   つよさ レベルは あそびごと（たからばこ／すごろく）に この端末に おぼえる（mh_cpulv）。1位で 1つ上がる、3位・4位で 1つ下がる。
+   つよさ レベルは あそび（たからばこ／すごろく）と 単元ごとに この端末に おぼえる（mh_cpulv。cpuKey。2026-11-30 ユーザー案）。
+   はじめて の 単元は はじめの レベル（CPU_LV0）から。1位で 1つ上がる、3位・4位で 1つ下がる。
    → がんばれば 1位が とれるが、かんたんには とれない（模擬では どの子も 1位が 4〜5回に 2回くらいに おちつく）。
    その子が れんぞくボーナスを よく とるときは、CPUも ときどき ボーナス（CPU_BON）。CPUの 3びきは 強い・ふつう・よわい（CPU_SPD）。自分が いちばん うしろの ときは、前の CPUを 少し ゆっくりに する（ゴムひも）。
    やさしいルール（1〜2年の 初期値。順位を 出さない）は 今までの まま：学年の 係数で ゆっくり うごく。 */
 const CPU_LVK=[0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.35,1.5,1.65,1.8,2], CPU_LV0=6, CPU_SPD=[1,0.86,0.72];
 const CPU_MK={chest:1.05,race:1.2}, CPU_BON=0.5;      // あそびごとの 強さの 補正（すごろくは 人の サイコロが 強めなので 少し ひかえる）
 const cpuPrior=g=>g<=2?26:g<=4?22:19;     // まだ はかれていない ときの「1回の ごほうびまで」の 時間（びょう）
+/* レベルを おぼえる 名前：単元バトルは えらんだ 単元（ならべかえて つなぐ）、ゲームは ゲームと 学年 */
+const cpuKey=(mid,game,g,units)=>units&&units.length?`${mid}:u:${[...units].sort().join("+")}`:`${mid}:${game}:${g}`;
 function cpuLv(mid){ const v=(store.get("mh_cpulv",{})||{})[mid]; return Number.isInteger(v)&&v>=0&&v<CPU_LVK.length?v:CPU_LV0; }
 function cpuLvSet(mid,place){      // 結果の あとで よぶ。かわったら [まえ, あと] を かえす
   const a=cpuLv(mid), b=place===1?Math.min(CPU_LVK.length-1,a+1):place>=3?Math.max(0,a-1):a;
@@ -5656,7 +5659,7 @@ function modeResult(){
   all[key]={score:Math.max(prev.score,p.ok),medal:Math.max(prev.medal,medal)}; store.set("mh_best",all); refreshMedals();
   const unit=p.m.id==="chest"?"コイン":"マス";
   const easy=p.rule==="easy";      // やさしいルール：順位の数字と最下位は出さない
-  const lv=easy?null:cpuLvSet(p.m.id,place);      // CPUの つよさ レベル（ふつうのルールだけ）
+  const lv=easy?null:cpuLvSet(p.lvKey,place);      // CPUの つよさ レベル（ふつうのルールだけ）
   const lvMsg=lv?`<p class="note cpulv">${T(lv[1]>lv[0]?"b.lv.up":lv[1]<lv[0]?"b.lv.down":"b.lv",lv[1]+1)}</p>`:"";
   if(easy||place<=3) sfx("medal");
   if(easy||place===1) party();       // 1位（やさしいルールでは全員）
