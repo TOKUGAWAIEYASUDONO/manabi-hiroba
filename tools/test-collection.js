@@ -832,4 +832,13 @@ t("バックアップ HR6：素体が いれば 包む・読みこむと 合わ�
   assert.strictEqual(C.hrParse(bad), null);
   assert.strictEqual(C.hrParse("HR6" + raw.slice(3, -3).slice(0, 13) + raw + "000"), null, "中に HR6 は 入れない");
 });
+t("アバター：じぶんの まなびっこ（素体）が いれば その子と ぼうし。教科の 子を えらべば その子。素体の ID は 通す", () => {
+  const S = C.clean(null, 100); assert.strictEqual(C.mkAvatar(S), null);
+  C.sbStart(S, () => 0); S.ac.e = 10; C.kzBuy(S, "h-cap"); C.kzWear(S, "sb", "h", "h-cap");
+  assert.deepStrictEqual(C.mkAvatar(S), { mk: "neko", ms: 0, mh: "h-cap" }); assert.deepStrictEqual(C.mkAvatar(S, "sb"), { mk: "neko", ms: 0, mh: "h-cap" });
+  assert.strictEqual(C.mkAvatar(S, ""), null);
+  S.mk.own.sankakuru = { d: 100, p: 0, ld: 100, k: 0, v: 0 }; assert.strictEqual(C.mkAvatar(S, "sankakuru").mk, "sankakuru");
+  assert.deepStrictEqual(C.mkWire("neko", 2, "h-cap"), { mk: "neko", ms: 0, mh: "h-cap" }); assert.deepStrictEqual(C.mkWire("tako", 0, "p-pencil"), { mk: "tako", ms: 0 });
+  assert.strictEqual(C.mkWire("nekoX", 0), null);
+});
 console.log(`\n${n} 件のテストを実行${process.exitCode ? "（失敗あり）" : "：すべて成功"}`);

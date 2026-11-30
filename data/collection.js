@@ -467,6 +467,7 @@
      mkWire は 受けとった 値を 調べる：ID は 表（MK_IDS）に あって 絵の ある子だけ。段階は 0〜2 に まるめる（ちがえば 0）。だめなら null。
      ぼうし（mh）は KZ_IDS の ぼうし（s:"h"）の ときだけ 返す（ちがえば 付けない） */
   function mkWire(id, ms, mh) {
+    if (typeof id === "string" && SB_BY.has(id)) { const r = { mk: id, ms: 0 }; if (kzHatOk(mh)) r.mh = mh; return r; }      // じぶんの まなびっこ（素体。2026-11-30）：素体の ID・段階は いつも 0
     if (typeof id !== "string" || id.length > 16 || !MK_IDS.includes(id) || !MK_BY[id] || !MK_BY[id].art) return null;
     const st = typeof ms === "number" && Number.isInteger(ms) && ms >= 0 && ms <= 2 ? ms : 0;
     const r = { mk: id, ms: st };
@@ -479,6 +480,9 @@
     if (!S || !S.mk) return null;
     const ok = id => !!(id && S.mk.own[id] && MK_BY[id] && MK_BY[id].art);
     if (pref === "") return null;
+    if (S.sb && S.sb.c && !ok(pref)) {        // じぶんの まなびっこが いれば、教科の 子を えらんでいない かぎり その子（きせかえの ぼうしも）
+      const r = { mk: S.sb.c, ms: 0 }, h = kzOf(S, "sb").h; if (h) r.mh = h; return r;
+    }
     const id = ok(pref) ? pref : S.mk.sh.find(ok) || MK_IDS.find(ok);
     if (!id) return null;
     const r = { mk: id, ms: mkStageP(S.mk.own[id].p) }, h = kzOf(S, id).h;
