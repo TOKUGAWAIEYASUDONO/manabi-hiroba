@@ -2231,7 +2231,7 @@ body[data-bw="jin"]{--bwc:#8fd04a;--bwi:url(vendor/img/battle/jin-field.webp)}
 <script src="data/tools-viz.js?v=0582ba52"></script>
 <script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=2733002d"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
-<script src="data/collection.js?v=bd560604"></script>
+<script src="data/collection.js?v=a190a804"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -4358,11 +4358,17 @@ const mkAvOn=()=>colMode()==="on"&&!LESSON;
 function mkAvMine(){ if(!mkAvOn()) return null; const c=store.get(MKAV,null); return COL.mkAvatar(colGet(),c&&typeof c.id==="string"?c.id:undefined); }
 const mkAvBody=()=>{ const a=mkAvMine(); return a?{mk:a.mk,ms:a.ms,...(a.mh?{mh:a.mh}:{})}:{}; };     // v3.3：つけている ぼうしの ID も（表の ぼうしだけ）
 function mkAv(mk,ms,mh){
-  if(!mkAvOn()) return ""; const w=COL.mkWire(mk,ms,mh); if(!w) return ""; const c=mkC(w.mk);
+  if(!mkAvOn()) return ""; const w=COL.mkWire(mk,ms,mh); if(!w) return "";
+  const sb=COL.SB.find(x=>x.id===w.mk);
+  if(sb){ const img=`<img class="mkav sbav" src="vendor/img/soutai/${sb.id}-128.webp" alt="" width="128" height="128" decoding="async" onerror="this.remove()">`, h=w.mh&&kzC(w.mh);      // じぶんの まなびっこ（素体）＋ぼうし
+    return h?`<span class="mkavw">${img}<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true"><text x="${sb.h[0]}" y="${sb.h[1]+12}" font-size="32" text-anchor="middle" transform="rotate(-8 ${sb.h[0]} ${sb.h[1]})">${h.ch}</text></svg></span>`:img; }
+  const c=mkC(w.mk);
   const img=`<img class="mkav" src="vendor/img/manabikko/${c.art}-${COL.MK_ART[w.ms]}-v3-128.webp" alt="" width="128" height="128" decoding="async" onerror="this.remove()">`;
   const h=w.mh&&kzC(w.mh); return h?`<span class="mkavw">${img}<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${kzHatSvg(h,30,34)}</svg></span>`:img;
 }
-const fm=p=>face(p.emoji)+mkAv(p.mk,p.ms,p.mh);          // 動物の顔＋まなびっこ（ある子だけ）
+const isSbAv=mk=>mkAvOn()&&COL.SB_IDS.includes(mk);
+const pIc=(e,mk,ms,mh)=>isSbAv(mk)&&mkAv(mk,ms,mh)?mkAv(mk,ms,mh):face(e)+mkAv(mk,ms,mh);      // じぶんの まなびっこ（素体）が いれば その子だけ。いなければ 動物の顔＋教科の まなびっこ
+const fm=p=>pIc(p.emoji,p.mk,p.ms,p.mh);          // 動物の顔＋まなびっこ（ある子だけ）
 /* 先生の大画面の 待合室（島の ひろば）：入った子を 水彩の どうぶつで 立たせる。絵の ある どうぶつ（8しゅるい）は 絵、ない どうぶつは 顔の まるい バッジ。
    名前を おすと いつもの メニュー（名前を かえる・ニックネーム・へやから 出す）。人数が ふえると 小さくし、60人を こえたら「ほか ○人」 */
 const LB_SB={"🐼":"panda","🐰":"usagi","🐸":"kaeru","🐱":"neko","🦊":"kitsune","🐧":"pengin","🐙":"tako","🐤":"hiyoko"};
@@ -4373,9 +4379,9 @@ function lbPlaza(box,players,kids){
   ps.forEach(p=>{
     let el=kids.get(p.pid);
     if(!el){ el=document.createElement("button"); el.type="button"; el.className="lb-kid"+(first?"":" in"); el.dataset.pid=p.pid; el.innerHTML=`<span class="av"></span><span class="nm"></span>`; kids.set(p.pid,el); }
-    const sb=LB_SB[p.emoji], fk=p.emoji+(p.mk||"")+(p.ms|0)+(p.mh||"");
+    const own=isSbAv(p.mk), sb=own?p.mk:LB_SB[p.emoji], fk=p.emoji+(p.mk||"")+(p.ms|0)+(p.mh||"");
     if(el.dataset.e!==fk){ el.dataset.e=fk; const av=el.firstChild; av.className="av"+(sb?"":" em");
-      av.innerHTML=(sb?`<img class="sb" src="vendor/img/soutai/${sb}-256.webp" alt="" width="256" height="256" decoding="async">`:face(p.emoji))+mkAv(p.mk,p.ms,p.mh);
+      av.innerHTML=(sb?`<img class="sb" src="vendor/img/soutai/${sb}-256.webp" alt="" width="256" height="256" decoding="async">`+(own?lbHat(p):""):face(p.emoji))+(own?"":mkAv(p.mk,p.ms,p.mh));
       const im=av.querySelector(".sb"); if(im) im.onerror=()=>{ av.className="av em"; im.outerHTML=face(p.emoji); }; }      // 絵が 読めないときは 顔の バッジ
     el.lastChild.textContent=p.name;
     if(el.parentNode!==box) box.appendChild(el);      // 入った じゅんに ならぶ
@@ -4396,13 +4402,14 @@ function lbFit(box){
   box.style.setProperty("--k",k+"px"); box.classList.toggle("nonm",!nm);
   box.style.visibility=!nm&&!fits(k,false)?"hidden":"";      // どうしても 入らない（じんとりの チーム表が ある ときなど）は 出さない
 }
+function lbHat(p){ const b=COL.SB.find(x=>x.id===p.mk), h=p.mh&&kzC(p.mh); return b&&h?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true"><text x="${b.h[0]}" y="${b.h[1]+9}" font-size="24" text-anchor="middle" transform="rotate(-8 ${b.h[0]} ${b.h[1]})">${h.ch}</text></svg>`:""; }      // 待合室の じぶんの まなびっこの ぼうし
 const mkPubOf=p=>p&&p.mk?{mk:p.mk,ms:p.ms|0,...(p.mh?{mh:p.mh}:{})}:{};     // 部屋の表から 送るとき（先生の端末で 調べた 値だけが 入っている）
 function mkAvPicker(){          // 待合室：もっている子から えらぶ（もっていなければ 出さない）
   if(!mkAvOn()) return "";
-  const S=colGet(), have=COL.MK.filter(c=>c.art&&S.mk.own[c.id]); if(!have.length) return "";
-  const cur=mkAvMine(), on=id=>(cur?cur.mk:"")===id;
+  const S=colGet(), have=COL.MK.filter(c=>c.art&&S.mk.own[c.id]); if(!have.length&&!S.sb.c) return "";
+  const cur=mkAvMine(), on=id=>(cur?(COL.SB_IDS.includes(cur.mk)?"sb":cur.mk):"")===id;
   const b=(id,inner,lbl)=>`<button type="button" class="mkavb${on(id)?" on":""}" data-av="${id}" aria-pressed="${on(id)}" aria-label="${esc(rbp(lbl))}">${inner}</button>`;
-  return `<div class="mkavp" role="group" aria-label="${esc(rbp(T("mk.av.t")))}"><div class="note">${T("mk.av.t")}<br><small>${T("mk.av.d")}</small></div><div class="mkavs">${have.map(c=>b(c.id,mkDress(c,COL.mkStage(S,c.id),128,COL.kzOf(S,c.id))+`<span>${mkNm(c.id)}</span>`,mkNm(c.id))).join("")}${b("",`<span>${T("mk.av.none")}</span>`,T("mk.av.none"))}</div></div>`;
+  return `<div class="mkavp" role="group" aria-label="${esc(rbp(T("mk.av.t")))}"><div class="note">${T("mk.av.t")}<br><small>${T("mk.av.d")}</small></div><div class="mkavs">${S.sb.c?b("sb",sbDress(S.sb.c,128,COL.kzOf(S,"sb"))+`<span>${sbNm(S.sb.c)}</span>`,sbNm(S.sb.c)):""}${have.map(c=>b(c.id,mkDress(c,COL.mkStage(S,c.id),128,COL.kzOf(S,c.id))+`<span>${mkNm(c.id)}</span>`,mkNm(c.id))).join("")}${b("",`<span>${T("mk.av.none")}</span>`,T("mk.av.none"))}</div></div>`;
 }
 function mkAvBind(){
   app.querySelectorAll("[data-av]").forEach(x=>x.onclick=()=>{
@@ -5199,7 +5206,7 @@ function topList(ps){ // 人数が多いときは上位8人＋自分だけ表示
 function leaderBot(){ return [...M.bots].sort((a,b)=>b.v-a.v)[0]; }
 /* やさしいルール：順位の数字は出さず、上の3人と自分だけ（最下位は出さない） */
 function easyList(ps){ const top=ps.slice(0,3).map(p=>[p,0]), i=ps.findIndex(p=>p.me); return i>=3?[...top,[ps[i],0]]:top; }
-const rankRows=(rows,unit)=>rows.map(([p,i])=>`<div class="rank ${p.me?"me":""}">${i?i+". ":""}${face(p.e)}${mkAv(p.mk,p.ms,p.mh)} ${esc(p.n)}<span class="v">${unit(p)}</span></div>`).join("");
+const rankRows=(rows,unit)=>rows.map(([p,i])=>`<div class="rank ${p.me?"me":""}">${i?i+". ":""}${pIc(p.e,p.mk,p.ms,p.mh)} ${esc(p.n)}<span class="v">${unit(p)}</span></div>`).join("");
 
 /* --- ごほうび（モードごと） --- */
 function reward(bonus){ M.phase="reward"; if(M.m.id==="chest") chestReward(bonus); else raceReward(bonus); }
@@ -5349,7 +5356,7 @@ function drawSide(){
   const ps=[...players()].sort((a,b)=>b.v-a.v);
   if(M.net){          // 児童の端末：自分の点と順位だけ。全体の順位表と盤は前の大画面で見る
     const i=ps.findIndex(p=>p.me), me=ps[i]||M.me, easy=M.rule==="easy";
-    $("#mside").innerHTML=`<span class="me1">${face(M.me.e)}${mkAv(M.me.mk,M.me.ms,M.me.mh)}<b>${esc(M.me.n)}</b></span><span>${M.m.id==="chest"?"🪙 "+me.v:T("b.line.me",me.v)+(M.loop?`（${T("b.lapn",Math.floor(me.v/GOAL)+1)}）`:"")}</span>${easy?"":`<span>${T("z.rank",i+1,ps.length)}</span>`}`;
+    $("#mside").innerHTML=`<span class="me1">${pIc(M.me.e,M.me.mk,M.me.ms,M.me.mh)}<b>${esc(M.me.n)}</b></span><span>${M.m.id==="chest"?"🪙 "+me.v:T("b.line.me",me.v)+(M.loop?`（${T("b.lapn",Math.floor(me.v/GOAL)+1)}）`:"")}</span>${easy?"":`<span>${T("z.rank",i+1,ps.length)}</span>`}`;
     return;
   }
   if(M.m.id==="chest"){
@@ -5358,7 +5365,7 @@ function drawSide(){
       <p class="note">${T("b.right",M.ok)}</p>`;
   } else {
     const me=ps.find(p=>p.me), easy=M.rule==="easy";      // 盤の上の1行：あなたは何マス目か／1位はだれか（やさしいルールでは順位を出さない）
-    const line=T("b.line.me",me?me.v:0)+(easy?"":ps[0]&&ps[0].me?T("b.line.1st"):`／${T("b.line.top",face(ps[0].e)+mkAv(ps[0].mk,ps[0].ms,ps[0].mh)+esc(ps[0].n),ps[0].v)}`);
+    const line=T("b.line.me",me?me.v:0)+(easy?"":ps[0]&&ps[0].me?T("b.line.1st"):`／${T("b.line.top",pIc(ps[0].e,ps[0].mk,ps[0].ms,ps[0].mh)+esc(ps[0].n),ps[0].v)}`);
     const rk=`${rankRows(easy?easyList(ps):topList(ps),p=>p.v+"マス")}`;
     if(!M.sgBuilt){          // 盤は1回だけ作る（作り直すと駒の動きが止まるので、あとは駒・文字だけ更新）
       M.sgBuilt=true; M.pk={}; BD=bdWide()?BDW:BDT;
@@ -5447,6 +5454,11 @@ function stepPiece(o){
   };
   adv();
 }
+function pkSb(p,sz){          // すごろくの こま：じぶんの まなびっこ（素体）と ぼうし
+  const w=sz*1.5, x0=-sz*.75, y0=-sz*.85, b=COL.SB.find(z=>z.id===p.mk), h=p.mh&&kzC(p.mh);
+  const hx=b?x0+b.h[0]/100*w:0, hy=b?y0+b.h[1]/100*w:0;
+  return `<image href="vendor/img/soutai/${p.mk}-128.webp" x="${x0}" y="${y0}" width="${w}" height="${w}"/>`+(h?`<text x="${hx}" y="${hy+w*.09}" font-size="${w*.24}" text-anchor="middle" transform="rotate(-8 ${hx} ${hy})">${h.ch}</text>`:"");
+}
 function syncPieces(ps){
   const layer=document.getElementById("pcs"); if(!layer||!M.pk) return;
   ps.forEach((p,idx)=>{
@@ -5454,7 +5466,7 @@ function syncPieces(ps){
     if(!o){
       const el=document.createElementNS(SVGNS,"g"); el.setAttribute("class","pk");
       const big=p.me, k=BD===BDW?1.25:1, sz=(big?30:24)*k, col=PCOL[idx%PCOL.length];
-      el.innerHTML=`<g class="hp">${big?`<circle r="${26*k}" fill="var(--sun)" stroke="var(--edge)" stroke-width="3"/>`:""}<circle r="${(big?20:16)*k}" fill="${col}" stroke="var(--edge)" stroke-width="${big?4:3}"/><use href="#${faceId(p.e)}" x="${-sz/2}" y="${-sz/2}" width="${sz}" height="${sz}"/></g>`;
+      el.innerHTML=`<g class="hp">${big?`<circle r="${26*k}" fill="var(--sun)" stroke="var(--edge)" stroke-width="3"/>`:""}<circle r="${(big?20:16)*k}" fill="${col}" stroke="var(--edge)" stroke-width="${big?4:3}"/>${isSbAv(p.mk)?pkSb(p,sz):`<use href="#${faceId(p.e)}" x="${-sz/2}" y="${-sz/2}" width="${sz}" height="${sz}"/>`}</g>`;      // じぶんの まなびっこ（素体）が いれば その子の 絵
       layer.appendChild(el); o=M.pk[p.n]={shown:0,tgt:0,el,timer:0,me:!!p.me};
     }
     o.tgt=p.v;
@@ -6557,7 +6569,7 @@ function renderHost(){
     document.getElementById("pxmore").textContent=ps.length>3?T("px.more",ps.length-3):"";
     if(M&&M.pk){
       for(const k of Object.keys(M.pk)) if(!s.players.some(p=>p.pid===k)){ M.pk[k].el.remove(); clearTimeout(M.pk[k].timer); delete M.pk[k]; }      // へやから出された子
-      syncPieces(s.players.map(p=>({n:p.pid,e:p.emoji,v:p.v,me:false})));      // 駒の目印は pid（名前を使わない）
+      syncPieces(s.players.map(p=>({n:p.pid,e:p.emoji,mk:p.mk,v:p.v,me:false})));      // 駒の目印は pid（名前を使わない）
     }
   };
   const endBuild=s=>{
