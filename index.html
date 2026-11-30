@@ -626,8 +626,7 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .rhtrack span em{position:absolute;top:24px;font-style:normal;font-size:12px;font-weight:800;white-space:nowrap}
 @media (min-width:760px){.rechero{grid-template-columns:auto 1fr;align-items:center;padding:26px 130px 22px 110px;gap:14px 34px}.rhprop{width:120px;height:120px}.rhprop.p2{width:136px;height:136px}
   .rhchips{gap:22px}.rhchip b{width:104px;height:104px;font-size:44px}.rhchip span{font-size:14px;padding:4px 12px}.rhnum{font-size:92px}.rhstar{font-size:72px}.rhsign{padding:24px 34px 12px}.rhgoal{grid-column:1/-1}}
-.reccols{display:grid;gap:0 16px;align-items:start}
-@media (min-width:900px){.reccols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+@media (min-width:900px){.rsjs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 16px;align-items:start}.rsjs>.rsj[data-sj=sansu]{grid-row:1/span 6}.rsjs>.rsj:only-child{grid-column:1/-1}}
 .rec2 .book,.rec2 .recmore{background:var(--pp);border:3px solid var(--pl);border-radius:16px;box-shadow:0 3px 0 var(--pl)}
 .rec2 .book{padding:8px 14px}
 .rechead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 4px}
@@ -4182,7 +4181,7 @@ function recProg(b){
       <span class="rtags"><span class="rtag">${T("rec2.t.n",st.n)}</span><span class="rtag gold">${T("rec2.t.gold",st.gold,st.n)}</span>${sj==="sansu"?`<span class="rtag niji">${T("rec2.t.niji",st.niji,st.n)}</span>`:""}</span>
       ${items?`<span class="ritems">${items}</span>`:""}</button>`; }).join("");
   const other=recStat(UREADY,b).got-inG;
-  return `<div class="recprog"><div class="rechead"><h3>${T("rec2.prog")}</h3></div><div class="recgs" role="group" aria-label="${T("rec2.gpick")}">${[0,...gs].map(v=>{ const has=v&&UREADY.some(u=>u.g===v&&uStarSum(u.id,b)>0); return `<button type="button" class="recg${v===g?" on":""}" data-g="${v}" aria-pressed="${v===g}">${v?T("rec2.gn",v):T("rec2.gall")}${v&&v===(ui.grade||0)?`<i>${T("rec2.gme")}</i>`:""}${has?`<em aria-hidden="true">★</em>`:""}</button>`; }).join("")}</div><div class="reclegend"><span><i></i>${T("rec2.lg.g")}</span><span><i class="nj"></i>${T("rec2.lg.n")}</span></div>${rows}${g&&other>0?`<div class="note" style="padding:0 0 12px">${T("rec2.other",other)}</div>`:""}</div>`;
+  return `<div class="recprog"><div class="rechead"><h3>${T("rec2.prog")}</h3></div><div class="recgs" role="group" aria-label="${T("rec2.gpick")}">${[0,...gs].map(v=>{ const has=v&&UREADY.some(u=>u.g===v&&uStarSum(u.id,b)>0); return `<button type="button" class="recg${v===g?" on":""}" data-g="${v}" aria-pressed="${v===g}">${v?T("rec2.gn",v):T("rec2.gall")}${v&&v===(ui.grade||0)?`<i>${T("rec2.gme")}</i>`:""}${has?`<em aria-hidden="true">★</em>`:""}</button>`; }).join("")}</div><div class="reclegend"><span><i></i>${T("rec2.lg.g")}</span><span><i class="nj"></i>${T("rec2.lg.n")}</span></div><div class="rsjs">${rows}</div>${g&&other>0?`<div class="note" style="padding:0 0 12px">${T("rec2.other",other)}</div>`:""}</div>`;
 }
 function recBind(){
   app.querySelectorAll(".rsj").forEach(e=>e.onclick=()=>go("#units?kid=1&subj="+e.dataset.sj));
@@ -4190,17 +4189,12 @@ function recBind(){
 }
 function renderRecord(msg){
   setLG(ui.grade);
-  const b=bests(), tot=medalTotal(), btl=Object.keys(b).filter(k=>!k.startsWith("u:")&&k.includes("_")).reduce((n,k)=>n+(b[k].medal||0),0);
+  const b=bests();      // 2026-11-30：ゲームの メダル（前の「ゲームごとの スタンプ」）は この 画面に 出さない。記録（mh_best）は そのまま のこす
   app.innerHTML=`<div class="rec rec2">
     <div class="topbar"><button class="back" onclick="go('#home')">${BK()}</button><b>${T("rec.t")}</b><span></span></div>
     ${recHero(b)}
-    <div class="reccols"><div>${recProg(b)}</div>
-    <div><div class="book"><h3>${T("rec.book")}</h3>
-      ${GAMES.map(x=>{ const e=b[x.id], m=e?e.medal:0;
-        return `<div class="stamp"><span class="sico" aria-hidden="true">${svgU(x.art)}</span><span class="sn">${x.t}<small>${e?T("h.best",e.score):T("rec.none")}</small></span>
-          <span class="slots" aria-hidden="true">${MEDAL_ICO.map((em,i)=>`<span class="slot${m>i?" on":""}">${msvg(m>i?i+1:0)}</span>`).join("")}</span></div>`; }).join("")}
-      <div class="note" style="padding:8px 0 6px">${T("rec.total")}：${tot}こ　${T("rec.battle",btl)}</div>${howSprint("input",60)}</div>
-    <details class="recmore"><summary>${T("rec2.more")}</summary>${unitBook(b)}</details></div></div>
+    ${recProg(b)}
+    <details class="recmore"><summary>${T("rec2.more")}</summary>${unitBook(b)}</details>
     <p class="note">${T("rec.safe")}</p>
     <div class="bak"><h3>${ic("save")} ${T("rec.bk")}</h3>
       <p class="note" style="margin:0">${T("rec.bk.safari")}</p>
