@@ -583,6 +583,20 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .ptable{width:100%;max-width:340px;margin:8px auto;border-collapse:collapse;font-size:17px;text-align:left}
 .ptable td{padding:4px 10px;border-bottom:1px solid var(--line)}
 .ptable td:last-child{text-align:right;font-weight:700}
+/* クラスの とっくんランキング */
+.clsme{display:flex;align-items:center;gap:10px}.clsme .e{font-size:40px;line-height:1}.clsme small{display:block;font-size:13px;color:var(--muted)}.clsme b{font-size:20px}
+.clsrec input{font-size:22px;letter-spacing:.15em;text-transform:uppercase;max-width:12em}
+a.clsres{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:8px;padding:8px 12px;border-radius:999px;background:#fff6d6;border:2px solid #e8b931;color:var(--ink);font-weight:700;text-decoration:none}
+.clsbody{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:#fff;border:2px solid var(--line);border-radius:4px;padding:12px 14px}
+.clsk{display:grid;gap:4px}.clsk select{font-size:16px;min-height:44px;width:100%;max-width:100%;box-sizing:border-box}
+.clslist{list-style:none;margin:0;padding:0;display:grid;gap:4px}.clslist li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#f6f3ea}
+.clslist li.me{background:#fff2b8;outline:2px solid #e8b931}.clslist .rk{width:3.2em;font-weight:800}.clslist .e{font-size:26px}.clslist .nk{flex:1;min-width:0;font-weight:700}.clslist .nk small{margin-left:6px;font-size:12px;color:var(--muted)}
+.clsmeout{border-top:2px dotted var(--line);padding-top:6px}
+.clsbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.clsmk{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.clsmk label{display:grid;gap:4px}
+.clscards{display:grid;gap:10px}.clscard{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;border:1px solid var(--t-ln);border-radius:10px;padding:12px 14px}.clscard.on{border-color:#3d7be0;box-shadow:0 0 0 2px #3d7be033}
+.clscard small{display:block;color:var(--muted)}.clscode{font:800 28px/1 ui-monospace,monospace;letter-spacing:.12em}.clsbtns{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.clstb{width:100%;border-collapse:collapse;font-size:14px}.clstb th,.clstb td{border-bottom:1px solid var(--t-ln);padding:6px;text-align:left}.clstb input{width:100%;min-width:6em}
+.clsdet{display:grid;gap:10px;overflow-x:auto}.clsul{margin:0;padding-left:1.2em;display:grid;gap:4px}
 /* ===== じぶんのきろく ===== */
 .rec{width:100%;max-width:640px;margin:0 auto}
 .rectotal{display:flex;align-items:center;gap:14px;background:var(--board);color:#fff;border:6px solid var(--wood);border-radius:6px;padding:12px 18px;margin-bottom:12px}
@@ -2230,6 +2244,7 @@ body[data-bw="jin"]{--bwc:#8fd04a;--bwi:url(vendor/img/battle/jin-field.webp)}
 <script src="data/tools-viz.js?v=0582ba52"></script>
 <script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
+<script src="data/classlib.js?v=80e82286"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
 <script src="data/collection.js?v=a190a804"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
@@ -2295,6 +2310,26 @@ const TX={
  "lk.nhk.t":["NHK for School"],"lk.nhk.d":["教科《きょうか》ごとの学習《がくしゅう》動画《どうが》","きょうかごとの どうが"],
  "home.check":["接続《せつぞく》テスト（先生《せんせい》・ICT担当《たんとう》の方《かた》へ）"],
  /* じぶんのきろく（ログインなし。端末の中だけ） */
+ /* クラスの とっくんランキング（data/classlib.js。じゅんびちゅう） */
+ "cl.t":["クラスの ランキング"],
+ "cl.join.t":["クラスに 入《はい》る","クラスに はいる"],
+ "cl.join.d":["先生《せんせい》から もらった クラスコード（6もじ）を 入《い》れてね。名前《なまえ》は 入《い》れなくて いいよ。じどうで ニックネームが つくよ。","せんせいから もらった クラスコード（6もじ）を いれてね。なまえは いれなくて いいよ。じどうで ニックネームが つくよ。"],
+ "cl.join.go":["入《はい》る","はいる"],"cl.code":["クラスコード"],
+ "cl.ng.code":["コードが ちがうみたい。先生《せんせい》に たしかめてね。","コードが ちがうみたい。せんせいに たしかめてね。"],
+ "cl.ng.full":["この クラスは もう いっぱいです。"],
+ "cl.ng.net":["つながりませんでした。あとで もう一度《いちど》 ためしてね。","つながりませんでした。あとで もういちど ためしてね。"],
+ "cl.in":[t=>`クラス「${t}」`],"cl.you":["きみの ニックネーム"],
+ "cl.see":["ランキングを 見《み》る","ランキングを みる"],"cl.leave":["クラスを ぬける"],
+ "cl.leave.q":["クラスを ぬけますか？ クラスの ランキングの きろくは きえます（じぶんの きろくは のこります）。"],
+ "cl.left":["クラスを ぬけました。"],
+ "cl.res":[(r,n)=>`クラスで ${r}位《い》（${n}人《にん》の 中《なか》）`,(r,n)=>`クラスで ${r}い（${n}にんの なか）`],
+ "cl.res.up":["クラスの きろく こうしん！"],
+ "cl.none":["まだ だれも きろくが ないよ。タイムアタックか サドンデスで あそんでみよう！"],
+ "cl.how":["算数《さんすう》の 単元《たんげん》を 1つ（または 計算《けいさん》の 学年《がくねん》を）えらんだ タイムアタック・サドンデスの ベストが のるよ。家《いえ》で あそんでも のるよ。","さんすうの たんげんを 1つ（または けいさんの がくねんを）えらんだ タイムアタック・サドンデスの ベストが のるよ。いえで あそんでも のるよ。"],
+ "cl.pick":["どれを 見《み》る？","どれを みる？"],"cl.n":[n=>`${n}人《にん》`,n=>`${n}にん`],"cl.me":["きみ"],
+ "cl.rank":[r=>`${r}位《い》`,r=>`${r}い`],"cl.top":[n=>`上《うえ》から ${n}人《にん》まで 出《で》るよ。`,n=>`うえから ${n}にんまで でるよ。`],
+ "cl.calc":[g=>`計算《けいさん》 ${g}年《ねん》`,g=>`けいさん ${g}ねん`],
+ "cl.off":["この クラスは もう ありません。"],"cl.wait":["よみこみちゅう…"],
  "rec.t":["じぶんの きろく"],
  "rec.total":["メダルの ごうけい"],
  "rec.book":["ゲームごとの スタンプ"],
@@ -3626,7 +3661,7 @@ function finish(){
     ${badge?`<div class="newbest rs-badge">${badge}</div>`:""}
     <div class="num">${numHtml}</div>
     <div class="stats"><span>${T("r.answered")} <b>${T("r.n",total)}</b></span><span>${T("r.acc")} <b>${acc}%</b></span>${bestHtml}</div>
-    ${p.task||!nextMsg?"":`<div class="nextm">${medalize(esc(nextMsg))}</div>`}${spNote?`<div class="note">${esc(spNote)}</div>`:""}
+    ${p.task||!nextMsg?"":`<div class="nextm">${medalize(esc(nextMsg))}</div>`}${spNote?`<div class="note">${esc(spNote)}</div>`:""}${spr&&spr.counted&&clsOn()&&clsMine()?`<div id="clsres" class="note" role="status"></div>`:""}
     ${paid>0?`<div class="rs-pill">${acornSvg()}${T("col.r.get",paid)}</div>`:""}
     </div>
     <div class="rs-act">
@@ -3637,7 +3672,7 @@ function finish(){
    </div>
    ${rHtml.trim()?`<div class="rs-r">${rHtml}</div>`:""}
   </div></div>`;
-  mathIn(app);
+  mathIn(app); clsSend(p,spr);
   const spres=$("#spres"); if(spres) spres.replaceChildren(spChips({note:false}));      // つぎの あそびかたを えらんで「もう一回」
   $("#again").onclick=()=>bx&&!boxLeft?go(p.u.box.back):p.u?p.u.again():route();
   const rd=$("#redo"); if(rd) rd.onclick=()=>startReview(p.missObjs,p.x,p.g,p.task);
@@ -4074,6 +4109,7 @@ function renderRecord(msg){
           <span class="slots" aria-hidden="true">${MEDAL_ICO.map((em,i)=>`<span class="slot${m>i?" on":""}">${msvg(m>i?i+1:0)}</span>`).join("")}</span></div>`; }).join("")}
       <div class="note" style="padding:8px 0 6px">${T("rec.battle",btl)}</div>${howSprint("input",60)}</div>
     ${unitBook(b)}
+    ${clsOn()?clsRecHtml():""}
     <p class="note">${T("rec.safe")}</p>
     <div class="bak"><h3>${ic("save")} ${T("rec.bk")}</h3>
       <p class="note" style="margin:0">${T("rec.bk.safari")}</p>
@@ -4086,7 +4122,7 @@ function renderRecord(msg){
     ${COLOK?colBackupHtml():""}
     ${moveAgainHtml()}
   </div>`;
-  colBackupBind();
+  colBackupBind(); if(clsOn()) clsRecBind();
   $("#bkMake").onclick=()=>{ $("#bkCode").textContent=bkMake(); $("#bkOut").classList.remove("hidden"); };
   $("#bkCopy").onclick=()=>navigator.clipboard?.writeText($("#bkCode").textContent).then(()=>$("#bkCopy").textContent=T("r.copied"),()=>{});
   $("#bkGo").onclick=()=>{
@@ -4746,6 +4782,7 @@ function toolTeacherHtml(){
 /* 先生向けの説明（README と同じ文）。児童の名前・通信・保存について */
 /* 先生のページのメニュー：[パネル, アイコン, 名前, 説明] */
 const TCNAV=[["home","graduation-cap","ホーム","授業でどう使うか"],["room","users","クラスであそぶ","部屋・コード・QR"],["proj","monitor","教室で映す","児童端末なし"],["link","link","リンクを配る","課題・単元・QR"],["make","pencil","問題をつくる","単元から・オリジナル"],["set","sliders","この端末の設定","ひろば・どうぐ"]];
+const tcNav=()=>clsOn()?[...TCNAV.slice(0,5),["cls","trophy","クラスの記録","とっくんランキング"],...TCNAV.slice(5)]:TCNAV;      //T
 /* 部屋のあそびかた：[id, 絵, 名前, 先生向けの説明, 種類] */
 const TCMODES=[["chest","🎁","たからばこ","答えて宝箱をあける。運の要素で下位の子にもチャンス","対戦"],["race","🎲","すごろく","答えてすすむ。ゴールをめざす","対戦"],
   ["rocket","🚀","ロケットはっしゃ","全員の正解で燃料をためる。ステージ制","協力"],["boss","👾","ボスバトル","全員でボスのげんきをへらす","協力"],["jin","🏁","じんとりバトル","2チームで盤のマスをぬる","チーム"],
@@ -4777,7 +4814,7 @@ function renderTeacher(q){
       <nav class="tc-toplinks" aria-label="ほかのページ"><a href="guide/index.html">${ic("book-open")}<span>学年・単元ガイド</span></a><a href="#check">${ic("plug")}<span>接続テスト</span></a><a href="#feedback">${ic("pencil")}<span>ご意見</span></a><a href="#home" class="tc-kid">${ic("arrow-left")}<span>児童の画面</span></a></nav>
     </div>
     <div class="tc-body">
-      <nav class="tc-nav" aria-label="先生のページのメニュー">${TCNAV.map(n=>`<button type="button" class="tc-nb" data-tab="${n[0]}"><span class="tc-ni">${ic(n[1])}</span><span class="tc-nt"><b>${n[2]}</b><small>${n[3]}</small></span></button>`).join("")}</nav>
+      <nav class="tc-nav" aria-label="先生のページのメニュー">${tcNav().map(n=>`<button type="button" class="tc-nb" data-tab="${n[0]}"><span class="tc-ni">${ic(n[1])}</span><span class="tc-nt"><b>${n[2]}</b><small>${n[3]}</small></span></button>`).join("")}</nav>
       <div class="tc-main">
       <section class="tc-pane" id="tp-home" aria-labelledby="tch-home">
         <div class="tc-hero"><div><h2 id="tch-home">授業でどう使うか</h2><p>授業の流れ（導入 → 練習 → みんなで → ふりかえり）に合わせて、使える活動をならべました。カードを押すと、その設定の画面がひらきます。ログインはいりません。</p></div>
@@ -4884,6 +4921,7 @@ function renderTeacher(q){
       <section class="tc-pane hidden" id="tp-set" aria-label="この端末の設定">
         <div class="tc-ph"><h2>この端末の設定</h2><p>ここで変えた設定は、いま開いているこの端末だけに効きます。</p></div>
         ${colTeacherHtml()}${toolTeacherHtml()}${statTeacherHtml()}</section>
+      ${clsOn()?clsTeacherHtml():""}
       </div>
     </div></div>`;
   const fillG=(sel,gsel)=>{ const v=$(sel).value;
@@ -4891,11 +4929,12 @@ function renderTeacher(q){
     const x=GAMES.find(y=>y.id===v); $(gsel).innerHTML=x.g.map(n=>`<option value="${n}">${n}年</option>`).join(""); };
   $("#mkq").onclick=()=>go("#make");
   /* 左の メニュー（ホーム／部屋／映す／リンク／問題／設定／情報）。#teacher?tab=room|proj|link|make|set|guide で開く（前の tab=play は 部屋） */
-  const showTab=(k,focus)=>{ if(!TCNAV.some(n=>n[0]===k)) k="home";
+  const showTab=(k,focus)=>{ if(!tcNav().some(n=>n[0]===k)) k="home";
     app.querySelectorAll(".tc-pane").forEach(e=>e.classList.toggle("hidden",e.id!=="tp-"+k));
     app.querySelectorAll(".tc-nb").forEach(b=>{ if(b.dataset.tab===k) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
     if(focus){ const m=app.querySelector(".tc-main"); if(m) m.scrollIntoView({block:"start"}); } };
   app.querySelectorAll(".tc-nb").forEach(b=>b.onclick=()=>showTab(b.dataset.tab,true));
+  if(clsOn()) clsTeacherBind();
   { const tb=q&&q.get("tab"); showTab(tb==="play"?"room":tb||"home"); }
   const markModes=()=>app.querySelectorAll(".tc-mode").forEach(b=>b.setAttribute("aria-checked",b.dataset.m===$("#nm").value?"true":"false"));
   app.querySelectorAll(".tc-mode").forEach(b=>b.onclick=()=>{ if(b.disabled) return; $("#nm").value=b.dataset.m; $("#nm").onchange(); markModes(); });
@@ -9202,6 +9241,155 @@ function renderFeedback(){
   }
   [type,where,body].forEach(e=>e.addEventListener("input",update)); update();
 }
+/* ===== クラスの とっくんランキング（data/classlib.js）。じゅんびちゅう：CL.PUBLIC が false の あいだは 手もと（localhost）だけで 出る =====
+   子ども：「じぶんの きろく」で クラスコードを 入れる → 自動ニックネームで 入る → タイムアタック・サドンデスの ベストを 送る（#crank で ランキング）
+   先生：「クラスの記録」の タブで Google で ログイン → クラスを つくる。名前の メモは この端末の 中だけ（mh_clsmemo） */
+const CL=window.MH_CLS||null;
+function clsOn(){ return !!CL&&(CL.PUBLIC||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)); }
+const clsMine=()=>{ const c=store.get(CL?CL.KEEP:"mh_cls",null); return c&&CL&&CL.okCode(c.code)&&c.mid&&c.mk?c:null; };
+const clsId=c=>({code:c.code,mid:c.mid,mk:c.mk});
+async function clsApi(body,tok){
+  const r=await fetch(CL.ENDPOINT,{method:"POST",headers:{"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{})},body:JSON.stringify(body)});
+  let j={}; try{ j=await r.json(); }catch(e){}
+  if(!r.ok){ const e=new Error(j.error||("http"+r.status)); e.status=r.status; e.code=j.error; throw e; }
+  return j;
+}
+/* ランキングの 種類の 名前（単元／計算の 学年）と あそびかた */
+function clsKindName(k){
+  if(k.startsWith("u:")){ const u=UBY[k.slice(2)]; return u?`${u.title}（${u.g}年《ねん》）`:k.slice(2); }
+  return T("cl.calc",+k.split(":")[1]);
+}
+const clsVal=(m,v)=>spBestTxt(m,v);
+/* じぶんの きろく：クラスの カード */
+function clsRecHtml(){
+  const c=clsMine();
+  if(!c) return `<div class="bak clsrec"><h3>${ic("trophy")} ${T("cl.join.t")}</h3><p class="note" style="margin:0">${T("cl.join.d")}</p>
+    <label for="clsIn"><b>${T("cl.code")}</b></label><input id="clsIn" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="clsMsg" placeholder="ABC234">
+    <div><button class="btn" id="clsGo">${T("cl.join.go")}</button></div><div id="clsMsg" role="status"></div></div>`;
+  return `<div class="bak clsrec"><h3>${ic("trophy")} ${T("cl.in",esc(c.title||""))}</h3>
+    <div class="clsme"><span class="e" aria-hidden="true">${esc(c.emoji||"")}</span><span><small>${T("cl.you")}</small><b>${esc(c.nick||"")}</b></span></div>
+    <div><button class="btn" id="clsSee">${T("cl.see")}</button></div>
+    <div><button class="btn sub" id="clsLeave">${T("cl.leave")}</button></div><div id="clsMsg" role="status"></div></div>`;
+}
+function clsErrTxt(e){ return e&&e.status===404?T("cl.ng.code"):e&&e.status===409?T("cl.ng.full"):T("cl.ng.net"); }
+function clsRecBind(){
+  const go1=$("#clsGo"), see=$("#clsSee"), lv=$("#clsLeave"), msg=$("#clsMsg");
+  if(go1) go1.onclick=async()=>{
+    const v=CL.normCode($("#clsIn").value); if(!CL.okCode(v)){ msg.className="err"; msg.textContent=T("cl.ng.code"); return; }
+    go1.disabled=true;
+    try{ const j=await clsApi({a:"join",code:v}); store.set(CL.KEEP,{code:j.code,mid:j.mid,mk:j.mk,nick:j.nick,emoji:j.emoji,title:j.title}); renderRecord(); }
+    catch(e){ msg.className="err"; msg.textContent=clsErrTxt(e); go1.disabled=false; }
+  };
+  if(see) see.onclick=()=>go("#crank");
+  if(lv) lv.onclick=async()=>{
+    if(!confirm(T0("cl.leave.q"))) return;
+    const c=clsMine(); lv.disabled=true;
+    try{ await clsApi({a:"leave",...clsId(c)}); }catch(e){ if(!(e&&e.status===404)){ msg.className="err"; msg.textContent=T("cl.ng.net"); lv.disabled=false; return; } }
+    store.set(CL.KEEP,null); renderRecord(T("cl.left"));
+  };
+}
+/* とっくんの おわり：ベストを クラスに 送る（タイムアタックは かぞえた 回だけ） */
+function clsSend(p,spr){
+  if(!clsOn()) return;
+  const c=clsMine(), box=$("#clsres"); if(!c||!box||!spr||!spr.counted||p.task||LESSON) return;
+  const k=CL.keyOf(p), m=p.sm, v=CL.cleanScore(k||"",m,m==="ta"?p.el:p.ok); if(!k||v==null) return;
+  box.textContent=T("cl.wait");
+  clsApi({a:"put",...clsId(c),k,m,v}).then(j=>{
+    box.innerHTML=`<a href="#crank?k=${encodeURIComponent(k)}&m=${m}" class="clsres">${ic("trophy")}<span>${j.up?`<b>${T("cl.res.up")}</b><br>`:""}${T("cl.res",j.rank,j.n)}</span></a>`;
+  },e=>{ if(e&&e.status===404){ store.set(CL.KEEP,null); box.textContent=T("cl.off"); } else box.textContent=""; });
+}
+/* #crank?k=…&m=… ：クラスの ランキング */
+function renderClsRank(q){
+  setLG(ui.grade);
+  const c=clsOn()?clsMine():null;
+  app.innerHTML=`<div class="rec clsrank"><div class="topbar"><button class="back" onclick="go('#record')">${BK()}</button><b>${T("cl.t")}</b><span></span></div><div id="clsBody" class="clsbody">${c?T("cl.wait"):T("cl.join.d")}</div></div>`;
+  if(!c) return;
+  const body=$("#clsBody");
+  clsApi({a:"rank",...clsId(c)}).then(async r=>{
+    store.set(CL.KEEP,{...c,title:r.title,nick:r.nick,emoji:r.emoji});
+    const ks=r.kinds||[];
+    const head=`<div class="clsme"><span class="e" aria-hidden="true">${esc(r.emoji)}</span><span><small>${esc(r.title)}</small><b>${esc(r.nick)}</b></span></div>`;
+    if(!ks.length){ body.innerHTML=head+`<p class="note">${T("cl.none")}</p><p class="note">${T("cl.how")}</p>`; return; }
+    let k=q.get("k"), m=q.get("m"); if(!ks.some(x=>x.k===k&&x.m===m)){ k=ks[0].k; m=ks[0].m; }
+    const t=await clsApi({a:"rank",...clsId(c),k,m});
+    const row=x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span class="e" aria-hidden="true">${esc(x.emoji)}</span><span class="nk">${esc(x.nick)}${x.me?`<small>${T("cl.me")}</small>`:""}</span><b>${clsVal(m,x.v)}</b></li>`;
+    const meOut=t.me&&!t.top.some(x=>x.me);
+    body.innerHTML=head+`<label class="clsk"><b>${T("cl.pick")}</b><select id="clsK">${ks.map(x=>`<option value="${esc(x.k+"|"+x.m)}"${x.k===k&&x.m===m?" selected":""}>${esc(clsKindName(x.k))}・${T("sp."+x.m)}（${T("cl.n",x.n)}）</option>`).join("")}</select></label>
+      <ol class="clslist">${t.top.map(row).join("")}</ol>${meOut?`<ol class="clslist clsmeout">${row({...t.me,me:true})}</ol>`:""}
+      <p class="note">${T("cl.top",CL.TOP)}</p><p class="note">${T("cl.how")}</p>`;
+    $("#clsK").onchange=e=>{ const [a,b]=e.target.value.split("|"); history.replaceState(null,"","#crank?k="+encodeURIComponent(a)+"&m="+b); renderClsRank(new URLSearchParams("k="+encodeURIComponent(a)+"&m="+b)); };
+  }).catch(e=>{ if(e&&e.status===404){ store.set(CL.KEEP,null); body.textContent=T("cl.off"); } else body.textContent=T("cl.ng.net"); });
+}
+/*T-BEGIN*/
+/* 先生の 画面：クラスの記録（ログイン・クラスを つくる・ランキング・名前の メモ） */
+const clsTok=()=>{ const t=store.get(CL.TOK,null); return t&&t.tok&&t.exp>Date.now()?t:null; };
+const clsMemo=()=>store.get(CL.MEMO,null)||{};
+const clsDay=t=>{ const d=new Date(t); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`; };
+function clsTeacherHtml(){
+  return `<section class="tc-pane hidden" id="tp-cls" aria-label="クラスの記録">
+    <div class="tc-ph"><h2>クラスの記録（とっくんランキング）</h2><p>クラスを作るとクラスコードが出ます。児童は「じぶんの きろく」でコードを入れると、自動のニックネームでクラスに入り、とっくん（タイムアタック・サドンデス）の自己ベストがクラスのランキングにのります。家で練習した記録ものります。</p></div>
+    <div class="tc-card form" id="clsT">読み込み中…</div>
+    <section class="tc-card"><h3 class="tc-h3">あずかるもの・あずからないもの</h3><ul class="clsul">
+      <li>サーバーにのこるのは、クラスコード・クラスの名前・自動ニックネーム・自己ベストの数字だけです。</li>
+      <li>児童の名前は入力しません。ニックネームの横に書ける名前のメモは、この端末の中だけに保存されます。</li>
+      <li>先生のメールアドレスは保存しません（ログインした先生を見分ける番号を、元にもどせない形にしてのこします）。</li>
+      <li>クラスは、つぎの 4月1日に自動で消えます。先生がいつでも消すこともできます。</li></ul></section>
+  </section>`;
+}
+let CLS_OPEN=null;
+async function clsTeacherBind(){
+  const box=$("#clsT"); if(!box) return;
+  let cfg={}; try{ cfg=await (await fetch(CL.ENDPOINT)).json(); }catch(e){}
+  const t=clsTok();
+  if(!t){
+    box.innerHTML=`<h3 class="tc-h3">ログイン</h3><p class="note">クラスを作るには、Google のアカウントでログインします（学校の Google アカウントも使えます）。児童はログインしません。</p>
+      <div id="gsiBtn"></div>${cfg.dev?`<button class="tc-btn" id="clsDev">ためしにログイン（手もとの見本だけ）</button>`:""}<div class="err" id="clsErr"></div>`;
+    const login=async cred=>{ try{ const j=await clsApi({a:"login",cred}); store.set(CL.TOK,{tok:j.tok,exp:j.exp,email:j.email}); clsTeacherBind(); }catch(e){ $("#clsErr").textContent="ログインできませんでした。もう一度ためしてください。"; } };
+    if(cfg.dev) $("#clsDev").onclick=()=>login("dev:sensei");
+    if(cfg.cid) loadScript("https://accounts.google.com/gsi/client",()=>!!(window.google&&google.accounts&&google.accounts.id)).then(()=>{
+      google.accounts.id.initialize({client_id:cfg.cid,callback:r=>login(r.credential),ux_mode:"popup"});
+      google.accounts.id.renderButton($("#gsiBtn"),{theme:"outline",size:"large",text:"signin_with",locale:"ja"});
+    },()=>{ $("#clsErr").textContent="Google のログインの部品を読み込めませんでした。学校のフィルタで止められているかもしれません。"; });
+    else if(!cfg.dev) $("#clsErr").textContent=cfg.on?"Google のログインの設定（GOOGLE_CLIENT_ID）がまだです。":"サーバーにつながりませんでした。";
+    return;
+  }
+  const fail=e=>{ if(e&&e.status===401){ store.set(CL.TOK,null); clsTeacherBind(); return true; } return false; };
+  let mine; try{ mine=(await clsApi({a:"mine"},t.tok)).classes; }catch(e){ if(!fail(e)) box.textContent="サーバーにつながりませんでした。"; return; }
+  box.innerHTML=`<div class="clsbar"><span class="note">ログイン中：${esc(t.email||"")}</span><button class="tc-btn sub" id="clsOut">ログアウト</button></div>
+    <h3 class="tc-h3">クラスを作る</h3><div class="clsmk"><label>クラスの名前<input type="text" id="clsTitle" maxlength="20" placeholder="例：3年2組"></label><button class="tc-btn" id="clsMake">クラスを作る</button></div><div class="err" id="clsErr"></div>
+    <h3 class="tc-h3">作ったクラス（${mine.length}/${CL.MAX_CLASS}）</h3>
+    ${mine.length?`<div class="clscards">${mine.map(c=>`<div class="clscard${CLS_OPEN===c.code?" on":""}"><div><b>${esc(c.title)}</b><small>${c.n}人・${clsDay(c.exp-1)}まで（そのあと自動で消えます）</small></div><div class="clscode" aria-label="クラスコード">${c.code}</div>
+      <div class="clsbtns"><button class="tc-btn sub" data-open="${c.code}">ランキング・メンバー</button><button class="tc-btn sub" data-del="${c.code}">消す</button></div></div>`).join("")}</div>`:`<p class="note">まだありません。</p>`}
+    <div id="clsDetail"></div>
+    <p class="note">児童への伝え方：「じぶんの きろく」→「クラスに 入る」で、クラスコードを入れます。入ると自動でニックネームがつきます。</p>`;
+  $("#clsOut").onclick=async()=>{ try{ await clsApi({a:"logout"},t.tok); }catch(e){} store.set(CL.TOK,null); if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); clsTeacherBind(); };
+  $("#clsMake").onclick=async()=>{ const v=$("#clsTitle").value.trim(); if(!v){ $("#clsErr").textContent="クラスの名前を入れてください。"; return; }
+    try{ const c=await clsApi({a:"make",title:v},t.tok); CLS_OPEN=c.code; clsTeacherBind(); }catch(e){ if(!fail(e)) $("#clsErr").textContent=e.status===409?`クラスは ${CL.MAX_CLASS} こまでです。使わないクラスを消してください。`:"作れませんでした。"; } };
+  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{ const c=mine.find(x=>x.code===b.dataset.del);
+    if(!confirm(`「${c.title}」を消しますか？\nメンバーとランキングもすべて消えます。もとにもどせません。`)) return;
+    try{ await clsApi({a:"del",code:c.code},t.tok); const mm=clsMemo(); delete mm[c.code]; store.set(CL.MEMO,mm); if(CLS_OPEN===c.code) CLS_OPEN=null; clsTeacherBind(); }catch(e){ fail(e); } });
+  box.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ CLS_OPEN=CLS_OPEN===b.dataset.open?null:b.dataset.open; clsTeacherBind(); });
+  if(CLS_OPEN&&mine.some(c=>c.code===CLS_OPEN)) clsDetail(CLS_OPEN,t,fail);
+}
+async function clsDetail(code,t,fail,pick){
+  const el=$("#clsDetail"); if(!el) return;
+  let d; try{ d=await clsApi({a:"members",code},t.tok); }catch(e){ if(!fail(e)) el.textContent="読み込めませんでした。"; return; }
+  const memo=clsMemo(), mm=memo[code]||{}, nm=mid=>mm[mid]?esc(mm[mid]):"";
+  const k0=pick&&d.kinds.some(x=>x.k+"|"+x.m===pick)?pick:d.kinds[0]?d.kinds[0].k+"|"+d.kinds[0].m:"";
+  el.innerHTML=`<div class="clsdet"><h3 class="tc-h3">${esc(d.title)} のランキング</h3>
+    ${d.kinds.length?`<label>種類<select id="clsKind">${d.kinds.map(x=>`<option value="${esc(x.k+"|"+x.m)}"${x.k+"|"+x.m===k0?" selected":""}>${esc(clsKindName(x.k).replace(/《[^》]*》/g,""))}・${x.m==="ta"?"タイムアタック":"サドンデス"}（${x.n}人）</option>`).join("")}</select></label><table class="clstb"><thead><tr><th>順位</th><th>ニックネーム</th><th>名前のメモ</th><th>ベスト</th><th>日にち</th></tr></thead><tbody id="clsBoard"></tbody></table>`:`<p class="note">まだ記録がありません。児童が、算数の単元を1つ、または計算の学年をえらんで、タイムアタックかサドンデスをすると のります。</p>`}
+    <h3 class="tc-h3">メンバー（${d.members.length}人）</h3><p class="note">名前のメモは、この端末の中だけに保存されます（サーバーには送りません）。</p>
+    <table class="clstb"><thead><tr><th>ニックネーム</th><th>名前のメモ</th><th>入った日</th><th></th></tr></thead><tbody>${d.members.map(x=>`<tr><td>${esc(x.emoji)} ${esc(x.nick)}</td><td><input type="text" class="clsmemo" data-mid="${x.mid}" value="${nm(x.mid)}" maxlength="20" aria-label="${esc(x.nick)} の名前のメモ"></td><td>${clsDay(x.joined)}</td><td><button class="tc-btn sub" data-kick="${x.mid}">外す</button></td></tr>`).join("")}</tbody></table></div>`;
+  el.querySelectorAll(".clsmemo").forEach(i=>i.onchange=()=>{ const all=clsMemo(), o=all[code]||{}; const v=i.value.trim().slice(0,20); if(v) o[i.dataset.mid]=v; else delete o[i.dataset.mid]; all[code]=o; store.set(CL.MEMO,all); });
+  el.querySelectorAll("[data-kick]").forEach(b=>b.onclick=async()=>{ const x=d.members.find(y=>y.mid===b.dataset.kick);
+    if(!confirm(`「${x.nick}」をクラスから外しますか？\nこの子のランキングの記録も消えます。`)) return;
+    try{ await clsApi({a:"kick",code,mid:x.mid},t.tok); const all=clsMemo(); if(all[code]) delete all[code][x.mid]; store.set(CL.MEMO,all); clsTeacherBind(); }catch(e){ fail(e); } });
+  const draw=async()=>{ const s=$("#clsKind"); if(!s) return; const [k,m]=s.value.split("|");
+    try{ const r=await clsApi({a:"board",code,k,m},t.tok); const mm2=(clsMemo()[code])||{};
+      $("#clsBoard").innerHTML=r.rows.map(x=>`<tr><td>${x.rank}位</td><td>${esc(x.emoji)} ${esc(x.nick)}</td><td>${mm2[x.mid]?esc(mm2[x.mid]):""}</td><td>${m==="ta"?spFmt(x.v)+" 秒":x.v+" 問"}</td><td>${clsDay(x.at)}</td></tr>`).join(""); }catch(e){ fail(e); } };
+  const s=$("#clsKind"); if(s) s.onchange=draw; draw();
+}
+/*T-END*/
 function route(){
   if(location.hash!=="#feedback") ui.feedbackFrom=location.hash||"#home";
   // 授業リンクの元の URL をタブ内に記憶し、戻る・アドレス欄の変更を先に拒否する。
@@ -9226,7 +9414,7 @@ function route(){
   const {path:path0,q}=params(), path=location.hash.startsWith("#q=")?"qlink":location.hash.startsWith("#u=")?"ulink":path0;
   if(path==="subj"||(path==="units"&&q.get("kid")==="1")) RUNBACK=location.hash; else if(!["play","setup","ulink","meter"].includes(path)) RUNBACK=null;
   setLG(path==="home"||path==="modesetup"||path==="join"||path==="record"?ui.grade:0);
-  document.body.dataset.v=["check","play","setup","modesetup","mode","join","lobby","host","teacher","record","make","qlink","units","subj","ulink","hiroba","zukan","tanken","feedback","meter"].includes(path)?path:"home";
+  document.body.dataset.v=["check","play","setup","modesetup","mode","join","lobby","host","teacher","record","make","qlink","units","subj","ulink","hiroba","zukan","tanken","feedback","meter"].includes(path)?path:path==="crank"?"record":"home";
   // 課題リンク（task=1）で開いたゲームでは、ほかの画面への入口を隠す（授業モード）
   const lesson=!!lockedHash||((path==="play"||path==="mode"||path==="meter")&&q.get("task")==="1")||((path==="qlink"||path==="ulink")&&/[&?]task=1(?![0-9])/.test(location.hash));
   LESSON=lesson; document.body.classList.toggle("lesson",lesson); const lic=document.getElementById("licLink"); if(lic) lic.hidden=lesson;
@@ -9254,6 +9442,7 @@ function route(){
   else if(path==="meter") renderMeter(q);
   else if(path==="ulink") renderUnitLink(location.hash);
   else if(path==="record") renderRecord();
+  else if(path==="crank") renderClsRank(q);
   else if(path==="hiroba"&&COLOK) renderHiroba();
   else if(path==="zukan"&&COLOK) renderZukan();
   else if(path==="tanken"&&COLOK) renderTanken();
