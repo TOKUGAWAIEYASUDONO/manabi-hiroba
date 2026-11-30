@@ -359,52 +359,61 @@ function soloBoss(o){
   return E;
 }
 
-/* ---------- ひとりで ボスバトル：ステージ（2026-11-25。1人用・通信しない） ----------
-   ステージは 6つ（SG.N）。1ステージ＝ちびモンスター（ざこ）SG.ZAKO ひき → ステージボス 1ぴき。ボスを おいはらうと つぎの ステージへ（6のつぎは 1に もどり、少し げんきが 多い）。
-   ・はじめる ステージは えらべる（o.stage 0〜5。ひらいた ステージだけ、の 決まりは 画面の がわ）。o.rare なら はじめの ステージの ボスが レアボス（げんき SG.RARE ばい）
-   ・ざこの げんきは SG.ZHP（まちがえても とりもどさない）。ボスの げんきは soloHp（学年・ルール・ステージで きまる）。まちがえると ボスは 8% とりもどす（soloBoss と同じ）
-   ・ひっさつわざ：正解が SG.SP 回 つづくと、その 正解は SG.SPD の くすぐり（ふつうの ダメージの かわり）。ゲージ sp は まちがえると 0。出したら 0 から
-   ・まけは ない。res：dn＝おいはらった ボスの数／zk＝ざこの数／cl＝おいはらった ボスの ステージ番号（じゅんに）／rare＝レアボスを おいはらったか／sps＝ひっさつわざの 回数 */
-const SG={N:6,ZAKO:2,ZHP:20,SP:3,SPD:30,RARE:1.3,RUN:2400,ZRUN:1100};
+/* ---------- ひとりで ボスバトル：ステージ（たんけん。1人用・通信しない。2026-11-30 作り直し） ----------
+   ステージは 6つ（SG.N）。1回の バトル＝その ステージの ちびモンスター（ざこ）SG.ZAKO ひき → ステージボス 1ぴき。ボスを おいはらうと クリア（res.clear）。
+   時間では なく「問題の 数」で 進む（ゆっくり 考える子が そんを しない・むずかしい 単元でも 同じ 強さ）：
+   ・ハート：SG.HEART こ（やさしいルールは SG.HEART_EASY）。まちがえると 1つ へる。0 に なると おわり（res.clear=false。つぎの ステージは ひらかない）
+   ・げんき：ざこ SG.ZHP／ボス SG.BHP[ステージ]（レアボスは SG.RARE ばい）。正解の ダメージは bossDmg（10＋れんぞく正解で 最大 +10）
+   ・ボスの いたずら：ボスに 答えるたびに カウンタ tc が 1 ふえ、SG.TN[ステージ] に なると いたずら（ハート −1）。まちがえた ときも いたずら（ハート −1・ボスは 8% とりもどす）で、どちらも tc は 0 から
+   ・ひっさつ：正解で ゲージ sp が 1 たまる（SG.SP で まんたん。まちがえると 1 へる）。まんたんの とき E.arm() で かまえると、つぎの 正解が ひっさつ（SG.SPD の ダメージ・tc を 0 に もどす＝いたずらを とめる）。
+     いつ 使うかは 子どもが えらぶ（ざこで 使わず ボスに とっておく・いたずらの 前に 使う）
+   ・res：clear／hearts（のこり）／spFin（ひっさつで ボスに とどめ）／cl（クリアした ステージ。[] か [st]）／zk／rare／sps／left（のこった げんき）／H／miss
+   ・おうかん（res.cr）：[クリア, ハートを SG.CR_HEART こ いじょう のこして クリア, ひっさつで とどめ] */
+const SG={N:6,ZAKO:2,ZHP:20,SP:3,SPD:30,RARE:1.3,RUN:2200,ZRUN:1000,HEART:3,HEART_EASY:5,BHP:[60,80,100,120,140,160],TN:[5,5,4,4,4,4],CR_HEART:2};
 function soloStage(o){
-  const {easy,g,sc,rand,dur}=optsOf(o), T=ms=>Math.round(ms*sc);
-  const st0=intIn(o&&o.stage,0,SG.N-1)?o.stage:0, rare0=!!(o&&o.rare);
-  const E={easy,g,ph:"lobby",st:st0,loop:0,kind:"z",zi:0,rare:false,H:0,hp:0,dn:0,zk:0,td:0,an:0,ok:0,cb:0,sp:0,sps:0,cl:[],rareKo:false,ae:0,pe:0,tr:null,trN:0,nextTr:0,res:null};
-  const nextTrick=now=>{ E.nextTr=now+T(BS.TRICK[0]+rand()*(BS.TRICK[1]-BS.TRICK[0])); };
+  const {easy,g,sc}=optsOf(o), T=ms=>Math.round(ms*sc);
+  const st0=intIn(o&&o.stage,0,SG.N-1)?o.stage:0, rare0=!!(o&&o.rare), HM=easy?SG.HEART_EASY:SG.HEART;
+  const E={easy,g,ph:"lobby",st:st0,loop:0,kind:"z",zi:0,rare:false,H:0,hp:0,HM,hearts:HM,tn:SG.TN[st0],tc:0,armed:false,dn:0,zk:0,td:0,an:0,ok:0,miss:0,cb:0,sp:0,sps:0,spFin:false,cl:[],rareKo:false,ae:0,pe:0,tr:null,res:null};
   function spawn(){
     if(E.zi<SG.ZAKO){ E.kind="z"; E.rare=false; E.H=SG.ZHP; }
-    else { E.kind="b"; E.rare=rare0&&E.loop===0&&E.st===st0; E.H=Math.max(30,Math.round(soloHp(g,easy,E.loop*SG.N+E.st)*(E.rare?SG.RARE:1)/10)*10); }
-    E.hp=E.H;
+    else { E.kind="b"; E.rare=rare0; E.H=Math.round(SG.BHP[E.st]*(E.rare?SG.RARE:1)/10)*10; }
+    E.hp=E.H; E.tc=0;
   }
-  function finish(){ if(E.ph==="end") return; const run=E.ph==="run"; E.ph="end"; E.tr=null;
-    E.res={dn:E.dn,zk:E.zk,td:E.td,an:E.an,ok:E.ok,st:E.st,kind:E.kind,cl:E.cl.slice(),rare:E.rareKo,sps:E.sps,left:run?0:E.hp,H:E.H}; }
+  function finish(){ if(E.ph==="end") return; const clear=E.cl.length>0; E.ph="end"; E.armed=false;
+    E.res={clear,dn:E.dn,zk:E.zk,td:E.td,an:E.an,ok:E.ok,miss:E.miss,st:E.st,kind:E.kind,cl:E.cl.slice(),rare:E.rareKo,sps:E.sps,spFin:E.spFin,hearts:E.hearts,HM,left:clear?0:E.hp,H:E.H,
+      cr:[clear,clear&&E.hearts>=SG.CR_HEART,clear&&E.spFin]}; }
   E.finish=finish;
-  E.begin=now=>{ Object.assign(E,{st:st0,loop:0,zi:0,dn:0,zk:0,td:0,an:0,ok:0,cb:0,sp:0,sps:0,cl:[],rareKo:false,tr:null,trN:0,res:null}); spawn(); E.ph="play"; E.ae=now+T(dur); nextTrick(now); };
-  /* 答えた。かえす値 dm／heal／ko（おいはらった）／sp（ひっさつわざが 出た）／kind（"z" ざこ・"b" ボス）／late */
+  E.begin=now=>{ Object.assign(E,{st:st0,zi:0,hearts:HM,tc:0,armed:false,dn:0,zk:0,td:0,an:0,ok:0,miss:0,cb:0,sp:0,sps:0,spFin:false,cl:[],rareKo:false,res:null}); spawn(); E.ph="play"; E.ae=now+T(24*3600*1000); };
+  /* ひっさつを かまえる／やめる（まんたんの ときだけ）。かえす値＝かまえて いるか */
+  E.arm=on=>{ if(E.ph!=="play") return E.armed; E.armed=on===false?false:E.sp>=SG.SP; return E.armed; };
+  E.spFull=()=>E.sp>=SG.SP;
+  E.tLeft=()=>E.kind==="b"?Math.max(0,E.tn-E.tc):-1;      // ボスの いたずらまで あと 何もん（ざこは -1）
+  /* 答えた。かえす値：dm／heal／ko／sp（ひっさつが 出た）／kind／hurt（ハートが へった数）／trick（数えて 来た いたずら）／wrong／dead（ハートが 0）／late */
   E.ans=(ok,now)=>{
-    if(E.ph!=="play"||now>=E.ae) return {late:true};
-    E.an++; const kind=E.kind;
-    if(!ok){ E.cb=0; E.sp=0; const heal=kind==="b"?Math.min(E.H-E.hp,soloHeal(E.H)):0; E.hp+=heal; return {dm:0,heal,kind}; }
-    E.ok++; E.cb++; E.sp++;
-    const sp=E.sp>=SG.SP; if(sp){ E.sp=0; E.sps++; }
-    const dm=Math.min(sp?SG.SPD:bossDmg(E.cb),E.hp); E.hp-=dm; E.td+=dm;
-    if(E.hp<=0){
-      if(kind==="z") E.zk++; else { E.dn++; E.cl.push(E.st); if(E.rare) E.rareKo=true; }
-      E.ph="run"; E.pe=now+T(kind==="z"?SG.ZRUN:SG.RUN); E.tr=null; return {dm,ko:true,sp,kind};
+    if(E.ph!=="play") return {late:true};
+    E.an++; const kind=E.kind; let dm=0,heal=0,sp=false,ko=false,hurt=0,trick=false;
+    if(!ok){
+      E.miss++; E.cb=0; E.sp=Math.max(0,E.sp-1); if(E.sp<SG.SP) E.armed=false;
+      if(kind==="b"){ heal=Math.min(E.H-E.hp,soloHeal(E.H)); E.hp+=heal; E.tc=0; }
+      hurt=1;
+    } else {
+      E.ok++; E.cb++;
+      if(E.armed){ sp=true; E.armed=false; E.sp=0; E.sps++; dm=Math.min(SG.SPD,E.hp); if(kind==="b") E.tc=-1; }
+      else { dm=Math.min(bossDmg(E.cb),E.hp); E.sp=Math.min(SG.SP,E.sp+1); }
+      E.hp-=dm; E.td+=dm;
+      if(E.hp<=0){ ko=true;
+        if(kind==="z") E.zk++; else { E.dn++; E.cl.push(E.st); if(E.rare) E.rareKo=true; E.spFin=sp; }
+        E.ph="run"; E.pe=now+T(kind==="z"?SG.ZRUN:SG.RUN); }
+      else if(kind==="b"){ E.tc++; if(E.tc>=E.tn){ trick=true; hurt=1; E.tc=0; } }
     }
-    return {dm,sp,kind};
+    let dead=false;
+    if(hurt){ E.hearts=Math.max(0,E.hearts-hurt); if(E.hearts<=0&&!ko){ dead=true; finish(); } }
+    return {dm,heal,ko,sp,kind,hurt,trick,wrong:!ok,dead};
   };
   E.tick=now=>{
-    if(E.ph==="lobby"||E.ph==="end") return false;
-    if(now>=E.ae){ finish(); return true; }
-    if(E.ph==="run"){ if(now>=E.pe){
-        if(E.kind==="z") E.zi++; else { E.zi=0; E.st++; if(E.st>=SG.N){ E.st=0; E.loop++; } }
-        spawn(); E.ph="play"; E.nextTr=Math.max(E.nextTr,now+T(4000)); return true; } return false; }
-    if(E.kind==="b"){
-      if(E.tr&&now>=E.tr.e){ E.tr=null; nextTrick(now); return true; }
-      if(!E.tr&&now>=E.nextTr&&E.ae-now>T(BS.TRICK_MS+2000)){ E.trN++; E.tr={i:E.trN,k:(E.trN-1)%BS.TRICKS,e:now+T(BS.TRICK_MS)}; return true; }
-    } else if(E.tr){ E.tr=null; return true; }
-    return false;
+    if(E.ph!=="run"||now<E.pe) return false;
+    if(E.kind==="z"){ E.zi++; spawn(); E.ph="play"; } else finish();
+    return true;
   };
   E.pct=()=>E.ph==="run"||!E.H?0:Math.ceil(100*E.hp/E.H);
   return E;

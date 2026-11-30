@@ -165,10 +165,11 @@
      rd レアボスに ちょうせんした 日（1日 1回）。レアボスの ちょうせんは どんぐり BZ_RARE こ（ac.s に たす＝お店の 買い物と 同じ あつかい） */
   const BZ_N = 6, BZ_RARE = 3;
   const BZ_IDS = ["z"].concat(Array.from({ length: BZ_N }, (_, i) => "b" + (i + 1)), Array.from({ length: BZ_N }, (_, i) => "r" + (i + 1)));
-  function bzFresh() { return { o: 0, s: [], rd: 0, rp: 0 }; }      // rp：どんぐりを はらって まだ おわっていない レアボス（ステージ番号+1。0＝なし）
+  function bzFresh() { return { o: 0, s: [], rd: 0, rp: 0, c: [0, 0, 0, 0, 0, 0] }; }      // rp：どんぐりを はらって まだ おわっていない レアボス（ステージ番号+1。0＝なし）
   function bzClean(raw) {
     const B = bzFresh(); if (!raw || typeof raw !== "object") return B;
     B.o = int(raw.o, 0, BZ_N - 1, 0); B.s = uniq(raw.s, id => BZ_IDS.includes(id)); B.rd = int(raw.rd, 0, 9e6, 0); B.rp = int(raw.rp, 0, BZ_N, 0); if (B.rp > B.o + 1) B.rp = 0;
+    if (Array.isArray(raw.c)) B.c = B.c.map((_, i) => int(raw.c[i], 0, 7, 0));      // c（2026-11-30）：ステージごとの おうかん（ビット 1＝クリア・2＝ハートを のこす・4＝ひっさつで とどめ）
     return B;
   }
   /* おいはらった：ids を ずかんに のせ、ボス（stage 番号の ならび cl）の つぎの ステージを ひらく。かえす値＝{ fresh: はじめて のった id, opened: 新しく ひらいた ステージ（なければ -1） } */
@@ -177,6 +178,12 @@
     for (const id of ids || []) if (BZ_IDS.includes(id) && !B.s.includes(id)) { B.s.push(id); fresh.push(id); }
     for (const st of cl || []) if (st >= 0 && st < BZ_N - 1 && st + 1 > B.o) { B.o = st + 1; opened = B.o; }
     return { fresh, opened };
+  }
+  /* おうかん：その ステージで とれた じょうけん cr（[クリア, ハート, ひっさつ]）を 足す。かえす値＝新しく とれた 番号（0〜2）の ならび */
+  function bzCrown(S, st, cr) {
+    const B = S.bz, got = []; if (!(st >= 0 && st < BZ_N) || !Array.isArray(cr)) return got;
+    for (let i = 0; i < 3; i++) if (cr[i] && !(B.c[st] & (1 << i))) { B.c[st] |= 1 << i; got.push(i); }
+    return got;
   }
   const bzRareOk = (S, today) => S.bz.rd !== today && balance(S) >= BZ_RARE;
   function bzRarePay(S, today, st) { if (!bzRareOk(S, today) || !(st >= 0 && st <= S.bz.o)) return false; S.ac.s += BZ_RARE; S.bz.rd = today; S.bz.rp = st + 1; return true; }
@@ -1084,7 +1091,7 @@
     for (const id of x.sh) if (M.sh.length < MK_SHOW && !M.sh.includes(id)) M.sh.push(id);
   }
 
-  return { BZ_N, BZ_RARE, BZ_IDS, bzKo, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
+  return { BZ_N, BZ_RARE, BZ_IDS, bzKo, bzCrown, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
     MK, MK_IDS, MK_SOON, MK_STAGE, MK_CAND, MK_SHOW, MK_ART, mkFresh,
     SB, SB_IDS, SB_PRICE, sbFresh, sbStart, sbBuy, sbSet,
     KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzWear, kzOf, kzHatOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,

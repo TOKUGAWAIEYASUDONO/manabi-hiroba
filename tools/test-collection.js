@@ -789,7 +789,9 @@ t("バックアップ HR4：1字 かえると 断る・表に ない じっせ�
   assert.strictEqual(C.hrParse(mk4("0".repeat(8) + "11" + "ZZ" + "000" + "1" + "0000" + kp0 + core)), null, "表に ない 単元");
 });
 t("ボスバトルの ステージ（bz）：ずかん・ステージが ひらく・レアボスは どんぐり 3こで 1日 1回・こわれた 記録は 0 から", () => {
-  const S = C.clean(null, 100); assert.deepStrictEqual(S.bz, { o: 0, s: [], rd: 0, rp: 0 });
+  const S = C.clean(null, 100); assert.deepStrictEqual(S.bz, { o: 0, s: [], rd: 0, rp: 0, c: [0, 0, 0, 0, 0, 0] });
+  assert.deepStrictEqual(C.bzCrown(S, 2, [true, false, true]), [0, 2]); assert.deepStrictEqual(C.bzCrown(S, 2, [true, true, true]), [1]); assert.strictEqual(S.bz.c[2], 7); assert.deepStrictEqual(C.bzCrown(S, 9, [true]), []);
+  assert.deepStrictEqual(C.clean(JSON.parse(JSON.stringify(S)), 100).bz.c, [0, 0, 7, 0, 0, 0]); S.bz.c[2] = 0;
   let r = C.bzKo(S, ["z", "b1", "xx"], [0]); assert.deepStrictEqual(r, { fresh: ["z", "b1"], opened: 1 }); assert.strictEqual(S.bz.o, 1);
   r = C.bzKo(S, ["b1"], [0]); assert.deepStrictEqual(r, { fresh: [], opened: -1 });
   r = C.bzKo(S, ["b6"], [5]); assert.strictEqual(S.bz.o, 1, "6を おいはらっても 先は ない・とびこえない");
@@ -800,7 +802,7 @@ t("ボスバトルの ステージ（bz）：ずかん・ステージが ひら�
   C.bzRareDone(S); assert.strictEqual(S.bz.rp, 0);
   const T2 = C.clean(JSON.parse(JSON.stringify(S)), 101); assert.deepStrictEqual(T2.bz.s, ["z", "b1", "b6"]); assert.strictEqual(T2.bz.o, 1);
   const bad = JSON.parse(JSON.stringify(S)); bad.bz = { o: "x", s: ["b1", "b1", "q", 3], rd: -1, rp: 4 };
-  assert.deepStrictEqual(C.clean(bad, 101).bz, { o: 0, s: ["b1"], rd: 0, rp: 0 });
+  assert.deepStrictEqual(C.clean(bad, 101).bz, { o: 0, s: ["b1"], rd: 0, rp: 0, c: [0, 0, 0, 0, 0, 0] });
   assert.strictEqual(C.BZ_IDS.length, 13);
 });
 t("じぶんの まなびっこ（素体）：はじめは ランダムで 1たい・どんぐり 10こで えらんで 買う・きせかえを つける・こわれた 記録は 空", () => {

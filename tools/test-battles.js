@@ -94,38 +94,54 @@ function play(E, N, acc, sec, seed, f) {
   });
 
   /* ---------- 1c) ひとりで ボスバトル：ステージ（soloStage。2026-11-25） ---------- */
-  await t("ステージ：ざこ 2ひき → ボス → つぎの ステージ。えらんだ ステージから はじまる", () => {
+  /* 2026-11-30 作り直し：時間では おわらない。1回＝ざこ 2ひき → その ステージの ボス。ハートが 0 で まけ。ひっさつは 自分で つかう */
+  const sgZako = E => { let now = 0; while (E.kind !== "b") { now += 3000; E.tick(now); if (E.ph === "play" && E.kind !== "b") E.ans(true, now); } E.sp = 0; E.cb = 0; return now; };
+  await t("ステージ：ざこ 2ひき → ボス → クリアで おわる（つぎの ステージへは つづかない）。えらんだ ステージから", () => {
     const E = CO.soloStage({ g: 3, t: 300, stage: 2, rand: rng(1) }); E.begin(0); let now = 0; const seq = [];
-    for (let k = 0; k < 40 && seq.length < 4; k++) { now += 3000; E.tick(now); if (E.ph !== "play") continue; const r = E.ans(true, now); if (r.ko) { seq.push(r.kind + E.st); now += 3000; E.tick(now); } }
-    assert.deepStrictEqual(seq, ["z2", "z2", "b2", "z3"]);
-    assert.strictEqual(E.dn, 1); assert.deepStrictEqual(E.cl, [2]);
+    for (let k = 0; k < 60 && E.ph !== "end"; k++) { now += 3000; E.tick(now); if (E.ph !== "play") continue; const r = E.ans(true, now); if (r.ko) seq.push(r.kind + E.st); }
+    assert.deepStrictEqual(seq, ["z2", "z2", "b2"]);
+    assert.strictEqual(E.ph, "end"); assert.ok(E.res.clear); assert.strictEqual(E.res.dn, 1); assert.deepStrictEqual(E.res.cl, [2]); assert.strictEqual(E.res.zk, 2);
+    assert.deepStrictEqual(E.res.cr.slice(0, 2), [true, true], "ノーミスなら ハートの おうかんも");
+    assert.ok(E.ans(true, now + 1).late);
     assert.strictEqual(CO.soloStage({ g: 3, stage: 9 }).st, 0, "へんな 番号は ステージ1");
+    assert.strictEqual(CO.soloStage({ g: 3, stage: 0 }).H >= 0, true);
+    E.begin(0); E.tick(10 * 3600 * 1000); assert.strictEqual(E.ph, "play", "時間では おわらない");
   });
-  await t("ステージ：ひっさつわざは 正解 3回めごと（SPD）。まちがえると ゲージが 0", () => {
-    const E = CO.soloStage({ g: 6, t: 300, rand: rng(2) }); E.begin(0); let now = 0; const A = ok => { now += 3000; E.tick(now); if (E.ph === "run") { now += 3000; E.tick(now); } return E.ans(ok, now); };
-    while (E.kind !== "b") A(true);                       // ざこを おいはらう
-    E.sp = 0; E.cb = 0; const h0 = E.hp;
-    assert.ok(!A(true).sp); assert.strictEqual(E.sp, 1); A(false); assert.strictEqual(E.sp, 0, "まちがいで 0");
-    E.hp = E.H; A(true); A(true); const r = A(true); assert.ok(r.sp, "3回めで ひっさつ"); assert.strictEqual(r.dm, CO.SG.SPD); assert.strictEqual(E.sp, 0); assert.strictEqual(E.sps >= 1, true);
-    assert.ok(E.hp < h0);
+  await t("ステージ：あとの ステージほど ボスの げんきが 多い・いたずらが 早い", () => {
+    assert.strictEqual(CO.SG.BHP.length, CO.SG.N); assert.strictEqual(CO.SG.TN.length, CO.SG.N);
+    for (let i = 1; i < CO.SG.N; i++) { assert.ok(CO.SG.BHP[i] > CO.SG.BHP[i - 1]); assert.ok(CO.SG.TN[i] <= CO.SG.TN[i - 1]); }
+    for (let st = 0; st < CO.SG.N; st++) { const E = CO.soloStage({ g: 3, stage: st, rand: rng(st) }); E.begin(0); sgZako(E); assert.strictEqual(E.H, CO.SG.BHP[st]); assert.strictEqual(E.tLeft(), CO.SG.TN[st]); }
   });
-  await t("ステージ：ざこは まちがえても とりもどさない・ボスは 8% とりもどす・レアボスは げんきが 多い（はじめの ステージだけ）", () => {
-    const E = CO.soloStage({ g: 3, t: 300, stage: 1, rare: true, rand: rng(3) }); E.begin(0);
-    E.ans(true, 1000); const z = E.hp; assert.strictEqual(E.ans(false, 4000).heal, 0); assert.strictEqual(E.hp, z);
-    let now = 4000; while (E.kind !== "b") { now += 3000; E.tick(now); if (E.ph === "play") E.ans(true, now); }
-    assert.ok(E.rare); const N = CO.soloStage({ g: 3, t: 300, stage: 1, rand: rng(3) }); N.begin(0); N.zi = 2; 
-    assert.ok(E.H > CO.soloHp(3, false, 1), "レアは 多い");
-    E.ans(true, now + 3000); const r = E.ans(false, now + 6000); assert.ok(r.heal > 0);
-    while (E.dn < 1) { now += 3000; E.tick(now); if (E.ph === "play") E.ans(true, now); }
-    assert.ok(E.rareKo); now += 3000; E.tick(now); while (E.kind !== "b") { now += 3000; E.tick(now); if (E.ph === "play") E.ans(true, now); }
-    assert.ok(!E.rare, "つぎの ステージは ふつうの ボス");
+  await t("ステージ：ひっさつは たまっても 自分で かまえるまで 出ない。かまえて 正解で SPD・ゲージ 0。まちがえると ゲージ −1", () => {
+    const E = CO.soloStage({ g: 6, stage: 5, rand: rng(2) }); E.begin(0); let now = sgZako(E); const A = ok => { now += 3000; return E.ans(ok, now); };
+    assert.strictEqual(E.arm(true), false, "たまって いないと かまえられない");
+    A(true); A(true); assert.ok(!E.spFull()); assert.ok(!A(true).sp, "じどうでは 出ない"); assert.ok(E.spFull());
+    assert.ok(!A(true).sp); assert.strictEqual(E.sp, CO.SG.SP, "まんたんで とまる");      // ここで いたずら（TN=4）
+    A(false); assert.strictEqual(E.sp, CO.SG.SP - 1, "まちがいで −1"); assert.strictEqual(E.arm(true), false);
+    A(true); assert.strictEqual(E.arm(true), true); assert.strictEqual(E.arm(false), false); assert.strictEqual(E.arm(true), true);
+    const h = E.hp, r = A(true); assert.ok(r.sp); assert.strictEqual(r.dm, CO.SG.SPD); assert.strictEqual(E.hp, h - CO.SG.SPD); assert.strictEqual(E.sp, 0); assert.strictEqual(E.sps, 1); assert.ok(!E.armed);
   });
-  await t("ステージ：6の つぎは 1に もどる（loop）・時間で おわる・res に cl と zk", () => {
-    const E = CO.soloStage({ g: 1, easy: true, t: 600, stage: 5, rand: rng(4) }); E.begin(0); let now = 0;
-    while (E.dn < 1) { now += 3000; E.tick(now); if (E.ph === "play") E.ans(true, now); }
-    now += 3000; E.tick(now); assert.strictEqual(E.st, 0); assert.strictEqual(E.loop, 1);
-    E.tick(600001); assert.strictEqual(E.ph, "end"); assert.deepStrictEqual(E.res.cl, [5]); assert.strictEqual(E.res.zk, 2);
-    assert.ok(E.ans(true, 600002).late);
+  await t("ステージ：まちがい＝ハート −1（ボスは 8% とりもどす・ざこは とりもどさない）。ハート 0 で まけ（res.clear=false）", () => {
+    const E = CO.soloStage({ g: 3, stage: 1, rand: rng(3) }); E.begin(0); assert.strictEqual(E.hearts, CO.SG.HEART);
+    E.ans(true, 1000); const z = E.hp, r0 = E.ans(false, 4000); assert.strictEqual(r0.heal, 0); assert.strictEqual(E.hp, z); assert.strictEqual(r0.hurt, 1); assert.strictEqual(E.hearts, CO.SG.HEART - 1);
+    let now = sgZako(E); E.ans(true, now += 3000); const r = E.ans(false, now += 3000); assert.ok(r.heal > 0); assert.ok(!r.dead); assert.strictEqual(E.hearts, 1);
+    const d = E.ans(false, now += 3000); assert.ok(d.dead); assert.strictEqual(E.ph, "end"); assert.strictEqual(E.res.clear, false); assert.ok(E.res.left > 0); assert.deepStrictEqual(E.res.cr, [false, false, false]);
+    assert.strictEqual(CO.soloStage({ g: 3, easy: true }).HM, CO.SG.HEART_EASY, "やさしいは ハートが 多い");
+  });
+  await t("ステージ：ボスは TN もんごとに いたずら（ハート −1）。まちがい・ひっさつで 数えなおし。時間では 来ない", () => {
+    const E = CO.soloStage({ g: 3, stage: 5, rand: rng(4) }); E.begin(0); let now = sgZako(E); const A = ok => { now += 60000; return E.ans(ok, now); }, tn = CO.SG.TN[5];
+    E.hp = E.H = 9999;
+    for (let i = 1; i < tn; i++) { const r = A(true); assert.ok(!r.trick); assert.strictEqual(E.tLeft(), tn - i); }
+    const r = A(true); assert.ok(r.trick); assert.strictEqual(r.hurt, 1); assert.strictEqual(E.hearts, CO.SG.HEART - 1); assert.strictEqual(E.tLeft(), tn);
+    A(true); A(true); E.sp = CO.SG.SP; E.arm(true); assert.ok(A(true).sp); assert.strictEqual(E.tLeft(), tn, "ひっさつで いたずらを 止める");
+    A(true); A(false); assert.strictEqual(E.tLeft(), tn, "まちがいでも 数えなおし"); assert.strictEqual(E.hearts, CO.SG.HEART - 2);
+  });
+  await t("ステージ：おうかん（クリア／ハートを CR_HEART こ のこす／ひっさつで とどめ）・レアボスは げんきが 多い", () => {
+    const E = CO.soloStage({ g: 3, stage: 0, rare: true, rand: rng(5) }); E.begin(0); let now = sgZako(E); const A = ok => { now += 3000; return E.ans(ok, now); };
+    assert.ok(E.rare); assert.strictEqual(E.H, Math.round(CO.SG.BHP[0] * CO.SG.RARE / 10) * 10);
+    A(false); A(false); assert.strictEqual(E.hearts, 1);
+    E.hp = 20; E.sp = CO.SG.SP; E.arm(true); const r = A(true); assert.ok(r.ko && r.sp); E.tick(now + 60000);
+    assert.strictEqual(E.ph, "end"); assert.deepStrictEqual(E.res.cr, [true, false, true]); assert.ok(E.res.rare); assert.strictEqual(E.res.hearts, 1);
   });
   /* ---------- 1b) ひとりで ボスバトル（1人用・soloBoss） ---------- */
   await t("ひとりで ボス：げんきは 学年・やさしいで きまり、つぎのボスほど 1.15ばい（10ぴきめまで）", () => {
