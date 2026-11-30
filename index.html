@@ -596,7 +596,7 @@ a.clsres{display:flex;align-items:center;gap:8px;justify-content:center;margin-t
 .clscards{display:grid;gap:10px}.clscard{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;border:1px solid var(--t-ln);border-radius:10px;padding:12px 14px}.clscard.on{border-color:#3d7be0;box-shadow:0 0 0 2px #3d7be033}
 .clscard small{display:block;color:var(--muted)}.clscode{font:800 28px/1 ui-monospace,monospace;letter-spacing:.12em}.clsbtns{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 .clstb{width:100%;border-collapse:collapse;font-size:14px}.clstb th,.clstb td{border-bottom:1px solid var(--t-ln);padding:6px;text-align:left}.clstb input{width:100%;min-width:6em}
-.clsdet{display:grid;gap:10px;overflow-x:auto}.clsul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.clsdet{display:grid;gap:10px;overflow-x:auto}
 /* ===== じぶんのきろく ===== */
 .rec{width:100%;max-width:640px;margin:0 auto}
 .rectotal{display:flex;align-items:center;gap:14px;background:var(--board);color:#fff;border:6px solid var(--wood);border-radius:6px;padding:12px 18px;margin-bottom:12px}
@@ -9329,11 +9329,6 @@ function clsTeacherHtml(){
   return `<section class="tc-pane hidden" id="tp-cls" aria-label="クラスの記録">
     <div class="tc-ph"><h2>クラスの記録（とっくんランキング）</h2><p>クラスを作るとクラスコードが出ます。児童は「じぶんの きろく」でコードを入れると、自動のニックネームでクラスに入り、とっくん（タイムアタック・サドンデス）の自己ベストがクラスのランキングにのります。家で練習した記録ものります。</p></div>
     <div class="tc-card form" id="clsT">読み込み中…</div>
-    <section class="tc-card"><h3 class="tc-h3">あずかるもの・あずからないもの</h3><ul class="clsul">
-      <li>サーバーにのこるのは、クラスコード・クラスの名前・自動ニックネーム・自己ベストの数字だけです。</li>
-      <li>児童の名前は入力しません。ニックネームの横に書ける名前のメモは、この端末の中だけに保存されます。</li>
-      <li>先生のメールアドレスは保存しません（ログインした先生を見分ける番号を、元にもどせない形にしてのこします）。</li>
-      <li>クラスは、つぎの 4月1日に自動で消えます。先生がいつでも消すこともできます。</li></ul></section>
   </section>`;
 }
 let CLS_OPEN=null;
