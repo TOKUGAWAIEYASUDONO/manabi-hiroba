@@ -597,56 +597,82 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .stamp .sn{flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.35}
 .stamp .sn small{display:block;margin-top:2px;font-weight:400;font-size:13px;color:var(--muted)}
 .stamp .slots{display:flex;gap:6px}
-/* ===== じぶんのきろく：じっせき（2026-11-30）。上に ★の ごうけい・金／にじの 単元の 数、つぎに 教科ごとの すすみぐあい ===== */
-.rec.rec2{max-width:1080px}
-.rechero{background:var(--board);color:#fff;border:6px solid var(--wood);border-radius:10px;padding:14px 16px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-.rhmain{display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0}
-.rhstar{font-size:54px;line-height:1;color:#ffd84a;text-shadow:0 3px 0 rgba(0,0,0,.25)}
-.rhnum{font-size:60px;font-weight:800;line-height:1;flex:none}.rhstar{flex:none}
-.rhlab{font-size:18px;font-weight:700;line-height:1.3;min-width:0}.rhlab small{display:block;font-size:13px;font-weight:400;opacity:.85}
-.rhchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:2 1 300px}
-.rhchip{background:#fff;color:var(--ink);border:3px solid var(--edge);border-radius:12px;padding:6px 4px;text-align:center;line-height:1.2;min-width:0}
-.rhchip b{display:block;font-size:30px;font-weight:800;line-height:1.1}
-.rhchip span{display:block;font-size:13px;font-weight:700}
-.rhchip.gold{background:#fff5d6;border-color:#e0a100}
-.rhchip.niji{border-color:transparent;background:linear-gradient(135deg,#ffecec,#fff6dc,#eafbe7,#e4f1ff,#f1e8ff) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d) border-box;background-size:100% 100%,200% 100%;animation:urb 6s linear infinite}
-.rhgoal{flex:1 1 100%;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 12px}
-.rhgoal .gt{font-size:15px;font-weight:700;margin-bottom:6px}
-.rhtrack{position:relative;height:14px;background:rgba(0,0,0,.3);border-radius:8px;margin:0 8px 22px}
+/* ===== じぶんのきろく：じっせき（2026-11-30）「ぼうけんの きろく帳」。水彩の 島の 上に 木の かんばん（★の ごうけい）と 3つの バッジ、
+   教科ごとの 道（すすんだ ところに はた・さいごに かんむり）、算数の まとまりは スタンプ（まわりの 輪が すすみぐあい。ぜんぶ 金＝金・ぜんぶ にじ＝にじ） ===== */
+.rec.rec2{max-width:1080px;--pp:#fffaf0;--pl:#d9c39a;--pb:#7a5a2e}
+.rechero{position:relative;overflow:hidden;border:4px solid var(--pb);border-radius:24px;box-shadow:0 5px 0 var(--pb);margin-bottom:16px;padding:16px 14px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.0) 40%,rgba(18,90,110,.35) 100%),url(vendor/img/teacher/island-s.webp) center 46%/cover #39c1cf;display:grid;gap:14px;justify-items:center}
+.rhprop{position:absolute;width:92px;height:92px;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.rhprop.p1{left:-6px;top:-4px;transform:rotate(-8deg)}.rhprop.p2{right:-10px;top:2px;width:104px;height:104px}
+.rhsign{position:relative;background:var(--pp);border:4px solid var(--pb);border-radius:18px;box-shadow:0 5px 0 var(--pb),0 10px 18px rgba(0,0,0,.25);padding:20px 22px 10px;text-align:center;transform:rotate(-1.5deg);min-width:min(100%,250px)}
+.rhrib{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:#d8563f;color:#fff;font-weight:800;font-size:16px;line-height:1;padding:8px 22px;white-space:nowrap;border-radius:4px;box-shadow:0 3px 0 #9c3324;
+  clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%)}
+.rhbig{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1}
+.rhstar{font-size:56px;color:#ffc61a;-webkit-text-stroke:3px #a36a00;paint-order:stroke fill;transform:rotate(-10deg);display:inline-block}
+.rhnum{font-size:72px;font-weight:800;color:var(--ink);letter-spacing:-1px}
+.rhsub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.rhchips{display:flex;justify-content:center;gap:10px;width:100%}
+.rhchip{flex:1 1 0;max-width:150px;min-width:0;text-align:center}
+.rhchip b{display:grid;place-items:center;width:76px;height:76px;margin:0 auto;border-radius:50%;font-size:32px;font-weight:800;line-height:1;color:var(--ink);background:#fff;border:4px solid var(--edge);box-shadow:0 4px 0 var(--edge),inset 0 0 0 4px #fff,inset 0 0 0 6px #cfd8cf}
+.rhchip span{display:inline-block;margin-top:-8px;position:relative;background:var(--pp);border:2px solid var(--pb);border-radius:10px;padding:3px 8px;font-size:12px;font-weight:800;line-height:1.25;color:var(--ink)}
+.rhchip.gold b{background:radial-gradient(circle at 35% 30%,#fff3b8,#ffd23d 60%,#f0b400);border-color:#a36a00;box-shadow:0 4px 0 #a36a00,inset 0 0 0 4px #ffe680,inset 0 0 0 6px #d99a00}
+.rhchip.niji b{border-color:#fff;background:radial-gradient(circle,#fff 52%,transparent 54%),conic-gradient(#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d);box-shadow:0 4px 0 #6a4fb0,0 0 0 3px #6a4fb0}
+.rhgoal{width:100%;background:rgba(255,250,240,.94);border:3px solid var(--pb);border-radius:14px;padding:8px 14px 4px;color:var(--ink)}
+.rhgoal .gt{font-size:15px;font-weight:800;margin-bottom:8px}
+.rhtrack{position:relative;height:12px;background:#e6dcc6;border-radius:8px;margin:0 12px 24px 4px}
 .rhtrack i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#ffe14a,#ffb13d)}
-.rhtrack span{position:absolute;top:-4px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#35604d;border:3px solid #fff;display:grid;place-items:center;font-size:11px}
-.rhtrack span.on{background:#ffd84a;border-color:#fff}
-.rhtrack span em{position:absolute;top:24px;font-style:normal;font-size:12px;font-weight:700;white-space:nowrap}
-.reccols{display:grid;gap:0 14px;align-items:start}
-@media (min-width:900px){.reccols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-.recprog h3 small{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
-.rsj{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:2px dotted var(--line);padding:10px 0;font:inherit;color:inherit;cursor:pointer}
-.rsj:last-child{border-bottom:0}
+.rhtrack span{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:3px solid #b9a67e;display:grid;place-items:center;font-size:12px;font-weight:800}
+.rhtrack span.on{background:#ffd23d;border-color:#a36a00}
+.rhtrack span em{position:absolute;top:24px;font-style:normal;font-size:12px;font-weight:800;white-space:nowrap}
+@media (min-width:760px){.rechero{grid-template-columns:auto 1fr;align-items:center;padding:26px 130px 22px 110px;gap:14px 34px}.rhprop{width:120px;height:120px}.rhprop.p2{width:136px;height:136px}
+  .rhchips{gap:22px}.rhchip b{width:104px;height:104px;font-size:44px}.rhchip span{font-size:14px;padding:4px 12px}.rhnum{font-size:92px}.rhstar{font-size:72px}.rhsign{padding:24px 34px 12px}.rhgoal{grid-column:1/-1}}
+.reccols{display:grid;gap:0 16px;align-items:start}
+@media (min-width:900px){.reccols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.rec2 .book,.rec2 .recmore{background:var(--pp);border:3px solid var(--pl);border-radius:16px;box-shadow:0 3px 0 var(--pl)}
+.rec2 .book{padding:8px 14px}
+.rechead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 4px}
+.rechead h3{margin:0;background:#d8563f;color:#fff;font-size:17px;line-height:1.3;padding:6px 20px 6px 14px;border-radius:4px;box-shadow:0 3px 0 #9c3324;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%)}
+.rechead h3 rt{color:#fff}
+.rechead small{font-size:14px;font-weight:800;color:var(--pb);background:#fff;border:2px solid var(--pl);border-radius:999px;padding:2px 12px}
+.reclegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);padding:2px 0 10px}
+.reclegend i{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:4px;border:2px solid #a36a00;background:#ffd23d}
+.reclegend i.nj{border-color:#6a4fb0;background:conic-gradient(#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d)}
+.rsj{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--edge);border-left-width:12px;border-radius:16px;box-shadow:0 4px 0 var(--edge);padding:10px 12px 12px;margin:0 0 14px;font:inherit;color:inherit;cursor:pointer}
+.rsj:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
 .rsjh{display:flex;align-items:center;gap:10px}
-.rsjh .sico{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;border:3px solid var(--edge)}.rsjh .sico .art{width:34px;height:34px}
-.rsjn{flex:1;min-width:0;font-weight:800;font-size:19px;line-height:1.3}
-.rsjv{font-weight:800;color:#a36a00;white-space:nowrap;font-size:17px}
-.rsjgo{flex:none;color:var(--muted);font-weight:800}
-.rbar{display:block;height:14px;border-radius:8px;background:#e6ebe4;border:2px solid var(--edge);overflow:hidden;margin:8px 0 6px}
-.rbar i{display:block;height:100%;background:linear-gradient(90deg,#ffe14a,#ffb13d);border-right:2px solid var(--edge)}
-.rbar i.z{border-right:0}
-.rbar.full i{background:linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff);border-right:0}
-.rtags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:700}
-.rtag{border-radius:999px;padding:2px 10px;background:#eef2ec;border:2px solid var(--line);white-space:nowrap}
-.rtag.gold{background:#fff5d6;border-color:#e0a100;color:#7a5200}
-.rtag.niji{border-color:transparent;color:#5a2a8a;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff) border-box}
-.ritems{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:8px}
-.ritem{display:block;background:#fff;border:3px solid var(--edge);border-radius:12px;padding:5px 4px;text-align:center;line-height:1.25;min-width:0}
+.rsjh .sico{width:46px;height:46px;flex:none;border-radius:12px;display:grid;place-items:center;border:3px solid var(--edge)}.rsjh .sico .art{width:34px;height:34px}
+.rsjn{flex:1;min-width:0;font-weight:800;font-size:21px;line-height:1.3}
+.rsjv{font-weight:800;color:#8a5a00;white-space:nowrap;font-size:18px}.rsjv b{font-size:26px}
+.rsjgo{flex:none;font-weight:800;font-size:22px;color:var(--muted)}
+.rtrail{display:block;position:relative;height:20px;margin:22px 34px 10px 4px;border-radius:12px;background:#ecdcb4;border:2px solid #b9945a;
+  background-image:repeating-linear-gradient(90deg,transparent 0 10px,rgba(122,90,46,.35) 10px 18px);background-size:100% 3px;background-repeat:no-repeat;background-position:0 50%}
+.rtrail i{position:absolute;left:-2px;top:-2px;bottom:-2px;border-radius:12px;border:2px solid #a36a00;background:linear-gradient(180deg,#ffe98a,#ffbf2e)}
+.rtrail i.z{display:none}
+.rflag{position:absolute;top:-24px;margin-left:-5px;font-style:normal;font-size:24px;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.rgoal{position:absolute;right:-36px;top:-9px;font-style:normal;font-size:28px;line-height:1;filter:grayscale(1) opacity(.45)}
+.rtrail.full .rgoal{filter:none}.rtrail.full .rflag{display:none}
+.rtrail.full i{background:linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff);border-color:#6a4fb0}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:800}
+.rtag{border-radius:999px;padding:2px 10px;background:#f3efe4;border:2px solid var(--pl);white-space:nowrap}
+.rtag.gold{background:#fff1bf;border-color:#d99a00;color:#6e4a00}
+.rtag.niji{border-color:transparent;color:#4a2a8a;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff) border-box}
+.ritems{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px 4px;margin-top:12px;padding-top:12px;border-top:2px dashed var(--pl)}
+.ritem{display:block;text-align:center;line-height:1.25;min-width:0}
+.rring{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 3px;border-radius:50%;background:conic-gradient(#ffb21f calc(var(--p)*1%),#e6dfcf 0);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.rmk{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#fff;font-weight:900;font-size:19px;line-height:1;color:var(--math);white-space:nowrap}
+.rmk.l3{font-size:15px}
+.ritem.none .rring{background:none;border:3px dashed #c9bfa8;box-shadow:none}.ritem.none .rmk{background:none;color:#a89f8c}
+.ritem.gold .rring{background:conic-gradient(#f0b400,#ffe680,#f0b400,#ffe680,#f0b400);box-shadow:0 3px 0 #a36a00,0 0 0 2px #a36a00}.ritem.gold .rmk{background:#fff5d6;color:#7a5200}
+.ritem.niji .rring{background:conic-gradient(#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d);box-shadow:0 3px 0 #6a4fb0,0 0 0 2px #6a4fb0;animation:rspin 9s linear infinite}
+.ritem.niji .rmk{animation:rspin 9s linear infinite reverse}
+@keyframes rspin{to{transform:rotate(360deg)}}
 .ritem b{display:block;font-size:13px;font-weight:800;overflow-wrap:anywhere}
-.ritem span{display:block;font-size:13px;font-weight:800;color:#a36a00;white-space:nowrap}
-.ritem.gold{background:#fff5d6;border-color:#e0a100}
-.ritem.niji{border-color:transparent;background:linear-gradient(135deg,#ffecec,#fff6dc,#eafbe7,#e4f1ff,#f1e8ff) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d) border-box;background-size:100% 100%,200% 100%;animation:urb 6s linear infinite}
-.reclegend{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted);padding:6px 0 8px}
-.recmore{background:#fff;border:2px solid var(--line);border-radius:4px;margin-bottom:12px}
-.recmore>summary{cursor:pointer;font-weight:800;font-size:17px;padding:10px 12px;min-height:44px}
-.recmore>.book{border:0;margin:0}
-@media (max-width:480px){.rhnum{font-size:52px}.rhstar{font-size:46px}.rhchip b{font-size:26px}.rhchip span{font-size:12px}}
-@media (prefers-reduced-motion:reduce){.rhchip.niji,.ritem.niji{animation:none}}
+.ritem>span:last-child{display:block;font-size:13px;font-weight:800;color:#8a5a00;white-space:nowrap}
+.recmore{margin-bottom:12px}
+.recmore>summary{cursor:pointer;font-weight:800;font-size:17px;padding:10px 14px;min-height:44px}
+.rec2 .recmore>.book{border:0;margin:0;box-shadow:none;background:none}
+@media (max-width:480px){.rhprop{width:70px;height:70px}.rhprop.p2{width:78px;height:78px}.rsjn{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.ritem.niji .rring,.ritem.niji .rmk{animation:none}}
 /* 算数の 単元の ★（単元カード・きろく）。いつもの・タイム・サドン の 3つ */
 .ustrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:4px}
 .ustg{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
@@ -2348,10 +2374,10 @@ const TX={
  "rec.t":["じぶんの きろく"],
  "rec.total":["メダルの ごうけい"],
  "rec2.star":["あつめた ★"],"rec2.star.d":["どうじょうの ★の ごうけい"],
- "rec2.c.any":["★を とった<br>単元《たんげん》","★を とった<br>たんげん"],"rec2.c.gold":["金《きん》の<br>単元《たんげん》","きんの<br>たんげん"],"rec2.c.niji":["にじの<br>単元《たんげん》","にじの<br>たんげん"],
+ "rec2.c.any":["★を とった","★を とった"],"rec2.c.gold":["金《きん》の 単元《たんげん》","きんの たんげん"],"rec2.c.niji":["にじの 単元《たんげん》","にじの たんげん"],
  "rec2.prog":["教科《きょうか》ごとの すすみぐあい","きょうかごとの すすみぐあい"],"rec2.g":[g=>`${g}年《ねん》の 単元《たんげん》`,g=>`${g}ねんの たんげん`],"rec2.gall":["ぜんぶの 学年《がくねん》","ぜんぶの がくねん"],
  "rec2.t.gold":[(a,b)=>`金《きん》 ${a} / ${b}`,(a,b)=>`きん ${a} / ${b}`],"rec2.t.niji":[(a,b)=>`にじ ${a} / ${b}`],"rec2.t.n":[n=>`単元《たんげん》 ${n}こ`,n=>`たんげん ${n}こ`],
- "rec2.lg":["金《きん》＝いつものの ★3つ　にじ＝★9こ ぜんぶ","きん＝いつものの ★3つ　にじ＝★9こ ぜんぶ"],
+ "rec2.lg.g":["金《きん》＝いつものの ★が 3つ","きん＝いつものの ★が 3つ"],"rec2.lg.n":["にじ＝★9こ ぜんぶ"],
  "rec2.other":[n=>`ほかの 学年《がくねん》で とった ★：${n}こ`,n=>`ほかの がくねんで とった ★：${n}こ`],
  "rec2.more":["とった ★を 単元《たんげん》ごとに 見《み》る","とった ★を たんげんごとに みる"],
  "rec2.goal":[(n,k)=>`つぎの きせかえまで あと ★${n}こ`],"rec2.goal.done":["★の きせかえを ぜんぶ もらったよ！"],
@@ -4132,8 +4158,10 @@ function recHero(b){
   let goal="";
   if(typeof colMode==="function"&&colMode()==="on"){ const nx=REC_GOALS.find(v=>all.got<v), top=REC_GOALS[REC_GOALS.length-1];
     goal=`<div class="rhgoal"><div class="gt">${nx?T("rec2.goal",nx-all.got):T("rec2.goal.done")}</div><div class="rhtrack" aria-hidden="true"><i style="width:${Math.min(100,all.got/top*100)}%"></i>${REC_GOALS.map(v=>`<span class="${all.got>=v?"on":""}" style="left:${v/top*100}%">${all.got>=v?"✓":""}<em>★${v}</em></span>`).join("")}</div></div>`; }
-  return `<div class="rechero"><div class="rhmain"><span class="rhstar" aria-hidden="true">★</span><span class="rhnum">${all.got}</span><span class="rhlab">${T("rec2.star")}<small>${T("rec2.star.d")}</small></span></div>
-    <div class="rhchips"><div class="rhchip"><b>${all.any}</b><span>${T("rec2.c.any")}</span></div><div class="rhchip gold"><b>${all.gold}</b><span>${T("rec2.c.gold")}</span></div><div class="rhchip niji"><b>${all.niji}</b><span>${T("rec2.c.niji")}</span></div></div>${goal}</div>`;
+  const chip=(c,n,k)=>`<div class="rhchip ${c}"><b>${n}</b><span>${T(k)}</span></div>`;
+  return `<div class="rechero"><img class="rhprop p1" src="vendor/img/island/telescope-256.webp" alt="" aria-hidden="true"><img class="rhprop p2" src="vendor/img/island/rainbow-256.webp" alt="" aria-hidden="true">
+    <div class="rhsign"><span class="rhrib">${T("rec2.star")}</span><div class="rhbig"><span class="rhstar" aria-hidden="true">★</span><span class="rhnum">${all.got}</span></div><small class="rhsub">${T("rec2.star.d")}</small></div>
+    <div class="rhchips">${chip("",all.any,"rec2.c.any")}${chip("gold",all.gold,"rec2.c.gold")}${chip("niji",all.niji,"rec2.c.niji")}</div>${goal}</div>`;
 }
 function recProg(b){
   if(!UNITS_OK) return "";
@@ -4141,14 +4169,15 @@ function recProg(b){
   let inG=0;
   const rows=subs.map(([sj,k])=>{
     const us=UREADY.filter(u=>u.subj===sj&&(!g||u.g===g)); if(!us.length) return "";
-    const st=recStat(us,b), pct=st.max?st.got/st.max*100:0; inG+=st.got;
-    const items=sj==="sansu"&&typeof siGroups==="function"?siGroups(g).map(x=>{ const t=recStat(x.units,b); return t.n?`<span class="ritem${recCls(t)}"><b>${siName(x.t)}</b><span>${T("ust.sum",t.got,t.max)}${t.got>=t.max?" 👑":""}</span></span>`:""; }).join(""):"";
-    return `<button type="button" class="rsj" data-sj="${sj}"><span class="rsjh"><span class="sico" style="background:${SUBJ[k].bg}" aria-hidden="true">${svgU(DOOR_ART[k])}</span><span class="rsjn">${subjN(k)}</span><span class="rsjv">${T("ust.sum",st.got,st.max)}${st.got>=st.max?" 👑":""}</span><span class="rsjgo" aria-hidden="true">›</span></span>
-      <span class="rbar${st.got>=st.max?" full":""}" aria-hidden="true"><i class="${pct?"":"z"}" style="width:${pct?Math.max(3,pct):0}%"></i></span>
+    const st=recStat(us,b), pct=st.max?st.got/st.max*100:0, w=pct?Math.max(4,pct):0; inG+=st.got;
+    const items=sj==="sansu"&&typeof siGroups==="function"?siGroups(g).map(x=>{ const t=recStat(x.units,b); if(!t.n) return ""; const m=SI_MARK[x.id]||"・";
+      return `<span class="ritem${recCls(t)||(t.got?"":" none")}" style="--p:${Math.round(t.got/t.max*100)}"><span class="rring"><span class="rmk${m.length>=3?" l3":""}" aria-hidden="true">${m}</span></span><b>${siName(x.t)}</b><span>${T("ust.sum",t.got,t.max)}</span></span>`; }).join(""):"";
+    return `<button type="button" class="rsj" data-sj="${sj}" style="border-left-color:${SUBJ[k].fg}"><span class="rsjh"><span class="sico" style="background:${SUBJ[k].bg}" aria-hidden="true">${svgU(DOOR_ART[k])}</span><span class="rsjn">${subjN(k)}</span><span class="rsjv">★ <b>${st.got}</b> / ${st.max}</span><span class="rsjgo" aria-hidden="true">›</span></span>
+      <span class="rtrail${st.got>=st.max?" full":""}" aria-hidden="true"><i class="${w?"":"z"}" style="width:calc(${w}% + 4px)"></i><em class="rflag" style="left:${w}%">🚩</em><em class="rgoal">👑</em></span>
       <span class="rtags"><span class="rtag">${T("rec2.t.n",st.n)}</span><span class="rtag gold">${T("rec2.t.gold",st.gold,st.n)}</span>${sj==="sansu"?`<span class="rtag niji">${T("rec2.t.niji",st.niji,st.n)}</span>`:""}</span>
       ${items?`<span class="ritems">${items}</span>`:""}</button>`; }).join("");
   const other=recStat(UREADY,b).got-inG;
-  return `<div class="book recprog"><h3>${T("rec2.prog")}<small>${g?T("rec2.g",g):T("rec2.gall")}</small></h3><div class="reclegend">${T("rec2.lg")}</div>${rows}${g&&other>0?`<div class="note" style="padding:8px 0">${T("rec2.other",other)}</div>`:""}</div>`;
+  return `<div class="recprog"><div class="rechead"><h3>${T("rec2.prog")}</h3><small>${g?T("rec2.g",g):T("rec2.gall")}</small></div><div class="reclegend"><span><i></i>${T("rec2.lg.g")}</span><span><i class="nj"></i>${T("rec2.lg.n")}</span></div>${rows}${g&&other>0?`<div class="note" style="padding:0 0 12px">${T("rec2.other",other)}</div>`:""}</div>`;
 }
 function renderRecord(msg){
   setLG(ui.grade);
