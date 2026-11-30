@@ -597,6 +597,56 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .stamp .sn{flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.35}
 .stamp .sn small{display:block;margin-top:2px;font-weight:400;font-size:13px;color:var(--muted)}
 .stamp .slots{display:flex;gap:6px}
+/* ===== じぶんのきろく：じっせき（2026-11-30）。上に ★の ごうけい・金／にじの 単元の 数、つぎに 教科ごとの すすみぐあい ===== */
+.rec.rec2{max-width:1080px}
+.rechero{background:var(--board);color:#fff;border:6px solid var(--wood);border-radius:10px;padding:14px 16px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.rhmain{display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0}
+.rhstar{font-size:54px;line-height:1;color:#ffd84a;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.rhnum{font-size:60px;font-weight:800;line-height:1;flex:none}.rhstar{flex:none}
+.rhlab{font-size:18px;font-weight:700;line-height:1.3;min-width:0}.rhlab small{display:block;font-size:13px;font-weight:400;opacity:.85}
+.rhchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:2 1 300px}
+.rhchip{background:#fff;color:var(--ink);border:3px solid var(--edge);border-radius:12px;padding:6px 4px;text-align:center;line-height:1.2;min-width:0}
+.rhchip b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.rhchip span{display:block;font-size:13px;font-weight:700}
+.rhchip.gold{background:#fff5d6;border-color:#e0a100}
+.rhchip.niji{border-color:transparent;background:linear-gradient(135deg,#ffecec,#fff6dc,#eafbe7,#e4f1ff,#f1e8ff) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d) border-box;background-size:100% 100%,200% 100%;animation:urb 6s linear infinite}
+.rhgoal{flex:1 1 100%;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 12px}
+.rhgoal .gt{font-size:15px;font-weight:700;margin-bottom:6px}
+.rhtrack{position:relative;height:14px;background:rgba(0,0,0,.3);border-radius:8px;margin:0 8px 22px}
+.rhtrack i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#ffe14a,#ffb13d)}
+.rhtrack span{position:absolute;top:-4px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#35604d;border:3px solid #fff;display:grid;place-items:center;font-size:11px}
+.rhtrack span.on{background:#ffd84a;border-color:#fff}
+.rhtrack span em{position:absolute;top:24px;font-style:normal;font-size:12px;font-weight:700;white-space:nowrap}
+.reccols{display:grid;gap:0 14px;align-items:start}
+@media (min-width:900px){.reccols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.recprog h3 small{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.rsj{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:2px dotted var(--line);padding:10px 0;font:inherit;color:inherit;cursor:pointer}
+.rsj:last-child{border-bottom:0}
+.rsjh{display:flex;align-items:center;gap:10px}
+.rsjh .sico{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;border:3px solid var(--edge)}.rsjh .sico .art{width:34px;height:34px}
+.rsjn{flex:1;min-width:0;font-weight:800;font-size:19px;line-height:1.3}
+.rsjv{font-weight:800;color:#a36a00;white-space:nowrap;font-size:17px}
+.rsjgo{flex:none;color:var(--muted);font-weight:800}
+.rbar{display:block;height:14px;border-radius:8px;background:#e6ebe4;border:2px solid var(--edge);overflow:hidden;margin:8px 0 6px}
+.rbar i{display:block;height:100%;background:linear-gradient(90deg,#ffe14a,#ffb13d);border-right:2px solid var(--edge)}
+.rbar i.z{border-right:0}
+.rbar.full i{background:linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff);border-right:0}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:700}
+.rtag{border-radius:999px;padding:2px 10px;background:#eef2ec;border:2px solid var(--line);white-space:nowrap}
+.rtag.gold{background:#fff5d6;border-color:#e0a100;color:#7a5200}
+.rtag.niji{border-color:transparent;color:#5a2a8a;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff) border-box}
+.ritems{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:8px}
+.ritem{display:block;background:#fff;border:3px solid var(--edge);border-radius:12px;padding:5px 4px;text-align:center;line-height:1.25;min-width:0}
+.ritem b{display:block;font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.ritem span{display:block;font-size:13px;font-weight:800;color:#a36a00;white-space:nowrap}
+.ritem.gold{background:#fff5d6;border-color:#e0a100}
+.ritem.niji{border-color:transparent;background:linear-gradient(135deg,#ffecec,#fff6dc,#eafbe7,#e4f1ff,#f1e8ff) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d) border-box;background-size:100% 100%,200% 100%;animation:urb 6s linear infinite}
+.reclegend{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted);padding:6px 0 8px}
+.recmore{background:#fff;border:2px solid var(--line);border-radius:4px;margin-bottom:12px}
+.recmore>summary{cursor:pointer;font-weight:800;font-size:17px;padding:10px 12px;min-height:44px}
+.recmore>.book{border:0;margin:0}
+@media (max-width:480px){.rhnum{font-size:52px}.rhstar{font-size:46px}.rhchip b{font-size:26px}.rhchip span{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.rhchip.niji,.ritem.niji{animation:none}}
 /* 算数の 単元の ★（単元カード・きろく）。いつもの・タイム・サドン の 3つ */
 .ustrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:4px}
 .ustg{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
@@ -2297,6 +2347,14 @@ const TX={
  /* じぶんのきろく（ログインなし。端末の中だけ） */
  "rec.t":["じぶんの きろく"],
  "rec.total":["メダルの ごうけい"],
+ "rec2.star":["あつめた ★"],"rec2.star.d":["どうじょうの ★の ごうけい"],
+ "rec2.c.any":["★を とった<br>単元《たんげん》","★を とった<br>たんげん"],"rec2.c.gold":["金《きん》の<br>単元《たんげん》","きんの<br>たんげん"],"rec2.c.niji":["にじの<br>単元《たんげん》","にじの<br>たんげん"],
+ "rec2.prog":["教科《きょうか》ごとの すすみぐあい","きょうかごとの すすみぐあい"],"rec2.g":[g=>`${g}年《ねん》の 単元《たんげん》`,g=>`${g}ねんの たんげん`],"rec2.gall":["ぜんぶの 学年《がくねん》","ぜんぶの がくねん"],
+ "rec2.t.gold":[(a,b)=>`金《きん》 ${a} / ${b}`,(a,b)=>`きん ${a} / ${b}`],"rec2.t.niji":[(a,b)=>`にじ ${a} / ${b}`],"rec2.t.n":[n=>`単元《たんげん》 ${n}こ`,n=>`たんげん ${n}こ`],
+ "rec2.lg":["金《きん》＝いつものの ★3つ　にじ＝★9こ ぜんぶ","きん＝いつものの ★3つ　にじ＝★9こ ぜんぶ"],
+ "rec2.other":[n=>`ほかの 学年《がくねん》で とった ★：${n}こ`,n=>`ほかの がくねんで とった ★：${n}こ`],
+ "rec2.more":["とった ★を 単元《たんげん》ごとに 見《み》る","とった ★を たんげんごとに みる"],
+ "rec2.goal":[(n,k)=>`つぎの きせかえまで あと ★${n}こ`],"rec2.goal.done":["★の きせかえを ぜんぶ もらったよ！"],
  "rec.book":["ゲームごとの スタンプ"],
  "rec.battle":[n=>`たいせんの メダル：${n}こ`],
  "rec.unit":["たんげん"],"rec.unit.none":["まだ たんげん れんしゅうを していません"],"u.best":[n=>`○ ${n}こ`],
@@ -4062,18 +4120,49 @@ function howUStar(u,choice,mode,k){
   return howBox(T("how.s"),rows.slice(0,Math.max(cap,1)).concat(cap<3?[[st(3),(k||1)>1?T("ust.cap.mix"):T("ust.cap.ch")]]:[]),mode==="n"||!mode?T("ust.h.d"):"");
 }
 const spFmtMS=sec=>sec>=60?T("ust.ms",Math.floor(sec/60),sec%60):T("ust.s",sec);
+/* じっせき（きろくの 上）：★の ごうけい・金／にじの 単元・教科ごとの すすみぐあい。数えるのは どうじょうの ★だけ（うでだめしの ★は 入れない）。
+   金＝いつものの ★3、にじ＝★9こ（算数だけ）。まとまりの 色は 中の 単元が ぜんぶ 金／ぜんぶ にじ の とき（算数の へやの タイルと 同じ きまり） */
+const REC_GOALS=[10,30,60,100,150];      // ★の ごうけいで もらえる きせかえ（ひろば公開の あとだけ 出す）
+function recStat(us,b){ let got=0,max=0,any=0,gold=0,niji=0;
+  for(const u of us){ const s=uStars(u.id,b), n=s.n+s.ta+s.sd, mx=uIsMath(u.id)?9:3; got+=n; max+=mx; if(n) any++; if(s.n>=3) gold++; if(mx===9&&n>=9) niji++; }
+  return {got,max,any,gold,niji,n:us.length}; }
+const recCls=st=>st.n&&st.max===st.n*9&&st.niji>=st.n?" niji":st.n&&st.gold>=st.n?" gold":"";
+function recHero(b){
+  const all=recStat(UREADY,b);
+  let goal="";
+  if(typeof colMode==="function"&&colMode()==="on"){ const nx=REC_GOALS.find(v=>all.got<v), top=REC_GOALS[REC_GOALS.length-1];
+    goal=`<div class="rhgoal"><div class="gt">${nx?T("rec2.goal",nx-all.got):T("rec2.goal.done")}</div><div class="rhtrack" aria-hidden="true"><i style="width:${Math.min(100,all.got/top*100)}%"></i>${REC_GOALS.map(v=>`<span class="${all.got>=v?"on":""}" style="left:${v/top*100}%">${all.got>=v?"✓":""}<em>★${v}</em></span>`).join("")}</div></div>`; }
+  return `<div class="rechero"><div class="rhmain"><span class="rhstar" aria-hidden="true">★</span><span class="rhnum">${all.got}</span><span class="rhlab">${T("rec2.star")}<small>${T("rec2.star.d")}</small></span></div>
+    <div class="rhchips"><div class="rhchip"><b>${all.any}</b><span>${T("rec2.c.any")}</span></div><div class="rhchip gold"><b>${all.gold}</b><span>${T("rec2.c.gold")}</span></div><div class="rhchip niji"><b>${all.niji}</b><span>${T("rec2.c.niji")}</span></div></div>${goal}</div>`;
+}
+function recProg(b){
+  if(!UNITS_OK) return "";
+  const g=ui.grade||0, subs=[["sansu","math"],["kokugo","jp"],...(window.RIKA_PUBLIC?[["rika","rika"]]:[]),["shakai","soc"],["eigo","eng"]];
+  let inG=0;
+  const rows=subs.map(([sj,k])=>{
+    const us=UREADY.filter(u=>u.subj===sj&&(!g||u.g===g)); if(!us.length) return "";
+    const st=recStat(us,b), pct=st.max?st.got/st.max*100:0; inG+=st.got;
+    const items=sj==="sansu"&&typeof siGroups==="function"?siGroups(g).map(x=>{ const t=recStat(x.units,b); return t.n?`<span class="ritem${recCls(t)}"><b>${siName(x.t)}</b><span>${T("ust.sum",t.got,t.max)}${t.got>=t.max?" 👑":""}</span></span>`:""; }).join(""):"";
+    return `<button type="button" class="rsj" data-sj="${sj}"><span class="rsjh"><span class="sico" style="background:${SUBJ[k].bg}" aria-hidden="true">${svgU(DOOR_ART[k])}</span><span class="rsjn">${subjN(k)}</span><span class="rsjv">${T("ust.sum",st.got,st.max)}${st.got>=st.max?" 👑":""}</span><span class="rsjgo" aria-hidden="true">›</span></span>
+      <span class="rbar${st.got>=st.max?" full":""}" aria-hidden="true"><i class="${pct?"":"z"}" style="width:${pct?Math.max(3,pct):0}%"></i></span>
+      <span class="rtags"><span class="rtag">${T("rec2.t.n",st.n)}</span><span class="rtag gold">${T("rec2.t.gold",st.gold,st.n)}</span>${sj==="sansu"?`<span class="rtag niji">${T("rec2.t.niji",st.niji,st.n)}</span>`:""}</span>
+      ${items?`<span class="ritems">${items}</span>`:""}</button>`; }).join("");
+  const other=recStat(UREADY,b).got-inG;
+  return `<div class="book recprog"><h3>${T("rec2.prog")}<small>${g?T("rec2.g",g):T("rec2.gall")}</small></h3><div class="reclegend">${T("rec2.lg")}</div>${rows}${g&&other>0?`<div class="note" style="padding:8px 0">${T("rec2.other",other)}</div>`:""}</div>`;
+}
 function renderRecord(msg){
   setLG(ui.grade);
   const b=bests(), tot=medalTotal(), btl=Object.keys(b).filter(k=>!k.startsWith("u:")&&k.includes("_")).reduce((n,k)=>n+(b[k].medal||0),0);
-  app.innerHTML=`<div class="rec">
+  app.innerHTML=`<div class="rec rec2">
     <div class="topbar"><button class="back" onclick="go('#home')">${BK()}</button><b>${T("rec.t")}</b><span></span></div>
-    <div class="rectotal"><span class="e" aria-hidden="true">${msvg(3)}</span><span class="n">${tot}</span><span class="l">${T("rec.total")}</span></div>
-    <div class="book"><h3>${T("rec.book")}</h3>
+    ${recHero(b)}
+    <div class="reccols"><div>${recProg(b)}</div>
+    <div><div class="book"><h3>${T("rec.book")}</h3>
       ${GAMES.map(x=>{ const e=b[x.id], m=e?e.medal:0;
         return `<div class="stamp"><span class="sico" aria-hidden="true">${svgU(x.art)}</span><span class="sn">${x.t}<small>${e?T("h.best",e.score):T("rec.none")}</small></span>
           <span class="slots" aria-hidden="true">${MEDAL_ICO.map((em,i)=>`<span class="slot${m>i?" on":""}">${msvg(m>i?i+1:0)}</span>`).join("")}</span></div>`; }).join("")}
-      <div class="note" style="padding:8px 0 6px">${T("rec.battle",btl)}</div>${howSprint("input",60)}</div>
-    ${unitBook(b)}
+      <div class="note" style="padding:8px 0 6px">${T("rec.total")}：${tot}こ　${T("rec.battle",btl)}</div>${howSprint("input",60)}</div>
+    <details class="recmore"><summary>${T("rec2.more")}</summary>${unitBook(b)}</details></div></div>
     <p class="note">${T("rec.safe")}</p>
     <div class="bak"><h3>${ic("save")} ${T("rec.bk")}</h3>
       <p class="note" style="margin:0">${T("rec.bk.safari")}</p>
@@ -4086,6 +4175,7 @@ function renderRecord(msg){
     ${COLOK?colBackupHtml():""}
     ${moveAgainHtml()}
   </div>`;
+  app.querySelectorAll(".rsj").forEach(e=>e.onclick=()=>go("#units?kid=1&subj="+e.dataset.sj));
   colBackupBind();
   $("#bkMake").onclick=()=>{ $("#bkCode").textContent=bkMake(); $("#bkOut").classList.remove("hidden"); };
   $("#bkCopy").onclick=()=>navigator.clipboard?.writeText($("#bkCode").textContent).then(()=>$("#bkCopy").textContent=T("r.copied"),()=>{});
