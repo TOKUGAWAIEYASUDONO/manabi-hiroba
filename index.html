@@ -2263,6 +2263,7 @@ const TX={
  "px.ev.none":["もんだいに こたえて すすもう！"],"px.ev.who":["だれか"],
  /* ゲーム */
  "g.calc.t":["計算《けいさん》スプリント","けいさん スプリント"],"g.calc.d":["時間内《じかんない》に何《なん》問《もん》とけるかな？学年《がくねん》に合《あ》わせた計算《けいさん》","じかんの なかで いくつ とけるかな？"],
+ "h.math.unit":["算数《さんすう》の 練習《れんしゅう》","さんすうの れんしゅう"],
  "g.calc.home.d":["単元《たんげん》をえらんで 1分《ぷん》でとこう","たんげんを えらんで 1ぷんで とこう"],
  "g.kuku.t":["九九《くく》チャレンジ","くく チャレンジ"],"g.kuku.d":["九九《くく》をすばやく答《こた》えよう","くくを はやく こたえよう"],
  "g.kanji.t":["漢字《かんじ》よみクイズ","かんじ よみクイズ"],"g.kanji.d":["漢字《かんじ》の読《よ》みを4つから選《えら》ぼう","かんじの よみを 4つから えらぼう"],
@@ -3055,13 +3056,14 @@ const kDiff=x=>{ const a=rbp(x.a), q=rbp(x.q); return a.includes("（")||q.repla
 
 /* ゲーム一覧（自分で作るゲーム）。名前（t）と説明（d）は上の表 TX から取る */
 const GAMES=[
- {id:"calc",ico:"🧮",art:"a-soroban",s:"math",g:[1,2,3,4,5,6],type:"input"},
+ {id:"calc",ico:"🧮",art:"a-soroban",s:"math",g:[1,2,3,4,5,6],type:"input",hidden:true},      // 計算スプリント：2026-11-30 えらぶ ところ（子ども・先生）から なくした（ユーザー指示）。古い リンク・記録・100マスの 部屋の ために 中では のこす
  {id:"kuku",ico:"✖️",art:"a-kuku",s:"math",g:[2,3],type:"input"},
  {id:"kanji",ico:"📖",art:"a-kanji",s:"jp",g:[1,2,3,4,5,6],type:"choice"},
  {id:"kencho",ico:"🗾",art:"a-japan",s:"soc",g:[4,5,6],type:"choice"},
  {id:"eigo",ico:"🔤",art:"a-abc",s:"eng",g:[5,6],type:"choice"}
 ];
 GAMES.forEach(x=>{ tget(x,"t","g."+x.id+".t"); tget(x,"d","g."+x.id+".d"); });
+const GAMESV=GAMES.filter(x=>!x.hidden);      // えらぶ ところに 出す ゲーム（計算スプリントは 出さない。算数は 単元で あそぶ）
 
 /* ほかの学習サイト（紹介とリンクのみ） */
 const LINKS=[
@@ -3295,10 +3297,12 @@ function unitTile(k){
   const g=ui.grade, has=UREADY.some(u=>(easyG(g)?u.g===g:u.subj===SJR[k])&&(g===0||(easyG(g)?u.g===g:true)));
   return has?`<button class="tile unitgo" data-un="${SJR[k]}"><span class="tico">${ic("clipboard")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span><span class="td">${T("u.pick.d")}</span></span></button>`:"";
 }
-/* ホームに出す 教科（ゲームが ある 教科と、3年からの 理科） */
+/* 1・2年の ホームの 算数の 入り口：単元を えらぶ（2026-11-30 計算スプリントの タイルの かわり） */
+const mathUnitTile=()=>`<button class="tile unitgo" data-un="sansu"><span class="tico">${svgU("a-soroban")}</span><span class="tbody"><span class="tt">${T("h.math.unit")}</span><span class="td">${T("g.calc.home.d")}</span></span></button>`;
+/* ホームに出す 教科（ゲームが ある 教科・算数の 単元が ある 学年の 算数・3年からの 理科） */
 function homeZones(){
-  const games=GAMES.filter(x=>ui.grade===0||x.g.includes(ui.grade));
-  return SUBJ_ORDER.map(k=>[k,games.filter(x=>x.s===k)]).filter(z=>z[1].length || (z[0]==="rika" && (ui.grade===0 || ui.grade>=3) && UREADY.some(u=>u.subj==="rika")));
+  const games=GAMESV.filter(x=>ui.grade===0||x.g.includes(ui.grade));
+  return SUBJ_ORDER.map(k=>[k,games.filter(x=>x.s===k)]).filter(z=>z[1].length || (z[0]==="math" && UREADY.some(u=>u.subj==="sansu"&&(ui.grade===0||u.g===ui.grade))) || (z[0]==="rika" && (ui.grade===0 || ui.grade>=3) && UREADY.some(u=>u.subj==="rika")));
 }
 const DOOR_ART={math:"a-soroban",jp:"a-kanji",soc:"a-japan",rika:"a-rika",eng:"a-abc"};
 /* 教科の とびら（3〜6年・「ぜんぶ」）。docs/screen-split.md 3章の 段階④ */
@@ -3314,7 +3318,7 @@ function renderHome(){
   app.innerHTML=`<div class="home${easy?" easy":""}">
     ${easy?`<div class="guide">${mbs("n")}<span class="say">${T("home.guide")}</span></div>`:""}
     ${COLOK?colDoor():""}
-    ${easy?`<div class="zones" data-n="${zones.length+1}">${zones.map(([k,l])=>`<section class="zone s-${k}"><h2>${subjN(k)}</h2><div class="tiles">${l.map(x=>gameTile(x,b)).join("")}${k==="math"?meterTile()+extTiles():""}${k==="rika"?`<button class="tile unitgo" data-un="rika"><span class="tico">${svgU("a-rika")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span></span></button>`:""}</div></section>`).join("")}<section class="zone s-math"><div class="tiles">${unitTile("math")}</div></section>
+    ${easy?`<div class="zones" data-n="${zones.length+1}">${zones.map(([k,l])=>`<section class="zone s-${k}"><h2>${subjN(k)}</h2><div class="tiles">${k==="math"?mathUnitTile():""}${l.map(x=>gameTile(x,b)).join("")}${k==="math"?meterTile()+extTiles():""}${k==="rika"?`<button class="tile unitgo" data-un="rika"><span class="tico">${svgU("a-rika")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span></span></button>`:""}</div></section>`).join("")}<section class="zone s-math"><div class="tiles">${unitTile("math")}</div></section>
 ${btl}</div>`
       :`<h2 class="hdh">${T("hd.title")}</h2><div class="sdoors" data-n="${zones.length}">${zones.map(([k,l])=>doorTile(k,l)).join("")}</div>${btl}`}
     ${zones.length?"":`<div class="empty">${T("home.empty")}</div>`}
@@ -3341,7 +3345,7 @@ ${btl}</div>`
     else go(`#subj?s=${SJR[k]}`);
   });
   app.querySelectorAll("[data-m]").forEach(e=>e.onclick=()=>go(`#modesetup?m=${e.dataset.m}`));
-  app.querySelectorAll("[data-un]").forEach(e=>e.onclick=()=>go("#units?kid=1"));      // 1・2年の ホームだけ
+  app.querySelectorAll("[data-un]").forEach(e=>e.onclick=()=>e.dataset.un==="sansu"?withGrade(()=>go("#units?kid=1&subj=sansu")):go("#units?kid=1"));      // 1・2年の ホームだけ
 }
 /* 右上の学年：押すと選び直し */
 function openGradeSheet(){
@@ -3399,6 +3403,7 @@ let P=null;
 const MEDAL_IN=[8,14,20], MEDAL_CH=[6,10,14], MEDAL_ACC=[60,70,80];   // 1分あたりの正解数（入力式／4択）と、メダルに必要な正答率(%)
 function renderPlay(q){
   const x=GAMES.find(y=>y.id===q.get("game")); if(!x) return go("#home");
+  if(x.hidden) return go("#units?kid=1&subj=sansu");      // 計算スプリントの 古い リンク・ブックマーク：算数の 単元えらびへ
   let g=+q.get("g")||x.g[0]; if(!x.g.includes(g)) g=x.g[0];
   const t=Math.min(300,Math.max(20,+q.get("t")||60));
   const task=q.get("task")==="1";
@@ -4072,7 +4077,7 @@ function renderRecord(msg){
     <div class="topbar"><button class="back" onclick="go('#home')">${BK()}</button><b>${T("rec.t")}</b><span></span></div>
     <div class="rectotal"><span class="e" aria-hidden="true">${msvg(3)}</span><span class="n">${tot}</span><span class="l">${T("rec.total")}</span></div>
     <div class="book"><h3>${T("rec.book")}</h3>
-      ${GAMES.map(x=>{ const e=b[x.id], m=e?e.medal:0;
+      ${GAMESV.map(x=>{ const e=b[x.id], m=e?e.medal:0;
         return `<div class="stamp"><span class="sico" aria-hidden="true">${svgU(x.art)}</span><span class="sn">${x.t}<small>${e?T("h.best",e.score):T("rec.none")}</small></span>
           <span class="slots" aria-hidden="true">${MEDAL_ICO.map((em,i)=>`<span class="slot${m>i?" on":""}">${msvg(m>i?i+1:0)}</span>`).join("")}</span></div>`; }).join("")}
       <div class="note" style="padding:8px 0 6px">${T("rec.battle",btl)}</div>${howSprint("input",60)}</div>
@@ -4732,7 +4737,7 @@ function toolTeacherHtml(){
   return `<div class="form">
       <h3 class="tc-h3">ずで かんがえる どうぐ（🧰）</h3>
       <span class="prep"><b>準備：なし</b>（この端末の中だけに保存されます）</span>
-      <span class="note">計算スプリント（1人で練習）と単元練習の算数で、問題に合う図（ブロック・さくらんぼ・アレイ・位取り表・分数バー）を出すボタンです。合う図が無い問題では出ません。図を開いた問題は「ヒントあり」として、答えた数には入りますが、単元の「できた」・メダル・自己ベストの正解には数えません（タイムアタックは記録に残しません）。課題リンクの結果の文には、図を使った問題の数が付きます。</span>
+      <span class="note">単元練習の算数で、問題に合う図（ブロック・さくらんぼ・アレイ・位取り表・分数バー）を出すボタンです。合う図が無い問題では出ません。図を開いた問題は「ヒントあり」として、答えた数には入りますが、単元の「できた」・メダル・自己ベストの正解には数えません（タイムアタックは記録に残しません）。課題リンクの結果の文には、図を使った問題の数が付きます。</span>
       <label style="display:flex;gap:10px;align-items:center;font-size:16px"><input type="checkbox" id="toolOn"${tlCfgOn()?" checked":""} style="width:24px;height:24px"> この端末で ずで かんがえる どうぐを つかう</label>
       <span class="note">オフにすると、この端末では授業モード（課題リンク）でもボタンが出ません。リンクの末尾に <b>&amp;tool=0</b> を付けると、そのリンクだけ出しません。<b>オフが優先</b>なので、オフの端末では、リンクに tool=1 を付けてもオンになりません。</span>
     </div>`;
@@ -4753,7 +4758,7 @@ const TCFLOW=[
     {t:"めもり名人（数直線→はかり）",d:"3年「重さ」の前に、数直線の目もりを読む練習から。ステージをえらんで課題リンクに。",m:["3年","時間をはからない"],go:"link:tmst"}]},
   {h:"練習",s:"ひとりで・自分のペース",a:[
     {t:"単元をえらんで練習",d:"教科・学年・単元でしぼって、練習リンクと QR を作ります。授業中はほかの画面に行かせない設定も。",m:["全教科","リンク・QR"],go:"units",b:"単元をえらぶ"},
-    {t:"課題リンク（ゲーム）",d:"計算スプリント・九九・漢字・県庁所在地などを、時間や段を決めて配ります。",m:["課題","Classroom・Teams"],go:"link:tg"},
+    {t:"課題リンク（ゲーム）",d:"九九・漢字・県庁所在地・英単語を、時間や段を決めて配ります。",m:["課題","Classroom・Teams"],go:"link:tg"},
     {t:"100マス計算",d:"たし算・ひき算・かけ算の 100マス。記録は児童の端末にのこります。",m:["算数","端末に記録"],go:"url:apps/100masu/index.html",b:"ひらく"}]},
   {h:"みんなで",s:"端末をつないで",a:[
     {t:"友だち対戦（たからばこ・すごろく）",d:"単元や先生の問題で対戦。名前は先生の端末だけに置きます。",m:["児童端末","3〜5分"],go:"room:chest"},
@@ -4764,8 +4769,8 @@ const TCFLOW=[
     {t:"まとめの問題をつくる",d:"今日のまとめを 4択・○× で作って、次の時間の導入にも使えます。",m:["端末に保存","表から取りこみ"],go:"make"}]}];
 function renderTeacher(q){
   setLG(0); QSETS=null; const qsets=qsGet();
-  const opt=GAMES.map(x=>`<option value="${x.id}">${x.ico} ${x.t}（${subjN(x.s)}）</option>`).join("");
-  const choiceOpt=GAMES.filter(x=>x.type==="choice").map(x=>`<option value="${x.id}">${x.ico} ${x.t}</option>`).join("");
+  const opt=GAMESV.map(x=>`<option value="${x.id}">${x.ico} ${x.t}（${subjN(x.s)}）</option>`).join("");
+  const choiceOpt=GAMESV.filter(x=>x.type==="choice").map(x=>`<option value="${x.id}">${x.ico} ${x.t}</option>`).join("");
   const setOpt=qsets.length?`<optgroup label="先生のもんだい">${qsets.map(s=>`<option value="set:${esc(s.id)}">📝 ${esc(s.title||"（なまえなし）")}（${s.qs.length}問）</option>`).join("")}</optgroup>`:"";
   app.innerHTML=`<div class="tc">
     <div class="tc-top">
@@ -4789,7 +4794,7 @@ function renderTeacher(q){
       <div class="tc-modes" role="radiogroup" aria-label="あそびかた">${TCMODES.map(m=>`<button type="button" class="tc-mode" role="radio" aria-checked="false" data-m="${m[0]}"><span class="tc-mp" aria-hidden="true"><img src="vendor/img/teacher/mode-${m[0]}.webp" alt="" width="480" height="200" decoding="async"></span><b>${m[2]}</b><small>${m[3]}</small><span class="tc-tag">${m[4]}</span></button>`).join("")}</div>
       <div class="tcols rooms">
         <label class="tc-sr">あそびかた<select id="nm" tabindex="-1" aria-hidden="true">${[...MODES,RKMODE,BSMODE,JNMODE,QMODE,M1MODE].map(m=>`<option value="${m.id}">${m.ico} ${m.t}</option>`).join("")}</select></label>
-        <label id="ngl">問題<select id="ng">${opt}${setOpt}</select></label>
+        <label id="ngl">問題<select id="ng"><option value="unit">📋 単元から えらぶ（下で えらぶ）</option>${opt}${setOpt}</select></label>
         <label>学年<select id="ngr"></select></label>
         <label id="nsl" class="hidden">ステージの数<select id="nstg"><option value="5" selected>ふつう（5ステージ・約5分）</option><option value="3">みじかい（3ステージ・約3分）</option></select></label>
         <label id="ntl">時間<select id="nt"><option value="120">2分</option><option value="180" selected>3分</option><option value="300">5分</option></select></label>
@@ -4843,7 +4848,7 @@ function renderTeacher(q){
       <label>制限時間<select id="tt"><option value="30">30秒</option><option value="60" selected>60秒</option><option value="90">90秒</option><option value="120">120秒</option></select></label>
       <label>ふりがな<select id="tfg"><option value="">児童の設定のまま</option><option value="1">いつもあり</option><option value="0">いつもなし</option></select></label>
       <label class="chk"><input type="checkbox" id="tnh"> ひろばを出さない（リンクの末尾に <b>&amp;col=0</b> を付けます）</label>
-      <label class="chk"><input type="checkbox" id="tnt"> 計算スプリントで 🧰 ずでかんがえるどうぐを出さない（<b>&amp;tool=0</b>）</label>
+      <label class="chk"><input type="checkbox" id="tnt"> 算数で 🧰 ずでかんがえるどうぐを出さない（<b>&amp;tool=0</b>）</label>
       <button class="tc-btn" id="mk">リンクを作る</button>
       <div class="out hidden" id="lo"></div>
     </div>
@@ -4884,7 +4889,7 @@ function renderTeacher(q){
     </div></div>`;
   const fillG=(sel,gsel)=>{ const v=$(sel).value;
     if(v.startsWith("set:")){ $(gsel).innerHTML=[1,2,3,4,5,6].map(n=>`<option value="${n}">${n}年</option>`).join(""); const st=qsFind(v.slice(4)); $(gsel).value=String(st&&st.g?st.g:3); return; }
-    const x=GAMES.find(y=>y.id===v); $(gsel).innerHTML=x.g.map(n=>`<option value="${n}">${n}年</option>`).join(""); };
+    const x=v==="unit"?{g:[1,2,3,4,5,6]}:GAMES.find(y=>y.id===v); $(gsel).innerHTML=x.g.map(n=>`<option value="${n}">${n}年</option>`).join(""); };
   $("#mkq").onclick=()=>go("#make");
   /* 左の メニュー（ホーム／部屋／映す／リンク／問題／設定／情報）。#teacher?tab=room|proj|link|make|set|guide で開く（前の tab=play は 部屋） */
   const showTab=(k,focus)=>{ if(!TCNAV.some(n=>n[0]===k)) k="home";
@@ -4940,6 +4945,7 @@ function renderTeacher(q){
       if(mode!=="quiz"&&!c.set.qs.some(x=>x.t==="mc")) throw new Error("たからばこ・すごろくで使うには、4択の問題が1つ以上いります");
       return {...base,game:mode==="quiz"?"quiz":"mine",setId:st.id,gt:c.set.title,qs:c.set.qs}; }
     if(mode==="quiz") throw new Error("クイズは先生のもんだいで出します。「問題」で、先生のセットをえらんでください");
+    if(gv==="unit") throw new Error("下の「単元をえらぶ」で、単元を 1つ以上 えらんでください");
     return {...base,game:gv}; };
   /* 「つぎの あそびを えらぶ」から来たとき（#teacher?tab=room&next=1）：同じ部屋・同じコードのまま、あそびだけ えらびなおす */
   let NX=null;
@@ -5065,7 +5071,7 @@ function renderModeSetup(q){
   const m=SOLOMODES.find(x=>x.id===q.get("m")); if(!m) return go("#home");
   setLG(ui.grade);
   const G=ui.grade, gOk=x=>G===0||x.g.includes(G);
-  const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>GAMES.some(x=>x.s===k&&gOk(x))||UREADY.some(u=>u.subj===SJR[k]&&(G===0||u.g===G)));      // その学年で できる 教科だけ（理科は 単元だけでも 出す）
+  const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>GAMESV.some(x=>x.s===k&&gOk(x))||UREADY.some(u=>u.subj===SJR[k]&&(G===0||u.g===G)));      // その学年で できる 教科だけ（理科は 単元だけでも 出す）
   let sj=subjs.includes(q.get("s"))?q.get("s"):"";
   const rule0=G?defaultRule(G):"auto";   // 「ぜんぶ」のときは、えらんだ問題の学年で決める
   const ruleBtns=G?RULES:[{id:"auto",t:T("ru.auto"),d:T("ru.auto.d")},...RULES];
@@ -5089,7 +5095,7 @@ function renderModeSetup(q){
     app.querySelector(".bsjs").classList.toggle("picked",!!k);
     app.querySelectorAll("[data-sj]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sj===k?"true":"false"));
     const box=$("#modePick"); if(!k){ box.innerHTML=""; selected=()=>[]; return; }
-    const list=GAMES.filter(x=>x.s===k&&gOk(x));
+    const list=GAMESV.filter(x=>x.s===k&&gOk(x));
     box.innerHTML=`<h2>${T("ms.pick")}</h2><p class="note" style="text-align:center">${list.length?T("ms.pick.n"):""}</p>
       ${list.length?`<div class="tiles">${list.map(x=>`<button class="tile" data-id="${x.id}"><span class="tico">${svgU(x.art)}</span><span class="tbody"><span class="tt">${x.t}</span>
       <span class="tstat">${tagHtml(x.s)}</span></span></button>`).join("")}</div>`:""}<div id="modeUnits"></div>`;
@@ -5111,6 +5117,7 @@ let M=null;
 function renderMode(q){
   const m=SOLOMODES.find(x=>x.id===q.get("m")), x=q.get("game")==="unit"?UNITX:GAMES.find(y=>y.id===q.get("game"));
   if(!m||!x) return go("#home");
+  if(x.hidden) return go(`#modesetup?m=${m.id}&s=math`);      // 計算スプリントの 古い リンク：単元を えらぶ 画面へ
   let g=+q.get("g")||x.g[0]; if(!x.g.includes(g)) g=x.g[0];
   const unitIds=(q.get("units")||"").split(",").filter(id=>UBY[id]).slice(0,UMAX);
   const unitQs=unitIds.length?unitModeQuestions(unitIds):null;
