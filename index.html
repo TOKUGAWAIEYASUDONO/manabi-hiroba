@@ -85,6 +85,7 @@ body.lesson .hx{display:none!important}
 body.lesson .logo{pointer-events:none}
 #hRec b{font-size:18px}
 #hRec .art{width:24px;height:24px}
+#hRec .hrst{width:22px;height:22px;vertical-align:-4px;margin-right:2px}
 .hbtn,header .logo{white-space:nowrap}
 @media (max-width:430px){.slot,.slot .art{width:38px;height:38px}.stamp .slots{gap:4px}.stamp .sico,.stamp .sico .art{width:36px;height:36px}.stamp{gap:8px} header{padding:6px 8px;gap:6px} header .logo{font-size:19px;letter-spacing:.02em;padding:0 2px} .hbtn{padding:0 8px;font-size:15px;gap:4px} .hbtn.snd{padding:0}}
 /* ===== 全体 ===== */
@@ -481,6 +482,75 @@ body[data-v=teacher]{--t-bg:#fbf6ea;--t-sf:#fffdf6;--t-ln:#e2d3ae;--t-tx:#3b2a1e
 .box.dim{opacity:.35}
 /* バトルの 世界（2026-11-25）：たからばこ＝海ぞくの ほらあな／すごろく＝ぼうけんの 島。背景は image2 の 水彩（vendor/img/battle） */
 body[data-bw]{background:var(--bwc) var(--bwi) center top/cover no-repeat fixed}
+/* バトルの 単元えらび（renderModeSetup。2026-12-01）：洞くつ・島の 地図の 上に 紙の パネル。下に いつも 見える 帯 */
+.bus{--bp:rgba(255,250,240,.96);--be:#5b3a1e;max-width:1000px;margin:0 auto;padding:4px 0 180px;color:#2b1a0e}
+.bus .flu{width:40px;height:40px;object-fit:contain;flex:none}.bus .flu.xs{width:22px;height:22px}.bus .flu.sm{width:28px;height:28px}.bus .flu.md{width:34px;height:34px}.bus .flu.lg{width:56px;height:56px}
+.bus-hero{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.bus-sign{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:linear-gradient(#8a5a2b,#6e4320);border:3px solid #3e2410;border-radius:16px;padding:8px 14px;color:#fff6dc;box-shadow:0 4px 0 #3e2410,inset 0 2px 0 #b07a44}
+.bus-sico svg{width:44px;height:44px;display:block}
+.bus-sign b{display:block;font-size:clamp(18px,4.8vw,22px);letter-spacing:.04em;text-shadow:0 2px 0 #3e2410}
+.bus-sign small{display:block;font-size:12px;opacity:.92;margin-top:2px;line-height:1.5}
+.bus-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.bus-main,.bus-side{min-width:0}
+.bus-riv{display:flex;align-items:center;gap:8px;background:var(--bp);border:3px solid var(--be);border-radius:18px;padding:8px 12px;box-shadow:0 4px 0 var(--be);margin-bottom:14px}
+.bus-faces{display:flex;flex:none}.bus-faces .flu{margin-right:-8px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.bus-rtx{margin-left:10px;font-size:14px;line-height:1.55}.bus-rtx b{display:block;font-size:15px}
+.bus-pn{background:var(--bp);border:3px solid var(--be);border-radius:20px;padding:14px;box-shadow:0 5px 0 var(--be)}
+.bus-step{display:flex;align-items:center;gap:8px;font-size:19px;margin:0 0 10px;text-align:left}
+.bus-no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#c98a4b;color:#fff;border:3px solid var(--be);font-size:16px;flex:none}
+.bus-subj{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.bus-subj .bsj{min-height:64px}
+.bus-subj .bsj:not(.on){opacity:.6}.bus-subj .bsj.on{outline:4px solid #f6c343;outline-offset:2px}
+.bus-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:4px}
+.bus-tabs button{font:inherit;font-size:14px;font-weight:bold;border:2.5px solid var(--be);border-radius:999px;background:#fff;color:inherit;padding:6px 14px;white-space:nowrap;cursor:pointer}
+.bus-tabs .on{background:var(--be);color:#fff}
+.bus-ser{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:15px;color:#6e4320;text-align:left}
+.bus-ser:after{content:"";flex:1;height:2px;background:#e2cfae}
+.bus-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.bus-card{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;background:#fff;border:3px solid var(--be);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--be);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.bus-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--be)}
+.bus-ck{width:30px;height:30px;border:3px solid var(--be);border-radius:9px;display:grid;place-items:center;font-size:18px;font-weight:bold;background:#fff}
+.bus-card.on{background:#fff6d8;border-color:#a8620f;box-shadow:0 3px 0 #a8620f}.bus-card.on .bus-ck{background:#f6c343;border-color:#a8620f}
+.bus-tt{display:block;font-size:16px;line-height:1.45}
+.bus-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.bus-st .mtst{font-size:15px}
+.bus-lvs{display:inline-flex;gap:4px}
+.bus-lvm{display:inline-flex;align-items:center;gap:2px;border-radius:999px;padding:2px 8px 2px 3px;font-size:12px;font-weight:bold;background:#f1e7d6;color:#8a7356}
+.bus-lvm .flu{width:20px;height:20px}
+.bus-lvm.done{background:#dff3e3;color:#1b7a4b}.bus-lvm.next{background:#fff0c2;color:#8a5a00;box-shadow:0 0 0 2px #f2b632 inset}.bus-lvm.off{opacity:.55}.bus-lvm.off .flu{filter:grayscale(1)}
+.bus-card.lk{background:#f6efe4;border-style:dashed;box-shadow:none;color:#6d5a44}.bus-card.lk .bus-ck{border:0;background:none}
+.bus-lkn{display:block;font-size:12px;margin-top:2px}
+.bus-lock{margin-top:14px;border:3px dashed #b89a72;border-radius:16px;background:rgba(255,255,255,.55)}
+.bus-lock summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none;text-align:left}
+.bus-lock summary::-webkit-details-marker{display:none}
+.bus-lock summary b{display:block;font-size:15px}.bus-lock summary small{display:block;font-size:12px;color:#6d5a44}
+.bus-lock summary em{margin-left:auto;font-style:normal;font-weight:bold;color:#6e4320;white-space:nowrap}.bus-lock summary em:after{content:" ▾"}
+.bus-lock[open] summary em:after{content:" ▴"}.bus-lock .bus-grid{padding:0 10px 12px}
+.bus-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;text-align:center;line-height:1.6}
+.bus-dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(#7a4a22,#5e3618);border-top:4px solid #3e2410;padding:10px 14px calc(10px + env(safe-area-inset-bottom));color:#fff6dc;box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+.bus-din{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.bus-pick{min-width:0;text-align:left}.bus-pick>b{display:block;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bus-lvrow{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bus-lvh{font-size:12px}
+.bus-lvp{display:inline-flex;gap:4px}
+.bus-lvb{white-space:nowrap;display:inline-flex;align-items:center;gap:3px;font:inherit;font-size:13px;font-weight:bold;border:2px solid #e8c48f;border-radius:999px;background:transparent;color:#fff6dc;padding:2px 9px 2px 3px;cursor:pointer}
+.bus-lvb.on.l1{background:#3aa35b;border-color:#3aa35b;color:#fff}.bus-lvb.on.l2{background:#d79a12;border-color:#d79a12;color:#fff}.bus-lvb.on.l3{background:#ef7d2d;border-color:#ef7d2d;color:#fff}
+.bus-lvb.off{opacity:.5;cursor:not-allowed}
+.bus-free{display:block;font-size:11px;margin-top:3px;opacity:.9}
+.bus-opts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.bus-opt{font:inherit;font-size:12px;border:2px solid #e8c48f;border-radius:999px;padding:4px 10px;background:transparent;color:#fff6dc;cursor:pointer}
+.bus-opt.on{background:#fff6dc;color:#5e3618;font-weight:bold}
+.bus-go{grid-row:1;grid-column:2;display:flex;align-items:center;gap:6px;font:inherit;font-weight:bold;font-size:20px;color:#fff;background:linear-gradient(#2fa564,#1b7a4b);border:3px solid #0d3f25;border-radius:16px;padding:12px 18px;box-shadow:0 4px 0 #0d3f25;cursor:pointer}
+.bus-go:disabled{filter:grayscale(.8);opacity:.6;cursor:not-allowed}
+@media (min-width:900px){
+  .bus{padding-top:10px}
+  .bus-cols{grid-template-columns:300px minmax(0,1fr);align-items:start}
+  .bus-side{position:sticky;top:12px}
+  .bus-riv{flex-direction:column;align-items:flex-start}.bus-rtx{margin:6px 0 0}
+  .bus-subj{grid-template-columns:repeat(2,minmax(0,1fr))}.bus-subj .bsj{flex-direction:row;min-height:58px;font-size:17px}
+  .bus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bus-din{grid-template-columns:minmax(0,1fr) auto auto}
+  .bus-lvrow{grid-column:1;grid-row:2}.bus-opts{grid-column:2;grid-row:1/3;align-self:center;max-width:300px}.bus-go{grid-column:3;grid-row:1/3}
+}
+
 body[data-bw="chest"]{--bwc:#8a5426;--bwi:url(vendor/img/battle/chest-cave.webp)}
 body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .bww .q,.bww .side{background:linear-gradient(#fdf4dc,#f3e0b4);color:#4a3120;border:4px solid #6b4526;border-radius:16px;box-shadow:0 5px 0 #6b4526}
@@ -611,6 +681,85 @@ a.clsres{display:flex;align-items:center;gap:8px;justify-content:center;margin-t
 .stamp .sn{flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.35}
 .stamp .sn small{display:block;margin-top:2px;font-weight:400;font-size:13px;color:var(--muted)}
 .stamp .slots{display:flex;gap:6px}
+/* ===== じぶんのきろく：じっせき（2026-11-30）「ぼうけんの きろく帳」。水彩の 島の 上に 木の かんばん（★の ごうけい）と 3つの バッジ、
+   教科ごとの 道（すすんだ ところに はた・さいごに かんむり）、算数の まとまりは スタンプ（まわりの 輪が すすみぐあい。ぜんぶ 金＝金・ぜんぶ にじ＝にじ） ===== */
+.rec.rec2{max-width:1080px;--pp:#fffaf0;--pl:#d9c39a;--pb:#7a5a2e}
+.rechero{position:relative;overflow:hidden;border:4px solid var(--pb);border-radius:24px;box-shadow:0 5px 0 var(--pb);margin-bottom:16px;padding:16px 14px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.0) 40%,rgba(18,90,110,.35) 100%),url(vendor/img/teacher/island-s.webp) center 46%/cover #39c1cf;display:grid;gap:14px;justify-items:center}
+.rhprop{position:absolute;width:92px;height:92px;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.rhprop.p1{left:-6px;top:-4px;transform:rotate(-8deg)}.rhprop.p2{right:-10px;top:2px;width:104px;height:104px}
+.rhsign{position:relative;background:var(--pp);border:4px solid var(--pb);border-radius:18px;box-shadow:0 5px 0 var(--pb),0 10px 18px rgba(0,0,0,.25);padding:20px 22px 10px;text-align:center;transform:rotate(-1.5deg);min-width:min(100%,250px)}
+.rhrib{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:#d8563f;color:#fff;font-weight:800;font-size:16px;line-height:1;padding:8px 22px;white-space:nowrap;border-radius:4px;box-shadow:0 3px 0 #9c3324;
+  clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%)}
+.rhbig{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1}
+.rhstar{width:62px;height:62px;transform:rotate(-10deg);display:inline-block;filter:drop-shadow(0 3px 0 rgba(122,90,46,.45))}
+.rhnum{font-size:72px;font-weight:800;color:var(--ink);letter-spacing:-1px}
+.rhsub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.rhchips{display:flex;justify-content:center;gap:10px;width:100%}
+.rhchip{flex:1 1 0;max-width:150px;min-width:0;text-align:center}
+.rhchip b{display:grid;place-items:center;width:76px;height:76px;margin:0 auto;border-radius:50%;font-size:32px;font-weight:800;line-height:1;color:var(--ink);background:#fff;border:4px solid var(--edge);box-shadow:0 4px 0 var(--edge),inset 0 0 0 4px #fff,inset 0 0 0 6px #cfd8cf}
+.rhchip span{display:inline-block;margin-top:-8px;position:relative;background:var(--pp);border:2px solid var(--pb);border-radius:10px;padding:3px 8px;font-size:12px;font-weight:800;line-height:1.25;color:var(--ink)}
+.rhchip.gold b{background:radial-gradient(circle at 35% 30%,#fff3b8,#ffd23d 60%,#f0b400);border-color:#a36a00;box-shadow:0 4px 0 #a36a00,inset 0 0 0 4px #ffe680,inset 0 0 0 6px #d99a00}
+.rhchip.niji b{border-color:#fff;background:radial-gradient(circle,#fff 52%,transparent 54%),conic-gradient(#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d);box-shadow:0 4px 0 #6a4fb0,0 0 0 3px #6a4fb0}
+.rhgoal{width:100%;background:rgba(255,250,240,.94);border:3px solid var(--pb);border-radius:14px;padding:8px 14px 4px;color:var(--ink)}
+.rhgoal .gt{font-size:15px;font-weight:800;margin-bottom:8px}
+.rhtrack{position:relative;height:12px;background:#e6dcc6;border-radius:8px;margin:0 12px 24px 4px}
+.rhtrack i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#ffe14a,#ffb13d)}
+.rhtrack span{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:3px solid #b9a67e;display:grid;place-items:center;font-size:12px;font-weight:800}
+.rhtrack span.on{background:#ffd23d;border-color:#a36a00}
+.rhtrack span em{position:absolute;top:24px;font-style:normal;font-size:12px;font-weight:800;white-space:nowrap}
+@media (min-width:760px){.rechero{grid-template-columns:auto 1fr;align-items:center;padding:26px 130px 22px 110px;gap:14px 34px}.rhprop{width:120px;height:120px}.rhprop.p2{width:136px;height:136px}
+  .rhchips{gap:22px}.rhchip b{width:104px;height:104px;font-size:44px}.rhchip span{font-size:14px;padding:4px 12px}.rhnum{font-size:92px}.rhstar{width:82px;height:82px}.rhsign{padding:24px 34px 12px}.rhgoal{grid-column:1/-1}}
+@media (min-width:900px){.rsjs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 16px;align-items:start}.rsjs>.rsj[data-sj=sansu]{grid-row:1/span 6}.rsjs>.rsj:only-child{grid-column:1/-1}}
+.rec2 .book,.rec2 .recmore{background:var(--pp);border:3px solid var(--pl);border-radius:16px;box-shadow:0 3px 0 var(--pl)}
+.rec2 .book{padding:8px 14px}
+.rechead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 4px}
+.rechead h3{margin:0;background:#d8563f;color:#fff;font-size:17px;line-height:1.3;padding:6px 20px 6px 14px;border-radius:4px;box-shadow:0 3px 0 #9c3324;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%)}
+.rechead h3 rt{color:#fff}
+.recgs{display:flex;flex-wrap:wrap;gap:8px 6px;margin:10px 0 6px}
+.recg{position:relative;min-width:52px;min-height:44px;padding:4px 12px;font:inherit;font-weight:800;font-size:16px;line-height:1.2;color:var(--ink);background:#fff;border:3px solid var(--edge);border-radius:14px;box-shadow:0 3px 0 var(--edge);cursor:pointer}
+.recg.on{background:#ffd23d;transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.recg i{display:block;font-style:normal;font-size:10px;font-weight:800;color:#8a3b00;line-height:1}
+.recg em{position:absolute;right:-6px;top:-9px;font-style:normal;font-size:16px;color:#ffb21f;-webkit-text-stroke:1px #a36a00}
+.reclegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);padding:2px 0 10px}
+.reclegend i{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:4px;border:2px solid #a36a00;background:#ffd23d}
+.reclegend i.nj{border-color:#6a4fb0;background:conic-gradient(#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d)}
+.rsj{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--edge);border-left-width:12px;border-radius:16px;box-shadow:0 4px 0 var(--edge);padding:10px 12px 12px;margin:0 0 14px;font:inherit;color:inherit;cursor:pointer}
+.rsj:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.rsjh{display:flex;align-items:center;gap:10px}
+.rsjh .sico{width:46px;height:46px;flex:none;border-radius:12px;display:grid;place-items:center;border:3px solid var(--edge)}.rsjh .sico .art{width:34px;height:34px}
+.rsjn{flex:1;min-width:0;font-weight:800;font-size:21px;line-height:1.3}
+.rsjv{font-weight:800;color:#8a5a00;white-space:nowrap;font-size:18px}.rsjv b{font-size:26px}
+.rsjgo{flex:none;font-weight:800;font-size:22px;color:var(--muted)}
+.rtrail{display:block;position:relative;height:20px;margin:30px 34px 10px 4px;border-radius:12px;background:#ecdcb4;border:2px solid #b9945a;
+  background-image:repeating-linear-gradient(90deg,transparent 0 10px,rgba(122,90,46,.35) 10px 18px);background-size:100% 3px;background-repeat:no-repeat;background-position:0 50%}
+.rtrail i{position:absolute;left:-2px;top:-2px;bottom:-2px;border-radius:12px;border:2px solid #a36a00;background:linear-gradient(180deg,#ffe98a,#ffbf2e)}
+.rtrail i.z{display:none}
+.rflag{position:absolute;top:-25px;margin-left:-6px;width:28px;height:28px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.rgoal{position:absolute;right:-38px;top:-8px;width:32px;height:32px;filter:grayscale(1) opacity(.45)}
+.rtrail.full .rgoal{filter:none}.rtrail.full .rflag{display:none}
+.rtrail.full i{background:linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff);border-color:#6a4fb0}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:800}
+.rtag{border-radius:999px;padding:2px 10px;background:#f3efe4;border:2px solid var(--pl);white-space:nowrap}
+.rtag.gold{background:#fff1bf;border-color:#d99a00;color:#6e4a00}
+.rtag.niji{border-color:transparent;color:#4a2a8a;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff) border-box}
+.ritems{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px 4px;margin-top:12px;padding-top:12px;border-top:2px dashed var(--pl)}
+.ritem{display:block;text-align:center;line-height:1.25;min-width:0}
+.rring{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 3px;border-radius:50%;background:conic-gradient(#ffb21f calc(var(--p)*1%),#e6dfcf 0);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.rmk{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#fff;font-weight:900;font-size:19px;line-height:1;color:var(--math);white-space:nowrap}
+.rmk.l3{font-size:15px}
+.ritem.none .rring{background:none;border:3px dashed #c9bfa8;box-shadow:none}.ritem.none .rmk{background:none;color:#a89f8c}
+.ritem.gold .rring{background:conic-gradient(#f0b400,#ffe680,#f0b400,#ffe680,#f0b400);box-shadow:0 3px 0 #a36a00,0 0 0 2px #a36a00}.ritem.gold .rmk{background:#fff5d6;color:#7a5200}
+.ritem.niji .rring{background:conic-gradient(#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d);box-shadow:0 3px 0 #6a4fb0,0 0 0 2px #6a4fb0;animation:rspin 9s linear infinite}
+.ritem.niji .rmk{animation:rspin 9s linear infinite reverse}
+@keyframes rspin{to{transform:rotate(360deg)}}
+.ritem b{display:block;font-size:13px;font-weight:800;overflow-wrap:anywhere;margin-top:12px}
+.ritem>span:last-child{display:block;font-size:13px;font-weight:800;color:#8a5a00;white-space:nowrap}
+.recmore{margin-bottom:12px}
+.recmore>summary{cursor:pointer;font-weight:800;font-size:17px;padding:10px 14px;min-height:44px}
+.rec2 .recmore>.book{border:0;margin:0;box-shadow:none;background:none}
+@media (max-width:480px){.rhprop{width:70px;height:70px}.rhprop.p2{width:78px;height:78px}.rsjn{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.ritem.niji .rring,.ritem.niji .rmk{animation:none}}
 /* 算数の 単元の ★（単元カード・きろく）。いつもの・タイム・サドン の 3つ */
 .ustrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:4px}
 .ustg{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
@@ -649,6 +798,15 @@ a.clsres{display:flex;align-items:center;gap:8px;justify-content:center;margin-t
 .ucard.urainbow[aria-checked=true]{background:linear-gradient(#e1f0e3,#e1f0e3) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d) border-box;background-size:100% 100%,200% 100%}
 @keyframes urb{from{background-position:0 0,0 0}to{background-position:0 0,-200% 0}}
 @media (prefers-reduced-motion:reduce){.ucard.urainbow{animation:none}}
+/* 算数の へやの まとまりの タイル：中の 単元が ぜんぶ 金／ぜんぶ 虹色に なったら タイルの 色が かわる（動くのは ふちの 色だけ） */
+.up.si.sroom .sritem.srgold{background:#fff6d6;box-shadow:inset 0 0 0 3px #e0a100}
+.up.si.sroom .sritem.srgold .srmark{background:#ffd95a;color:#7a4b00;border-color:#b57f00}
+.up.si.sroom .sritem.srrainbow{border:4px solid transparent;
+  background:linear-gradient(135deg,#ffe9e9,#fff3d6 22%,#fffbd0 40%,#e2f7e0 58%,#dfeeff 78%,#efe3ff) padding-box,linear-gradient(90deg,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d,#ffb13d,#ffe14a,#5fd068,#4aa8ff,#a56bff,#ff5d5d) border-box;
+  background-size:100% 100%,200% 100%;animation:urb 6s linear infinite}
+.up.si.sroom .sritem.srrainbow .srmark{background:linear-gradient(135deg,#ff6b6b,#ffb13d 30%,#5fd068 60%,#4aa8ff 80%,#a56bff);color:#fff;border-color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.up.si.sroom .sritem.srrainbow .td,.up.si.sroom .sritem.srgold .td{color:#5b4a3a}
+@media (prefers-reduced-motion:reduce){.up.si.sroom .sritem.srrainbow{animation:none}}
 .ucard.ulock{opacity:.6;background:#f1f1ee;cursor:default;box-shadow:0 4px 0 var(--line);border-color:var(--line)}
 .ucard.ulock:active{transform:none;box-shadow:0 4px 0 var(--line)}
 .ulockn{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.4}
@@ -1826,6 +1984,56 @@ body[data-bw="jin"]{--bwc:#8fd04a;--bwi:url(vendor/img/battle/jin-field.webp)}
 #modeUnits .upsets .pill,#roomUnits .upsets .pill{flex-direction:column;gap:0}#modeUnits .upsets .nw,#roomUnits .upsets .nw{display:inline-block;white-space:nowrap;font-size:.9em}
 .form select,.upanel select,#app select{min-height:44px}
  .ugrade-jump{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.ugrade-jump a{font-size:13px;padding:3px 7px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border-radius:6px;background:#e1f0e3;color:var(--ink)}.ugrp{scroll-margin-top:12px}@media (min-width:1400px){.up:not(.play):not(.kid) .ugrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:900px) and (max-height:740px){.home:not(.easy){gap:4px}.home:not(.easy) .zone{padding-bottom:5px}.home:not(.easy) .tiles{gap:5px}.home:not(.easy) .tile{min-height:50px}.home:not(.easy) .bottom{gap:2px}.home:not(.easy) .bottom .gdlink{padding:0}}</style>
+<style>
+/* ===== 2026-11-26 ホームと どうじょう・うでだめし ===== */
+body[data-gr="1"] #hGrade{display:inline-flex}
+.hdh small{font-size:14px;font-weight:400;margin-left:10px;letter-spacing:0;color:var(--muted)}
+.sdoor{position:relative;overflow:hidden;padding-top:30px}
+.sdoor .dsign{position:absolute;top:0;left:0;right:0;height:22px;line-height:20px;background:var(--btl);color:#fff3d6;border-bottom:3px solid var(--edge);font-size:12px;font-weight:700;letter-spacing:.35em;text-align:center}
+.sdoor .dst{font-size:14px;font-weight:700;opacity:1;letter-spacing:0}
+.udarr{text-align:center;color:var(--btl);font-size:18px;line-height:1;margin:8px 0 -4px}
+.udebtn{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;margin:8px auto 0;text-align:left;font:inherit;cursor:pointer;background:var(--btl);color:#fff;border:3px solid var(--edge);border-radius:18px;box-shadow:0 5px 0 var(--edge);padding:10px 14px;min-height:84px}
+.udebtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--edge)}.udebtn:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.udebtn .dico{flex:none;width:60px;height:60px;border-radius:14px;background:#fff;display:grid;place-items:center;border:3px solid var(--edge)}.udebtn .dico .art{width:48px;height:48px}
+.udebtn .dbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.udebtn .dt{font-size:24px;font-weight:900;letter-spacing:.06em;line-height:1.3}.udebtn .dd{font-size:14px;line-height:1.4;color:#fff3d6}.udebtn .udego{font-size:20px}
+.home.easy .udebtn{margin-top:12px}
+@media (min-width:900px) and (max-height:800px){.sdoor{min-height:132px}.udebtn{min-height:72px;padding:6px 14px}.udebtn .dico{width:52px;height:52px}.udebtn .dico .art{width:42px;height:42px}}
+.play.ude h2{margin:14px 0 8px}
+.udtiles{grid-template-columns:1fr!important;text-align:left}.udnote{margin-top:14px}
+.udunit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:3px solid var(--edge);border-radius:14px;padding:8px 12px;text-align:left}
+.udunit small{color:var(--muted);font-size:13px}.udunit b{flex:1;min-width:8em;font-size:18px;line-height:1.4}
+.udn9{font-size:14px;font-weight:700;color:#8a5a00;white-space:nowrap}
+.udlist{display:grid;gap:10px;background:var(--btl);border-radius:16px;border-top:5px solid var(--edge);padding:10px}
+.udm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:#fff;border:3px solid var(--edge);border-radius:14px;box-shadow:0 4px 0 var(--edge);padding:8px 12px;min-height:64px}
+.udm .tico{flex:none;width:44px;height:44px}.udm .tico .art{width:44px;height:44px}.udm b{flex:1;font-size:18px;line-height:1.3}
+.udm.on{outline:4px solid var(--sun);outline-offset:1px;background:#fff8e6}
+.udmst{flex:none}.udmst .mtst i{font-size:18px;letter-spacing:0}
+.udlvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:0 auto}
+.udlv{font:inherit;color:var(--ink);cursor:pointer;background:#fff;border:3px solid var(--edge);border-radius:14px;box-shadow:0 4px 0 var(--edge);padding:8px 4px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.udlv b{font-size:17px}.udlv small{font-size:12px;line-height:1.35;color:var(--muted)}.udlvst{font-size:13px;color:#c98f00}
+.udlv.on{background:var(--go);color:#fff}.udlv.on small{color:#fff}.udlv.on .udlvst{color:#ffe08a}
+.udlv.off{background:#eef0ec;box-shadow:0 4px 0 var(--line);border-color:var(--line);cursor:default;color:var(--muted)}
+.ugobar #udLvBox{margin:0 auto 8px;max-width:560px}.ugobar .udlvh{display:block;font-size:14px;margin-bottom:4px}.ugobar .udlv{min-height:52px;padding:4px 2px}.ugobar .udlv b{font-size:15px}.ugobar .udlv small{font-size:11px}.ugobar .udlvst{display:none}.ugobar .note{margin:4px 0 6px;font-size:12px}
+.udstart{margin-top:16px}.udstart .btn{min-width:min(100%,280px)}
+.udboss{margin:12px auto;max-width:520px}
+.udsteps{display:flex;align-items:center;gap:4px;background:#fff3d6;border:2px solid var(--wood);border-radius:12px;padding:6px 8px;margin:0 0 10px}
+.udsteps em{font-style:normal;color:var(--wood);font-size:11px;flex:none}
+.udstp{flex:1;min-width:0;display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.3;color:var(--muted);text-align:left}
+.udstp b{flex:none;width:22px;height:22px;border-radius:50%;background:#d8cdb6;color:#fff;display:grid;place-items:center;font-size:13px}
+.udstp.on{color:var(--ink);font-weight:700}.udstp.on b{background:#c95f00}
+@media (min-width:700px){.udsteps{max-width:640px;margin-left:auto;margin-right:auto}.udstp{font-size:14px}}
+.udbadge,.udnear{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;margin-top:2px;line-height:1.5}
+.udbadge{background:var(--btl);color:#fff}.udnear{background:#fff3d6;color:#8a4b00;border:1px solid #e0b060}
+.umbtn.um-ud{background:var(--btl);color:#fff;border-color:#e0a100}.umbtn.um-ud .umico .ic{width:28px;height:28px}.umbtn.um-ud .udn9{color:#ffe08a}
+.umbtn.um-ud.lock{background:#eef0ec;color:var(--muted);border-color:var(--line);box-shadow:0 4px 0 var(--line);cursor:default}
+.umbtn.umhot{outline:4px solid var(--sun);outline-offset:1px}
+.ulsh{font-size:19px!important;line-height:1.4}.ulsf{text-align:center;margin:0 0 8px}
+.ucard.ulock{opacity:1;cursor:pointer}.ucard.ulock .ubody{flex:1}
+.ulgo{flex:none;background:var(--go);color:#fff;border-radius:14px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.udres{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px auto;max-width:360px;padding:8px 12px;border-radius:14px;border:3px solid var(--line);background:#fff;font-size:16px;line-height:1.45}
+.udres.up{border-color:#e0a100;background:#fff8dc}.udres .udrst i{font-size:30px}
+.rs-open>span{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.rs-open .udgo{background:var(--btl);color:#fff}
+</style>
 <style id="mathview-style"> .ugrade-jump{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.ugrade-jump a{font-size:13px;padding:3px 7px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border-radius:6px;background:#e1f0e3;color:var(--ink)}.ugrp{scroll-margin-top:12px}@media (min-width:1400px){.up:not(.play):not(.kid) .ugrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:900px) and (max-height:740px){.home:not(.easy){gap:4px}.home:not(.easy) .zone{padding-bottom:5px}.home:not(.easy) .tiles{gap:5px}.home:not(.easy) .tile{min-height:50px}.home:not(.easy) .bottom{gap:2px}.home:not(.easy) .bottom .gdlink{padding:0}}</style>
 <style>.qclock{margin:0 auto 4px}.kidunits{grid-template-columns:1fr}.kidunits .ucard{min-height:76px;justify-content:center;text-align:center;font-size:1.25rem}.lesson-end{display:block;margin:16px auto 8px;padding:10px 16px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(to right,var(--go) var(--hold-progress,0%),var(--paper) var(--hold-progress,0%));color:var(--ink);font-size:14px;font-weight:700;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.colorpick{grid-template-columns:repeat(2,minmax(0,1fr))}.colorpick .choice[data-c="あお"]{background:#3979e5;color:#fff}.colorpick .choice[data-c="あか"]{background:#e35a56;color:#fff}.colorpick .choice[data-c="きいろ"]{background:#f5cd49;color:#243447}@media(max-width:375px){.play.pg .q:has(#qpic){padding:5px 6px;margin-bottom:3px}.play.pg .q:has(#qpic) .big{font-size:20px;line-height:1.25}.play.pg .q:has(#qpic) .big:not(.long){white-space:nowrap}.play.pg .q:has(#qpic) svg{max-height:90px}.play.pg .q:has(#qpic)~.umarks{margin:2px auto}.play.pg:has(#qpic) .choices .choice{min-height:44px;padding:5px}.play.pg:has(#qpic) .fb{min-height:20px;font-size:18px;margin-bottom:3px}.play.pg:has(#qpic) .choices{gap:6px}.play.pg:has(#qpic) .topbar{margin-bottom:3px}.play.pg:has(#qpic) .tbar{margin-bottom:4px}}
  .ugrade-jump{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.ugrade-jump a{font-size:13px;padding:3px 7px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border-radius:6px;background:#e1f0e3;color:var(--ink)}.ugrp{scroll-margin-top:12px}@media (min-width:1400px){.up:not(.play):not(.kid) .ugrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:900px) and (max-height:740px){.home:not(.easy){gap:4px}.home:not(.easy) .zone{padding-bottom:5px}.home:not(.easy) .tiles{gap:5px}.home:not(.easy) .tile{min-height:50px}.home:not(.easy) .bottom{gap:2px}.home:not(.easy) .bottom .gdlink{padding:0}}</style>
@@ -2029,6 +2237,52 @@ body[data-bw="jin"]{--bwc:#8fd04a;--bwi:url(vendor/img/battle/jin-field.webp)}
   .play.pg.tlopen:has(>.banner){grid-template-rows:auto auto auto auto auto 1fr auto auto}.play.pg.tlopen:has(>.banner)>.q{grid-row:4/9}.play.pg.tlopen:has(>.banner)>#fb{grid-row:5}.play.pg.tlopen:has(>.banner)>#area{grid-row:6}.play.pg.tlopen:has(>.banner)>.uexrow{grid-row:7}.play.pg.tlopen:has(>.banner)>.score{grid-row:8}
   .play.pg.tlopen .choices{grid-template-columns:repeat(2,minmax(0,1fr))}.play.pg.tlopen .choice{min-height:64px}
   .play.pg.tlopen .q .big{font-size:clamp(34px,4vw,56px)}.play.pg.tlopen .tlsvg{max-height:46dvh}}
+</style>
+<style id="ansfit-style">
+/* 答えの ボタンが 画面の 下に はみ出さないように（Chromebook など たてが みじかい 画面。2026-12-01 ユーザー報告）。
+   ansFit() が 問題ごとに はかって、はみ出すときだけ html[data-fit=1〜3] で だんだん つめる */
+html[data-fit] header{padding-top:2px;padding-bottom:2px}
+html[data-fit] #app.wrap{padding-top:6px;padding-bottom:6px}
+html[data-fit] #app .topbar{margin-bottom:4px}
+html[data-fit] #app .tbar{margin-bottom:6px}
+html[data-fit] #app .q{padding-top:8px;padding-bottom:8px;margin-bottom:6px}
+html[data-fit] #app .q .small:empty{display:none}
+html[data-fit] #app .fb{min-height:24px;margin:0 0 4px}
+html[data-fit] #app .choices{gap:8px}
+html[data-fit] #app .choice{min-height:60px;padding-top:6px;padding-bottom:6px}
+html[data-fit] #app .pad{gap:5px}
+html[data-fit] #app .pad button{min-height:46px}
+html[data-fit] #app .uans{min-height:46px;margin-bottom:4px}
+html[data-fit] #app .chg{padding:3px 10px;margin-bottom:4px}
+html[data-fit] #app .chgt small{display:none}
+html[data-fit] #app .chgs i{width:30px;height:30px}
+html[data-fit] #app .q svg{max-height:34dvh}
+html[data-fit] #app .mgrid.race .side>.sgbd{max-height:calc(100dvh - 236px);height:auto}
+html[data-fit] #app .play.pg{min-height:calc(100dvh - 64px)}
+html[data-fit="2"] #app .q .big{font-size:clamp(24px,6.5dvh,44px)}
+html[data-fit="2"] #app .q .big.long{font-size:clamp(17px,3.6dvh,24px);line-height:1.45}
+html[data-fit="2"] #app .q .big.xlong{font-size:clamp(15px,3dvh,20px);line-height:1.45}
+html[data-fit="2"] #app .q .hissan{font-size:clamp(24px,6dvh,44px)}
+html[data-fit="2"] #app .hsc{--cs:min(44px,6.4dvh)}
+html[data-fit="2"] #app .q svg{max-height:26dvh}
+html[data-fit="2"] #app .choice{min-height:50px;font-size:clamp(17px,3.8dvh,26px)}
+html[data-fit="2"] #app .pad button{min-height:40px}
+html[data-fit="2"] #app .umarks{min-height:22px;font-size:18px}
+html[data-fit="2"] #app .uans{min-height:40px;font-size:28px}
+html[data-fit="2"] #app .chg{display:none}
+html[data-fit="3"] header{display:none}
+html[data-fit="3"] #app .play.pg{min-height:calc(100dvh - 14px)}
+html[data-fit="3"] #app .mgrid.race .side>.sgbd{max-height:calc(100dvh - 188px)}
+html[data-fit="3"] #app .q .big{font-size:clamp(20px,5.5dvh,36px)}
+html[data-fit="3"] #app .q .big.long{font-size:clamp(15px,3.2dvh,20px)}
+html[data-fit="3"] #app .q .big.xlong{font-size:clamp(14px,2.7dvh,18px)}
+html[data-fit="3"] #app .q .hissan{font-size:clamp(20px,5dvh,36px)}
+html[data-fit="3"] #app .hsc{--cs:min(44px,5.4dvh)}
+html[data-fit="3"] #app .q svg{max-height:20dvh}
+html[data-fit="3"] #app .choice{min-height:44px;font-size:clamp(16px,3.4dvh,22px)}
+html[data-fit="3"] #app .pad button{min-height:36px}
+html[data-fit="3"] #app .fb{min-height:18px;font-size:16px}
+html[data-fit] #app .q svg{width:auto;max-width:100%}
 </style>
 </head>
 <body>
@@ -2278,6 +2532,7 @@ const TX={
  "px.ev.none":["もんだいに こたえて すすもう！"],"px.ev.who":["だれか"],
  /* ゲーム */
  "g.calc.t":["計算《けいさん》スプリント","けいさん スプリント"],"g.calc.d":["時間内《じかんない》に何《なん》問《もん》とけるかな？学年《がくねん》に合《あ》わせた計算《けいさん》","じかんの なかで いくつ とけるかな？"],
+ "h.math.unit":["算数《さんすう》の 練習《れんしゅう》","さんすうの れんしゅう"],
  "g.calc.home.d":["単元《たんげん》をえらんで 1分《ぷん》でとこう","たんげんを えらんで 1ぷんで とこう"],
  "g.kuku.t":["九九《くく》チャレンジ","くく チャレンジ"],"g.kuku.d":["九九《くく》をすばやく答《こた》えよう","くくを はやく こたえよう"],
  "g.kanji.t":["漢字《かんじ》よみクイズ","かんじ よみクイズ"],"g.kanji.d":["漢字《かんじ》の読《よ》みを4つから選《えら》ぼう","かんじの よみを 4つから えらぼう"],
@@ -2296,7 +2551,7 @@ const TX={
  "home.guide.l":["学年《がくねん》・単元《たんげん》から さがす（先生《せんせい》向《む》け）","がくねん・たんげんから さがす（せんせいむけ）"],
  "home.guide":["いっしょに あそぼう！"],
  "home.all":["ぜんぶ"],
- "hd.title":["どの 教科《きょうか》に する？","どの きょうかに する？"],"hd.math.d":["単元《たんげん》・とっくん","たんげん・とっくん"],"hd.quiz.d":["クイズ・単元《たんげん》","クイズ・たんげん"],"hd.unit.d":["単元《たんげん》","たんげん"],"hd.room":[k=>`${k}の へや`,k=>`${k}の へや`],
+ "hd.title":["どの 教科《きょうか》に する？","どの きょうかに する？"],"hd.math.d":["単元《たんげん》で とっくん","たんげんで とっくん"],"hd.quiz.d":["クイズ・単元《たんげん》","クイズ・たんげん"],"hd.unit.d":["単元《たんげん》","たんげん"],"hd.room":[k=>`${k} どうじょう`,k=>`${k} どうじょう`],
  "home.empty":["この学年《がくねん》のゲームはじゅんび中《ちゅう》です","この ゲームは じゅんびちゅう です"],
  "home.battle":["バトル（2〜3分《ぷん》）","たいせん（2〜3ふん）"],
  "h.gradepick":["学年《がくねん》をえらぶ","がくねんを えらぶ"],"h.gradeq":["何《なん》年生《ねんせい》？","なんねんせい？"],
@@ -2332,7 +2587,15 @@ const TX={
  "cl.off":["この クラスは もう ありません。"],"cl.wait":["よみこみちゅう…"],
  "rec.t":["じぶんの きろく"],
  "rec.total":["メダルの ごうけい"],
- "rec.book":["ゲームごとの スタンプ"],
+ "rec2.star":["あつめた ★"],"rec2.star.d":["どうじょうの ★の ごうけい"],
+ "rec2.c.any":["★を とった","★を とった"],"rec2.c.gold":["金《きん》の 単元《たんげん》","きんの たんげん"],"rec2.c.niji":["にじの 単元《たんげん》","にじの たんげん"],
+ "rec2.prog":["教科《きょうか》ごとの すすみぐあい","きょうかごとの すすみぐあい"],"rec2.gn":[g=>`${g}年《ねん》`,g=>`${g}ねん`],"rec2.gall":["ぜんぶ"],"rec2.gme":["じぶん"],"rec2.gpick":["見《み》る 学年《がくねん》を えらぶ","みる がくねんを えらぶ"],
+ "rec2.t.gold":[(a,b)=>`金《きん》 ${a} / ${b}`,(a,b)=>`きん ${a} / ${b}`],"rec2.t.niji":[(a,b)=>`にじ ${a} / ${b}`],"rec2.t.n":[n=>`単元《たんげん》 ${n}こ`,n=>`たんげん ${n}こ`],
+ "rec2.lg.g":["金《きん》＝どれかの あそびかたで ★3つ","きん＝どれかの あそびかたで ★3つ"],"rec2.lg.n":["にじ＝★9こ ぜんぶ"],
+ "rec2.other":[n=>`ほかの 学年《がくねん》で とった ★：${n}こ`,n=>`ほかの がくねんで とった ★：${n}こ`],
+ "rec2.more":["とった ★を 単元《たんげん》ごとに 見《み》る","とった ★を たんげんごとに みる"],
+ "rec2.goal":[(n,k)=>`つぎの きせかえまで あと ★${n}こ`],"rec2.goal.done":["★の きせかえを ぜんぶ もらったよ！"],
+ "rec.book":["ゲームの メダル"],
  "rec.battle":[n=>`たいせんの メダル：${n}こ`],
  "rec.unit":["たんげん"],"rec.unit.none":["まだ たんげん れんしゅうを していません"],"u.best":[n=>`○ ${n}こ`],
  "rec.none":["まだ あそんでいません","まだ あそんでないよ"],
@@ -2389,6 +2652,13 @@ const TX={
  "ms.unit":["単元《たんげん》を えらぶ","たんげんを えらぶ"],
  "ms.og":["ほかの 学年《がくねん》も 見《み》る","ほかの がくねんも みる"],
  "ms.time":["時間《じかん》","じかん"],"ms.2":["2分《ふん》","2ふん"],"ms.3":["3分《ぷん》","3ふん"],"ms.rule":["ルール"],
+ "bus.subj":["どの 教科《きょうか》？","どの きょうか？"],"bus.unit":["どの 単元《たんげん》で たたかう？","どの たんげんで たたかう？"],
+ "bus.g":[n=>`${n}年《ねん》`,n=>`${n}ねん`],"bus.all":["ぜんぶ"],"bus.next":["つぎ"],"bus.see":["みる"],
+ "bus.lock":[n=>`まだ ひらいていない 単元《たんげん》 ${n}こ`,n=>`まだ ひらいていない たんげん ${n}こ`],
+ "bus.none":["まだ バトルで つかえる 単元《たんげん》が ないよ","まだ バトルで つかえる たんげんが ないよ"],
+ "bus.sel0":["単元《たんげん》を えらんでね","たんげんを えらんでね"],"bus.sel":[n=>`えらんだ 単元《たんげん》 ${n}こ`,n=>`えらんだ たんげん ${n}こ`],
+ "bus.rule":[t=>`${t} ルール`],"bus.go":["たたかう！"],
+ "bus.riv.h":["あいては この 3びき"],"bus.riv.d":["つよい あいてに 1ばんで かつと、★が ふえるよ"],"bus.boss.h":["ボスを おいはらおう"],
  "ms.ustart":["えらんだ 単元《たんげん》で はじめる","えらんだ たんげんで はじめる"],
  "b.pick":["たからばこを1つえらんでね"],"c.box":[n=>`たからばこ ${n}`],
  "b.get":[n=>`コイン ${n} まいゲット！`],"b.x2":["コインが2ばいになった！"],
@@ -2505,7 +2775,7 @@ const TX={
  /* 単元から出題・単元練習 */
  "g.unit.t":["単元《たんげん》練習《れんしゅう》","たんげん れんしゅう"],
  "u.pick":["単元《たんげん》をえらぶ","たんげんを えらぶ"],"u.pick.d":["カードを 1かい タップすると、すぐに はじまるよ","カードを 1かい タップすると、すぐに はじまるよ"],
- "sr.title":["算数《さんすう》の へや","さんすうの へや"],"sr.units":["単元《たんげん》で 練習《れんしゅう》","たんげんで れんしゅう"],"sr.tokkun":["とっくん","とっくん"],"sr.n":[n=>`${n}こ`,n=>`${n}こ`],"sr.all":["ぜんぶの 単元《たんげん》から えらぶ","ぜんぶの たんげんから えらぶ"],
+ "sr.title":["算数《さんすう》 どうじょう","さんすう どうじょう"],"sr.units":["単元《たんげん》で とっくん","たんげんで とっくん"],"sr.tokkun":["わざを みがく","わざを みがく"],"sr.n":[n=>`${n}こ`,n=>`${n}こ`],"sr.all":["ぜんぶの 単元《たんげん》から えらぶ","ぜんぶの たんげんから えらぶ"],
  "si.one":["カードを タップして、あそびかたを えらぼう","カードを タップして、あそびかたを えらぼう"],"si.mix":["いくつか まぜる","いくつか まぜる"],"si.one.b":["1つずつ","1つずつ"],"si.mix.d":[n=>`カードを えらんで「はじめる」（${n}こまで）`,n=>`カードを えらんで「はじめる」（${n}こまで）`],"si.tool":["どうぐで 練習《れんしゅう》","どうぐで れんしゅう"],"si.none":["この学年《がくねん》には ないよ","この がくねんには ないよ"],
  "u.ex":["例題《れいだい》","れいだい"],"u.close":["とじる"],"u.grade":["学年《がくねん》","がくねん"],"u.all":["ぜんぶ"],
  "u.sets":["おすすめの組《く》み合《あ》わせ","おすすめ"],
@@ -2542,7 +2812,7 @@ const TX={
  "ust.aria":[(a,b,c)=>`ほし：いつもの ${a}、タイムアタック ${b}、サドンデス ${c}`],
  "um.t":["どれで あそぶ？"],"um.next":["つぎの ★"],"um.all":["★を とる 方法《ほうほう》 ▼","★を とる ほうほう ▼"],"um.close":["とじる ▲"],"ust.g.n":[(n,p)=>`1分《ぷん》で ○ ${n}こ（${accW(p)}）`,(n,p)=>`1ぷんで ○ ${n}こ（${accW(p,1)}）`],"um.got":["とった"],
  "ust.top":["★3つ！ さいこう！"],"ust.up":["ほしが ふえた！"],
- "ust.open":["★3つ！ バトルで この たんげんを えらべるように なったよ"],
+ "ust.open":["★3つ！ この たんげんの うでだめしが ひらいたよ"],
  "ust.next":[(n,k)=>`★${n}つまで あと ${k} 問《もん》`,(n,k)=>`★${n}つまで あと ${k} もん`],
  "ust.nextacc":[(n,p)=>`★${n}つまで：まちがいを へらして ${accW(p)}`,(n,p)=>`★${n}つまで：まちがいを へらして ${accW(p,1)}`],
  "ust.next.ta":[(n,t)=>`★${n}つまで：${t}より はやく とこう`],
@@ -2554,9 +2824,27 @@ const TX={
  "ust.h.ta":[(t,n)=>`${n}問《もん》を ${t}より はやく とく`,(t,n)=>`${n}もんを ${t}より はやく とく`],
  "ust.h.ta3":[(t,k,n)=>`${n}問《もん》を ${t}より はやく とく ＋ ${k}問《もん》 いじょう せいかい`,(t,k,n)=>`${n}もんを ${t}より はやく とく ＋ ${k}もん いじょう せいかい`],
  "ust.h.sd":[n=>`${n}問《もん》 れんぞくで せいかい`,n=>`${n}もん れんぞくで せいかい`],
- "ust.h.d":["○は 1回《かい》目《め》で せいかい（ずで かんがえた 問題《もんだい》は 入《はい》らない）。いつもので ★3つ とると、バトルで この たんげんを えらべるよ","○は 1かいめで せいかい（ずで かんがえた もんだいは はいらない）。いつもので ★3つ とると、バトルで この たんげんを えらべるよ"],
- "ust.lock":["🔒 いつもので ★3つ とると えらべるよ"],
- "ust.lock.n":[n=>`🔒の たんげんは、算数《さんすう》の へやの「いつもの」で ★3つ とると えらべるよ（あと ${n}こ）`,n=>`🔒の たんげんは、さんすうの へやの「いつもの」で ★3つ とると えらべるよ（あと ${n}こ）`],
+ "ust.h.d":["○は 1回《かい》目《め》で せいかい（ずで かんがえた 問題《もんだい》は 入《はい》らない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ","○は 1かいめで せいかい（ずで かんがえた もんだいは はいらない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ"],
+ "ust.lock":[n=>`あと ★${n}つで ひらくよ`],
+ "ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
+ "hd.dj":["どうじょう"],"hd.dojo":["① どうじょうで とっくん","どうじょうで とっくん"],"hd.dojo.s":["★を あつめよう"],
+ "hd.ude":["② うでだめし","うでだめし"],"hd.ude.d":["とっくんの ちからを バトルで ためそう"],
+ "hd.st":[(a,k)=>k?`★ ${a}　ひらいた ${k}こ`:`★ ${a}`],
+ "ud.t":["うでだめし"],"ud.which":["どの バトルに する？"],"ud.note":["どうじょうの とっくんで ★3つ とった 単元《たんげん》を、バトルで つかえるよ","どうじょうの とっくんで ★3つ とった たんげんを、バトルで つかえるよ"],
+ "ud.unit":["単元《たんげん》","たんげん"],"ud.chg":["かえる"],"ud.go":["はじめる"],
+ "ud.lv":["あいての つよさ"],"ud.lv1":["やさしい"],"ud.lv2":["ふつう"],"ud.lv3":["つよい"],
+ "ud.lv.d":[n=>`1ばんに なると ★${n}つ`],"ud.lv.ok":["✓ クリア"],"ud.lv.go":["ちょうせん！"],"ud.lv.lock":[t=>`「${t}」で 1ばんに なると ひらく`],
+ "ud.lv.free":["★が もらえるのは、単元《たんげん》を 1つだけ えらんだ とき","★が もらえるのは、たんげんを 1つだけ えらんだ とき"],
+ "ud.boss":["ボスを 1ぴき おいはらうと ★1つ、2ひきで ★2つ、3びきで ★3つ"],
+ "ud.sum":[n=>`うでだめしの ★ ${n} / 9`],
+ "ud.row.d":["バトルで ちからを ためそう"],"ud.row.lock":["とっくん 3つ ぜんぶで ★3つ とると ひらくよ"],
+ "ud.badge":["うでだめしOK"],"ud.near":[n=>`あと ★${n}つで うでだめし`],
+ "ud.ls.t":[t=>`「${t}」は まだ ひらいて いないよ`],"ud.ls.d":["どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ"],"ud.ls.left":[n=>`あと ★${n}つ`],"ud.ls.near":[n=>`あと ★${n}つ！ いちばん ちかい`],"ud.ls.ok":["★3つ とれた！"],"ud.ls.f":["おすと その とっくんが はじまるよ"],
+ "ud.to":["とっくんへ"],
+ "ud.r.get":[n=>`うでだめしの ★${n}つ ゲット！`],"ud.r.keep":[n=>`うでだめしの ★${n}つ`],"ud.r.need":[(t,n)=>`「${t}」で 1ばんに なると ★${n}つ`],"ud.r.next":[t=>`つぎは「${t}」に ちょうせん`],"ud.r.top":["★3つ！ さいこう！"],
+ "ud.r.boss":[n=>`あと ${n}ひき おいはらうと ★が ふえるよ`],
+ "ud.open.go":["この 単元《たんげん》で うでだめし","この たんげんで うでだめし"],
+ "st1":["どうじょうで とっくん"],"st2":["3つ ぜんぶ ★3つ"],"st3":["うでだめしが ひらく！"],
  "ust.sum":[(a,b)=>`★ ${a} / ${b}`],
  "how.sp":[(t,n,p)=>`${t}秒《びょう》で ${n}問《もん》 せいかい（${accW(p)}）`,(t,n,p)=>`${t}びょうで ${n}もん せいかい（${accW(p,1)}）`],
  "how.sp.mix":["4つから えらぶ 問題《もんだい》が まざると、いる 数《かず》が 少《すこ》し へるよ。ずで かんがえて せいかいした 問題《もんだい》は 数《かぞ》えないよ","4つから えらぶ もんだいが まざると、いる かずが すこし へるよ。ずで かんがえて せいかいした もんだいは かぞえないよ"],
@@ -2929,7 +3217,7 @@ function drawHeader(){
   const c=document.getElementById("hSound"), l=document.getElementById("licLink"), gb=document.getElementById("hGrade"), rb=document.getElementById("hRec");
   if(l){ l.textContent=T("ft.lic"); l.hidden=!!window.LESSON; }
   if(gb){ gb.innerHTML=(ui.grade?`<b>${ui.grade}年《ねん》</b>`:T("h.gradepick"))+ic("chevron-down"); gb.setAttribute("aria-label",T("h.gradeq")); }
-  if(rb){ rb.innerHTML=`${msvg(3)}<b id="hRecN">${medalTotal()}</b>${T("h.rec")}`; rb.setAttribute("aria-label",T("rec.t")); }
+  if(rb){ rb.innerHTML=`<img class="hrst" src="vendor/img/fluent-emoji/star_flat.svg" alt="" aria-hidden="true"><b id="hRecN">${starTotal()}</b>${T("h.rec")}`; rb.setAttribute("aria-label",T("rec.t")); }
   const fb=document.getElementById("hFg");
   if(fb){ fb.classList.toggle("hidden",FGFIX!==null); fb.innerHTML=`${T("fg.t")}<b>${T(fgOn()?"fg.on":"fg.off")}</b>`; fb.setAttribute("aria-pressed",fgOn()); fb.setAttribute("aria-label",T("fg.t")+" "+T(fgOn()?"fg.on":"fg.off")); }
   if(c){ c.classList.toggle("hidden",SND_DEAD); c.innerHTML=ic(SND?"volume-2":"volume-x"); c.setAttribute("aria-label",T(SND?"snd.off":"snd.on")); c.title=T(SND?"snd.off":"snd.on"); c.setAttribute("aria-pressed",SND); }
@@ -3087,13 +3375,14 @@ const kDiff=x=>{ const a=rbp(x.a), q=rbp(x.q); return a.includes("（")||q.repla
 
 /* ゲーム一覧（自分で作るゲーム）。名前（t）と説明（d）は上の表 TX から取る */
 const GAMES=[
- {id:"calc",ico:"🧮",art:"a-soroban",s:"math",g:[1,2,3,4,5,6],type:"input"},
+ {id:"calc",ico:"🧮",art:"a-soroban",s:"math",g:[1,2,3,4,5,6],type:"input",hidden:true},      // 計算スプリント：2026-11-30 えらぶ ところ（子ども・先生）から なくした（ユーザー指示）。古い リンク・記録・100マスの 部屋の ために 中では のこす
  {id:"kuku",ico:"✖️",art:"a-kuku",s:"math",g:[2,3],type:"input"},
  {id:"kanji",ico:"📖",art:"a-kanji",s:"jp",g:[1,2,3,4,5,6],type:"choice"},
  {id:"kencho",ico:"🗾",art:"a-japan",s:"soc",g:[4,5,6],type:"choice"},
  {id:"eigo",ico:"🔤",art:"a-abc",s:"eng",g:[5,6],type:"choice"}
 ];
 GAMES.forEach(x=>{ tget(x,"t","g."+x.id+".t"); tget(x,"d","g."+x.id+".d"); });
+const GAMESV=GAMES.filter(x=>!x.hidden);      // えらぶ ところに 出す ゲーム（計算スプリントは 出さない。算数は 単元で あそぶ）
 
 /* ほかの学習サイト（紹介とリンクのみ） */
 const LINKS=[
@@ -3180,7 +3469,10 @@ let timerId=0;
 function stopTimer(){ clearInterval(timerId); timerId=0; }
 function bests(){ return store.get("mh_best",{}); }
 function medalTotal(){ return Object.values(bests()).reduce((n,b)=>n+(b.medal||0),0); }
-function refreshMedals(){ const n=document.getElementById("hRecN"); if(n) n.textContent=medalTotal(); }
+/* 右上の「きろく」の 数：あつめた ★（どうじょうの ★の ごうけい。きろくの 画面の 大きい 数と 同じ recStat）。2026-11-30：前は メダルの ごうけい（medalTotal）だった。
+   はじめの 1回は 単元の データ（UREADY）より 先に よばれるので、その ときだけ 記録の ★を そのまま 足す */
+function starTotal(){ const b=bests(); try{ return recStat(UREADY,b).got; }catch(e){ const c=v=>Math.min(3,Math.max(0,v|0)); return Object.keys(b).reduce((n,k)=>k.startsWith("u:")&&b[k]?n+c(b[k].medal)+c(b[k].ta)+c(b[k].sd):n,0); } }
+function refreshMedals(){ const n=document.getElementById("hRecN"); if(n) n.textContent=starTotal(); }
 /* 画面を寝かせない（先生の部屋画面だけ。対応していない端末や失敗したときは、なにもしない） */
 let WL=null, WLS=0;                          // WLS：0 まだ／1 取れた／2 取れなかった（文言は、取れたときだけ「暗くならない」と言う）
 const wlText=()=>WLS===1?"画面《がめん》が暗《くら》くならないようにしています。":WLS===2?"この端末《たんまつ》では、画面《がめん》が暗《くら》くなるのを止《と》められませんでした。端末《たんまつ》の設定《せってい》で、スリープまでの時間《じかん》を長《なが》めにしてください。":"";
@@ -3327,28 +3619,33 @@ function unitTile(k){
   const g=ui.grade, has=UREADY.some(u=>(easyG(g)?u.g===g:u.subj===SJR[k])&&(g===0||(easyG(g)?u.g===g:true)));
   return has?`<button class="tile unitgo" data-un="${SJR[k]}"><span class="tico">${ic("clipboard")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span><span class="td">${T("u.pick.d")}</span></span></button>`:"";
 }
-/* ホームに出す 教科（ゲームが ある 教科と、3年からの 理科） */
+/* 1・2年の ホームの 算数の 入り口：単元を えらぶ（2026-11-30 計算スプリントの タイルの かわり） */
+const mathUnitTile=()=>`<button class="tile unitgo" data-un="sansu"><span class="tico">${svgU("a-soroban")}</span><span class="tbody"><span class="tt">${T("h.math.unit")}</span><span class="td">${T("g.calc.home.d")}</span></span></button>`;
+/* ホームに出す 教科（ゲームが ある 教科・算数の 単元が ある 学年の 算数・3年からの 理科） */
 function homeZones(){
-  const games=GAMES.filter(x=>ui.grade===0||x.g.includes(ui.grade));
-  return SUBJ_ORDER.map(k=>[k,games.filter(x=>x.s===k)]).filter(z=>z[1].length || (z[0]==="rika" && (ui.grade===0 || ui.grade>=3) && UREADY.some(u=>u.subj==="rika")));
+  const games=GAMESV.filter(x=>ui.grade===0||x.g.includes(ui.grade));
+  return SUBJ_ORDER.map(k=>[k,games.filter(x=>x.s===k)]).filter(z=>z[1].length || (z[0]==="math" && UREADY.some(u=>u.subj==="sansu"&&(ui.grade===0||u.g===ui.grade))) || (z[0]==="rika" && (ui.grade===0 || ui.grade>=3) && UREADY.some(u=>u.subj==="rika")));
 }
 const DOOR_ART={math:"a-soroban",jp:"a-kanji",soc:"a-japan",rika:"a-rika",eng:"a-abc"};
 /* 教科の とびら（3〜6年・「ぜんぶ」）。docs/screen-split.md 3章の 段階④ */
-function doorTile(k,l){
-  const d=k==="math"?T("hd.math.d"):l.length?T("hd.quiz.d"):T("hd.unit.d");
-  return `<button type="button" class="sdoor s-${k}" data-door="${k}"><span class="dico">${svgU(DOOR_ART[k])}</span><span class="dbody"><span class="dt">${subjN(k)}</span><span class="dd">${d}</span></span></button>`;
+function doorTile(k,l,b){      // 2026-11-26：とびらは「どうじょう」。上に かんばん、下に その学年の ★の 数（算数は うでだめしが ひらいた 単元の 数も）
+  const g=ui.grade, us=UNITS_OK&&SJR[k]?UREADY.filter(u=>u.subj===SJR[k]&&(!g||u.g===g)):[];
+  const st=us.reduce((n,u)=>n+uStarSum(u.id,b),0), op=k==="math"?us.filter(u=>uBattleOk(u.id,b)).length:0;
+  return `<button type="button" class="sdoor s-${k}" data-door="${k}"><span class="dsign">${T("hd.dj")}</span><span class="dico">${svgU(DOOR_ART[k])}</span><span class="dbody"><span class="dt">${subjN(k)}</span>${us.length?`<span class="dd dst">${T("hd.st",st,op)}</span>`:""}</span></button>`;
 }
+/* ホームの「うでだめし」：バトルの 中身は 出さず、ボタン 1つ（2026-11-26 ユーザー指示）。おすと #ude で バトルを えらぶ */
+const udeBtn=()=>`<button type="button" class="udebtn" id="hUde"><span class="dico">${svgU("a-boss")}</span><span class="dbody"><span class="dt">${T("hd.ude")}</span><span class="dd">${T("hd.ude.d")}</span></span><span class="udego" aria-hidden="true">▶</span></button>`;
 function renderHome(){
   setLG(ui.grade);
   if(COLOK) m1HomeCheck();      // 100マス計算から もどったとき：どんぐり（オフでは 何もしない。授業モードは 記録だけ）
   const b=bests(), easy=easyG(LG), zones=homeZones();
-  const btl=`<section class="zone s-btl"><h2>${ic("swords")}${T("home.battle")}</h2><div class="tiles">${SOLOMODES.map(m=>modeTile(m,b)).join("")}</div></section>`;
+  const btl=udeBtn();
   app.innerHTML=`<div class="home${easy?" easy":""}">
     ${easy?`<div class="guide">${mbs("n")}<span class="say">${T("home.guide")}</span></div>`:""}
     ${COLOK?colDoor():""}
-    ${easy?`<div class="zones" data-n="${zones.length+1}">${zones.map(([k,l])=>`<section class="zone s-${k}"><h2>${subjN(k)}</h2><div class="tiles">${l.map(x=>gameTile(x,b)).join("")}${k==="math"?meterTile()+extTiles():""}${k==="rika"?`<button class="tile unitgo" data-un="rika"><span class="tico">${svgU("a-rika")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span></span></button>`:""}</div></section>`).join("")}<section class="zone s-math"><div class="tiles">${unitTile("math")}</div></section>
-${btl}</div>`
-      :`<h2 class="hdh">${T("hd.title")}</h2><div class="sdoors" data-n="${zones.length}">${zones.map(([k,l])=>doorTile(k,l)).join("")}</div>${btl}`}
+    ${easy?`<div class="zones" data-n="${zones.length+1}">${zones.map(([k,l])=>`<section class="zone s-${k}"><h2>${subjN(k)}</h2><div class="tiles">${k==="math"?mathUnitTile():""}${l.map(x=>gameTile(x,b)).join("")}${k==="math"?meterTile()+extTiles():""}${k==="rika"?`<button class="tile unitgo" data-un="rika"><span class="tico">${svgU("a-rika")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span></span></button>`:""}</div></section>`).join("")}<section class="zone s-math"><div class="tiles">${unitTile("math")}</div></section>
+</div>${btl}`
+      :`<h2 class="hdh">${T("hd.dojo")}<small>${T("hd.dojo.s")}</small></h2><div class="sdoors" data-n="${zones.length}">${zones.map(([k,l])=>doorTile(k,l,b)).join("")}</div><div class="udarr" aria-hidden="true">▼</div>${btl}`}
     ${zones.length?"":`<div class="empty">${T("home.empty")}</div>`}
     <div class="bottom">
       <button class="hbtn" id="hJoin2">${ic("key-round")}${T("h.join")}</button>
@@ -3372,8 +3669,8 @@ ${btl}</div>`
     if(k==="math") withGrade(g0=>go(g0>=3&&SI?"#subj?s=sansu":"#units?kid=1&subj=sansu"));      // 3〜6年は 算数の へや（段階③）
     else go(`#subj?s=${SJR[k]}`);
   });
-  app.querySelectorAll("[data-m]").forEach(e=>e.onclick=()=>go(`#modesetup?m=${e.dataset.m}`));
-  app.querySelectorAll("[data-un]").forEach(e=>e.onclick=()=>go("#units?kid=1"));      // 1・2年の ホームだけ
+  const hu=$("#hUde"); if(hu) hu.onclick=()=>go("#ude");
+  app.querySelectorAll("[data-un]").forEach(e=>e.onclick=()=>e.dataset.un==="sansu"?withGrade(()=>go("#units?kid=1&subj=sansu")):go("#units?kid=1"));      // 1・2年の ホームだけ
 }
 /* 右上の学年：押すと選び直し */
 function openGradeSheet(){
@@ -3431,6 +3728,7 @@ let P=null;
 const MEDAL_IN=[8,14,20], MEDAL_CH=[6,10,14], MEDAL_ACC=[60,70,80];   // 1分あたりの正解数（入力式／4択）と、メダルに必要な正答率(%)
 function renderPlay(q){
   const x=GAMES.find(y=>y.id===q.get("game")); if(!x) return go("#home");
+  if(x.hidden) return go("#units?kid=1&subj=sansu");      // 計算スプリントの 古い リンク・ブックマーク：算数の 単元えらびへ
   let g=+q.get("g")||x.g[0]; if(!x.g.includes(g)) g=x.g[0];
   const t=Math.min(300,Math.max(20,+q.get("t")||60));
   const task=q.get("task")==="1";
@@ -3607,6 +3905,7 @@ function finish(){
   const nAll=p.chN+p.inN, wc=nAll?p.chN/nAll:(p.x.type==="choice"?1:0);
   const goal=[0,1,2].map(i=>wc*MEDAL_CH[i]+(1-wc)*MEDAL_IN[i]);
   let medal=0; if(plain&&!p.u) for(let i=0;i<3;i++) if(per>=goal[i]&&accM>=MEDAL_ACC[i]) medal=i+1;
+  const openId=p.u&&!bx&&p.u.ids.length===1&&uIsMath(p.u.ids[0])&&!p.task&&!LESSON?p.u.ids[0]:null, wasOpen=openId?uBattleOk(openId):true;      // この回で うでだめしが ひらいたか（きろくの 前に しらべる）
   let ures=null;
   if(plain&&p.u){ ures=uRecord(p); medal=ures.reduce((n,r)=>Math.max(n,r.medal),0); }      // 単元練習の メダルは 単元ごとの メダル（いちばん よい物）。1分あたりの 数では きめない
   let nextMsg=T("r.top");
@@ -3629,7 +3928,7 @@ function finish(){
   else if(sst) nextMsg=sst.stars>=3?T("ust.top"):sst.stars>=sst.cap?T("ust.cap.ch"):sp==="ta"?(sst.stars+1===3&&p.ok<UST_TA_OK3?T("ust.next.ta3",UST_TA_OK3):T("ust.next.ta",sst.stars+1,spFmtMS(UST_TA[sst.tier][sst.stars]))):T("ust.next",sst.stars+1,UST_SD[sst.tier][sst.stars]-p.ok);
   const spNote=sp&&!bx&&!sst?T("sp.nomedal"):"";
   const stN=starRun?medal:sst?sst.stars:-1, stUp=starRun?ures.some(r=>r.up):!!(sst&&sst.up);      // stN：大きく 出す ★の 数（-1＝★の 回では ない）
-  const stOpen=starRun&&ures.length===1&&uIsMath(ures[0].id)&&ures[0].up&&medal===3&&!p.task&&!LESSON;      // いつものの ★3：バトルで えらべるように なった
+  const stOpen=!!openId&&!wasOpen&&uBattleOk(openId);      // 3つの とっくんが ぜんぶ ★3に なった：うでだめしが ひらいた
   const uHow=()=>{ const r=starRun?ures.reduce((a,b)=>!a||b.medal>a.medal||(b.medal===a.medal&&b.o>a.o)?b:a,null):null, id=r?r.id:p.u.ids[0]; return howUStar(UBY[id],!!p.u.choice,sp||"n",starRun?ures.length:1); };
   const boxLeft=bx?boxFor(p.u.box.subj).length:0;
   if(bx) nextMsg=boxLeft?T("sp.box.left",boxLeft):T("sp.box.clear");
@@ -3647,7 +3946,7 @@ function finish(){
   const recHtml=p.u?`<section class="rs-sec rs-rec"><h3>${T("u.marks.t")}</h3><div class="umarks big">${uMarksHtml(p.marks,0,p.mtl)}</div><div class="note">${esc(T("u.marks"))}</div>${p.tlN?`<div class="note tlres">🧰 ${T("tl.res",p.tlN)}${plain&&p.hok?`<br>${T("tl.res.d")}`:""}</div>`:""}${ures&&ures.length>1?`<div class="ubk">${ures.map(r=>`<div class="stamp"><span class="sn">${esc(UBY[r.id].title)}<small>${T("u.best",r.o)}</small></span>${r.star?uStarH(r.medal):`<span class="slots" aria-hidden="true">${MEDAL_ICO.map((em,i)=>`<span class="slot${r.medal>i?" on":""}">${msvg(r.medal>i?i+1:0)}</span>`).join("")}</span>`}</div>`).join("")}</div>`:""}</section>`
     :p.tlN?`<section class="rs-sec rs-rec"><div class="note tlres">🧰 ${T("tl.res",p.tlN)}${plain&&p.hok?`<br>${T("tl.res.d")}`:""}</div></section>`:"";
   const howHtml=stN>=0&&!p.task?uHow():plain&&!p.task?(p.u?howUnit(ures.length):howSprint(p.x.type,p.t)):"";
-  const rHtml=`${stOpen?`<div class="rs-open"><img src="vendor/img/battle/chest-open-gold.webp" alt="" width="72" height="72" loading="lazy"><b>${T("ust.open")}</b></div>`:""}
+  const rHtml=`${stOpen?`<div class="rs-open"><img src="vendor/img/battle/chest-open-gold.webp" alt="" width="72" height="72" loading="lazy"><span><b>${T("ust.open")}</b><button type="button" class="btn s udgo" id="udgo">${ic("swords")}${T("ud.open.go")}</button></span></div>`:""}
     ${colHtml?`<section class="rs-sec rs-got"><h3>${T("rs.got")}</h3>${colHtml}</section>`:""}
     ${recHtml}
     ${p.missObjs.length?missCards(p.missObjs,p.x):""}
@@ -3676,6 +3975,7 @@ function finish(){
   const spres=$("#spres"); if(spres) spres.replaceChildren(spChips({note:false}));      // つぎの あそびかたを えらんで「もう一回」
   $("#again").onclick=()=>bx&&!boxLeft?go(p.u.box.back):p.u?p.u.again():route();
   const rd=$("#redo"); if(rd) rd.onclick=()=>startReview(p.missObjs,p.x,p.g,p.task);
+  const ug=$("#udgo"); if(ug) ug.onclick=()=>go("#ude?u="+openId);
   const cp=$("#cp"); if(cp) cp.onclick=()=>{ navigator.clipboard?.writeText(repFull).then(()=>cp.textContent=T("r.copied"),()=>{}); };
   if(p.task) lessonEndButton();
   if(stN>=0) stepUp(app.querySelector(".ustbig"),stN,{end:()=>{ if(stN>0) sfx("medal"); if(stN===3||stUp) party(); }});
@@ -4042,9 +4342,27 @@ const uTier=(u,choice)=>ustTier({...uTierInfo(u),choice:!!choice});
 const uCap=(u,choice,k)=>k>1?2:(choice&&u.g>=3&&uTierInfo(u).ans!=="choice4"?2:3);      // まぜた ときは ★2まで。3年より 上の 入力の 単元を 4つから えらぶと ★2まで
 function uStars(id,b){ const e=(b||bests())["u:"+id]||{}; return {n:ustClamp(e.medal),ta:ustClamp(e.ta),sd:ustClamp(e.sd)}; }
 const uStarSum=(id,b)=>{ const s=uStars(id,b); return s.n+s.ta+s.sd; };
-/* ★が そろった 単元カードの ふち：いつものの ★3つ＝金（バトルに 出せる）、9こ ぜんぶ＝虹色（ゆっくり 光る。動くのは ふちの 色だけ） */
-const uGlow=(id,b)=>{ if(!uIsStar(id)) return ""; const s=uStars(id,b); return s.n+s.ta+s.sd>=9?" urainbow":s.n>=3?" ugold":""; };
-const uBattleOk=(id,b)=>!uIsMath(id)||uStars(id,b).n>=3;            // 算数の 単元は いつものの ★3で バトルに 出せる
+/* ★が そろった 単元カードの ふち：どれかで ★3つ＝金、9こ ぜんぶ＝虹色（バトルに 出せる）（ゆっくり 光る。動くのは ふちの 色だけ） */
+const uGlow=(id,b)=>{ if(!uIsStar(id)) return ""; const s=uStars(id,b); return s.n+s.ta+s.sd>=9?" urainbow":Math.max(s.n,s.ta,s.sd)>=3?" ugold":""; };
+/* UD-BEGIN うでだめしの かぎと ★の きまり（tools/test-unit-stars.js で検査） */
+const uBattleOk=(id,b)=>{ if(!uIsMath(id)) return true; const s=uStars(id,b); return Math.min(s.n,s.ta,s.sd)>=3; };      // 算数の 単元は、いつもの・タイムアタック・サドンデスの 3つ ぜんぶで ★3つ とると うでだめし（ひとりの バトル・ボス）に 出せる（2026-11-26：いつもの だけ → どれでも、2026-12-01 ユーザー：3つ ぜんぶ）
+const uOpenLeft=(id,b)=>{ const s=uStars(id,b); return (3-s.n)+(3-s.ta)+(3-s.sd); };      // ひらくまで あと ★いくつ（3つの とっくんの たりない ★の ごうけい）
+/* ---- うでだめしの ★（2026-11-26）：単元 × バトル（たからばこ・すごろく・ボス）ごとに ★3つ。1単元で ★9こまで（どうじょうの ★9こと 同じ形）
+   ・たからばこ・すごろく：あいての つよさ（やさしい・ふつう・つよい）で 1ばんに なると ★1・2・3。ふつうは やさしいの ★、つよいは ふつうの ★を とると ひらく
+   ・ボス：1回で おいはらった 数（1・2・3びき）で ★1・2・3
+   ・単元を 1つだけ えらんだ ときだけ（まぜた とき・ゲームの 問題は ★なし。つよさは 自由に えらべる）。授業モードでは 数えない
+   ・きろくは mh_best の u:<単元ID> の ud（[たからばこ, すごろく, ボス]）。メダルの ごうけい・きせかえの ★の ごうけいには 入れない（2026-11-26 ユーザー決定） */
+const UD_MODES=["chest","race","sboss"], UD_LVK=[1.35,1,0.75];      // UD_LVK：CPU の まち時間に かける 数（やさしい＝ゆっくり・つよい＝はやい。ふつうは 今までと 同じ）
+const udStars=(id,b)=>{ const e=(b||bests())["u:"+id]||{}, a=Array.isArray(e.ud)?e.ud:[]; return UD_MODES.map((_,i)=>ustClamp(a[i])); };
+const udSum=(id,b)=>udStars(id,b).reduce((n,v)=>n+v,0);
+const udLvMax=(id,mid,b)=>Math.min(3,udStars(id,b)[UD_MODES.indexOf(mid)]+1);      // えらべる つよさの 上（1〜3）
+function udRecord(id,mid,stars){
+  const i=UD_MODES.indexOf(mid); if(i<0||!UBY[id]) return {stars:0,up:false,was:0};
+  const all=bests(), key="u:"+id, prev={score:0,medal:0,...all[key]}, ud=udStars(id,all), was=ud[i]; stars=ustClamp(stars);
+  if(stars>was){ ud[i]=stars; all[key]={...prev,ud}; store.set("mh_best",all); }
+  return {stars,up:stars>was,was};
+}
+/* UD-END */
 const uStarH=(n,cls)=>`<span class="mtst${cls?" "+cls:""}" role="img" aria-label="ほし ${n}">${[0,1,2].map(i=>`<i class="${i<n?"on":""}" aria-hidden="true">★</i>`).join("")}</span>`;
 /* 単元カードの ★の ようす（いつもの・タイム・サドンデス）。9こ ぜんぶで 👑 */
 function uStarRow(id,b){
@@ -4084,7 +4402,7 @@ function uSpStar(p,spr){
   const id=p.u.ids[0], u=UBY[id], ch=!!p.u.choice, tier=uTier(u,ch), cap=uCap(u,ch,1);
   const stars=p.sm==="ta"?(spr&&spr.counted?ustTA(tier,p.ok+p.ng,p.ok,p.el,cap):0):ustSD(tier,p.ok,cap);
   const all=bests(), key="u:"+id, prev=all[key]||{score:0,medal:0}, was=ustClamp(prev[p.sm]);
-  if(stars>was){ all[key]={...prev,[p.sm]:stars}; store.set("mh_best",all); }
+  if(stars>was){ all[key]={...prev,[p.sm]:stars}; store.set("mh_best",all); refreshMedals(); }      // 右上の ★の 数も すぐ 直す
   return {stars,up:stars>was,was,tier,cap};
 }
 /* ★の もらいかた（算数の 単元。その回の タイプと あそびかたで 出す） */
@@ -4097,19 +4415,56 @@ function howUStar(u,choice,mode,k){
   return howBox(T("how.s"),rows.slice(0,Math.max(cap,1)).concat(cap<3?[[st(3),(k||1)>1?T("ust.cap.mix"):T("ust.cap.ch")]]:[]),mode==="n"||!mode?T("ust.h.d"):"");
 }
 const spFmtMS=sec=>sec>=60?T("ust.ms",Math.floor(sec/60),sec%60):T("ust.s",sec);
+/* じっせき（きろくの 上）：★の ごうけい・金／にじの 単元・教科ごとの すすみぐあい。数えるのは どうじょうの ★だけ（うでだめしの ★は 入れない）。
+   金＝いつものの ★3、にじ＝★9こ（算数だけ）。まとまりの 色は 中の 単元が ぜんぶ 金／ぜんぶ にじ の とき（算数の へやの タイルと 同じ きまり） */
+const REC_GOALS=[10,30,60,100,150];      // ★の ごうけいで もらえる きせかえ（ひろば公開の あとだけ 出す）
+/* 金・にじの 数えかたは、子どもが どうじょうで 見る 色と そろえる（じぶんで きまりを 作らない）：
+   ・単元の 金／にじ ＝ 単元カードの ふちの 色（uGlow）。2026-11-26 から 金は「どれかの あそびかたで ★3」
+   ・まとまりの 金 ＝ 中の 単元が ぜんぶ 金（上と 同じ uGlow）。算数の どうじょうの タイル（renderSubjRoom の srgold）と 同じ きまり（2026-12-01 に どちらも uGlow に そろった） */
+function recStat(us,b){ let got=0,max=0,any=0,gold=0,niji=0;
+  for(const u of us){ const s=uStars(u.id,b), n=s.n+s.ta+s.sd, mx=uIsMath(u.id)?9:3, gl=uGlow(u.id,b); got+=n; max+=mx; if(n) any++; if(gl) gold++; if(gl===" urainbow") niji++; }
+  return {got,max,any,gold,niji,n:us.length}; }
+const recCls=st=>st.n&&st.got>=st.max&&st.max===st.n*9?" niji":st.n&&st.gold>=st.n?" gold":"";
+function recHero(b){
+  const all=recStat(UREADY,b);
+  let goal="";
+  if(typeof colMode==="function"&&colMode()==="on"){ const nx=REC_GOALS.find(v=>all.got<v), top=REC_GOALS[REC_GOALS.length-1];
+    goal=`<div class="rhgoal"><div class="gt">${nx?T("rec2.goal",nx-all.got):T("rec2.goal.done")}</div><div class="rhtrack" aria-hidden="true"><i style="width:${Math.min(100,all.got/top*100)}%"></i>${REC_GOALS.map(v=>`<span class="${all.got>=v?"on":""}" style="left:${v/top*100}%">${all.got>=v?"✓":""}<em>★${v}</em></span>`).join("")}</div></div>`; }
+  const chip=(c,n,k)=>`<div class="rhchip ${c}"><b>${n}</b><span>${T(k)}</span></div>`;
+  return `<div class="rechero"><img class="rhprop p1" src="vendor/img/island/telescope-256.webp" alt="" aria-hidden="true"><img class="rhprop p2" src="vendor/img/island/rainbow-256.webp" alt="" aria-hidden="true">
+    <div class="rhsign"><span class="rhrib">${T("rec2.star")}</span><div class="rhbig"><img class="rhstar" src="vendor/img/fluent-emoji/star_flat.svg" alt="" aria-hidden="true"><span class="rhnum">${all.got}</span></div><small class="rhsub">${T("rec2.star.d")}</small></div>
+    <div class="rhchips">${chip("",all.any,"rec2.c.any")}${chip("gold",all.gold,"rec2.c.gold")}${chip("niji",all.niji,"rec2.c.niji")}</div>${goal}</div>`;
+}
+let REC_G=null;      // きろくで 見ている 学年（null＝じぶんの 学年、0＝ぜんぶ）。画面の 中の ボタンで かえる。右上の 学年は かえない
+function recProg(b){
+  if(!UNITS_OK) return "";
+  const g=REC_G==null?(ui.grade||0):REC_G, gs=[...new Set(UREADY.map(u=>u.g))].sort((x,y)=>x-y), subs=[["sansu","math"],["kokugo","jp"],...(window.RIKA_PUBLIC?[["rika","rika"]]:[]),["shakai","soc"],["eigo","eng"]];
+  let inG=0;
+  const rows=subs.map(([sj,k])=>{
+    const us=UREADY.filter(u=>u.subj===sj&&(!g||u.g===g)); if(!us.length) return "";
+    const st=recStat(us,b), pct=st.max?st.got/st.max*100:0, w=pct?Math.max(4,pct):0; inG+=st.got;
+    const items=sj==="sansu"&&typeof siGroups==="function"?siGroups(g).map(x=>{ const t=recStat(x.units,b); if(!t.n) return ""; const m=SI_MARK[x.id]||"・";
+      return `<span class="ritem${recCls(t)||(t.got?"":" none")}" style="--p:${Math.round(t.got/t.max*100)}"><span class="rring"><span class="rmk${m.length>=3?" l3":""}" aria-hidden="true">${m}</span></span><b>${siName(x.t)}</b><span>${T("ust.sum",t.got,t.max)}</span></span>`; }).join(""):"";
+    return `<button type="button" class="rsj" data-sj="${sj}" style="border-left-color:${SUBJ[k].fg}"><span class="rsjh"><span class="sico" style="background:${SUBJ[k].bg}" aria-hidden="true">${svgU(DOOR_ART[k])}</span><span class="rsjn">${subjN(k)}</span><span class="rsjv">★ <b>${st.got}</b> / ${st.max}</span><span class="rsjgo" aria-hidden="true">›</span></span>
+      <span class="rtrail${st.got>=st.max?" full":""}" aria-hidden="true"><i class="${w?"":"z"}" style="width:calc(${w}% + 4px)"></i><img class="rflag" style="left:${w}%" src="vendor/img/fluent-emoji/triangular_flag_flat.svg" alt=""><img class="rgoal" src="vendor/img/fluent-emoji/crown_flat.svg" alt=""></span>
+      <span class="rtags"><span class="rtag">${T("rec2.t.n",st.n)}</span><span class="rtag gold">${T("rec2.t.gold",st.gold,st.n)}</span>${sj==="sansu"?`<span class="rtag niji">${T("rec2.t.niji",st.niji,st.n)}</span>`:""}</span>
+      ${items?`<span class="ritems">${items}</span>`:""}</button>`; }).join("");
+  const other=recStat(UREADY,b).got-inG;
+  return `<div class="recprog"><div class="rechead"><h3>${T("rec2.prog")}</h3></div><div class="recgs" role="group" aria-label="${T("rec2.gpick")}">${[0,...gs].map(v=>{ const has=v&&UREADY.some(u=>u.g===v&&uStarSum(u.id,b)>0); return `<button type="button" class="recg${v===g?" on":""}" data-g="${v}" aria-pressed="${v===g}">${v?T("rec2.gn",v):T("rec2.gall")}${v&&v===(ui.grade||0)?`<i>${T("rec2.gme")}</i>`:""}${has?`<em aria-hidden="true">★</em>`:""}</button>`; }).join("")}</div><div class="reclegend"><span><i></i>${T("rec2.lg.g")}</span><span><i class="nj"></i>${T("rec2.lg.n")}</span></div><div class="rsjs">${rows}</div>${g&&other>0?`<div class="note" style="padding:0 0 12px">${T("rec2.other",other)}</div>`:""}</div>`;
+}
+function recBind(){
+  app.querySelectorAll(".rsj").forEach(e=>e.onclick=()=>go("#units?kid=1&subj="+e.dataset.sj));
+  app.querySelectorAll(".recg").forEach(e=>e.onclick=()=>{ REC_G=+e.dataset.g; const box=app.querySelector(".recprog"); if(!box) return; box.outerHTML=recProg(bests()); recBind(); const on=app.querySelector(".recg.on"); if(on) on.focus(); });
+}
 function renderRecord(msg){
   setLG(ui.grade);
-  const b=bests(), tot=medalTotal(), btl=Object.keys(b).filter(k=>!k.startsWith("u:")&&k.includes("_")).reduce((n,k)=>n+(b[k].medal||0),0);
-  app.innerHTML=`<div class="rec">
+  const b=bests();      // 2026-11-30：ゲームの メダル（前の「ゲームごとの スタンプ」）は この 画面に 出さない。記録（mh_best）は そのまま のこす
+  app.innerHTML=`<div class="rec rec2">
     <div class="topbar"><button class="back" onclick="go('#home')">${BK()}</button><b>${T("rec.t")}</b><span></span></div>
-    <div class="rectotal"><span class="e" aria-hidden="true">${msvg(3)}</span><span class="n">${tot}</span><span class="l">${T("rec.total")}</span></div>
-    <div class="book"><h3>${T("rec.book")}</h3>
-      ${GAMES.map(x=>{ const e=b[x.id], m=e?e.medal:0;
-        return `<div class="stamp"><span class="sico" aria-hidden="true">${svgU(x.art)}</span><span class="sn">${x.t}<small>${e?T("h.best",e.score):T("rec.none")}</small></span>
-          <span class="slots" aria-hidden="true">${MEDAL_ICO.map((em,i)=>`<span class="slot${m>i?" on":""}">${msvg(m>i?i+1:0)}</span>`).join("")}</span></div>`; }).join("")}
-      <div class="note" style="padding:8px 0 6px">${T("rec.battle",btl)}</div>${howSprint("input",60)}</div>
-    ${unitBook(b)}
+    ${recHero(b)}
+    ${recProg(b)}
     ${clsOn()?clsRecHtml():""}
+    <details class="recmore"><summary>${T("rec2.more")}</summary>${unitBook(b)}</details>
     <p class="note">${T("rec.safe")}</p>
     <div class="bak"><h3>${ic("save")} ${T("rec.bk")}</h3>
       <p class="note" style="margin:0">${T("rec.bk.safari")}</p>
@@ -4122,6 +4477,7 @@ function renderRecord(msg){
     ${COLOK?colBackupHtml():""}
     ${moveAgainHtml()}
   </div>`;
+  recBind();
   colBackupBind(); if(clsOn()) clsRecBind();
   $("#bkMake").onclick=()=>{ $("#bkCode").textContent=bkMake(); $("#bkOut").classList.remove("hidden"); };
   $("#bkCopy").onclick=()=>navigator.clipboard?.writeText($("#bkCode").textContent).then(()=>$("#bkCopy").textContent=T("r.copied"),()=>{});
@@ -4772,7 +5128,7 @@ function toolTeacherHtml(){
   return `<div class="form">
       <h3 class="tc-h3">ずで かんがえる どうぐ（🧰）</h3>
       <span class="prep"><b>準備：なし</b>（この端末の中だけに保存されます）</span>
-      <span class="note">計算スプリント（1人で練習）と単元練習の算数で、問題に合う図（ブロック・さくらんぼ・アレイ・位取り表・分数バー）を出すボタンです。合う図が無い問題では出ません。図を開いた問題は「ヒントあり」として、答えた数には入りますが、単元の「できた」・メダル・自己ベストの正解には数えません（タイムアタックは記録に残しません）。課題リンクの結果の文には、図を使った問題の数が付きます。</span>
+      <span class="note">単元練習の算数で、問題に合う図（ブロック・さくらんぼ・アレイ・位取り表・分数バー）を出すボタンです。合う図が無い問題では出ません。図を開いた問題は「ヒントあり」として、答えた数には入りますが、単元の「できた」・メダル・自己ベストの正解には数えません（タイムアタックは記録に残しません）。課題リンクの結果の文には、図を使った問題の数が付きます。</span>
       <label style="display:flex;gap:10px;align-items:center;font-size:16px"><input type="checkbox" id="toolOn"${tlCfgOn()?" checked":""} style="width:24px;height:24px"> この端末で ずで かんがえる どうぐを つかう</label>
       <span class="note">オフにすると、この端末では授業モード（課題リンク）でもボタンが出ません。リンクの末尾に <b>&amp;tool=0</b> を付けると、そのリンクだけ出しません。<b>オフが優先</b>なので、オフの端末では、リンクに tool=1 を付けてもオンになりません。</span>
     </div>`;
@@ -4794,7 +5150,7 @@ const TCFLOW=[
     {t:"めもり名人（数直線→はかり）",d:"3年「重さ」の前に、数直線の目もりを読む練習から。ステージをえらんで課題リンクに。",m:["3年","時間をはからない"],go:"link:tmst"}]},
   {h:"練習",s:"ひとりで・自分のペース",a:[
     {t:"単元をえらんで練習",d:"教科・学年・単元でしぼって、練習リンクと QR を作ります。授業中はほかの画面に行かせない設定も。",m:["全教科","リンク・QR"],go:"units",b:"単元をえらぶ"},
-    {t:"課題リンク（ゲーム）",d:"計算スプリント・九九・漢字・県庁所在地などを、時間や段を決めて配ります。",m:["課題","Classroom・Teams"],go:"link:tg"},
+    {t:"課題リンク（ゲーム）",d:"九九・漢字・県庁所在地・英単語を、時間や段を決めて配ります。",m:["課題","Classroom・Teams"],go:"link:tg"},
     {t:"100マス計算",d:"たし算・ひき算・かけ算の 100マス。記録は児童の端末にのこります。",m:["算数","端末に記録"],go:"url:apps/100masu/index.html",b:"ひらく"}]},
   {h:"みんなで",s:"端末をつないで",a:[
     {t:"友だち対戦（たからばこ・すごろく）",d:"単元や先生の問題で対戦。名前は先生の端末だけに置きます。",m:["児童端末","3〜5分"],go:"room:chest"},
@@ -4805,8 +5161,8 @@ const TCFLOW=[
     {t:"まとめの問題をつくる",d:"今日のまとめを 4択・○× で作って、次の時間の導入にも使えます。",m:["端末に保存","表から取りこみ"],go:"make"}]}];
 function renderTeacher(q){
   setLG(0); QSETS=null; const qsets=qsGet();
-  const opt=GAMES.map(x=>`<option value="${x.id}">${x.ico} ${x.t}（${subjN(x.s)}）</option>`).join("");
-  const choiceOpt=GAMES.filter(x=>x.type==="choice").map(x=>`<option value="${x.id}">${x.ico} ${x.t}</option>`).join("");
+  const opt=GAMESV.map(x=>`<option value="${x.id}">${x.ico} ${x.t}（${subjN(x.s)}）</option>`).join("");
+  const choiceOpt=GAMESV.filter(x=>x.type==="choice").map(x=>`<option value="${x.id}">${x.ico} ${x.t}</option>`).join("");
   const setOpt=qsets.length?`<optgroup label="先生のもんだい">${qsets.map(s=>`<option value="set:${esc(s.id)}">📝 ${esc(s.title||"（なまえなし）")}（${s.qs.length}問）</option>`).join("")}</optgroup>`:"";
   app.innerHTML=`<div class="tc">
     <div class="tc-top">
@@ -4830,7 +5186,7 @@ function renderTeacher(q){
       <div class="tc-modes" role="radiogroup" aria-label="あそびかた">${TCMODES.map(m=>`<button type="button" class="tc-mode" role="radio" aria-checked="false" data-m="${m[0]}"><span class="tc-mp" aria-hidden="true"><img src="vendor/img/teacher/mode-${m[0]}.webp" alt="" width="480" height="200" decoding="async"></span><b>${m[2]}</b><small>${m[3]}</small><span class="tc-tag">${m[4]}</span></button>`).join("")}</div>
       <div class="tcols rooms">
         <label class="tc-sr">あそびかた<select id="nm" tabindex="-1" aria-hidden="true">${[...MODES,RKMODE,BSMODE,JNMODE,QMODE,M1MODE].map(m=>`<option value="${m.id}">${m.ico} ${m.t}</option>`).join("")}</select></label>
-        <label id="ngl">問題<select id="ng">${opt}${setOpt}</select></label>
+        <label id="ngl">問題<select id="ng"><option value="unit">📋 単元から えらぶ（下で えらぶ）</option>${opt}${setOpt}</select></label>
         <label>学年<select id="ngr"></select></label>
         <label id="nsl" class="hidden">ステージの数<select id="nstg"><option value="5" selected>ふつう（5ステージ・約5分）</option><option value="3">みじかい（3ステージ・約3分）</option></select></label>
         <label id="ntl">時間<select id="nt"><option value="120">2分</option><option value="180" selected>3分</option><option value="300">5分</option></select></label>
@@ -4884,7 +5240,7 @@ function renderTeacher(q){
       <label>制限時間<select id="tt"><option value="30">30秒</option><option value="60" selected>60秒</option><option value="90">90秒</option><option value="120">120秒</option></select></label>
       <label>ふりがな<select id="tfg"><option value="">児童の設定のまま</option><option value="1">いつもあり</option><option value="0">いつもなし</option></select></label>
       <label class="chk"><input type="checkbox" id="tnh"> ひろばを出さない（リンクの末尾に <b>&amp;col=0</b> を付けます）</label>
-      <label class="chk"><input type="checkbox" id="tnt"> 計算スプリントで 🧰 ずでかんがえるどうぐを出さない（<b>&amp;tool=0</b>）</label>
+      <label class="chk"><input type="checkbox" id="tnt"> 算数で 🧰 ずでかんがえるどうぐを出さない（<b>&amp;tool=0</b>）</label>
       <button class="tc-btn" id="mk">リンクを作る</button>
       <div class="out hidden" id="lo"></div>
     </div>
@@ -4926,7 +5282,7 @@ function renderTeacher(q){
     </div></div>`;
   const fillG=(sel,gsel)=>{ const v=$(sel).value;
     if(v.startsWith("set:")){ $(gsel).innerHTML=[1,2,3,4,5,6].map(n=>`<option value="${n}">${n}年</option>`).join(""); const st=qsFind(v.slice(4)); $(gsel).value=String(st&&st.g?st.g:3); return; }
-    const x=GAMES.find(y=>y.id===v); $(gsel).innerHTML=x.g.map(n=>`<option value="${n}">${n}年</option>`).join(""); };
+    const x=v==="unit"?{g:[1,2,3,4,5,6]}:GAMES.find(y=>y.id===v); $(gsel).innerHTML=x.g.map(n=>`<option value="${n}">${n}年</option>`).join(""); };
   $("#mkq").onclick=()=>go("#make");
   /* 左の メニュー（ホーム／部屋／映す／リンク／問題／設定／情報）。#teacher?tab=room|proj|link|make|set|guide で開く（前の tab=play は 部屋） */
   const showTab=(k,focus)=>{ if(!tcNav().some(n=>n[0]===k)) k="home";
@@ -4983,6 +5339,7 @@ function renderTeacher(q){
       if(mode!=="quiz"&&!c.set.qs.some(x=>x.t==="mc")) throw new Error("たからばこ・すごろくで使うには、4択の問題が1つ以上いります");
       return {...base,game:mode==="quiz"?"quiz":"mine",setId:st.id,gt:c.set.title,qs:c.set.qs}; }
     if(mode==="quiz") throw new Error("クイズは先生のもんだいで出します。「問題」で、先生のセットをえらんでください");
+    if(gv==="unit") throw new Error("下の「単元をえらぶ」で、単元を 1つ以上 えらんでください");
     return {...base,game:gv}; };
   /* 「つぎの あそびを えらぶ」から来たとき（#teacher?tab=room&next=1）：同じ部屋・同じコードのまま、あそびだけ えらびなおす */
   let NX=null;
@@ -5104,69 +5461,157 @@ function genChoice(id,g){
 }
 
 /* モードを選んだあと：① 教科 → ② 問題（その教科の ゲームと 単元）。&s=教科 で ② から ひらける（もどったとき・ブックマーク） */
+/* ================= うでだめし（#ude。2026-11-26） =================
+   ホームの「うでだめし」→ バトルを えらぶ（→ 今までの #modesetup で 教科・問題を えらぶ）。
+   どうじょうの「どれで あそぶ？」→ #ude?u=<単元ID>：その 単元で バトルと あいての つよさを えらんで はじめる（★は udStars）。 */
+const udSteps=on=>h("div",{class:"udsteps",role:"note"},...["st1","st2","st3"].flatMap((k,i)=>[i?h("em",{"aria-hidden":"true",text:"▶"}):null,h("span",{class:"udstp"+(i===on?" on":"")},h("b",{text:String(i+1)}),h("span",{text:T(k)}))]));
+function udLvPills(lv,max,got,single,pick){      // あいての つよさ：やさしい・ふつう・つよい。single＝単元 1つ（★が つく。上の つよさは 下の ★を とると ひらく）
+  return h("div",{class:"udlvs",role:"radiogroup","aria-label":T("ud.lv")},...[1,2,3].map(n=>{ const off=n>max;
+    return h("button",{type:"button",class:"udlv"+(n===lv?" on":"")+(off?" off":""),role:"radio","aria-checked":n===lv?"true":"false",disabled:off,onclick:()=>pick(n)},
+      h("b",{text:(off?"🔒 ":"")+T("ud.lv"+n)}),single?h("small",{text:off?T("ud.lv.lock",T("ud.lv"+(n-1))):n<=got?T("ud.lv.ok"):T("ud.lv.d",n)}):null,single&&n<=got?h("span",{class:"udlvst","aria-hidden":"true",text:"★".repeat(n)}):null); }));
+}
+function renderUde(q){
+  stopTimer(); setLG(ui.grade);
+  const uid=q.get("u"), u=uid&&UBY[uid]&&!LESSON?UBY[uid]:null, b=bests();
+  if(u&&!uBattleOk(u.id,b)){ uLockSheet(u); return go("#ude"); }      // まだ ひらいて いない 単元：とっくんへ さそう
+  if(!u){
+    app.innerHTML=`<div class="play ude"><div class="topbar"><button class="back" onclick="go('#home')">${BK()}</button><b>${ic("swords")} ${T("ud.t")}</b><span></span></div>
+      <h2>${T("ud.which")}</h2><div class="tiles udtiles">${SOLOMODES.map(m=>modeTile(m,b)).join("")}</div><p class="note udnote">${T("ud.note")}</p></div>`;
+    app.querySelectorAll("[data-m]").forEach(e=>e.onclick=()=>go(`#modesetup?m=${e.dataset.m}`));
+    return;
+  }
+  const back=RUNBACK||"#ude", g=ui.grade||u.g;
+  let mid=UD_MODES.includes(q.get("m"))?q.get("m"):"chest", lv=0;
+  const root=h("div",{class:"play ude"});
+  const start=()=>go(`#mode?m=${mid}&game=unit&g=${g}&t=120&r=${defaultRule(g)}&units=${u.id}${mid==="sboss"?"":"&lv="+lv}`);
+  function draw(){
+    const st=udStars(u.id), got=st[UD_MODES.indexOf(mid)], max=Math.min(3,got+1); if(!lv||lv>max) lv=max;
+    root.replaceChildren(
+      h("div",{class:"topbar"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go(back)}),h("b",{innerHTML:ic("swords")+" "+T("ud.t")}),h("span")),
+      h("div",{class:"udunit"},h("small",{text:T("ud.unit")}),h("b",{text:u.title}),h("span",{class:"udn9",text:T("ud.sum",st[0]+st[1]+st[2])})),
+      h("h2",{text:T("ud.which")}),
+      h("div",{class:"udlist",role:"radiogroup","aria-label":T("ud.which")},...SOLOMODES.map(m=>h("button",{type:"button",class:"udm"+(m.id===mid?" on":""),role:"radio","aria-checked":m.id===mid?"true":"false","data-udm":m.id,onclick:()=>{ mid=m.id; lv=0; draw(); }},
+        h("span",{class:"tico",innerHTML:svgU(m.art)}),h("b",{text:m.t}),h("span",{class:"udmst",innerHTML:uStarH(st[UD_MODES.indexOf(m.id)])})))),
+      mid==="sboss"?h("p",{class:"note udboss",text:T("ud.boss")}):h("div",{class:"udlvw"},h("h2",{text:T("ud.lv")}),udLvPills(lv,max,got,true,n=>{ lv=n; draw(); })),
+      h("div",{class:"udstart"},h("button",{type:"button",class:"btn again",id:"udStart",innerHTML:ic("play")+T("ud.go"),onclick:start})));
+  }
+  app.replaceChildren(root); draw();
+}
+/* 🔒の 単元を おした とき：ひらく ための とっくん（いつもの・タイムアタック・サドンデス）と 今の ★。おすと その とっくんが はじまる。
+   3年より 上の 入力の 単元は「4つから えらぶ」だと ★2まで なので、ここからは「すうじを いれる」で はじめる */
+function uLockSheet(u){
+  if(document.getElementById("ulsheet")) return;
+  const onKey=e=>{ if(e.key==="Escape") close(); };
+  const close=()=>{ el.remove(); document.removeEventListener("keydown",onKey); };
+  const s=uStars(u.id), ch0=uChoice([u.id],UPK.choice), choice=uCap(u,ch0,1)<3?false:ch0, todo=["n","ta","sd"].filter(m=>s[m]<3), best=Math.max(...todo.map(m=>s[m])), near=todo.find(m=>s[m]===best);      // まだ ★3で ない とっくんの うち いちばん ちかい もの
+  const btn=(m,ico)=>h("button",{type:"button",class:"umbtn um-"+m+(m===near?" umhot":""),"data-ulm":m,onclick:()=>{ close(); RUNBACK=location.hash; SPM=m; startUnitRun({ids:[u.id],n:20,t:20,seed:uSeed(),mix:true,choice}); }},
+    h("span",{class:"umico","aria-hidden":"true",text:ico}),
+    h("span",{class:"umbody"},h("b",{text:T("sp."+m)}),h("span",{class:"umg",text:s[m]>=3?T("ud.ls.ok"):m===near?T("ud.ls.near",3-s[m]):T("ud.ls.left",3-s[m])})),
+    h("span",{class:"umst",innerHTML:uStarH(s[m])}));
+  const first=btn("n","⏱");
+  const el=h("div",{class:"sheetbg exbg",id:"ulsheet",onclick:e=>{ if(e.target===el) close(); }},
+    h("div",{class:"sheet umsheet",role:"dialog","aria-modal":"true","aria-label":T("ud.ls.t",rbp(u.title))},
+      h("h3",{class:"ulsh",text:T("ud.ls.t",u.title)}),h("p",{class:"umu",text:T("ud.ls.d")}),
+      first,btn("ta","🏁"),btn("sd","🔥"),h("p",{class:"note ulsf",text:T("ud.ls.f")}),
+      h("button",{type:"button",class:"btn sub s umx",text:T("back"),onclick:close})));
+  document.addEventListener("keydown",onKey); document.body.appendChild(el); first.focus();
+}
+function udResHtml(p,ud,win){      // たからばこ・すごろくの 結果に 出す うでだめしの ★
+  const now=udStars(p.ud)[UD_MODES.indexOf(p.m.id)], nm=n=>T("ud.lv"+n);
+  const msg=win?(ud.up?T("ud.r.get",ud.stars):now>=3?T("ud.r.top"):T("ud.r.keep",now)):T("ud.r.need",nm(p.lv),p.lv);
+  const next=win&&p.lv<3?`<button type="button" class="btn sub s" id="udnext">${T("ud.r.next",nm(p.lv+1))}</button>`:"";
+  return `<div class="udres${ud.up?" up":""}">${uStarH(now,"udrst")}<b>${msg}</b>${next}</div>`;
+}
+function udBossHtml(p,r){          // ボスの 結果に 出す うでだめしの ★（おいはらった 数）
+  if(!p.ud) return "";
+  const ud=udRecord(p.ud,"sboss",Math.min(3,r.dn|0)), now=udStars(p.ud)[2];
+  return `<div class="udres${ud.up?" up":""}">${uStarH(now,"udrst")}<b>${ud.up?T("ud.r.get",ud.stars):now>=3?T("ud.r.top"):T("ud.boss")}</b></div>`;
+}
+/* ================= バトルの 単元えらび（#modesetup?m=chest|race|sboss。2026-12-01 作り直し） =================
+   たんげん だけを えらぶ（計算スプリント・九九チャレンジ などの ゲームは えらばない。2026-12-01 ユーザー）。
+   ① 教科 → ② ひらいた 単元（まとまりごと。🔒の 単元は たたむ）→ 下の 帯で あいての つよさ・時間・ルール → たたかう。
+   カードには その バトルの うでだめしの ★と、やさしい・ふつう・つよい の どこまで 勝ったか（🌱⭐🔥）を 出す。
+   絵：Fluent Emoji（MIT。vendor/img/fluent/）。背景は バトルの 世界（たからばこ＝ほらあな・すごろく＝島の 地図） */
+const FLU=n=>`vendor/img/fluent/${n}.webp`, fluImg=(n,cls)=>h("img",{src:FLU(n),alt:"",class:cls||"flu",width:48,height:48,decoding:"async",draggable:"false"});
 function renderModeSetup(q){
   const m=SOLOMODES.find(x=>x.id===q.get("m")); if(!m) return go("#home");
   setLG(ui.grade);
-  const G=ui.grade, gOk=x=>G===0||x.g.includes(G);
-  const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>GAMES.some(x=>x.s===k&&gOk(x))||UREADY.some(u=>u.subj===SJR[k]&&(G===0||u.g===G)));      // その学年で できる 教科だけ（理科は 単元だけでも 出す）
-  let sj=subjs.includes(q.get("s"))?q.get("s"):"";
-  const rule0=G?defaultRule(G):"auto";   // 「ぜんぶ」のときは、えらんだ問題の学年で決める
-  const ruleBtns=G?RULES:[{id:"auto",t:T("ru.auto"),d:T("ru.auto.d")},...RULES];
-  app.innerHTML=`<div class="play${easyG(G)?" easy-ms":""}">
-    <div class="topbar"><button class="back" onclick="go('#home')">${BK()}</button><b>${svgU(m.art,"ti")} ${m.t}</b><span></span></div>
-    <div class="q"><div style="font-size:15px">${m.d}</div></div>
-    <h2>${T("ms.subj")}</h2>
-    <div class="bsjs" style="--n:${subjs.length}">${subjs.map(k=>`<button type="button" class="bsj s-${k}" data-sj="${k}" aria-pressed="false"><span class="dico">${svgU(DOOR_ART[k])}</span><span>${subjN(k)}</span></button>`).join("")}</div>
-    <div id="modePick"></div>
-    <div id="modeUgo" class="ugobar hidden"><button class="btn" id="ugo">${ic("play")}${T("ms.ustart")}</button></div>
-    <h2>${T("ms.time")}</h2>
-    <div class="pills" style="justify-content:center"><button class="pill on" data-t="120">${T("ms.2")}</button><button class="pill" data-t="180">${T("ms.3")}</button></div>
-    <h2>${T("ms.rule")}</h2>
-    <div class="pills" style="justify-content:center">${ruleBtns.map(r=>`<button class="pill ${r.id===rule0?"on":""}" data-r="${r.id}">${r.t}<span class="note" style="color:inherit">（${r.d}）</span></button>`).join("")}</div>
-  </div>`;
-  let t=120, rule=rule0, selected=()=>[];
-  const ugo=n=>$("#modeUgo").classList.toggle("hidden",!n);      // 単元をえらんだら「はじめる」を出す（画面の 下に いつも 見える）
-  const start=(game,g,ids)=>go(`#mode?m=${m.id}&game=${game}&g=${g}&t=${t}&r=${rule==="auto"?defaultRule(g):rule}${ids.length?"&units="+ids.join(","):""}`);
-  const pick=k=>{
-    sj=k; ugo(0);
-    app.querySelector(".bsjs").classList.toggle("picked",!!k);
-    app.querySelectorAll("[data-sj]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sj===k?"true":"false"));
-    const box=$("#modePick"); if(!k){ box.innerHTML=""; selected=()=>[]; return; }
-    const list=GAMES.filter(x=>x.s===k&&gOk(x));
-    box.innerHTML=`<h2>${T("ms.pick")}</h2><p class="note" style="text-align:center">${list.length?T("ms.pick.n"):""}</p>
-      ${list.length?`<div class="tiles">${list.map(x=>`<button class="tile" data-id="${x.id}"><span class="tico">${svgU(x.art)}</span><span class="tbody"><span class="tt">${x.t}</span>
-      <span class="tstat">${tagHtml(x.s)}</span></span></button>`).join("")}</div>`:""}<div id="modeUnits"></div>`;
-    selected=UREADY.some(u=>u.subj===SJR[k])?unitPicker($("#modeUnits"),G,ugo,{subj:SJR[k],lock:!LESSON}):()=>[];
-    box.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{
-      const x=GAMES.find(y=>y.id===b.dataset.id);
-      withGrade(g0=>start(x.id,x.g.includes(g0)?g0:x.g[0],selected()));
-    });
-    try{ history.replaceState(null,"",`#modesetup?m=${m.id}&s=${k}`); }catch(e){}      // もどったとき・読みこみ直しで 同じ 教科が ひらく
-  };
-  app.querySelectorAll("[data-sj]").forEach(b=>b.onclick=()=>{ pick(b.dataset.sj); const p=$("#modePick"); if(p&&p.scrollIntoView) p.scrollIntoView({block:"start",behavior:"smooth"}); });
-  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{t=+b.dataset.t;app.querySelectorAll("[data-t]").forEach(e=>e.classList.toggle("on",e===b));});
-  app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{rule=b.dataset.r;app.querySelectorAll("[data-r]").forEach(e=>e.classList.toggle("on",e===b));});
-  $("#ugo").onclick=()=>{ const ids=selected(); if(!ids.length) return; withGrade(g=>start("unit",g,ids)); };
-  if(sj) pick(sj);
+  if(m.id==="chest"||m.id==="race") document.body.dataset.bw=m.id;      // バトルの 世界の 背景（route() で 消す）
+  const G=ui.grade, lock=!LESSON, b=bests(), mi=UD_MODES.indexOf(m.id);
+  const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>UREADY.some(u=>u.subj===SJR[k]));
+  let sj=subjs.includes(q.get("s"))?q.get("s"):subjs[0];
+  const gradesOf=k=>[...new Set(UREADY.filter(u=>u.subj===SJR[k]).map(u=>u.g))].sort((a,c)=>a-c);
+  let fg=0, sel=[], lv=2, lvTouched=false, t=120, rule=G?defaultRule(G):"auto", lockOpen=false;
+  const pickGrade=()=>{ const gs=gradesOf(sj); fg=G&&gs.includes(G)?G:0; };
+  pickGrade();
+  const open=u=>!lock||uBattleOk(u.id,b);
+  const root=h("div",{class:"bus"});
+  const lvMaxOf=()=>sel.length===1&&lock?udLvMax(sel[0],m.id,b):3;
+  /* カード：うでだめしの ★と やさしい・ふつう・つよい の しるし */
+  const lvMarks=u=>{ const st=lock?udStars(u.id,b)[mi]:0;
+    return h("span",{class:"bus-lvs","aria-label":T("ud.r.keep",st)},...[1,2,3].map(n=>h("span",{class:"bus-lvm"+(n<=st?" done":n===st+1?" next":" off")},fluImg("lv"+n),h("small",{text:n<=st?"✓":n===st+1?T("bus.next"):"🔒"})))); };
+  const card=u=>{ const on=sel.includes(u.id);
+    return h("button",{type:"button",class:"bus-card"+(on?" on":""),role:"checkbox","aria-checked":on?"true":"false","data-uid":u.id,onclick:()=>{ const k=sel.indexOf(u.id); if(k>=0) sel.splice(k,1); else if(sel.length<UMAX) sel.push(u.id); lvTouched=false; draw(); }},
+      h("span",{class:"bus-ck","aria-hidden":"true",text:on?"✓":""}),
+      h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),
+        h("span",{class:"bus-meta"},lock?h("span",{class:"bus-st",innerHTML:uStarH(udStars(u.id,b)[mi])}):null,m.solo||!lock?null:lvMarks(u)))); };
+  const lockCard=u=>h("button",{type:"button",class:"bus-card lk","data-uid":u.id,onclick:()=>uLockSheet(u)},
+    h("span",{class:"bus-ck","aria-hidden":"true"},fluImg("lock","flu sm")),h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),h("small",{class:"bus-lkn",text:T("ud.row.lock")})));
+  function draw(){
+    const pool=UREADY.filter(u=>u.subj===SJR[sj]&&(!fg||u.g===fg)), opened=pool.filter(open), locked=pool.filter(u=>!open(u));
+    const groups=[]; for(const u of opened){ const k=(fg?"":u.g+"|")+(u.series||""); let gr=groups.find(x=>x.k===k); if(!gr) groups.push(gr={k,t:(fg?"":T("bus.g",u.g))+(u.series?(fg?"":"・")+u.series:""),us:[]}); gr.us.push(u); }
+    const max=lvMaxOf(); if(!lvTouched) lv=max===3&&sel.length!==1?2:max; if(lv>max) lv=max;
+    const gs=gradesOf(sj);
+    root.replaceChildren(
+      h("div",{class:"bus-hero"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go("#ude")}),
+        h("div",{class:"bus-sign"},h("span",{class:"bus-sico",innerHTML:svgU(m.art)}),h("span",null,h("b",{text:m.t}),h("small",{text:m.d})))),
+      h("div",{class:"bus-cols"},
+        h("div",{class:"bus-side"},
+          m.solo?h("div",{class:"bus-riv"},h("div",{class:"bus-rtx"},h("b",{text:T("bus.boss.h")}),h("span",{text:T("ud.boss")})))
+            :h("div",{class:"bus-riv"},h("div",{class:"bus-faces"},fluImg("panda"),fluImg("rabbit"),fluImg("frog")),h("div",{class:"bus-rtx"},h("b",{text:T("bus.riv.h")}),h("span",{text:T("bus.riv.d")}))),
+          h("section",{class:"bus-pn"},h("h2",{class:"bus-step"},h("span",{class:"bus-no",text:"1"}),T("bus.subj")),
+            h("div",{class:"bus-subj",style:`--n:${subjs.length}`},...subjs.map(k=>h("button",{type:"button",class:"bsj s-"+k+(k===sj?" on":""),"aria-pressed":k===sj?"true":"false",onclick:()=>{ if(k===sj) return; sj=k; sel=[]; lockOpen=false; pickGrade(); draw(); try{ history.replaceState(null,"",`#modesetup?m=${m.id}&s=${k}`); }catch(e){} }},
+              h("span",{class:"dico",innerHTML:svgU(DOOR_ART[k])}),h("span",{text:subjN(k)})))))),
+        h("section",{class:"bus-pn bus-main"},
+          h("h2",{class:"bus-step"},h("span",{class:"bus-no",text:"2"}),T("bus.unit")),
+          gs.length>1?h("div",{class:"bus-tabs",role:"tablist"},...[...gs,0].map(g=>h("button",{type:"button",role:"tab","aria-selected":g===fg?"true":"false",class:g===fg?"on":"",text:g?T("bus.g",g):T("bus.all"),onclick:()=>{ fg=g; draw(); }}))):null,
+          opened.length?h("div",{class:"bus-list"},...groups.map(gr=>[gr.t?h("h3",{class:"bus-ser",text:gr.t}):null,h("div",{class:"bus-grid"},...gr.us.map(card))])):
+            h("div",{class:"bus-empty"},fluImg("lock","flu lg"),h("b",{text:T("bus.none")}),h("span",{text:T("ud.ls.d")}),h("button",{type:"button",class:"btn sub s",text:T("ud.to"),onclick:()=>go(sj==="math"&&SI?"#subj?s=sansu":`#units?kid=1&subj=${SJR[sj]}`)})),
+          locked.length?h("details",{class:"bus-lock",open:lockOpen,ontoggle:e=>{ lockOpen=e.target.open; }},
+            h("summary",null,fluImg("lock","flu md"),h("span",null,h("b",{text:T("bus.lock",locked.length)}),h("small",{text:T("ud.ls.d")})),h("em",{text:T("bus.see")})),
+            h("div",{class:"bus-grid"},...locked.map(lockCard))):null)),
+      h("div",{class:"bus-dock"},h("div",{class:"bus-din"},
+        h("div",{class:"bus-pick"},h("b",{text:sel.length===1?UBY[sel[0]].title:sel.length?T("bus.sel",sel.length):T("bus.sel0")}),
+          sel.length>1&&!m.solo&&lock?h("small",{class:"bus-free",text:T("ud.lv.free")}):null),
+          m.solo?null:h("div",{class:"bus-lvrow"},h("span",{class:"bus-lvh",text:T("ud.lv")}),
+            h("span",{class:"bus-lvp",role:"radiogroup","aria-label":T("ud.lv")},...[1,2,3].map(n=>{ const off=n>max; return h("button",{type:"button",role:"radio","aria-checked":n===lv?"true":"false",class:"bus-lvb l"+n+(n===lv?" on":"")+(off?" off":""),disabled:off,title:off?T("ud.lv.lock",T("ud.lv"+(n-1))):"",onclick:()=>{ lv=n; lvTouched=true; draw(); }},fluImg(off?"lock":"lv"+n,"flu xs"),h("span",{text:T("ud.lv"+n)})); }))),
+        h("div",{class:"bus-opts"},...[[120,"ms.2"],[180,"ms.3"]].map(([v,k])=>h("button",{type:"button",class:"bus-opt"+(t===v?" on":""),text:T(k),onclick:()=>{ t=v; draw(); }})),
+          ...(G?RULES:[{id:"auto",t:T("ru.auto")},...RULES]).map(r=>h("button",{type:"button",class:"bus-opt"+(rule===r.id?" on":""),text:r.id==="auto"?r.t:T("bus.rule",r.t),onclick:()=>{ rule=r.id; draw(); }}))),
+        h("button",{type:"button",class:"bus-go",id:"ugo",disabled:!sel.length,onclick:()=>{ if(!sel.length) return; withGrade(g=>go(`#mode?m=${m.id}&game=unit&g=${g}&t=${t}&r=${rule==="auto"?defaultRule(g):rule}&units=${sel.join(",")}${m.solo?"":"&lv="+lv}`)); }},fluImg("swords","flu sm"),h("span",{text:T("bus.go")})))));
+  }
+  app.replaceChildren(root); draw();
 }
 
 let M=null;
 function renderMode(q){
   const m=SOLOMODES.find(x=>x.id===q.get("m")), x=q.get("game")==="unit"?UNITX:GAMES.find(y=>y.id===q.get("game"));
   if(!m||!x) return go("#home");
+  if(x.hidden) return go(`#modesetup?m=${m.id}&s=math`);      // 計算スプリントの 古い リンク：単元を えらぶ 画面へ
   let g=+q.get("g")||x.g[0]; if(!x.g.includes(g)) g=x.g[0];
   const unitIds=(q.get("units")||"").split(",").filter(id=>UBY[id]).slice(0,UMAX);
   const unitQs=unitIds.length?unitModeQuestions(unitIds):null;
   if(x===UNITX&&!(unitQs&&unitQs.length)) return go("#home");      // 単元バトルは 単元が ないと 始められない
   const t=Math.min(300,Math.max(60,+q.get("t")||120)), task=q.get("task")==="1";
   const rule=q.has("r")?ruleOf(q.get("r")):defaultRule(g);
+  const udId=!task&&!LESSON&&x===UNITX&&unitIds.length===1?unitIds[0]:null;      // うでだめしの ★が つく 回（単元 1つ・授業モードで ない）
+  let lv=+q.get("lv"); lv=lv===1||lv===3?lv:2; if(udId&&!m.solo) lv=Math.min(lv,udLvMax(udId,m.id));      // あいての つよさ（1 やさしい・2 ふつう・3 つよい）。なければ 今までと 同じ ふつう
   if(m.solo&&(task||LESSON)) return go("#home");      // ひとりで ボスバトルは 授業モード（課題リンク）では 遊べない
   setLG(g);
   if(m.solo&&SGOPEN&&!q.has("st")) return sgSelect(q,m,x,g);      // ひとりで ボスバトル（ステージ版）：さきに ステージを えらぶ
-  M={m,x,g,t,task,rule,unitQs,unitIndex:0,ev:evOf(rule),ok:0,ng:0,chg:0,clean:true,misses:[],missObjs:[],phase:"q",end:Date.now()+t*1000,
+  M={m,x,g,t,task,rule,lv,ud:udId,unitQs,unitIndex:0,ev:evOf(rule),ok:0,ng:0,chg:0,clean:true,misses:[],missObjs:[],phase:"q",end:Date.now()+t*1000,
      me:{n:T("b.me"),e:(l=>l[rnd(l.length)][1])(NICK_ANI.filter(a=>!BOTS.some(b=>b.e===a[1]))),v:0,me:true,...(mkAvMine()||{})},
-     bots:m.solo?[]:BOTS.map((b,i)=>({...b,v:0,wait:rr(8,14)*botK(g),spd:[1,1.15,0.85][i]})),
-     over:false};
+     bots:m.solo?[]:mkBots(g,rule,lv),
+     over:false,t0:Date.now(),rw:0};
   if(m.solo&&SGOPEN){ const st=Math.min(sgBz().o,Math.max(0,+q.get("st")|0)), rare=sgBz().rp===st+1;
     M.sg=true; M.sbRare=rare; M.sb=COOP.soloStage({g,easy:rule==="easy",t,stage:st,rare}); M.sb.begin(Date.now()); M.end=M.sb.ae; }
   else if(m.solo){ M.sb=COOP.soloBoss({g,easy:rule==="easy",t}); M.sb.begin(Date.now()); M.end=M.sb.ae; }
@@ -5214,7 +5659,7 @@ function mPick(b){
   const mm=M; sfx(right?"ok":"ng");
   if(right){ M.ok++; fb.className="fb ok"; fb.textContent=T("fb.ok"); if(M.sb) sbAns(true);
     else { M.chg++; chgDraw(true);
-      if(M.chg>=CHG){ const bonus=M.clean; M.chg=0; M.clean=true; setTimeout(()=>M===mm&&!M.over&&reward(bonus),650); }
+      if(M.chg>=CHG){ const bonus=M.clean; M.chg=0; M.rw++; if(bonus) M.rwb=(M.rwb||0)+1; M.clean=true; setTimeout(()=>M===mm&&!M.over&&reward(bonus),650); }
       else setTimeout(()=>M===mm&&!M.over&&showQ(),650); } }
   else { M.ng++; if(!M.sb&&M.clean&&M.chg>0){ M.clean=false; chgDraw(); } const mo=mineMiss(); M.misses.push(`${mo.q} → ${mo.a}`); M.missObjs.push(mo); fb.className="fb ng"; fb.textContent=T("fb.ng",mo.a); if(M.sb) sbAns(false); setTimeout(()=>M===mm&&showQ(),1800); }   // まちがえたあとは1.8秒待つ
 }
@@ -5349,8 +5794,28 @@ function raceRoll(nd,bonus,title,first){
 }
 
 /* --- CPU の動き --- */
-/* CPUの待ち時間：学年の係数（1〜2年は1.8倍ゆっくり、3〜4年は1.3倍、5〜6年は1倍）。
-   さらに、自分が最下位のCPUより大きく負けているときは、CPUの待ちを1.5秒のばす（ゴムひも）。 */
+/* ふつうのルール（2026-11-30 つよく した）：CPUは「その子の ペース」に あわせて うごく。
+   その子が 3問 正解して ごほうびを もらうまでの 時間（はかった 平均）を もとに、CPUの つぎの 番までの 時間を きめる。
+   はやく こたえる子には はやい CPU、ゆっくりの子には ゆっくりの CPU。そのうえで うでだめしの「あいての つよさ」（やさしい・ふつう・つよい。M.lv）で
+   強さを かえる（CPU_UDK。2026-12-01 ユーザー：自動で 上がる レベルでなく、うでだめしの 3つに まとめる）。
+   その子が れんぞくボーナスを よく とるときは、CPUも ときどき ボーナス（CPU_BON）。CPUの 3びきは 強い・ふつう・よわい（CPU_SPD）。自分が いちばん うしろの ときは、前の CPUを 少し ゆっくりに する（ゴムひも）。
+   模擬（tools/test-solo-cpu.js）で、ふつうの子の 1位は やさしい 7〜8わり・ふつう 5わり・つよい 3わりくらい。
+   やさしいルール（1〜2年の 初期値。順位を 出さない）は 今までの まま：学年の 係数（botK）と UD_LVK で ゆっくり うごく。 */
+const CPU_UDK=[0.7,1,1.3], CPU_SPD=[1,0.86,0.72];
+const CPU_MK={chest:1.05,race:1.1}, CPU_BON=0.5;      // あそびごとの 強さの 補正（すごろくは 人の サイコロが 強めなので 少し ひかえる）
+const cpuPrior=g=>g<=2?26:g<=4?22:19;     // まだ はかれていない ときの「1回の ごほうびまで」の 時間（びょう）
+function mkBots(g,rule,lv){
+  const L=lv===1||lv===3?lv:2;
+  if(ruleOf(rule)==="easy") return BOTS.map((b,i)=>({...b,v:0,wait:rr(8,14)*botK(g)*UD_LVK[L-1],spd:[1,1.15,0.85][i]}));
+  const k=CPU_UDK[L-1];
+  return BOTS.map((b,i)=>({...b,v:0,s:CPU_SPD[i]*k,wait:cpuPrior(g)/(CPU_SPD[i]*k)*rr(0.9,1.3)}));
+}
+function cpuPace(){      // その子の「1回の ごほうびまで」の 時間（びょう）。はじめは 学年の めやすと まぜる
+  const n=M.rw+M.chg/CHG, pr=cpuPrior(M.g), obs=n>0?(Date.now()-M.t0)/1000/n:pr, w=Math.min(n,4);
+  return (pr*0.5+obs*w)/(0.5+w)/CPU_MK[M.m.id];
+}
+/* やさしいルールの CPUの待ち時間：学年の係数（1〜2年は1.8倍ゆっくり、3〜4年は1.3倍、5〜6年は1倍）。
+   さらに、自分が最下位のとき、上位のCPUの待ちをのばす（ゴムひも）。 */
 const botK=g=>g<=2?1.8:g<=4?1.3:1;
 function botRubber(b){
   const low=Math.min(...M.bots.map(x=>x.v));
@@ -5359,16 +5824,23 @@ function botRubber(b){
 const RUBBER=2;
 const BOT_NORMAL={x2:0.08,gain:[10,20,20,30,50]}, BOT_EASY={x2:0.04,gain:[10,10,10,10,20,20]};   // CPUがたからばこでもらう量（やさしいルールは少なめ）
 function botTick(dt){
+  const easy=M.rule==="easy";
   for(const b of M.bots){
-    b.wait-=dt*b.spd; if(b.wait>0) continue;
+    if(easy){ b.wait-=dt*b.spd; if(b.wait>0) continue; }
+    else {
+      b.wait-=dt; if(b.wait>0) continue;
+      b.wait=cpuPace()/b.s*rr(0.8,1.2)*(botRubber(b)?1.3:1);
+    }
+    const bon=!easy&&M.rw>0&&Math.random()<CPU_BON*(M.rwb||0)/M.rw;      // ふつう：その子が れんぞくボーナスを とる 割合の 半分くらい、CPUも ボーナス
     if(M.m.id==="chest"){
-      b.wait=rr(11,19)*botK(M.g)+botRubber(b)*2;      // 3問《もん》で 1回 あける ので、人と 同じくらいの はやさに
-      const r=Math.random();
-      const E=M.rule==="easy"?BOT_EASY:BOT_NORMAL;
-      if(r<E.x2) b.v*=2; else if(r<0.14&&M.rule!=="easy") b.v=Math.round(b.v*0.75); else b.v+=E.gain[rnd(E.gain.length)];   // やさしいルールのCPUは、たまにもらう量も少なめ
+      if(easy) b.wait=rr(11,19)*botK(M.g)*UD_LVK[(M.lv||2)-1]+botRubber(b)*2;      // 3問《もん》で 1回 あける ので、人と 同じくらいの はやさに
+      const E=easy?BOT_EASY:BOT_NORMAL;
+      for(let k=bon?2:1;k>0;k--){ const r=Math.random();
+        if(r<E.x2) b.v*=2; else if(r<0.14&&!easy) b.v=Math.round(b.v*0.75); else b.v+=E.gain[rnd(E.gain.length)]; }   // やさしいルールのCPUは、たまにもらう量も少なめ
     } else {
-      b.wait=rr(13,21)*botK(M.g)+botRubber(b)*2;
-      if(raceMove(b,2+rnd(4)+rnd(4),M.rule,null,false).again) b.v=Math.min(GOAL,b.v+1+rnd(6));      // 人は サイコロ2こ（平均7）。CPUは 少し ひかえめ（平均5）      // CPUは 人と ばしょを こうかん しない。もう1回は そのまま すすむ だけ
+      if(easy) b.wait=rr(13,21)*botK(M.g)*UD_LVK[(M.lv||2)-1]+botRubber(b)*2;
+      const n=easy?2+rnd(4)+rnd(4):2+rnd(6)+rnd(6)+(bon?1+rnd(6):0);      // ふつう：人と 同じ サイコロ2こ（平均7）。やさしい：少し ひかえめ（平均5）
+      if(raceMove(b,n,M.rule,null,false).again) b.v=Math.min(GOAL,b.v+1+rnd(6));      // CPUは 人と ばしょを こうかん しない。もう1回は そのまま すすむ だけ
       if(b.v>=GOAL){ if(!M.finishing){ M.finishing=true; M.phase="wait"; setTimeout(()=>modeFinish(),1500); } return; }
     }
   }
@@ -5535,6 +6007,7 @@ function sbResult0(){      // まけは ない。メダル・きろくには 数
     <div class="bs-runa">${bsArt(r.dn>0?r.dn-1:0,r.dn>0?2:0)}</div>
     <div class="num">${r.dn>0?T("sb.end",r.dn):T("bs.end0")}</div>${left}
     <div class="big2 bs-tdk">${T("bs.me.d",r.td)}</div>
+    ${udBossHtml(p,r)}
     <div class="actions"><button class="btn again" id="again">${ic("rotate-ccw")}${T("r.again")}</button>
       <div class="subs">${p.missObjs.length?`<button class="btn sub" id="redo">${T("r.redo")}</button>`:""}<button class="btn sub" onclick="go('#home')">${T("r.other")}</button></div></div>
     <div class="stats"><span>${T("r.ok")} <b>${T("r.n",p.ok)}</b></span><span>${T("r.acc")} <b>${acc}%</b></span></div>
@@ -5645,6 +6118,7 @@ function sbResult(){      // まけは ない。メダル・きろくには 数�
     ${got.fresh.length?`<div class="sg-new"><b>${T("sg.newzk")}</b><div class="sg-zk">${got.fresh.map(id=>`<div class="sg-zc${id[0]==="r"?" rr":""}">${sgImg(id,2)}<span>${esc(sgName(id))}</span></div>`).join("")}</div></div>`:""}
     ${got.opened>=0?`<div class="sg-open">${T("sg.opened",got.opened+1,sgStName(got.opened))}</div>`:""}
     <div class="big2 bs-tdk">${T("bs.me.d",r.td)}${r.sps?`<span class="note"> ${T("sg.sps",r.sps)}</span>`:""}</div>
+    ${udBossHtml(p,r)}
     <div class="actions"><button class="btn again" id="again">${ic("rotate-ccw")}${T("r.again")}</button>
       <div class="subs">${p.missObjs.length?`<button class="btn sub" id="redo">${T("r.redo")}</button>`:""}<button class="btn sub" id="sgsel">${T("sg.tosel")}</button><button class="btn sub" onclick="go('#home')">${T("r.other")}</button></div></div>
     <div class="stats"><span>${T("r.ok")} <b>${T("r.n",p.ok)}</b></span><span>${T("r.acc")} <b>${acc}%</b></span></div>
@@ -5670,6 +6144,7 @@ function modeResult(){
   const medal=place===1?3:place===2?2:place===3?1:0;
   const all=bests(), key=p.m.id+"_"+p.x.id, prev=all[key]||{score:0,medal:0};
   all[key]={score:Math.max(prev.score,p.ok),medal:Math.max(prev.medal,medal)}; store.set("mh_best",all); refreshMedals();
+  const ud=p.ud?udRecord(p.ud,p.m.id,place===1?p.lv:0):null;      // うでだめしの ★：1ばんに なると、えらんだ つよさの 数
   const unit=p.m.id==="chest"?"コイン":"マス";
   const easy=p.rule==="easy";      // やさしいルール：順位の数字と最下位は出さない
   if(easy||place<=3) sfx("medal");
@@ -5680,6 +6155,7 @@ function modeResult(){
     ${medRow(easy?3:medal,acc)}
     <div class="num">${easy?T("b.done"):T("b.place",place)}</div>
     <div style="margin:10px auto;max-width:320px">${rankRows(easy?easyList(ps):ps.map((q,i)=>[q,i+1]),q=>q.v+" "+unit)}</div>
+    ${ud?udResHtml(p,ud,place===1):""}
     <div class="actions"><button class="btn again" id="again">${ic("rotate-ccw")}${T("r.again")}</button>
       <div class="subs">${p.missObjs.length?`<button class="btn sub" id="redo">${T("r.redo")}</button>`:""}${p.task?"":`<button class="btn sub" onclick="go('#home')">${T("r.other")}</button>`}</div></div>
     <div class="stats"><span>${T("r.ok")} <b>${T("r.n",p.ok)}</b></span><span>${T("r.acc")} <b>${acc}%</b></span></div>
@@ -5688,6 +6164,7 @@ function modeResult(){
   </div></div>`;
   mathIn(app);
   $("#again").onclick=()=>route();
+  const un=$("#udnext"); if(un) un.onclick=()=>go(location.hash.replace(/&lv=\d+/,"")+"&lv="+(p.lv+1));
   const rd=$("#redo"); if(rd) rd.onclick=()=>startReview(p.missObjs,p.x,p.g,p.task);
   const cp=$("#cp"); if(cp) cp.onclick=()=>navigator.clipboard?.writeText(repFull).then(()=>cp.textContent=T("r.copied"),()=>{});
   if(p.task) lessonEndButton();
@@ -8179,10 +8656,10 @@ function unitPicker(root,grade,onChange,opt){
     if(!fixed&&(!easy||subjects.length>1)) controls.append(h("div",{class:"pills subject-pills"},...subjects.map(s=>upill(SUBJ_JA[s],s===subject,()=>{subject=s;filter=easy?grade:gradeOf(s);draw();}))));
     if(!easy&&!gradesOpen) controls.append(h("button",{type:"button",class:"pill small ogbtn",text:T("ms.og"),onclick:()=>{gradesOpen=true;draw();}}));
     else if(!easy) controls.append(h("div",{class:"pills grade-pills"},...([0,1,2,3,4,5,6].map(g=>upill(g?g+"年《ねん》":"ぜんぶ",filter===g,()=>{filter=g;draw();})))));
-    const bb=opt.lock?bests():null, open=u=>!bb||uBattleOk(u.id,bb), shown0=pool.filter(u=>!filter||u.g===filter), shown=bb?[...shown0.filter(open),...shown0.filter(u=>!open(u))]:shown0, nLock=shown.filter(u=>!open(u)).length;      // opt.lock：ひとりで あそぶ バトル。算数の 単元は いつものの ★3で えらべる（えらべる 単元を 上に ならべる）
+    const bb=opt.lock?bests():null, open=u=>!bb||uBattleOk(u.id,bb), shown0=pool.filter(u=>!filter||u.g===filter), shown=bb?[...shown0.filter(open),...shown0.filter(u=>!open(u)).map((u,i)=>[uOpenLeft(u.id,bb),i,u]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])]:shown0, nLock=shown.filter(u=>!open(u)).length;      // opt.lock：ひとりで あそぶ バトル。算数の 単元は とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶ ★3で えらべる（えらべる 単元を 上に ならべる）
     const cards=h("div",{class:"ugrid"+(easy?" kidunits":"")},...shown.map(u=>open(u)?h("button",{type:"button",class:"ucard","data-uid":u.id,role:"checkbox","aria-checked":selected.includes(u.id)?"true":"false",onclick:()=>{const i=selected.indexOf(u.id);if(i>=0)selected.splice(i,1);else if(selected.length<UMAX)selected.push(u.id);draw();}},
-      h("span",{class:"ubox",text:selected.includes(u.id)?"✅":""}),h("span",{class:"ubody"},h("b",{text:u.title}),!easy?h("span",{class:"unote",text:u.note}):null))
-      :h("button",{type:"button",class:"ucard ulock","data-uid":u.id,"aria-disabled":"true",onclick:()=>{}},h("span",{class:"ubox","aria-hidden":"true",text:"🔒"}),h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"ulockn",text:T("ust.lock")})))));
+      h("span",{class:"ubox",text:selected.includes(u.id)?"✅":""}),h("span",{class:"ubody"},h("b",{text:u.title}),!easy?h("span",{class:"unote",text:u.note}):null),bb&&opt.udm?h("span",{class:"udmst",innerHTML:uStarH(udStars(u.id,bb)[UD_MODES.indexOf(opt.udm)])}):null)
+      :h("button",{type:"button",class:"ucard ulock","data-uid":u.id,onclick:()=>uLockSheet(u)},h("span",{class:"ubox","aria-hidden":"true",text:"🔒"}),h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"ulockn",text:T("ust.lock",uOpenLeft(u.id,bb))})),h("span",{class:"ulgo",text:T("ud.to")+" ▶"}))));
     const lockNote=nLock?h("div",{class:"note ulocknote",text:T("ust.lock.n",nLock)}):null;
     const setList=easy?[]:(UN.UNIT_SETS||[]).filter(s=>s.units.length>1&&s.units.every(id=>UBY[id]&&UBY[id].subj===subject&&open(UBY[id]))).map(s=>{ const b=upill("",false,()=>{selected.splice(0,selected.length,...s.units.slice(0,UMAX));setsOpen=false;draw();}); b.replaceChildren(...setLabel(s.title)); return b; });
     const sets=setList.length?h("details",{class:"upsets usetd",open:setsOpen,ontoggle:e=>{ setsOpen=e.target.open; }},h("summary",{text:"⭐ おすすめの組《く》み合《あ》わせ"}),h("div",{class:"set-grid"},...setList)):null;      // おすすめは たたんでおく（単元カードを先に見せる）
@@ -8227,10 +8704,14 @@ function uModeSheet(u,choice,start){
     return h("div",{class:"umwrap um-"+m},b,tog,list);
   };
   const first=btn("n","⏱",s.n), firstB=first.tagName==="BUTTON"?first:first.firstChild;
+  /* 4つ目：うでだめし。ひらいた 単元は ここから そのまま バトルへ。まだの 単元は 🔒（3つ ぜんぶ ★3つ） */
+  const udRow=LESSON?null:uBattleOk(u.id)?h("button",{type:"button",class:"umbtn um-ud",onclick:()=>{ close(); go("#ude?u="+u.id); }},
+      h("span",{class:"umico","aria-hidden":"true",innerHTML:ic("swords")}),h("span",{class:"umbody"},h("b",{text:T("ud.t")}),h("span",{class:"umd",text:T("ud.row.d")})),h("span",{class:"umst udn9",text:"★ "+udSum(u.id)+" / 9"}))
+    :h("div",{class:"umbtn um-ud lock",role:"note"},h("span",{class:"umico","aria-hidden":"true",text:"🔒"}),h("span",{class:"umbody"},h("b",{text:T("ud.t")}),h("span",{class:"umd",text:T("ud.row.lock")})));
   const el=h("div",{class:"sheetbg exbg",id:"umsheet",onclick:e=>{ if(e.target===el) close(); }},
     h("div",{class:"sheet umsheet",role:"dialog","aria-modal":"true","aria-label":T("um.t")},
       h("h3",{text:T("um.t")}),h("p",{class:"umu",text:u.title}),
-      first,btn("ta","🏁",s.ta),btn("sd","🔥",s.sd),
+      first,btn("ta","🏁",s.ta),btn("sd","🔥",s.sd),udRow,
       h("button",{type:"button",class:"btn sub s umx",text:T("back"),onclick:close})));
   document.addEventListener("keydown",onKey); document.body.appendChild(el); firstB.focus();
 }
@@ -8594,7 +9075,8 @@ function renderSubjItem(q){
       return h("div",{class:"ucardw"},
         h("button",{type:"button",class:"ucard"+uGlow(u.id,bb),"data-id":u.id,...(mix?{role:"checkbox","aria-checked":on?"true":"false"}:{}),onclick:()=>mix?toggle(u.id):one(u)},
           mix?h("span",{class:"ubox","aria-hidden":"true",text:on?"✅":""}):null,
-          h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"unote",text:(g?"":u.g+"年《ねん》　")+(u.note&&u.note!==u.title?u.note:"")}),uStarRow(u.id,bb)),
+          h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"unote",text:(g?"":u.g+"年《ねん》　")+(u.note&&u.note!==u.title?u.note:"")}),uStarRow(u.id,bb),
+            LESSON||!uIsMath(u.id)?null:uBattleOk(u.id,bb)?h("span",{class:"udbadge",text:T("ud.badge")}):uOpenLeft(u.id,bb)===1?h("span",{class:"udnear",text:T("ud.near",1)}):null),
           mix?null:h("span",{class:"siplay","aria-hidden":"true",text:"▶"})),
         h("button",{type:"button",class:"btn sub s uexb",text:"💡","aria-label":T("u.ex")+"："+u.title,title:T("u.ex"),onclick:()=>uEx(u)})); }):[h("div",{class:"empty",text:T("si.none")})]));
     foot.hidden=!mix; cnt.textContent=T("u.sel",sel.length); startBtn.disabled=!sel.length;
@@ -8649,10 +9131,13 @@ function renderSubjRoom(q){
   const items=gs.map(x=>{ const el=tile("sritem",mark(x.id),siName(x.t),T("sr.n",x.units.length)+(x.tools.length?"＋"+x.tools.map(t=>siName(t.t)).join("・"):""),()=>go(`#subj?s=sansu&item=${x.id}`));
     const got=x.units.reduce((n,u)=>n+uStarSum(u.id,bb),0), max=x.units.length*9, td=el.querySelector(".td");      // まとまりの ★の ようす（ぜんぶで 👑）
     if(td&&max) td.append(h("br"),h("span",{class:"ustsum",text:T("ust.sum",got,max)+(got>=max?" 👑":"")}));
+    /* まとまりの 色がわり：中の 単元が ぜんぶ 虹色（★9こ）＝ 虹色の タイル、中の カードが ぜんぶ 金の ふち（いつもの・タイム・サドンの どれかで ★3）＝ 金の タイル（単元カードの uGlow と 同じ きまり） */
+    if(max){ if(got>=max) el.classList.add("srrainbow"); else if(x.units.every(u=>uGlow(u.id,bb))) el.classList.add("srgold"); }      // 金は 単元カードの ふち（uGlow）と 同じ きまり：中の カードが ぜんぶ 金か 虹色
     return el; });
   const tools=tk.map(t=>tile("srtool",(tkIco[t.id]||(()=>mark("")))(),siName(t.t),siName(t.d),()=>t.go.startsWith("url:")?(location.href=t.go.slice(4)):go(t.go)));
   app.replaceChildren(h("div",{class:"up kid si sroom"},
     h("div",{class:"topbar"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go("#home")}),h("h2",{class:"th2 uttl",text:T("sr.title")}),h("span")),
+    LESSON?null:udSteps(0),
     h("section",{class:"zone s-math srz"},h("h3",{class:"srh",text:T("sr.units")}),items.length?h("div",{class:"tiles srgrid sritems"},...items):h("div",{class:"empty",text:T("si.none")})),
     tools.length?h("section",{class:"zone s-math srz"},h("h3",{class:"srh",text:T("sr.tokkun")}),h("div",{class:"tiles srgrid srtools"},...tools)):null,
     h("p",{class:"srall"},h("a",{href:"#units?kid=1&subj=sansu&all=1",class:"gdlink",text:T("sr.all")}))));
@@ -9409,9 +9894,10 @@ function route(){
   stopTimer(); P=null; M=null; QK=null; QS=null; QH=null; if(RKH) clearInterval(RKH.iv); RK=null; RKH=null; ckStop(); prStop(); wakeOff();
   if(ES){ ES.close(); ES=null; }
   const {path:path0,q}=params(), path=location.hash.startsWith("#q=")?"qlink":location.hash.startsWith("#u=")?"ulink":path0;
-  if(path==="subj"||(path==="units"&&q.get("kid")==="1")) RUNBACK=location.hash; else if(!["play","setup","ulink","meter"].includes(path)) RUNBACK=null;
-  setLG(path==="home"||path==="modesetup"||path==="join"||path==="record"?ui.grade:0);
-  document.body.dataset.v=["check","play","setup","modesetup","mode","join","lobby","host","teacher","record","make","qlink","units","subj","ulink","hiroba","zukan","tanken","feedback","meter"].includes(path)?path:path==="crank"?"record":"home";
+  if(path==="subj"||(path==="units"&&q.get("kid")==="1")) RUNBACK=location.hash; else if(!["play","setup","ulink","meter","ude"].includes(path)) RUNBACK=null;
+  setLG(path==="home"||path==="modesetup"||path==="join"||path==="record"||path==="ude"?ui.grade:0);
+  document.body.dataset.gr=path==="subj"||path==="ude"||path==="modesetup"||(path==="units"&&q.get("kid")==="1")?"1":"0";      // 単元・バトルを えらぶ 画面では 右上の 学年を ずっと 出す（問題が はじまったら 出さない。2026-11-26 ユーザー指示）
+  document.body.dataset.v=["check","play","setup","modesetup","mode","join","lobby","host","teacher","record","make","qlink","units","subj","ude","ulink","hiroba","zukan","tanken","feedback","meter"].includes(path)?path:path==="crank"?"record":"home";
   // 課題リンク（task=1）で開いたゲームでは、ほかの画面への入口を隠す（授業モード）
   const lesson=!!lockedHash||((path==="play"||path==="mode"||path==="meter")&&q.get("task")==="1")||((path==="qlink"||path==="ulink")&&/[&?]task=1(?![0-9])/.test(location.hash));
   LESSON=lesson; document.body.classList.toggle("lesson",lesson); const lic=document.getElementById("licLink"); if(lic) lic.hidden=lesson;
@@ -9427,6 +9913,7 @@ function route(){
   else if(path==="play") renderPlay(q);
   else if(path==="setup") renderSetup(q);
   else if(path==="modesetup") renderModeSetup(q);
+  else if(path==="ude") renderUde(q);
   else if(path==="mode") renderMode(q);
   else if(path==="join") renderJoin(q);
   else if(path==="lobby") renderLobby();
@@ -9447,6 +9934,25 @@ function route(){
 }
 setInterval(()=>{let l;try{l=JSON.parse(sessionStorage.getItem("mh_lesson_lock")||"null");}catch(e){} if(l&&(Date.now()-l.at>=5400000||new Date(l.at).toDateString()!==new Date().toDateString()))lessonUnlock();},10000);
 window.addEventListener("hashchange",route);
+/* 答えの ボタン（4たく・すうじの キー）が 画面の 下に はみ出す ときだけ、html[data-fit] で だんだん つめる（#ansfit-style）。
+   問題が かわる たびに 0 から はかりなおす（えがく 前に きめるので ちらつかない）。2026-12-01 Chromebook で はみ出す 報告 */
+const ANSFIT_V=["play","mode","ulink","qlink","lobby","meter","subj","units","tanken","join","hiroba"];
+let ansFitKey="";
+function ansFitEls(){
+  const app=document.getElementById("app"); if(!app||!ANSFIT_V.includes(document.body.dataset.v)) return [];
+  return [...app.querySelectorAll(".choices .choice,.pad button")].filter(e=>e.offsetParent!==null);
+}
+function ansFit(force){
+  const els=ansFitEls(), root=document.documentElement;
+  const key=els.length?els.length+":"+innerWidth+"x"+innerHeight+":"+(els[0].closest(".choices,.pad")?.textContent||"")+":"+(document.querySelector("#app .q")?.textContent||"").slice(0,80):"";
+  if(!force&&key===ansFitKey) return; ansFitKey=key;
+  if(!els.length){ if(root.dataset.fit) delete root.dataset.fit; return; }
+  const over=()=>Math.max(...els.map(e=>e.getBoundingClientRect().bottom+scrollY))>innerHeight-4;
+  delete root.dataset.fit;
+  for(let lv=1;lv<=3&&over();lv++) root.dataset.fit=String(lv);
+}
+new MutationObserver(()=>ansFit(false)).observe(document.getElementById("app"),{childList:true,subtree:true});
+window.addEventListener("resize",()=>ansFit(true));
 fgFromHash(); fgWalk(document.body); refreshMedals(); route();
 </script>
 </body>

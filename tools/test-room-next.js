@@ -43,6 +43,7 @@ async function flow(label, base, opt) {
     await T.evaluate(() => { qsNew([{ t: "mc", q: "1+1は？", ch: ["1", "2", "3", "4"], ok: [1], sec: 20, pt: "normal" }], "けんさ", 2); });      // クイズ用の先生のもんだい
     await T.goto(base + "#home"); await T.goto(base + "#teacher?tab=room");
     await T.click('.tc-mode[data-m="chest"]');
+    await T.evaluate(() => { const g = document.getElementById("ng"); if (g.value === "unit") { g.value = "kanji"; g.onchange(); } });      // 2026-11-30：計算スプリントを なくし、はじめは「単元から えらぶ」。けんさは 漢字の ゲームで
     await T.click("#mkroom");
     await T.waitForSelector(".bigcode");
     const code = (await T.textContent(".bigcode")).trim();
@@ -68,6 +69,7 @@ async function flow(label, base, opt) {
       assert.ok((await T.textContent("#nxban")).includes(code), "バナーに 同じコード");
       await T.click(`.tc-mode[data-m="${mode}"]`);
       assert.strictEqual((await T.textContent("#mkroom")).trim(), "この部屋で つぎへ");
+      await T.evaluate(() => { const g = document.getElementById("ng"); if (g.value === "unit") { g.value = "kanji"; g.onchange(); } });      // 2026-11-30：計算スプリントを なくし、はじめは「単元から えらぶ」。けんさは 漢字の ゲームで
       await T.click("#mkroom");
       await T.waitForSelector(".bigcode");
       assert.strictEqual((await T.textContent(".bigcode")).trim(), code, "コードが変わらない");

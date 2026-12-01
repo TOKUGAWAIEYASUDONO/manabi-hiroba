@@ -31,6 +31,7 @@ async function crowd(label, base, opt) {
     const T = await page();
     await T.goto(base + "#teacher?tab=room");
     await T.click('.tc-mode[data-m="chest"]');
+    await T.evaluate(() => { const g = document.getElementById("ng"); if (g.value === "unit") { g.value = "kanji"; g.onchange(); } });      // 2026-11-30：計算スプリントを なくし、はじめは「単元から えらぶ」。けんさは 漢字の ゲームで
     await T.click("#mkroom");
     await T.waitForSelector(".bigcode");
     const code = (await T.textContent(".bigcode")).trim();
