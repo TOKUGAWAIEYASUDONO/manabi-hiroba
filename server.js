@@ -481,6 +481,8 @@ http.createServer(async (req, res) => {
   try {
     if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/manabi-hiroba.html" || url.pathname === "/index.html")) {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      /* テスト用：DEV_OPEN=1 で 起動した ときだけ、ページに しるしを 足す（じぶんの PC で ぜんぶ ひらいて ためす。index.html の DEVOPEN。本番の サイトは この server.js を 通らない） */
+      if (process.env.DEV_OPEN === "1") return res.end(fs.readFileSync(PAGE, "utf8").replace("<head>", "<head><script>window.DEV_OPEN=true</script>"));
       return fs.createReadStream(PAGE).pipe(res);
     }
     const dm = url.pathname.match(/^\/data\/((?:gen\/)?[\w-]+\.js)$/);   // data/gen/*.js は単元ごとの問題の型
