@@ -10553,7 +10553,7 @@ function devOpenAll(){
 function devBar(){
   const on=store.get("devopen_test",0)===1, el=document.createElement("div"); el.id="devbar";
   el.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9999;display:flex;gap:6px;align-items:center;background:rgba(20,20,30,.82);color:#fff;border-radius:99px;padding:4px 6px 4px 12px;font:700 12px/1.4 sans-serif";
-  el.innerHTML=`<span>テスト用：${on?"ぜんぶ ひらいて いるよ":"はじめからの じょうたい"}</span><button type="button" style="border:0;border-radius:99px;padding:3px 10px;font:inherit;cursor:pointer;background:#ffd34d;color:#3a2200">${on?"はじめから ためす":"ぜんぶ ひらく"}</button>`;
+  el.innerHTML=`<span>テストよう：${on?"ぜんぶ ひらいて いるよ":"はじめからの じょうたい"}</span><button type="button" style="border:0;border-radius:99px;padding:3px 10px;font:inherit;cursor:pointer;background:#ffd34d;color:#3a2200">${on?"はじめから ためす":"ぜんぶ ひらく"}</button>`;
   el.querySelector("button").onclick=()=>{ if(on){ ["mh_best","mh_col","mh_spbest"].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); store.set("devopen_test",0); } else devOpenAll(); location.hash="#home"; location.reload(); };
   document.body.appendChild(el);
 }
