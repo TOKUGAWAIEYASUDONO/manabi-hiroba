@@ -2741,6 +2741,62 @@ body[data-v="home"] #hRec{display:none}
 .fb.ok{color:#0b7a3e}
 .score{font-family:var(--gf);color:var(--edge)}
 .score rt{font-family:'BIZ UDPGothic',sans-serif}
+/* ---------- きせかえの へや（#kisekae） ---------- */
+.ksw{font-family:var(--gf)}.ksw rt{font-family:'BIZ UDPGothic',sans-serif}.ksw button{font-family:inherit;font-weight:400}
+.ksw>.topbar{margin-bottom:14px}
+.ksw>.topbar>.ks-ttl{flex:0 1 auto;margin:0 auto;justify-content:center;color:#fff;background:linear-gradient(#ff8fb3,#e2457f);border:4px solid #fff;outline:3px solid var(--edge);border-radius:99px;padding:2px 28px;font-size:clamp(19px,2.6vw,26px);line-height:1.5;-webkit-text-stroke:5px var(--edge);paint-order:stroke fill;box-shadow:0 5px 0 var(--edge)}
+.ks{display:grid;grid-template-columns:minmax(280px,40%) minmax(0,1fr);gap:18px;align-items:start}
+.ks-stage{position:sticky;top:10px;aspect-ratio:1/1.08;border:4px solid #fff;outline:3px solid var(--edge);border-radius:28px;box-shadow:0 7px 0 var(--edge),0 16px 24px rgba(0,0,0,.2);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 10px 14px;
+  background:linear-gradient(180deg,rgba(190,240,255,.2),rgba(255,255,255,0) 55%),url(vendor/img/island/base-a.webp) 46% 42%/260% auto}
+.ks-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 38%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);pointer-events:none}
+.ks-deco i{position:absolute;font-style:normal;font-size:clamp(40px,7vw,84px);opacity:.55;filter:drop-shadow(0 4px 2px rgba(0,0,0,.12))}
+.ks-deco i:nth-child(1){left:6%;top:8%;transform:rotate(-10deg)}.ks-deco i:nth-child(2){right:7%;top:22%;font-size:clamp(28px,5vw,56px);transform:rotate(12deg)}.ks-deco i:nth-child(3){left:12%;bottom:26%;font-size:clamp(24px,4vw,44px);opacity:.4}
+.ks-me{position:relative;z-index:2;width:72%;max-width:330px;animation:ghbob 2.8s ease-in-out infinite}
+.ks-me .mkw{width:100%}.ks-me .mki{filter:drop-shadow(0 12px 6px rgba(30,50,20,.3))}
+.ks-floor{position:absolute;left:22%;right:22%;bottom:17%;height:7%;border-radius:50%;background:rgba(40,60,30,.22);filter:blur(4px);z-index:1}
+.ks-plate{position:relative;z-index:3;margin-top:-4px;display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(var(--cream1),#ffe9b8);border:3px solid var(--edge);border-radius:18px;box-shadow:0 4px 0 var(--edge);padding:4px 22px;min-width:52%;text-align:center}
+.ks-plate b{font-size:20px;font-weight:400;line-height:1.5}.ks-plate .kzt{font-size:13px;color:var(--edge)}
+.ks-try{position:absolute;left:50%;top:12px;transform:translateX(-50%) rotate(-3deg);z-index:4;white-space:nowrap;background:#e2457f;color:#fff;border:3px solid #fff;border-radius:99px;padding:1px 16px;font-size:14px;box-shadow:0 3px 0 rgba(90,51,6,.5)}
+.ks-shelf{background:linear-gradient(#fffaf0,#ffefc6);border:4px solid var(--edge);border-radius:26px;box-shadow:0 6px 0 var(--edge);padding:12px}
+.ks-tabs{display:flex;gap:6px;margin-bottom:12px}
+.ks-tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px 5px;border:3px solid var(--edge);border-radius:16px;background:linear-gradient(var(--cream1),var(--cream2));box-shadow:0 4px 0 var(--edge);color:var(--ink);cursor:pointer;transition:transform .07s ease-out,box-shadow .07s ease-out;-webkit-tap-highlight-color:transparent}
+.ks-tab:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.ks-tab.on{background:linear-gradient(var(--gold1),var(--gold2));transform:translateY(2px);box-shadow:0 2px 0 var(--edge)}
+.ks-ti{font-size:24px;line-height:1.2}.ks-tab b{font-size:14px;font-weight:400;white-space:nowrap}.ks-tab small{font-size:11.5px;color:var(--edge)}.ks-tab small.all{color:#b3541e}
+.ks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.ks-grid.tt{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.ks-it{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;min-height:118px;border:3px solid var(--edge);border-radius:18px;background:linear-gradient(#fff,#fff6dd);box-shadow:0 5px 0 var(--edge);color:var(--ink);cursor:pointer;transition:transform .07s ease-out,box-shadow .07s ease-out;-webkit-tap-highlight-color:transparent}
+.ks-it:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.ks-pic{display:grid;place-items:center;width:60px;height:60px;flex:none}
+.ks-pic .kzi{font-size:42px;line-height:1;display:grid;place-items:center;width:60px;height:60px}.ks-pic .kzi.bg{border-radius:14px;border:2px solid rgba(90,51,6,.3);font-size:32px}
+.ks-pic img{width:68px;height:68px;max-width:none}
+.ks-nm{font-size:12.5px;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+.ks-f{margin-top:auto;display:inline-flex;align-items:center;gap:3px;border-radius:99px;padding:0 9px;font-size:12px;line-height:1.7;white-space:nowrap}
+.ks-f.on{background:#1b7a4b;color:#fff}.ks-f.have{background:#e9f4e4;color:#1b5a3a}.ks-f.pr{background:rgba(48,28,4,.85);color:#ffe9a8}.ks-f.pr .art{width:15px;height:15px}.ks-f.lk img{width:22px;height:22px}
+.ks-it.on{border-color:#1b7a4b;box-shadow:0 5px 0 #145a37;background:linear-gradient(#f4fff2,#d5f2d0)}
+.ks-it.on::after{content:"✓";position:absolute;right:-6px;top:-8px;width:26px;height:26px;border-radius:50%;background:#1b7a4b;color:#fff;border:2px solid #fff;display:grid;place-items:center;font-size:15px}
+.ks-it.no .ks-pic{filter:grayscale(.75);opacity:.6}
+.ks-it.no{background:linear-gradient(#f6f3ea,#e9e2cf)}
+.ks-it.sel{border-color:#e2457f;box-shadow:0 5px 0 #a82a59;background:linear-gradient(#fff5f9,#ffdbe8)}.ks-it.sel .ks-pic{filter:none;opacity:1}
+.ks-act{margin-top:12px;min-height:64px;display:flex;align-items:center;gap:10px;border-radius:18px;padding:8px 12px;background:rgba(255,255,255,.7);border:2px dashed var(--line)}
+.ks-act.sel{background:#fff;border:3px solid #e2457f;box-shadow:0 4px 0 #a82a59;flex-wrap:wrap}
+.ks-hint{font-family:'BIZ UDPGothic',sans-serif;font-size:14px;color:var(--muted);line-height:1.5}
+.ks-msg{display:flex;align-items:center;gap:6px;font-size:17px;color:#b3541e}.ks-msg img{width:28px;height:28px}
+.ks-ap{flex:none;display:grid;place-items:center;width:56px;height:56px}.ks-ap .kzi{font-size:40px;line-height:1}.ks-ap .kzi.bg{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:28px}
+.ks-ab{flex:1;min-width:8em;display:flex;flex-direction:column}.ks-ab b{font-size:17px;font-weight:400}.ks-ab small{font-family:'BIZ UDPGothic',sans-serif;font-size:13px;color:var(--muted);line-height:1.45}
+.ks-abtn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn.ks-buy{display:inline-flex;align-items:center;gap:6px;margin:0;background:linear-gradient(#ffd23e,#ff9a1a);color:#4a2806;font-size:17px;padding:9px 20px}.btn.ks-buy .art{width:22px;height:22px}
+.ks-bal{flex:none}
+@media (max-width:760px){
+  .ks{grid-template-columns:1fr;gap:12px}
+  .ks-stage{position:sticky;top:6px;z-index:6;aspect-ratio:auto;height:214px;padding-bottom:8px}
+  .ks-me{width:auto;height:146px;aspect-ratio:1}.ks-plate{padding:2px 16px}.ks-plate b{font-size:17px}
+  .ks-shelf{padding:10px 8px;border-radius:22px}.ks-tab b{font-size:11.5px}.ks-ti{font-size:20px}.ks-tab small{font-size:10.5px}
+  .ks-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ks-grid.tt{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ks-act.sel{position:sticky;bottom:6px;z-index:5}
+  .ksw>.topbar>.ks-ttl{padding:1px 14px;font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.ks-me{animation:none}}
 /* ---------- 押した 手ごたえ（2026-12-01 ユーザー「クリック感が 前みたいに ほしい」）：どの ふだも おすと しずむ・かげが へる ---------- */
 .gh-gate,.gh-dk,.gh-sj,.gh-prof,.gh-x,.ucard,.umbtn,.udm{transition:transform .07s ease-out,box-shadow .07s ease-out,filter .07s ease-out;-webkit-tap-highlight-color:transparent}
 .gh-gate:active{transform:skewX(-5deg) translateY(6px) scale(.985);box-shadow:0 1px 0 var(--edge),0 4px 8px rgba(0,0,0,.25);filter:brightness(.93)}
@@ -3105,6 +3161,8 @@ const TX={
  "gh.grade":[g=>`${g}年《ねん》生《せい》`],"gh.nograde":["学年《がくねん》を えらぼう"],
  "gh.say0":["まずは どうじょうで とっくん しよう！"],"gh.say1":["★が ふえたね！ うでだめしに いってみよう"],"gh.say2":["きょうも とっくん しよう！"],"gh.say3":["たんけんで ボスに ちょうせん しよう！"],
  "gh.sheet":["どうじょうを えらぼう"],"gh.sheet.d":["とっくんで ★3を とると、その 単元《たんげん》で うでだめしが できるよ"],"gh.close":["とじる"],"gh.menu":["メニュー"],
+ "ks.t":["きせかえの へや"],"ks.tab.sb":["すがた"],"ks.on":["つけてるよ"],"ks.try":["ためしに つけてるよ"],"ks.buy":[n=>`${n}こで かう`],"ks.canbuy":["どんぐりで かえるよ"],"ks.short":[n=>`どんぐりが あと ${n}こ たりないよ`],
+ "ks.hint":["もっている ものは おすと つけられるよ。まだの ものは おすと ためしに つけられるよ。"],"ks.cancel":["やめる"],"ks.bought":[n=>`「${n}」を ゲット！`],
  "gh.home":["ホーム"],"gh.hiroba":[`<span class="gh-l">じぶんの </span>ひろば`],"gh.kise":["きせかえ"],"gh.rec":["きろく"],"gh.code":[`コード<span class="gh-l">で はいる</span>`],
  "ud.t":["うでだめし"],"ud.which":["どの バトルに する？"],"ud.note":["どうじょうの とっくんで ★3つ とった 単元《たんげん》を、バトルで つかえるよ","どうじょうの とっくんで ★3つ とった たんげんを、バトルで つかえるよ"],
  "ud.unit":["単元《たんげん》","たんげん"],"ud.chg":["かえる"],"ud.go":["はじめる"],
@@ -4023,9 +4081,62 @@ function renderHome(){
   const $i=id=>document.getElementById(id), onc=(id,f)=>{ const e=$i(id); if(e) e.onclick=f; };
   onc("hDojo",openDojoSheet); onc("hUde",()=>go("#ude")); onc("hTan",()=>go(colTanken()?"#tanken":"#hiroba"));
   onc("ghProf",openGradeSheet); onc("ghHome",()=>window.scrollTo({top:0,behavior:"smooth"}));
-  onc("colDoor",()=>go("#hiroba")); onc("ghKise",()=>{ if(S.sb&&S.sb.c){ HS.sbTab="kz"; HS.pane="me"; HS.shop=false; } go("#hiroba"); });
+  onc("colDoor",()=>go("#hiroba")); onc("ghKise",()=>go("#kisekae"));
   onc("ghRec",()=>go("#record")); onc("ghCode",()=>go("#join"));
   $("#hJoin2").onclick=()=>go("#join"); $("#hTeach2").onclick=()=>go("#teacher");
+}
+/* ===== きせかえの へや（#kisekae）：2026-12-01 ユーザー「着せ替えの画面を ちゃんと 作ってほしい」 =====
+   左（スマホは 上）に じぶんの まなびっこの ぶたい、右に すがた・ぼうし・もちもの・はいけい・しょうごうの たな。
+   もっている物は おすと すぐ つく（もう一度で はずす）。まだの 物は「ためしに つける」→ どんぐりで かう／もらえる 条件を 見る。
+   きまり（ねだん・もらえる 条件・つける）は data/collection.js の まま（kzBuy・kzWear・sbBuy・sbSet）。ここは 見た目だけ。 */
+const KS={tab:"h",sel:null,msg:""}, KS_TABS=["sb","h","p","b","t"], KS_ICO={sb:"🐾",h:"🎩",p:"🎒",b:"🌈",t:"🏷️"};
+function renderKisekae(){
+  if(!COLOK||colMode()!=="on") return go("#home");
+  setLG(ui.grade);
+  const S=colTouch();
+  if(!S.sb.c){ HS.pane=null; return go("#hiroba"); }      // はじめの 1たいは ひろばで きまる
+  KS.sel=null; KS.msg=""; ksDraw();
+}
+function ksDraw(keep){
+  const S=colGet(), bal=COL.balance(S), eq=COL.kzOf(S,"sb"), tab=KS.tab;
+  const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t);
+  const has=x=>x.sb?S.sb.o.includes(x.id):COL.kzHas(S,x.id), on=x=>x.sb?S.sb.c===x.id:eq[x.s]===x.id;
+  const nm=x=>x.sb?sbNm(x.id):kzNm(x.id), price=x=>x.sb?COL.SB_PRICE:x.price;
+  const items=list(tab), cur=items.find(x=>x.id===KS.sel&&!has(x))||null; if(!cur) KS.sel=null;
+  const pid=cur&&cur.sb?cur.id:S.sb.c, peq={...eq}; if(cur&&!cur.sb) peq[tab]=cur.id;
+  const bg=peq.b&&kzC(peq.b), ttl=peq.t&&kzC(peq.t);
+  const stage=`<div class="ks-stage${bg?" hasbg":""}"${bg?` style="${kzBgCss(bg)}"`:""}>
+      ${bg?`<span class="ks-deco" aria-hidden="true"><i>${bg.ch}</i><i>${bg.ch}</i><i>${bg.ch}</i></span>`:""}
+      ${cur?`<span class="ks-try">${T("ks.try")}</span>`:""}
+      <div class="ks-me">${sbDress(pid,256,{h:peq.h,p:peq.p})}</div><span class="ks-floor" aria-hidden="true"></span>
+      <div class="ks-plate"><b>${sbNm(pid)}</b>${ttl?`<span class="kzt">${ttl.ch} ${kzNm(ttl.id)}</span>`:""}</div></div>`;
+  const tabs=KS_TABS.map(t=>{ const l=list(t), n=l.filter(has).length; return `<button type="button" class="ks-tab${t===tab?" on":""}" role="tab" aria-selected="${t===tab}" data-kstab="${t}"><span class="ks-ti" aria-hidden="true">${KS_ICO[t]}</span><b>${t==="sb"?T("ks.tab.sb"):T("col.kz.s."+t)}</b><small${n>=l.length?' class="all"':""}>${n} / ${l.length}</small></button>`; }).join("");
+  const card=x=>{ const h=has(x), o=on(x), s=cur&&cur.id===x.id;
+    const pic=x.sb?`<img src="vendor/img/soutai/${x.id}-128.webp" alt="" width="128" height="128" decoding="async">`:kzIcon(x);
+    const foot=o?`<span class="ks-f on">${T("ks.on")}</span>`:h?`<span class="ks-f have">${T("col.kz.have")}</span>`:price(x)?`<span class="ks-f pr">${acornSvg("ac")}${price(x)}</span>`:`<span class="ks-f lk">${fl("lock")}</span>`;
+    return `<button type="button" class="ks-it${o?" on":""}${h?"":" no"}${s?" sel":""}${x.sb?" sb":""}" data-ks="${x.id}" aria-pressed="${o||!!s}"><span class="ks-pic">${pic}</span><span class="ks-nm">${nm(x)}</span>${foot}</button>`; };
+  let act;
+  if(cur){ const p=price(cur), short=p?p-bal:0;
+    act=`<div class="ks-act sel"><span class="ks-ap">${cur.sb?`<img src="vendor/img/soutai/${cur.id}-128.webp" alt="" width="64" height="64">`:kzIcon(cur)}</span><span class="ks-ab"><b>${nm(cur)}</b><small>${p?(short>0?T("ks.short",short):T("ks.canbuy")):kzUnTxt(cur)}</small></span>
+      <span class="ks-abtn">${p?`<button type="button" class="btn ks-buy" id="ksBuy"${short>0?" disabled":""}>${acornSvg("ac")}${T("ks.buy",p)}</button>`:""}<button type="button" class="btn sub s" id="ksNo">${T("ks.cancel")}</button></span></div>`;
+  } else act=`<div class="ks-act">${KS.msg?`<span class="ks-msg" role="status">${fl("sparkles")}${KS.msg}</span>`:`<span class="ks-hint">${T("ks.hint")}</span>`}</div>`;
+  app.innerHTML=`<div class="ksw">
+    <div class="topbar"><button type="button" class="back" id="ksBk">${BK()}</button><h2 class="th2 ks-ttl">${T("ks.t")}</h2><span class="gh-cur ks-bal" role="img" aria-label="${esc(rbp(T("col.door.d",bal)))}">${fl("chestnut")}${bal}</span></div>
+    <div class="ks">${stage}
+      <div class="ks-shelf"><div class="ks-tabs" role="tablist" aria-label="${esc(rbp(T("ks.t")))}">${tabs}</div>
+        <div class="ks-grid${tab==="t"?" tt":""}" role="group">${items.map(card).join("")}</div>${act}</div></div></div>`;
+  $("#ksBk").onclick=()=>go("#home");
+  app.querySelectorAll("[data-kstab]").forEach(b=>b.onclick=()=>{ KS.tab=b.dataset.kstab; KS.sel=null; KS.msg=""; ksDraw({tab:KS.tab}); });
+  app.querySelectorAll("[data-ks]").forEach(b=>b.onclick=()=>{ const x=items.find(y=>y.id===b.dataset.ks); if(!x) return; KS.msg="";
+    if(has(x)){ KS.sel=null; if(x.sb?COL.sbSet(S,x.id):COL.kzWear(S,"sb",tab,x.id)) colSave(); }
+    else KS.sel=KS.sel===x.id?null:x.id;
+    ksDraw({id:x.id}); });
+  const by=$("#ksBuy"); if(by) by.onclick=()=>{ if(!cur) return; const ok=cur.sb?COL.sbBuy(S,cur.id):COL.kzBuy(S,cur.id); if(!ok) return;
+    if(!cur.sb) COL.kzWear(S,"sb",tab,cur.id);      // かったら すぐ つける
+    colSave(); sfx("coin"); if(typeof confetti==="function"&&!matchMedia("(prefers-reduced-motion:reduce)").matches) confetti({particleCount:60,spread:70,origin:{y:.6},disableForReducedMotion:true});
+    KS.msg=T("ks.bought",rbp(nm(cur))); KS.sel=null; ksDraw({id:cur.id}); };
+  const no=$("#ksNo"); if(no) no.onclick=()=>{ const id=KS.sel; KS.sel=null; ksDraw({id}); };
+  if(keep){ const f=keep.id?app.querySelector(`[data-ks="${keep.id}"]`):app.querySelector(`[data-kstab="${keep.tab}"]`); if(f) f.focus({preventScroll:true}); }
 }
 /* 右上の学年：押すと選び直し */
 function openGradeSheet(){
@@ -10319,7 +10430,7 @@ function route(){
   setLG(path==="home"||path==="modesetup"||path==="join"||path==="record"||path==="ude"?ui.grade:0);
   document.body.dataset.gr=path==="subj"||path==="ude"||path==="modesetup"||(path==="units"&&q.get("kid")==="1")?"1":"0";      // 単元・バトルを えらぶ 画面では 右上の 学年を ずっと 出す（問題が はじまったら 出さない。2026-11-26 ユーザー指示）
   document.body.dataset.tan="";
-  document.body.dataset.v=["check","play","setup","modesetup","mode","join","lobby","host","teacher","record","make","qlink","units","subj","ude","ulink","hiroba","zukan","tanken","feedback","meter"].includes(path)?path:"home";
+  document.body.dataset.v=["check","play","setup","modesetup","mode","join","lobby","host","teacher","record","make","qlink","units","subj","ude","ulink","hiroba","zukan","tanken","kisekae","feedback","meter"].includes(path)?path:"home";
   // 課題リンク（task=1）で開いたゲームでは、ほかの画面への入口を隠す（授業モード）
   const lesson=!!lockedHash||((path==="play"||path==="mode"||path==="meter")&&q.get("task")==="1")||((path==="qlink"||path==="ulink")&&/[&?]task=1(?![0-9])/.test(location.hash));
   LESSON=lesson; document.body.classList.toggle("lesson",lesson); const lic=document.getElementById("licLink"); if(lic) lic.hidden=lesson;
@@ -10351,6 +10462,7 @@ function route(){
   else if(path==="hiroba"&&COLOK) renderHiroba();
   else if(path==="zukan"&&COLOK) renderZukan();
   else if(path==="tanken"&&COLOK) renderTanken();
+  else if(path==="kisekae"&&COLOK) renderKisekae();
   else renderHome();
 }
 setInterval(()=>{let l;try{l=JSON.parse(sessionStorage.getItem("mh_lesson_lock")||"null");}catch(e){} if(l&&(Date.now()-l.at>=5400000||new Date(l.at).toDateString()!==new Date().toDateString()))lessonUnlock();},10000);
