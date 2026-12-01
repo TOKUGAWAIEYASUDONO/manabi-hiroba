@@ -2741,6 +2741,22 @@ body[data-v="home"] #hRec{display:none}
 .fb.ok{color:#0b7a3e}
 .score{font-family:var(--gf);color:var(--edge)}
 .score rt{font-family:'BIZ UDPGothic',sans-serif}
+/* ---------- 押した 手ごたえ（2026-12-01 ユーザー「クリック感が 前みたいに ほしい」）：どの ふだも おすと しずむ・かげが へる ---------- */
+.gh-gate,.gh-dk,.gh-sj,.gh-prof,.gh-x,.ucard,.umbtn,.udm{transition:transform .07s ease-out,box-shadow .07s ease-out,filter .07s ease-out;-webkit-tap-highlight-color:transparent}
+.gh-gate:active{transform:skewX(-5deg) translateY(6px) scale(.985);box-shadow:0 1px 0 var(--edge),0 4px 8px rgba(0,0,0,.25);filter:brightness(.93)}
+.gh-dk:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--edge);filter:brightness(.95)}
+.gh-sj:active{transform:translateY(5px);box-shadow:0 1px 0 var(--edge);filter:brightness(.93)}
+.gh-prof:active,.gh-x:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.si .ucard:active,.umbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.si .ucard.ugold:active,.si .ucard.urainbow:active{box-shadow:0 1px 0 #b57f00}
+.sroom .tile:active:not(:disabled),.play.ude .udtiles .tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.hbtn:active:not(:disabled),.back:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--edge)}
+.pad button:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--edge);filter:brightness(.94)}
+@media (hover:hover){
+  .gh-gate:hover:not(:active){transform:skewX(-5deg) translateY(-3px);filter:brightness(1.06)}
+  .gh-dk:hover:not(:active):not(:disabled),.gh-sj:hover:not(:active){transform:translateY(-3px)}
+  .sroom .tile:hover:not(:active),.si .ucard:hover:not(:active),.umbtn:hover:not(:active){transform:translateY(-2px)}
+}
 @media (max-width:760px){
   .up.kid.si .topbar>span:empty{display:none}
   .up.kid.si .topbar>.uttl{padding:1px 16px;font-size:18px}
