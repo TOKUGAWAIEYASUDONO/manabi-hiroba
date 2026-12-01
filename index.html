@@ -2743,9 +2743,9 @@ const TX={
  "ust.h.ta":[(t,n)=>`${n}問《もん》を ${t}より はやく とく`,(t,n)=>`${n}もんを ${t}より はやく とく`],
  "ust.h.ta3":[(t,k,n)=>`${n}問《もん》を ${t}より はやく とく ＋ ${k}問《もん》 いじょう せいかい`,(t,k,n)=>`${n}もんを ${t}より はやく とく ＋ ${k}もん いじょう せいかい`],
  "ust.h.sd":[n=>`${n}問《もん》 れんぞくで せいかい`,n=>`${n}もん れんぞくで せいかい`],
- "ust.h.d":["○は 1回《かい》目《め》で せいかい（ずで かんがえた 問題《もんだい》は 入《はい》らない）。どれかで ★3つ とると、うでだめしで この たんげんを えらべるよ","○は 1かいめで せいかい（ずで かんがえた もんだいは はいらない）。どれかで ★3つ とると、うでだめしで この たんげんを えらべるよ"],
+ "ust.h.d":["○は 1回《かい》目《め》で せいかい（ずで かんがえた 問題《もんだい》は 入《はい》らない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ","○は 1かいめで せいかい（ずで かんがえた もんだいは はいらない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ"],
  "ust.lock":[n=>`あと ★${n}つで ひらくよ`],
- "ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくんの どれかで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
+ "ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
  "hd.dj":["どうじょう"],"hd.dojo":["① どうじょうで とっくん","どうじょうで とっくん"],"hd.dojo.s":["★を あつめよう"],
  "hd.ude":["② うでだめし","うでだめし"],"hd.ude.d":["とっくんの ちからを バトルで ためそう"],
  "hd.st":[(a,k)=>k?`★ ${a}　ひらいた ${k}こ`:`★ ${a}`],
@@ -2756,14 +2756,14 @@ const TX={
  "ud.lv.free":["★が もらえるのは、単元《たんげん》を 1つだけ えらんだ とき","★が もらえるのは、たんげんを 1つだけ えらんだ とき"],
  "ud.boss":["ボスを 1ぴき おいはらうと ★1つ、2ひきで ★2つ、3びきで ★3つ"],
  "ud.sum":[n=>`うでだめしの ★ ${n} / 9`],
- "ud.row.d":["バトルで ちからを ためそう"],"ud.row.lock":["とっくんの どれかで ★3つ とると ひらくよ"],
+ "ud.row.d":["バトルで ちからを ためそう"],"ud.row.lock":["とっくん 3つ ぜんぶで ★3つ とると ひらくよ"],
  "ud.badge":["うでだめしOK"],"ud.near":[n=>`あと ★${n}つで うでだめし`],
- "ud.ls.t":[t=>`「${t}」は まだ ひらいて いないよ`],"ud.ls.d":["どうじょうの とっくんの どれかで ★3つ とると ひらくよ"],"ud.ls.left":[n=>`あと ★${n}つ`],"ud.ls.near":[n=>`あと ★${n}つ！ いちばん ちかい`],"ud.ls.f":["おすと その とっくんが はじまるよ"],
+ "ud.ls.t":[t=>`「${t}」は まだ ひらいて いないよ`],"ud.ls.d":["どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ"],"ud.ls.left":[n=>`あと ★${n}つ`],"ud.ls.near":[n=>`あと ★${n}つ！ いちばん ちかい`],"ud.ls.ok":["★3つ とれた！"],"ud.ls.f":["おすと その とっくんが はじまるよ"],
  "ud.to":["とっくんへ"],
  "ud.r.get":[n=>`うでだめしの ★${n}つ ゲット！`],"ud.r.keep":[n=>`うでだめしの ★${n}つ`],"ud.r.need":[(t,n)=>`「${t}」で 1ばんに なると ★${n}つ`],"ud.r.next":[t=>`つぎは「${t}」に ちょうせん`],"ud.r.top":["★3つ！ さいこう！"],
  "ud.r.boss":[n=>`あと ${n}ひき おいはらうと ★が ふえるよ`],
  "ud.open.go":["この 単元《たんげん》で うでだめし","この たんげんで うでだめし"],
- "st1":["どうじょうで とっくん"],"st2":["どれかで ★3つ"],"st3":["うでだめしが ひらく！"],
+ "st1":["どうじょうで とっくん"],"st2":["3つ ぜんぶ ★3つ"],"st3":["うでだめしが ひらく！"],
  "ust.sum":[(a,b)=>`★ ${a} / ${b}`],
  "how.sp":[(t,n,p)=>`${t}秒《びょう》で ${n}問《もん》 せいかい（${accW(p)}）`,(t,n,p)=>`${t}びょうで ${n}もん せいかい（${accW(p,1)}）`],
  "how.sp.mix":["4つから えらぶ 問題《もんだい》が まざると、いる 数《かず》が 少《すこ》し へるよ。ずで かんがえて せいかいした 問題《もんだい》は 数《かぞ》えないよ","4つから えらぶ もんだいが まざると、いる かずが すこし へるよ。ずで かんがえて せいかいした もんだいは かぞえないよ"],
@@ -3847,7 +3847,7 @@ function finish(){
   else if(sst) nextMsg=sst.stars>=3?T("ust.top"):sst.stars>=sst.cap?T("ust.cap.ch"):sp==="ta"?(sst.stars+1===3&&p.ok<UST_TA_OK3?T("ust.next.ta3",UST_TA_OK3):T("ust.next.ta",sst.stars+1,spFmtMS(UST_TA[sst.tier][sst.stars]))):T("ust.next",sst.stars+1,UST_SD[sst.tier][sst.stars]-p.ok);
   const spNote=sp&&!bx&&!sst?T("sp.nomedal"):"";
   const stN=starRun?medal:sst?sst.stars:-1, stUp=starRun?ures.some(r=>r.up):!!(sst&&sst.up);      // stN：大きく 出す ★の 数（-1＝★の 回では ない）
-  const stOpen=!!openId&&!wasOpen&&uBattleOk(openId);      // どれかの とっくんで はじめて ★3：うでだめしが ひらいた
+  const stOpen=!!openId&&!wasOpen&&uBattleOk(openId);      // 3つの とっくんが ぜんぶ ★3に なった：うでだめしが ひらいた
   const uHow=()=>{ const r=starRun?ures.reduce((a,b)=>!a||b.medal>a.medal||(b.medal===a.medal&&b.o>a.o)?b:a,null):null, id=r?r.id:p.u.ids[0]; return howUStar(UBY[id],!!p.u.choice,sp||"n",starRun?ures.length:1); };
   const boxLeft=bx?boxFor(p.u.box.subj).length:0;
   if(bx) nextMsg=boxLeft?T("sp.box.left",boxLeft):T("sp.box.clear");
@@ -4261,11 +4261,11 @@ const uTier=(u,choice)=>ustTier({...uTierInfo(u),choice:!!choice});
 const uCap=(u,choice,k)=>k>1?2:(choice&&u.g>=3&&uTierInfo(u).ans!=="choice4"?2:3);      // まぜた ときは ★2まで。3年より 上の 入力の 単元を 4つから えらぶと ★2まで
 function uStars(id,b){ const e=(b||bests())["u:"+id]||{}; return {n:ustClamp(e.medal),ta:ustClamp(e.ta),sd:ustClamp(e.sd)}; }
 const uStarSum=(id,b)=>{ const s=uStars(id,b); return s.n+s.ta+s.sd; };
-/* ★が そろった 単元カードの ふち：いつものの ★3つ＝金（バトルに 出せる）、9こ ぜんぶ＝虹色（ゆっくり 光る。動くのは ふちの 色だけ） */
+/* ★が そろった 単元カードの ふち：どれかで ★3つ＝金、9こ ぜんぶ＝虹色（バトルに 出せる）（ゆっくり 光る。動くのは ふちの 色だけ） */
 const uGlow=(id,b)=>{ if(!uIsStar(id)) return ""; const s=uStars(id,b); return s.n+s.ta+s.sd>=9?" urainbow":Math.max(s.n,s.ta,s.sd)>=3?" ugold":""; };
 /* UD-BEGIN うでだめしの かぎと ★の きまり（tools/test-unit-stars.js で検査） */
-const uBattleOk=(id,b)=>{ if(!uIsMath(id)) return true; const s=uStars(id,b); return Math.max(s.n,s.ta,s.sd)>=3; };      // 算数の 単元は、いつもの・タイムアタック・サドンデスの どれかで ★3つ とると うでだめし（ひとりの バトル）に 出せる（2026-11-26：いつもの だけ → どれでも）
-const uOpenLeft=(id,b)=>{ const s=uStars(id,b); return 3-Math.max(s.n,s.ta,s.sd); };      // ひらくまで あと ★いくつ（いちばん ちかい とっくんで）
+const uBattleOk=(id,b)=>{ if(!uIsMath(id)) return true; const s=uStars(id,b); return Math.min(s.n,s.ta,s.sd)>=3; };      // 算数の 単元は、いつもの・タイムアタック・サドンデスの 3つ ぜんぶで ★3つ とると うでだめし（ひとりの バトル・ボス）に 出せる（2026-11-26：いつもの だけ → どれでも、2026-12-01 ユーザー：3つ ぜんぶ）
+const uOpenLeft=(id,b)=>{ const s=uStars(id,b); return (3-s.n)+(3-s.ta)+(3-s.sd); };      // ひらくまで あと ★いくつ（3つの とっくんの たりない ★の ごうけい）
 /* ---- うでだめしの ★（2026-11-26）：単元 × バトル（たからばこ・すごろく・ボス）ごとに ★3つ。1単元で ★9こまで（どうじょうの ★9こと 同じ形）
    ・たからばこ・すごろく：あいての つよさ（やさしい・ふつう・つよい）で 1ばんに なると ★1・2・3。ふつうは やさしいの ★、つよいは ふつうの ★を とると ひらく
    ・ボス：1回で おいはらった 数（1・2・3びき）で ★1・2・3
@@ -5418,10 +5418,10 @@ function uLockSheet(u){
   if(document.getElementById("ulsheet")) return;
   const onKey=e=>{ if(e.key==="Escape") close(); };
   const close=()=>{ el.remove(); document.removeEventListener("keydown",onKey); };
-  const s=uStars(u.id), ch0=uChoice([u.id],UPK.choice), choice=uCap(u,ch0,1)<3?false:ch0, best=Math.max(s.n,s.ta,s.sd), near=["n","ta","sd"].find(m=>s[m]===best);
+  const s=uStars(u.id), ch0=uChoice([u.id],UPK.choice), choice=uCap(u,ch0,1)<3?false:ch0, todo=["n","ta","sd"].filter(m=>s[m]<3), best=Math.max(...todo.map(m=>s[m])), near=todo.find(m=>s[m]===best);      // まだ ★3で ない とっくんの うち いちばん ちかい もの
   const btn=(m,ico)=>h("button",{type:"button",class:"umbtn um-"+m+(m===near?" umhot":""),"data-ulm":m,onclick:()=>{ close(); RUNBACK=location.hash; SPM=m; startUnitRun({ids:[u.id],n:20,t:20,seed:uSeed(),mix:true,choice}); }},
     h("span",{class:"umico","aria-hidden":"true",text:ico}),
-    h("span",{class:"umbody"},h("b",{text:T("sp."+m)}),h("span",{class:"umg",text:m===near?T("ud.ls.near",3-s[m]):T("ud.ls.left",3-s[m])})),
+    h("span",{class:"umbody"},h("b",{text:T("sp."+m)}),h("span",{class:"umg",text:s[m]>=3?T("ud.ls.ok"):m===near?T("ud.ls.near",3-s[m]):T("ud.ls.left",3-s[m])})),
     h("span",{class:"umst",innerHTML:uStarH(s[m])}));
   const first=btn("n","⏱");
   const el=h("div",{class:"sheetbg exbg",id:"ulsheet",onclick:e=>{ if(e.target===el) close(); }},
@@ -8571,7 +8571,7 @@ function unitPicker(root,grade,onChange,opt){
     if(!fixed&&(!easy||subjects.length>1)) controls.append(h("div",{class:"pills subject-pills"},...subjects.map(s=>upill(SUBJ_JA[s],s===subject,()=>{subject=s;filter=easy?grade:gradeOf(s);draw();}))));
     if(!easy&&!gradesOpen) controls.append(h("button",{type:"button",class:"pill small ogbtn",text:T("ms.og"),onclick:()=>{gradesOpen=true;draw();}}));
     else if(!easy) controls.append(h("div",{class:"pills grade-pills"},...([0,1,2,3,4,5,6].map(g=>upill(g?g+"年《ねん》":"ぜんぶ",filter===g,()=>{filter=g;draw();})))));
-    const bb=opt.lock?bests():null, open=u=>!bb||uBattleOk(u.id,bb), shown0=pool.filter(u=>!filter||u.g===filter), shown=bb?[...shown0.filter(open),...shown0.filter(u=>!open(u)).map((u,i)=>[uOpenLeft(u.id,bb),i,u]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])]:shown0, nLock=shown.filter(u=>!open(u)).length;      // opt.lock：ひとりで あそぶ バトル。算数の 単元は とっくん（いつもの・タイムアタック・サドンデスの どれか）の ★3で えらべる（えらべる 単元を 上に ならべる）
+    const bb=opt.lock?bests():null, open=u=>!bb||uBattleOk(u.id,bb), shown0=pool.filter(u=>!filter||u.g===filter), shown=bb?[...shown0.filter(open),...shown0.filter(u=>!open(u)).map((u,i)=>[uOpenLeft(u.id,bb),i,u]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])]:shown0, nLock=shown.filter(u=>!open(u)).length;      // opt.lock：ひとりで あそぶ バトル。算数の 単元は とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶ ★3で えらべる（えらべる 単元を 上に ならべる）
     const cards=h("div",{class:"ugrid"+(easy?" kidunits":"")},...shown.map(u=>open(u)?h("button",{type:"button",class:"ucard","data-uid":u.id,role:"checkbox","aria-checked":selected.includes(u.id)?"true":"false",onclick:()=>{const i=selected.indexOf(u.id);if(i>=0)selected.splice(i,1);else if(selected.length<UMAX)selected.push(u.id);draw();}},
       h("span",{class:"ubox",text:selected.includes(u.id)?"✅":""}),h("span",{class:"ubody"},h("b",{text:u.title}),!easy?h("span",{class:"unote",text:u.note}):null),bb&&opt.udm?h("span",{class:"udmst",innerHTML:uStarH(udStars(u.id,bb)[UD_MODES.indexOf(opt.udm)])}):null)
       :h("button",{type:"button",class:"ucard ulock","data-uid":u.id,onclick:()=>uLockSheet(u)},h("span",{class:"ubox","aria-hidden":"true",text:"🔒"}),h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"ulockn",text:T("ust.lock",uOpenLeft(u.id,bb))})),h("span",{class:"ulgo",text:T("ud.to")+" ▶"}))));
@@ -8619,7 +8619,7 @@ function uModeSheet(u,choice,start){
     return h("div",{class:"umwrap um-"+m},b,tog,list);
   };
   const first=btn("n","⏱",s.n), firstB=first.tagName==="BUTTON"?first:first.firstChild;
-  /* 4つ目：うでだめし。ひらいた 単元は ここから そのまま バトルへ。まだの 単元は 🔒（どれかで ★3つ） */
+  /* 4つ目：うでだめし。ひらいた 単元は ここから そのまま バトルへ。まだの 単元は 🔒（3つ ぜんぶ ★3つ） */
   const udRow=LESSON?null:uBattleOk(u.id)?h("button",{type:"button",class:"umbtn um-ud",onclick:()=>{ close(); go("#ude?u="+u.id); }},
       h("span",{class:"umico","aria-hidden":"true",innerHTML:ic("swords")}),h("span",{class:"umbody"},h("b",{text:T("ud.t")}),h("span",{class:"umd",text:T("ud.row.d")})),h("span",{class:"umst udn9",text:"★ "+udSum(u.id)+" / 9"}))
     :h("div",{class:"umbtn um-ud lock",role:"note"},h("span",{class:"umico","aria-hidden":"true",text:"🔒"}),h("span",{class:"umbody"},h("b",{text:T("ud.t")}),h("span",{class:"umd",text:T("ud.row.lock")})));
