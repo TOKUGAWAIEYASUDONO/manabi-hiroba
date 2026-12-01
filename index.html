@@ -4258,8 +4258,7 @@ const spFmtMS=sec=>sec>=60?T("ust.ms",Math.floor(sec/60),sec%60):T("ust.s",sec);
 const REC_GOALS=[10,30,60,100,150];      // ★の ごうけいで もらえる きせかえ（ひろば公開の あとだけ 出す）
 /* 金・にじの 数えかたは、子どもが どうじょうで 見る 色と そろえる（じぶんで きまりを 作らない）：
    ・単元の 金／にじ ＝ 単元カードの ふちの 色（uGlow）。2026-11-26 から 金は「どれかの あそびかたで ★3」
-   ・まとまりの 金 ＝ 中の 単元が ぜんぶ 金（上と 同じ uGlow）。2026-11-30：単元カードの きまりに そろえた。
-     算数の どうじょうの タイル（renderSubjRoom の srgold）は この時点で まだ「ぜんぶ いつものの ★3」。べつの 作業で 同じ きまりに 直す 予定 */
+   ・まとまりの 金 ＝ 中の 単元が ぜんぶ 金（上と 同じ uGlow）。算数の どうじょうの タイル（renderSubjRoom の srgold）と 同じ きまり（2026-12-01 に どちらも uGlow に そろった） */
 function recStat(us,b){ let got=0,max=0,any=0,gold=0,niji=0;
   for(const u of us){ const s=uStars(u.id,b), n=s.n+s.ta+s.sd, mx=uIsMath(u.id)?9:3, gl=uGlow(u.id,b); got+=n; max+=mx; if(n) any++; if(gl) gold++; if(gl===" urainbow") niji++; }
   return {got,max,any,gold,niji,n:us.length}; }
