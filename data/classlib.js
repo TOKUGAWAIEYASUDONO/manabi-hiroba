@@ -122,7 +122,9 @@
     "CREATE TABLE IF NOT EXISTS cl_score (code TEXT NOT NULL, mid TEXT NOT NULL, k TEXT NOT NULL, m TEXT NOT NULL, v REAL NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (code, mid, k, m))",
     /* 2026-12-01：クラスの きまり（JSON）と、2つの Google アカウントを 同じ 先生に する つながり（alt → who。どちらも sub の ハッシュ） */
     "CREATE TABLE IF NOT EXISTS cl_rule (code TEXT PRIMARY KEY, rule TEXT NOT NULL)",
-    "CREATE TABLE IF NOT EXISTS cl_link (alt TEXT PRIMARY KEY, who TEXT NOT NULL)"];
+    "CREATE TABLE IF NOT EXISTS cl_link (alt TEXT PRIMARY KEY, who TEXT NOT NULL)",
+    /* 2026-12-01：ニックネームに つける しょうごう（きせかえの s:"t" の 品の ID だけ。文字は 画面の 表から 出す） */
+    "CREATE TABLE IF NOT EXISTS cl_mt (code TEXT NOT NULL, mid TEXT NOT NULL, mt TEXT NOT NULL, PRIMARY KEY (code, mid))"];
   let made = false;
   async function ensure(db) { if (!made) { for (const s of SCHEMA) await db.prepare(s).run(); made = true; } }
   const q = (db, sql, ...a) => db.prepare(sql).bind(...a);
@@ -138,6 +140,7 @@
     await q(db, "DELETE FROM cl_score WHERE code IN (" + old + ")", now).run();
     await q(db, "DELETE FROM cl_mem WHERE code IN (" + old + ")", now).run();
     await q(db, "DELETE FROM cl_rule WHERE code IN (" + old + ")", now).run();
+    await q(db, "DELETE FROM cl_mt WHERE code IN (" + old + ")", now).run();
     await q(db, "DELETE FROM cl_class WHERE exp <= ?1", now).run();
     await q(db, "DELETE FROM cl_sess WHERE exp <= ?1", now).run();
   }
@@ -160,10 +163,11 @@
   /* 種類（単元・計算）ごとの 人数 */
   const kinds = (env, code) => all(env.DB, "SELECT k, m, COUNT(*) AS n FROM cl_score WHERE code = ?1 GROUP BY k, m ORDER BY k, m", code);
   async function board(env, code, k, m) {
-    return ranked(await all(env.DB, "SELECT s.mid, s.v, s.at, m.nick, m.emoji FROM cl_score s JOIN cl_mem m ON m.code = s.code AND m.mid = s.mid WHERE s.code = ?1 AND s.k = ?2 AND s.m = ?3", code, k, m), m);
+    return ranked(await all(env.DB, "SELECT s.mid, s.v, s.at, m.nick, m.emoji, t.mt FROM cl_score s JOIN cl_mem m ON m.code = s.code AND m.mid = s.mid LEFT JOIN cl_mt t ON t.code = s.code AND t.mid = s.mid WHERE s.code = ?1 AND s.k = ?2 AND s.m = ?3", code, k, m), m);
   }
   async function ruleOf(db, code) { const r = await one(db, "SELECT rule FROM cl_rule WHERE code = ?1", code); try { return r ? cleanRule(JSON.parse(r.rule)) : null; } catch (e) { return null; } }
-  const strip = r => ({ rank: r.rank, nick: r.nick, emoji: r.emoji, v: r.v });
+  const strip = r => { const o = { rank: r.rank, nick: r.nick, emoji: r.emoji, v: r.v }; if (r.mt) o.mt = r.mt; return o; };
+  const MT_RE = /^t-[a-z0-9-]{1,24}$/;
   /* じぶんの まわり：1位・じぶんの 1つ上・じぶん・1つ下（3人に みたなければ 下を 足す）。2026-12-01 単元カード・モードえらび・リザルト用 */
   function near(bd, mid) {
     const i = bd.findIndex(x => x.mid === mid); if (i < 0) return bd.slice(0, 3).map(x => ({ ...strip(x), me: false }));
@@ -213,9 +217,14 @@
     }
     if (a === "me" || a === "put" || a === "rank" || a === "leave" || a === "ranks") {
       const me = await member(env, b, now); if (!me) return E(404, "member");
+      if ("mt" in b && a !== "leave") {      // しょうごう：ID の 形だけ たしかめる（ない・ちがう 形なら はずす）
+        if (typeof b.mt === "string" && MT_RE.test(b.mt)) await q(db, "INSERT INTO cl_mt (code, mid, mt) VALUES (?1, ?2, ?3) ON CONFLICT (code, mid) DO UPDATE SET mt = excluded.mt", me.code, me.mid, b.mt).run();
+        else await q(db, "DELETE FROM cl_mt WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
+      }
       if (a === "me") return res(200, { nick: me.nick, emoji: me.emoji, title: me.title, exp: me.exp, rule: await ruleOf(db, me.code) });
       if (a === "leave") {
         await q(db, "DELETE FROM cl_score WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
+        await q(db, "DELETE FROM cl_mt WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
         await q(db, "DELETE FROM cl_mem WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
         return res(200, {});
       }
@@ -278,7 +287,7 @@
     }
     const c = await ownClass(env, who, b.code, now); if (!c) return E(404, "class");
     if (a === "del") {
-      for (const t of ["cl_score", "cl_mem", "cl_rule", "cl_class"]) await q(db, "DELETE FROM " + t + " WHERE code = ?1", c.code).run();
+      for (const t of ["cl_score", "cl_mem", "cl_rule", "cl_mt", "cl_class"]) await q(db, "DELETE FROM " + t + " WHERE code = ?1", c.code).run();
       return res(200, {});
     }
     if (a === "title") { const t = cleanTitle(b.title); if (!t) return E(400, "title"); await q(db, "UPDATE cl_class SET title = ?1 WHERE code = ?2", t, c.code).run(); return res(200, { title: t }); }
@@ -292,6 +301,7 @@
     if (a === "kick") {
       if (typeof b.mid !== "string") return E(400, "mid");
       await q(db, "DELETE FROM cl_score WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
+      await q(db, "DELETE FROM cl_mt WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
       await q(db, "DELETE FROM cl_mem WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
       return res(200, {});
     }

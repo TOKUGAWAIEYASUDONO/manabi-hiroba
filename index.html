@@ -673,7 +673,7 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .clsmini .gap,.clsresc .gap{margin-top:4px;font-weight:800;color:#c0392b;text-align:right}
 .clsnear{list-style:none;margin:0;padding:0;display:grid;gap:3px}
 .clsnear li{display:grid;grid-template-columns:3em 1.6em minmax(0,1fr) auto;align-items:center;gap:4px;padding:2px 6px;border-radius:8px}
-.clsnear li.me{background:#ffe7a3;font-weight:800}.clsnear .rk{font-weight:800;color:#8a5a2b}.clsnear .nk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clsnear li.me{background:#ffe7a3;font-weight:800}.clsnear .rk{font-weight:800;color:#8a5a2b}.clsnear .nk{overflow:hidden;text-overflow:ellipsis;line-height:1.3}
 .clsresc{margin:12px 0 4px;padding:12px 14px;border-radius:18px;background:linear-gradient(#fffdf2,#fff3cc);border:3px solid #8a5a2b;box-shadow:0 4px 0 #8a5a2b;color:#4a2a10;text-align:left}
 .clsresc .top{display:flex;align-items:center;gap:6px 10px;font-weight:800;flex-wrap:wrap}.clsresc .tr{font-size:30px;line-height:1}
 .clsresc .big{font-size:26px;color:#b05a00}.clsresc .arr{font-size:18px;color:#8a5a2b;font-style:normal}
@@ -687,6 +687,7 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .clslock::after{content:"🔒";position:absolute;top:6px;right:8px;font-size:16px;filter:none}
 .ucard.clslock,.sritem.clslock,.umbtn.clslock{position:relative}
 .clsask{display:flex;gap:10px;align-items:center;margin:12px 0 4px;padding:10px 12px;border-radius:16px;background:#fffbea;border:2px dashed #d2a45a;color:#4a2a10;text-align:left;font-size:14px}.clsask .e{font-size:28px;line-height:1;filter:grayscale(.2)}.clsask b{display:block;font-size:15px}
+.nk .nmt,.clsnear .nmt{display:table;margin:0 0 1px;line-height:1.5;padding:0 6px;border-radius:99px;background:#efe4ff;color:#5a2d91;font-size:.8em;font-weight:800;white-space:nowrap}
 .clstip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#4a2a10;color:#fff;padding:10px 16px;border-radius:99px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .clsrule{display:grid;gap:10px}.clsrule fieldset{border:1px solid var(--t-ln,#cfdcd2);border-radius:10px;padding:10px 12px;margin:0}.clsrule legend{font-weight:700;padding:0 4px}
 .clsrule .row{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}.clsrule .row label,.clsgrp summary label,.clsgrp .units label{display:inline-flex!important;flex-direction:row!important;gap:6px;align-items:center;margin:0}.clsrule input[type=checkbox],.clsrule input[type=radio]{width:auto;min-height:0;margin:0}.clsrule input[type=time]{width:auto}.clsgrp summary{display:flex;gap:8px;align-items:center}
@@ -2539,7 +2540,7 @@ html[data-fit] #app .q svg{width:auto;max-width:100%}
 <script src="data/tools-viz.js?v=0582ba52"></script>
 <script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
-<script src="data/classlib.js?v=8ae447cb"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
+<script src="data/classlib.js?v=bab395c4"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
 <script src="data/collection.js?v=a190a804"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
@@ -9801,7 +9802,15 @@ const CL=window.MH_CLS||null;
 function clsTry(){ const m=/[?&]clstry=([01])(?![0-9])/.exec(location.hash); if(m) store.set("mh_clstry",m[1]==="1"?1:null); return store.get("mh_clstry",null)===1; }
 function clsOn(){ return !!CL&&(CL.PUBLIC||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||clsTry()); }
 const clsMine=()=>{ const c=store.get(CL?CL.KEEP:"mh_cls",null); return c&&CL&&CL.okCode(c.code)&&c.mid&&c.mk?c:null; };
-const clsId=c=>({code:c.code,mid:c.mid,mk:c.mk});
+/* しょうごう（きせかえの s:"t"）：ID だけ 送る。2026-12-01 ユーザー「称号は ニックネームで 表示」 */
+function clsMt(){ try{ if(!COLOK) return null; const t=COL.kzOf(colGet(),"sb").t; return t&&COL.KZ.some(k=>k.id===t&&k.s==="t")?t:null; }catch(e){ return null; } }
+const clsId=c=>({code:c.code,mid:c.mid,mk:c.mk,mt:clsMt()});
+/* ランキングの 行の しょうごう：表に ある ID だけ（ほかの 子の 画面には きまった ことばだけ） */
+function clsMtH(id){
+  if(typeof nmT==="function") return nmT({mt:id});
+  if(!id||!COLOK||!TX["col.kz.i."+id]) return ""; const k=COL.KZ.find(x=>x.id===id&&x.s==="t"); if(!k) return "";
+  return `<span class="nmt">${esc(k.ch||"")} ${T("col.kz.i."+id)}</span>`;
+}
 async function clsApi(body,tok){
   const r=await fetch(CL.ENDPOINT,{method:"POST",headers:{"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{})},body:JSON.stringify(body)});
   let j={}; try{ j=await r.json(); }catch(e){}
@@ -9866,7 +9875,7 @@ function clsResHtml(j,k,m){
     ${j.near&&j.near.length?clsNearHtml(j.near,m):""}${rk?clsGapHtml(j.near,m):""}
     <div class="ft"><span>${j.n?T("cl.amid",j.n):""}</span><a href="#crank?k=${encodeURIComponent(k)}&m=${m}">${T("cl.all")} ▶</a></div></div>`;
 }
-const clsNearHtml=(rows,m)=>`<ol class="clsnear">${rows.map(x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span aria-hidden="true">${esc(x.emoji)}</span><span class="nk">${esc(x.nick)}${x.me?`（${T("cl.me")}）`:""}</span><b>${clsVal(m,x.v)}</b></li>`).join("")}</ol>`;
+const clsNearHtml=(rows,m)=>`<ol class="clsnear">${rows.map(x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span aria-hidden="true">${esc(x.emoji)}</span><span class="nk">${clsMtH(x.mt)}${esc(x.nick)}${x.me?`（${T("cl.me")}）`:""}</span><b>${clsVal(m,x.v)}</b></li>`).join("")}</ol>`;
 /* 「○位まで あと …」：じぶんより 上の いちばん 近い 子と くらべる（同じ 数は 同じ 順位） */
 function clsGapHtml(rows,m){
   const me=(rows||[]).find(x=>x.me); if(!me) return "";
@@ -9932,7 +9941,7 @@ function renderClsRank(q){
     if(!ks.length){ body.innerHTML=head+`<p class="note">${T("cl.none")}</p><p class="note">${T("cl.how")}</p>`; return; }
     let k=q.get("k"), m=q.get("m"); if(!ks.some(x=>x.k===k&&x.m===m)){ k=ks[0].k; m=ks[0].m; }
     const t=await clsApi({a:"rank",...clsId(c),k,m});
-    const row=x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span class="e" aria-hidden="true">${esc(x.emoji)}</span><span class="nk">${esc(x.nick)}${x.me?`<small>${T("cl.me")}</small>`:""}</span><b>${clsVal(m,x.v)}</b></li>`;
+    const row=x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span class="e" aria-hidden="true">${esc(x.emoji)}</span><span class="nk">${clsMtH(x.mt)}${esc(x.nick)}${x.me?`<small>${T("cl.me")}</small>`:""}</span><b>${clsVal(m,x.v)}</b></li>`;
     const meOut=t.me&&!t.top.some(x=>x.me);
     body.innerHTML=head+`<label class="clsk"><b>${T("cl.pick")}</b><select id="clsK">${ks.map(x=>`<option value="${esc(x.k+"|"+x.m)}"${x.k===k&&x.m===m?" selected":""}>${esc(clsKindName(x.k))}・${T("sp."+x.m)}（${T("cl.n",x.n)}）</option>`).join("")}</select></label>
       <ol class="clslist">${t.top.map(row).join("")}</ol>${meOut?`<ol class="clslist clsmeout">${row({...t.me,me:true})}</ol>`:""}

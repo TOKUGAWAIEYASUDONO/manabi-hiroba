@@ -160,6 +160,13 @@ assert.equal((await call({a:'logout'},L3)).s,200); assert.equal((await call({a:'
   const T3b=(await call({a:'login',cred:await jwt({...good,sub:'3333'})})).j.tok; assert.ok((await call({a:'mine'},T3b)).j.classes.some(x=>x.code===cc.code),'つないだ あとの ログイン');
   assert.equal((await call({a:'link',cred:'dev:x'},T1)).s,401);
   for(const x of [cc,c3]) await call({a:'del',code:x.code},T1); }
+/* 2026-12-01：しょうごう（mt）。ID の 形だけ のこす・ちがう 形は はずす */
+{ const T1=(await call({a:'login',cred:await jwt(good)})).j.tok; const cm=(await call({a:'make',title:'しょうごう'},T1)).j;
+  const k1=(await call({a:'join',code:cm.code})).j, k2=(await call({a:'join',code:cm.code})).j, id=k=>({code:k.code,mid:k.mid,mk:k.mk});
+  await call({a:'put',...id(k1),k:'calc:3',m:'sd',v:9,mt:'t-ippo'}); await call({a:'put',...id(k2),k:'calc:3',m:'sd',v:5,mt:'<b>x</b>'});
+  let r=(await call({a:'rank',...id(k1),k:'calc:3',m:'sd'})).j; assert.equal(r.top[0].mt,'t-ippo'); assert.ok(!('mt' in r.top[1]),'ちがう 形は のこさない');
+  await call({a:'rank',...id(k1),k:'calc:3',m:'sd',mt:null}); r=(await call({a:'rank',...id(k1),k:'calc:3',m:'sd'})).j; assert.ok(!('mt' in r.top[0]),'はずせる');
+  await call({a:'del',code:cm.code},T1); }
 /* GET */
 const g=await (await CL.handleGet(new Request('https://x/api/cls'),env)).json(); assert.deepEqual(g,{on:true,cid:CID,dev:false});
 /* ためしの ログイン（手もとの 見本だけ） */
