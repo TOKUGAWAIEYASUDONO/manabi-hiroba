@@ -481,6 +481,8 @@ http.createServer(async (req, res) => {
   try {
     if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/manabi-hiroba.html" || url.pathname === "/index.html")) {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      /* テスト用：DEV_OPEN=1 で 起動した ときだけ、ページに しるしを 足す（じぶんの PC で ぜんぶ ひらいて ためす。index.html の DEVOPEN。本番の サイトは この server.js を 通らない） */
+      if (process.env.DEV_OPEN === "1") return res.end(fs.readFileSync(PAGE, "utf8").replace("<head>", "<head><script>window.DEV_OPEN=true</script>"));
       return fs.createReadStream(PAGE).pipe(res);
     }
     const dm = url.pathname.match(/^\/data\/((?:gen\/)?[\w-]+\.js)$/);   // data/gen/*.js は単元ごとの問題の型
@@ -505,7 +507,7 @@ http.createServer(async (req, res) => {
       return fs.createReadStream(f).pipe(res);
     }
     if (req.method === "GET" && url.pathname === "/favicon.ico") { res.writeHead(204, { "Cache-Control": "public, max-age=86400" }); return res.end(); }
-    const am = url.pathname.match(/^\/vendor\/(audio\/[\w-]+\.mp3|img\/[\w-]+\.(?:png|svg)|img\/(?:space|battle|island|soutai|teacher)\/[\w-]+\.webp)$/);   // 効果音・BGM・絵（CC0 の素材。vendor/THIRD-PARTY-LICENSES.txt）
+    const am = url.pathname.match(/^\/vendor\/(audio\/[\w-]+\.mp3|img\/[\w-]+\.(?:png|svg)|img\/(?:space|battle|island|soutai|teacher|fluent|tanken|manabikko)\/[\w-]+\.webp|img\/fluent-emoji\/[\w-]+\.svg|img\/fx\/[\w-]+\.png)$/);   // 効果音・BGM・絵（CC0 の素材。vendor/THIRD-PARTY-LICENSES.txt）
     if (req.method === "GET" && am) {
       const f = path.join(__dirname, "vendor", am[1]);
       if (!fs.existsSync(f)) return json(res, 404, { error: "not found" });

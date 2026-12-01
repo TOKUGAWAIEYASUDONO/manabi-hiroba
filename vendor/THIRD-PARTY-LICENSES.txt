@@ -231,6 +231,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ## Fluent Emoji（microsoft/fluentui-emoji。3D の絵を 96px の webp にして vendor/img/fluent/ に同梱。2026-12-01 取得）
 # バトルの 単元えらびの 絵（ふたば・星・ほのお・王冠・かぎ・剣・きらきら）
+# ホーム・どうじょう・問題の 画面の 絵（2026-12-01 追加。おしろ castle は 256px、教科の 絵 abacus・memo・worldmap・microscope・abc は 128px、ほかは 96px）：castle・star・chestnut・house・island・gi・trophy・key・gear・compass・abacus・memo・worldmap・microscope・abc・stopwatch・flag・fire・gradcap・sparkles・bulb・toolbox
 # 配布元：https://github.com/microsoft/fluentui-emoji
     MIT License
 
@@ -259,6 +260,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 - vendor/img/logo-hirametto*.svg・favicon.svg・favicon-32.png・apple-touch-icon.png・icon-192.png・icon-512.png・og-hirametto.png：「ひらめっと」のロゴ。tools/build-logo.js で 2026-11-20 に作った自作の図形（AI生成画像・フォントは使っていない）。
 - vendor/img/manabikko/（まなびっこ 4たい×基本・成長・よろこび の 12枚、各 256px・128px の webp 24ファイル）：AI生成画像。Codex（OpenAI）の画像生成で 2026-11 にこのプロジェクト向けに作成し、透明背景・色補正をして縮小（作業記録は plan/manabikko-art.md）。既存のキャラクターをもとにしたものではない。上記 CC0 素材には含まれない。
 - vendor/img/island/（じぶんのひろばの 島の 部品 18まい＋かざり 26まい、各 256px の webp。11-26 に 島の 地面の 一枚絵 base-a.webp を 追加）：AI生成画像。PC の Codex（OpenAI）の画像生成（image2）で 2026-11-25 にこのプロジェクト向けに作成し、透明背景で縮小。元の PNG は art-src/island/。既存の作品をもとにしたものではない。上記 CC0 素材には含まれない。
+- vendor/img/tanken/map-a.webp（ひろばの「たんけんの ちず」の 背景 1まい）：AI生成画像。PC の Codex（OpenAI）の画像生成（image2）で 2026-11-30 にこのプロジェクト向けに作成し、縮小。元の PNG は art-src/tanken/。既存の作品をもとにしたものではない。上記 CC0 素材には含まれない。
 
 ## 宇宙の世界観の素材（2026-11）
 - vendor/img/space/（背景6枚〔*-norocket と -v2 をふくむ〕と、エネルギー・モニター・星の部品3枚）：AI生成画像。Codex（OpenAI）の画像生成でこのプロジェクト向けに作成。実在の人物の写真ではない。
@@ -500,3 +502,148 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
+## GSAP 3.15.1（うごきの ライブラリ。vendor/gsap-3.15.1.min.js・vendor/gsap-MotionPathPlugin-3.15.1.min.js。2026-11-30 に npm 公式配布元の gsap@3.15.1 dist/ から取得。ステージ版 ボスバトルの エフェクトで 使う）
+Copyright 2026, GreenSock. All rights reserved.
+Subject to the terms at https://gsap.com/standard-license
+（GSAP Standard "No Charge" License。商用の サイトでも 無料で 使える。MIT などの オープンソース ライセンスでは ない。ファイル先頭の 著作権表示は 消さない。GSAP と きそう「コードを 書かずに アニメーションを 作る 道具」に 組みこむ 使い方は 禁止 — この サイトは 当たらない。条件が 変わって いないか、版を 上げる ときに 上の URL を たしかめる）
+
+## pixi.js-7.4.3（WebGL の 描画。vendor/pixi-7.4.3.min.js。2026-11-30 に npm 公式配布元の pixi.js@7.4.3 dist/pixi.min.js を 取得。中に earcut（ISC）・eventemitter3（MIT）・ismobilejs（MIT）などを ふくむ）
+The MIT License
+
+Copyright (c) 2013-2023 Mathew Groves, Chad Engler
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+## @pixi/particle-emitter-5.0.10（つぶの エフェクト。vendor/pixi-particle-emitter-5.0.10.min.js。2026-11-30 に npm 公式配布元から 取得。つぶの 絵 vendor/img/fx/particle.png・Sparks.png・Bubbles99.png・smokeparticle.png・CartoonSmoke.png は 同じ リポジトリ github.com/pixijs/particle-emitter の docs/examples/images/ から 取得、同じ MIT ライセンス）
+The MIT License (MIT)
+
+Copyright (c) 2015 CloudKid
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Mochiy Pop One（google/fonts ofl/mochiypopone。ホーム・どうじょう・問題の 画面の 見出し用。使う文字だけにした vendor/fonts/files/game-mochiy-kana.woff2・game-mochiy-kanji.woff2 と vendor/fonts/mochiy-pop-one.css。2026-12-01 取得、tools/build-game-font.py で 作る）
+Copyright 2020 The Mochiypop Project Authors (https://github.com/fontdasu/Mochiypop)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
