@@ -2712,7 +2712,7 @@ const TX={
  "ud.lv":["あいての つよさ"],"ud.lv1":["やさしい"],"ud.lv2":["ふつう"],"ud.lv3":["つよい"],
  "ud.lv.d":[n=>`1ばんに なると ★${n}つ`],"ud.lv.ok":["✓ クリア"],"ud.lv.go":["ちょうせん！"],"ud.lv.lock":[t=>`「${t}」で 1ばんに なると ひらく`],
  "ud.lv.free":["★が もらえるのは、単元《たんげん》を 1つだけ えらんだ とき","★が もらえるのは、たんげんを 1つだけ えらんだ とき"],
- "ud.boss":["ボスを 1ぴき おいはらうと ★1つ、2ひきで ★2つ、3びきで ★3つ"],
+ "ud.boss":["ボスを 1ぴき おいはらうと ★1つ、2ひきで ★2つ、3びきで ★3つ"],"ud.boss.sg":["ボスを おいはらうと ★1つ。おうかんを 2つ とると ★2つ、3つで ★3つ"],
  "ud.sum":[n=>`うでだめしの ★ ${n} / 9`],
  "ud.row.d":["バトルで ちからを ためそう"],"ud.row.lock":["とっくんの どれかで ★3つ とると ひらくよ"],
  "ud.badge":["うでだめしOK"],"ud.near":[n=>`あと ★${n}つで うでだめし`],
@@ -5396,7 +5396,7 @@ function renderUde(q){
       h("h2",{text:T("ud.which")}),
       h("div",{class:"udlist",role:"radiogroup","aria-label":T("ud.which")},...SOLOMODES.map(m=>h("button",{type:"button",class:"udm"+(m.id===mid?" on":""),role:"radio","aria-checked":m.id===mid?"true":"false","data-udm":m.id,onclick:()=>{ mid=m.id; lv=0; draw(); }},
         h("span",{class:"tico",innerHTML:svgU(m.art)}),h("b",{text:m.t}),h("span",{class:"udmst",innerHTML:uStarH(st[UD_MODES.indexOf(m.id)])})))),
-      mid==="sboss"?h("p",{class:"note udboss",text:T("ud.boss")}):h("div",{class:"udlvw"},h("h2",{text:T("ud.lv")}),udLvPills(lv,max,got,true,n=>{ lv=n; draw(); })),
+      mid==="sboss"?h("p",{class:"note udboss",text:T(SGOPEN?"ud.boss.sg":"ud.boss")}):h("div",{class:"udlvw"},h("h2",{text:T("ud.lv")}),udLvPills(lv,max,got,true,n=>{ lv=n; draw(); })),
       h("div",{class:"udstart"},h("button",{type:"button",class:"btn again",id:"udStart",innerHTML:ic("play")+T("ud.go"),onclick:start})));
   }
   app.replaceChildren(root); draw();
@@ -5428,8 +5428,8 @@ function udResHtml(p,ud,win){      // たからばこ・すごろくの 結果�
 }
 function udBossHtml(p,r){          // ボスの 結果に 出す うでだめしの ★（おいはらった 数）
   if(!p.ud) return "";
-  const ud=udRecord(p.ud,"sboss",Math.min(3,r.dn|0)), now=udStars(p.ud)[2];
-  return `<div class="udres${ud.up?" up":""}">${uStarH(now,"udrst")}<b>${ud.up?T("ud.r.get",ud.stars):now>=3?T("ud.r.top"):T("ud.boss")}</b></div>`;
+  const ud=udRecord(p.ud,"sboss",Array.isArray(r.cr)?r.cr.filter(Boolean).length:Math.min(3,r.dn|0)), now=udStars(p.ud)[2];
+  return `<div class="udres${ud.up?" up":""}">${uStarH(now,"udrst")}<b>${ud.up?T("ud.r.get",ud.stars):now>=3?T("ud.r.top"):T(Array.isArray(r.cr)?"ud.boss.sg":"ud.boss")}</b></div>`;
 }
 function renderModeSetup(q){
   const m=SOLOMODES.find(x=>x.id===q.get("m")); if(!m) return go("#home");
@@ -5448,7 +5448,7 @@ function renderModeSetup(q){
     <h2>${T("ms.subj")}</h2>
     <div class="bsjs" style="--n:${subjs.length}">${subjs.map(k=>`<button type="button" class="bsj s-${k}" data-sj="${k}" aria-pressed="false"><span class="dico">${svgU(DOOR_ART[k])}</span><span>${subjN(k)}</span></button>`).join("")}</div>
     <div id="modePick"></div>
-    <div id="modeUgo" class="ugobar hidden">${m.solo?`<p class="note udboss">${T("ud.boss")}（${T("ud.lv.free")}）</p>`:`<div id="udLvBox"></div>`}<button class="btn" id="ugo">${ic("play")}${T("ms.ustart")}</button></div>
+    <div id="modeUgo" class="ugobar hidden">${m.solo?`<p class="note udboss">${T(sg?"ud.boss.sg":"ud.boss")}（${T("ud.lv.free")}）</p>`:`<div id="udLvBox"></div>`}<button class="btn" id="ugo">${ic("play")}${T("ms.ustart")}</button></div>
     ${sg?"":`<h2>${T("ms.time")}</h2>
     <div class="pills" style="justify-content:center"><button class="pill on" data-t="120">${T("ms.2")}</button><button class="pill" data-t="180">${T("ms.3")}</button></div>`}
     <h2>${T("ms.rule")}</h2>
