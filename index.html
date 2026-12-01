@@ -1355,7 +1355,7 @@ body[data-sg="s"] .sgsel h2{color:#fff;text-shadow:0 2px 0 #1b1530}body[data-sg=
 .tn-rare{position:absolute;z-index:3;right:10px;bottom:10px;width:min(400px,calc(100% - 20px));margin:0;padding:8px 10px;gap:4px 10px;box-shadow:0 4px 0 #c98a12}.tn-rare b{font-size:16px}.tn-rare .btn{margin:0}
 .tn-card{position:absolute;z-index:4;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 20px));display:flex;background:#fffdf6;border:4px solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .tn-cp{flex:0 0 42%;min-height:150px;background:#888 center/cover;position:relative}.tn-cp .sg-art{position:absolute;left:50%;bottom:8%;height:70%;transform:translateX(-50%)}.tn-cp .sg-art.sil{filter:brightness(0) opacity(.4)}
-.tn-ci{flex:1;padding:10px 14px;display:grid;gap:2px;align-content:center}.tn-ci small{font-weight:800;font-size:13px}.tn-ci b{font-size:22px}
+.tn-ci{flex:1;padding:10px 14px;display:grid;gap:2px;align-content:center}.tn-ci small{font-weight:800;font-size:13px}.tn-cr{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px;font-weight:800}.tn-cr em{font-style:normal}.tn-cr .sg-cu{font-size:18px}.tn-rl{font-size:13px;line-height:1.35}.tn-nm .sg-cu{font-size:13px;margin:0}.tn-ci b{font-size:22px}
 .tn-cb{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.tn-cb .btn{margin:0;display:inline-flex;align-items:center;gap:6px}
 @media (max-width:899px){.tn-n{width:17%}.tn-nm b{font-size:13px}.tn-ttl b{display:none}.tn-ttl{padding:4px 8px}.tn-hint{top:70px}.tnk .hsheet{left:0;right:0;top:30%;bottom:0;width:auto;border-radius:18px 18px 0 0}}
 body[data-tan="1"]{background:#1d3b3a}
@@ -2747,8 +2747,8 @@ const TX={
  "col.name":["じぶんの ひろば"],
  "col.door.d":[n=>`どんぐり ${n}こ`],"col.door.new":["あたらしい！"],
  "col.shop":["おみせ"],"col.hud.home":["ひろば"],"col.hud.mate":["なかま"],"col.hud.me":["きせかえ"],"col.hud.me.d":["ぼうし・もちもの"],"col.hud.deco":["もようがえ"],"col.hud.deco.d":["かう・おく"],"col.hud.close":["とじる"],"col.hud.can":[n=>`できた ${n}こ`],"col.hud.help":["ひろばの きまり"],"tn.t":["たんけんの ちず"],"tn.hint":["いきたい 島《しま》を えらんでね","いきたい しまを えらんでね"],"tn.go":["ここへ いく"],"tn.new":["どんな ボスが いるかな？"],"tn.rare.go":["レアボスが まっているよ"],
- "tn.set.d":["どの 教科《きょうか》の 問題《もんだい》で たたかう？ 正解《せいかい》で ボスを くすぐって おいはらおう！","どの きょうかの もんだいで たたかう？ せいかいで ボスを くすぐって おいはらおう！"],"col.hud.tan":["たんけんに いく"],"col.hud.tan.d":["ボスバトル"],
- "col.hud.h.tan":["たんけん"],"col.hud.h.tan.d":["ひろばから ボスバトルの たんけんに 出《で》かけられるよ。問題《もんだい》に 正解《せいかい》して ステージの ボスを おいはらうと、つぎの ステージが ひらいて、ボスずかんが ふえるよ。","ひろばから ボスバトルの たんけんに でかけられるよ。もんだいに せいかいして ステージの ボスを おいはらうと、つぎの ステージが ひらいて、ボスずかんが ふえるよ。"],
+ "tn.set.d":["どの 単元《たんげん》で たたかう？ 単元《たんげん》を 1つ えらぶと、その 単元《たんげん》の おうかんが のこるよ","どの たんげんで たたかう？ たんげんを 1つ えらぶと、その たんげんの おうかんが のこるよ"],"tn.rule":[n=>`ざこ ${n}ひきの あとに ボス。まちがえると ハートが へって、なくなると まけだよ`],"col.hud.tan":["たんけんに いく"],"col.hud.tan.d":["ボスバトル"],
+ "col.hud.h.tan":["たんけん"],"col.hud.h.tan.d":["ひろばから ボスバトルの たんけんに 出《で》かけられるよ。問題《もんだい》に 正解《せいかい》して ステージの ボスを おいはらうと、つぎの ステージが ひらいて、ボスずかんが ふえるよ。まちがえると ハートが へって、なくなると まけ。じょうずに かつと おうかんが もらえるよ。","ひろばから ボスバトルの たんけんに でかけられるよ。もんだいに せいかいして ステージの ボスを おいはらうと、つぎの ステージが ひらいて、ボスずかんが ふえるよ。まちがえると ハートが へって、なくなると まけ。じょうずに かつと おうかんが もらえるよ。"],
  "col.hud.tk.ok":[n=>`めいろの ミニゲーム・チケット ${n}まい`],"col.hud.tk.left":[n=>`「できた」 あと ${n}こで チケット 1まい`],
  "col.hud.h.st":["ほし"],"col.hud.h.st.d":["どうじょうの 1回《かい》の とっくんで たくさん 正解《せいかい》すると もらえる、うでまえの しるし。","どうじょうの 1かいの とっくんで たくさん せいかいすると もらえる、うでまえの しるし。"],
  "col.hud.h.ac":["どんぐり"],"col.hud.h.ac.d":["どうじょうで とっくんすると もらえる おこづかい。おみせで かざりや きせかえを 買《か》えるよ。","どうじょうで とっくんすると もらえる おこづかい。おみせで かざりや きせかえを かえるよ。"],
@@ -4790,11 +4790,12 @@ function tanDraw(first){
   const node=st=>{ const open=st<=B.o, seen=B.s.includes("b"+(st+1)), rp=B.rp===st+1, [x,y]=TN_AT[st];
     return `<button type="button" class="tn-n${open?"":" lock"}${seen?" seen":""}${rp?" rp":""}${sel===st?" on":""}" data-st="${st}" style="left:${x}%;top:${y}%" aria-pressed="${sel===st}">
       <span class="tn-isl" style="background-image:url(${SG_IMG}stage${st+1}.webp)"></span>${sgImg((rp?"r":"b")+(st+1),seen&&!rp?1:0,open&&(seen||rp)?"":"sil")}
-      <span class="tn-nm">${open?"":ic("lock")}<small>${T("sg.stn",st+1)}</small><b>${sgStName(st)}</b></span>${seen?`<i class="tn-ok" aria-hidden="true">✓</i>`:""}${st===cur&&!seen&&sel===null?`<i class="tn-pin" aria-hidden="true">▼</i>`:""}</button>`; };
+      <span class="tn-nm">${open?"":ic("lock")}<small>${T("sg.stn",st+1)}</small><b>${sgStName(st)}</b>${seen?sgCrH((B.c||[])[st]|0):""}</span>${seen?`<i class="tn-ok" aria-hidden="true">✓</i>`:""}${st===cur&&!seen&&sel===null?`<i class="tn-pin" aria-hidden="true">▼</i>`:""}</button>`; };
   const way=[TN_HOME].concat(TN_AT).map(([x,y])=>x*15.36+","+y*10.24).join(" ");
   const card=sel===null?"":(()=>{ const st=sel, seen=B.s.includes("b"+(st+1)), rp=B.rp===st+1, rare=rp||(TN.rare&&!B.rp);
     return `<div class="tn-card" role="dialog" aria-label="${esc(sgStName(st))}"><div class="tn-cp" style="background-image:url(${SG_IMG}stage${st+1}.webp)">${sgImg((rare?"r":"b")+(st+1),0,rare?(B.s.includes("r"+(st+1))?"":"sil"):seen?"":"sil")}</div>
       <div class="tn-ci"><small>${T("sg.stn",st+1)}</small><b>${sgStName(st)}</b><span class="note">${rare?T("tn.rare.go"):seen?T("sg.seen",sgName("b"+(st+1))):T("tn.new")}</span>
+      <span class="tn-cr">${sgCrH((B.c||[])[st]|0)}<em>${[0,1,2].map(i=>T("sg.cr"+i,COOP.SG.CR_HEART)).join("・")}</em></span><span class="tn-rl">${T("tn.rule",COOP.SG.ZAKO)}</span>
       <div class="tn-cb"><button type="button" class="btn" id="tnGo">${ic("play")}${T("tn.go")}</button><button type="button" class="btn sub s" id="tnNo">${T("col.cancel")}</button></div></div></div>`; })();
   root.innerHTML=`<div class="tn-vp"><div class="tn-st"><img class="tn-bg" src="${TN_MAP}" alt="" decoding="async" draggable="false">
       <svg class="tn-way" viewBox="0 0 1536 1024" aria-hidden="true"><polyline points="${way}"/></svg>
@@ -5448,8 +5449,8 @@ function renderModeSetup(q){
     <div class="bsjs" style="--n:${subjs.length}">${subjs.map(k=>`<button type="button" class="bsj s-${k}" data-sj="${k}" aria-pressed="false"><span class="dico">${svgU(DOOR_ART[k])}</span><span>${subjN(k)}</span></button>`).join("")}</div>
     <div id="modePick"></div>
     <div id="modeUgo" class="ugobar hidden">${m.solo?`<p class="note udboss">${T("ud.boss")}（${T("ud.lv.free")}）</p>`:`<div id="udLvBox"></div>`}<button class="btn" id="ugo">${ic("play")}${T("ms.ustart")}</button></div>
-    <h2>${T("ms.time")}</h2>
-    <div class="pills" style="justify-content:center"><button class="pill on" data-t="120">${T("ms.2")}</button><button class="pill" data-t="180">${T("ms.3")}</button></div>
+    ${tst>=0?"":`<h2>${T("ms.time")}</h2>
+    <div class="pills" style="justify-content:center"><button class="pill on" data-t="120">${T("ms.2")}</button><button class="pill" data-t="180">${T("ms.3")}</button></div>`}
     ${tst>=0?"":`<h2>${T("ms.rule")}</h2>
     <div class="pills" style="justify-content:center">${ruleBtns.map(r=>`<button class="pill ${r.id===rule0?"on":""}" data-r="${r.id}">${r.t}<span class="note" style="color:inherit">（${r.d}）</span></button>`).join("")}</div>`}
   </div>`;
@@ -5470,7 +5471,7 @@ function renderModeSetup(q){
       ${list.length?`<div class="tiles">${list.map(x=>`<button class="tile" data-id="${x.id}"><span class="tico">${svgU(x.art)}</span><span class="tbody"><span class="tt">${x.t}</span>
       <span class="tstat">${tagHtml(x.s)}${m.solo&&SGOPEN&&sgUBoss("g:"+x.id)?`<span class="ubz">👑 ${T("sg.ubz",sgUBoss("g:"+x.id))}</span>`:""}</span></span></button>`).join("")}</div>`:""}<div id="modeUnits"></div>`;
     selected=()=>[];
-    selected=UREADY.some(u=>u.subj===SJR[k])?unitPicker($("#modeUnits"),G,ugo,{subj:SJR[k],lock:!LESSON,udm:m.id,badge:m.solo&&SGOPEN?id=>{ const n=sgUBoss("u:"+id); return n?"👑 "+T0("sg.ubz",n):""; }:null}):()=>[];
+    selected=UREADY.some(u=>u.subj===SJR[k])?unitPicker($("#modeUnits"),G,ugo,{subj:SJR[k],lock:!LESSON,udm:m.id,badge:m.solo&&SGOPEN&&tst<0?id=>{ const n=sgUBoss("u:"+id); return n?"👑 "+T0("sg.ubz",n):""; }:null,badgeH:tst>=0?id=>sgCrH(sgURec("u:"+id)[tst]):null}):()=>[];
     drawLv();
     box.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{
       const x=GAMES.find(y=>y.id===b.dataset.id);
@@ -6135,7 +6136,7 @@ function sbResult(){      // クリア（ボスを おいはらった）か、�
     ${p.missObjs.length?missCards(p.missObjs,p.x):""}
   </div></div>`;
   mathIn(app);
-  $("#again").onclick=()=>r.clear&&next?go(sel+"&st="+(r.st+1)):route(); $("#sgsel").onclick=()=>go(sel);
+  $("#again").onclick=()=>r.clear&&next?go(sel+"&st="+(r.st+1)):route(); $("#sgsel").onclick=()=>go(colTanken()?"#tanken":sel);
   const re=$("#sgre"); if(re) re.onclick=()=>route();
   const rd=$("#redo"); if(rd) rd.onclick=()=>startReview(p.missObjs,p.x,p.g,false);
 }
@@ -8668,7 +8669,7 @@ function unitPicker(root,grade,onChange,opt){
     else if(!easy) controls.append(h("div",{class:"pills grade-pills"},...([0,1,2,3,4,5,6].map(g=>upill(g?g+"年《ねん》":"ぜんぶ",filter===g,()=>{filter=g;draw();})))));
     const bb=opt.lock?bests():null, open=u=>!bb||uBattleOk(u.id,bb), shown0=pool.filter(u=>!filter||u.g===filter), shown=bb?[...shown0.filter(open),...shown0.filter(u=>!open(u)).map((u,i)=>[uOpenLeft(u.id,bb),i,u]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])]:shown0, nLock=shown.filter(u=>!open(u)).length;      // opt.lock：ひとりで あそぶ バトル。算数の 単元は いつものの ★3で えらべる（えらべる 単元を 上に ならべる）
     const cards=h("div",{class:"ugrid"+(easy?" kidunits":"")},...shown.map(u=>open(u)?h("button",{type:"button",class:"ucard","data-uid":u.id,role:"checkbox","aria-checked":selected.includes(u.id)?"true":"false",onclick:()=>{const i=selected.indexOf(u.id);if(i>=0)selected.splice(i,1);else if(selected.length<UMAX)selected.push(u.id);draw();}},
-      h("span",{class:"ubox",text:selected.includes(u.id)?"✅":""}),h("span",{class:"ubody"},h("b",{text:u.title}),!easy?h("span",{class:"unote",text:u.note}):null,opt.badge&&opt.badge(u.id)?h("span",{class:"ubz",text:opt.badge(u.id)}):null),bb&&opt.udm?h("span",{class:"udmst",innerHTML:uStarH(udStars(u.id,bb)[UD_MODES.indexOf(opt.udm)])}):null)
+      h("span",{class:"ubox",text:selected.includes(u.id)?"✅":""}),h("span",{class:"ubody"},h("b",{text:u.title}),!easy?h("span",{class:"unote",text:u.note}):null,opt.badge&&opt.badge(u.id)?h("span",{class:"ubz",text:opt.badge(u.id)}):null,opt.badgeH?h("span",{class:"ubz",innerHTML:opt.badgeH(u.id)}):null),bb&&opt.udm?h("span",{class:"udmst",innerHTML:uStarH(udStars(u.id,bb)[UD_MODES.indexOf(opt.udm)])}):null)
       :h("button",{type:"button",class:"ucard ulock","data-uid":u.id,onclick:()=>uLockSheet(u)},h("span",{class:"ubox","aria-hidden":"true",text:"🔒"}),h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"ulockn",text:T("ust.lock",uOpenLeft(u.id,bb))})),h("span",{class:"ulgo",text:T("ud.to")+" ▶"}))));
     const lockNote=nLock?h("div",{class:"note ulocknote",text:T("ust.lock.n",nLock)}):null;
     const setList=easy?[]:(UN.UNIT_SETS||[]).filter(s=>s.units.length>1&&s.units.every(id=>UBY[id]&&UBY[id].subj===subject&&open(UBY[id]))).map(s=>{ const b=upill("",false,()=>{selected.splice(0,selected.length,...s.units.slice(0,UMAX));setsOpen=false;draw();}); b.replaceChildren(...setLabel(s.title)); return b; });
