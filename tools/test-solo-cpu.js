@@ -1,13 +1,12 @@
 #!/usr/bin/env node
-// ひとり用 バトル（たからばこ・すごろく）の CPUの つよさ（2026-11-30）。 node tools/test-solo-cpu.js
+// ひとり用 バトル（たからばこ・すごろく）の CPUの つよさ（2026-11-30・12-01）。 node tools/test-solo-cpu.js
 // index.html の 本物の CPUの 部分（「CPU の動き」〜 drawSide の まえ）と すごろくの raceMove を とり出し、
-// 「はやい子」「ふつうの子」「ゆっくりの子」の まねを して 何回も あそばせて しらべる。
-//  1) つよさ レベル：1位で 上がる・3位／4位で 下がる・2位は そのまま・上と下で とまる・こわれた 値は はじめの レベル
-//  1b) 単元ごとに べつの レベル（えらぶ じゅんばんが ちがっても 同じ 単元なら 同じ）
-//  2) CPUは その子の ペースに あわせる（はやい子には はやく、ゆっくりの子には ゆっくり）
-//  3) 20回 つづけて あそぶと、どの子も 1位は 25〜65%（かんたんすぎず、むずかしすぎない）・4位は 30% 以下
-//  4) 前より むずかしい：はやい子の 1位が 前の しくみ（90%以上）より へる
-//  5) やさしいルールは 前の まま（学年の 係数・CPUの サイコロ ひかえめ）
+// 「はやい子」〜「とても ゆっくりの子」の まねを して 何回も あそばせて しらべる。
+//  1) CPUは その子の ペースに あわせる（はやい子には はやく、ゆっくりの子には ゆっくり）
+//  2) うでだめしの つよさ（やさしい・ふつう・つよい）の じゅんに 1位が とりにくい
+//  3) ふつうの子：やさしいは 1位 6わり以上・ふつうは 4〜7わり・つよいは 4わり以下
+//  4) 前より むずかしい：はやい子でも「ふつう」の 1位は 9わり より 少ない（前は ほぼ 毎回 1位）
+//  5) やさしいルールは 前の まま（学年の 係数で ゆっくり）
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const cut = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); assert(i >= 0 && j > i, '見つからない: ' + a); return html.slice(i, j); };
@@ -27,10 +26,10 @@ vm.runInContext(`
   const BOTS=[{n:"パンダ",e:"🐼"},{n:"ウサギ",e:"🐰"},{n:"カエル",e:"🐸"}];
   const ruleOf=v=>v==="easy"?"easy":"normal";
   function evOf(rule){ if(ruleOf(rule)!=="easy") return EV; const e={}; for(const k in EV) if(EV[k]!=="🌀") e[k]=EV[k]; return e; }
-  let M=null; function modeFinish(){}
+  let M=null; function modeFinish(){} const UD_LVK=[1.35,1,0.75];      // うでだめしの やさしいルール用（index.html の UD_LVK と 同じ）
   ${raceSrc}
   ${cpuSrc}
-  this.api={store,cpuKey,mkBots,botTick,cpuLv,cpuLvSet,raceMove,setM:m=>{M=m},getM:()=>M,LVK:CPU_LVK,LV0:CPU_LV0,GOAL};
+  this.api={store,mkBots,botTick,raceMove,setM:m=>{M=m},getM:()=>M,UDK:CPU_UDK,GOAL};
 `, ctx);
 const A = ctx.api;
 
@@ -42,10 +41,10 @@ function chestMe(me, L) {
   else if (k === 'steal') { if (L.v <= 0) me.v += 20; else { const x = Math.round(L.v * .2); L.v -= x; me.v += x; } }
   else if (k === 'swap') { if (L.v > me.v) [L.v, me.v] = [me.v, L.v]; else me.v += 20; }
 }
-function play(mode, g, q, acc, rule = 'normal', T = 120) {
+function play(mode, g, q, acc, rule = 'normal', T = 120, lv = 2) {
   clock = 0;
   const M = { m: { id: mode }, g, rule, me: { v: 0 }, chg: 0, rw: 0, t0: 0, clean: true, over: false };
-  A.setM(M); M.bots = A.mkBots(mode, g, rule);
+  M.lv = lv; A.setM(M); M.bots = A.mkBots(g, rule, lv);
   const dt = .2, jit = () => q * (.6 + rand() * .8); let next = 1.5 + jit();
   for (let s = 0; s < T && !M.finishing; s += dt) {
     clock = s * 1000; const before = M.bots.map(b => b.wait); A.botTick(dt); M.bots.forEach((b, i) => { if (b.wait > before[i]) b.moves = (b.moves || 0) + 1; });
@@ -72,57 +71,25 @@ function play(mode, g, q, acc, rule = 'normal', T = 120) {
 }
 const KIDS = [['はやい子', 3, .92], ['ふつうの子', 5, .85], ['ゆっくりの子', 8, .75], ['とても ゆっくりの子', 11, .65]];
 
-t('つよさ レベル：1位で 上がる・3位／4位で 下がる・2位は そのまま・上と下で とまる', () => {
-  A.store.m = {};
-  assert.strictEqual(A.cpuLv('chest'), A.LV0);
-  assert.deepStrictEqual([...A.cpuLvSet('chest', 1)], [A.LV0, A.LV0 + 1]);
-  assert.deepStrictEqual([...A.cpuLvSet('chest', 2)], [A.LV0 + 1, A.LV0 + 1]);
-  assert.deepStrictEqual([...A.cpuLvSet('chest', 4)], [A.LV0 + 1, A.LV0]);
-  assert.deepStrictEqual([...A.cpuLvSet('chest', 3)], [A.LV0, A.LV0 - 1]);
-  assert.strictEqual(A.cpuLv('race'), A.LV0, 'すごろくは べつに おぼえる');
-  for (let i = 0; i < 40; i++) A.cpuLvSet('race', 1); assert.strictEqual(A.cpuLv('race'), A.LVK.length - 1);
-  for (let i = 0; i < 40; i++) A.cpuLvSet('race', 4); assert.strictEqual(A.cpuLv('race'), 0);
-  A.store.m.mh_cpulv = JSON.stringify({ chest: 99, race: 'x' });
-  assert.strictEqual(A.cpuLv('chest'), A.LV0); assert.strictEqual(A.cpuLv('race'), A.LV0);
-});
-
-t('単元ごとに べつの レベル（えらぶ じゅんばんが ちがっても 同じ 単元なら 同じ）', () => {
-  A.store.m = {};
-  const k1 = A.cpuKey('chest', 'unit', 3, ['m3-wari', 'm3-kake']), k2 = A.cpuKey('chest', 'unit', 3, ['m3-kake', 'm3-wari']);
-  const k3 = A.cpuKey('chest', 'unit', 3, ['m3-kake']), k4 = A.cpuKey('race', 'unit', 3, ['m3-kake']), k5 = A.cpuKey('chest', 'calc', 3, []), k6 = A.cpuKey('chest', 'calc', 4, []);
-  assert.strictEqual(k1, k2); assert.strictEqual(new Set([k1, k3, k4, k5, k6]).size, 5);
-  A.cpuLvSet(k1, 1); A.cpuLvSet(k1, 1);
-  assert.strictEqual(A.cpuLv(k2), A.LV0 + 2); assert.strictEqual(A.cpuLv(k3), A.LV0); assert.strictEqual(A.cpuLv(k4), A.LV0); assert.strictEqual(A.cpuLv(k5), A.LV0);
-});
-
 t('CPUは その子の ペースに あわせる（はやい子の あいては はやく うごく）', () => {
   const rate = q => { let c = 0; for (let k = 0; k < 200; k++) { A.store.m = {}; play('chest', 4, q, .85); c += A.getM().bots.reduce((n, b) => n + b.moves, 0) / Math.max(1, clock / 1000); } return c / 200; };
   const fast = rate(3), slow = rate(9);
   assert(fast > slow * 1.6, `はやい子 ${fast.toFixed(3)}回/秒・ゆっくりの子 ${slow.toFixed(3)}回/秒`);
 });
 
-const ladder = (mode, g, q, acc, N = 120, G = 20, warm = 8) => {
-  let first = 0, last = 0, cnt = 0;
-  for (let k = 0; k < N; k++) { A.store.m = {}; for (let i = 0; i < G; i++) { const p = play(mode, g, q, acc); A.cpuLvSet(mode, p); if (i >= warm) { cnt++; if (p === 1) first++; if (p === 4) last++; } } }
-  return [first / cnt, last / cnt];
-};
-for (const mode of ['chest', 'race']) for (const g of [3, 6]) t(`${mode === 'chest' ? 'たからばこ' : 'すごろく'} ${g}年：20回 あそぶと 1位は 25〜65%・4位は 30%以下`, () => {
+const win = (mode, g, q, acc, lv, N = 400) => { let c = 0; for (let k = 0; k < N; k++) if (play(mode, g, q, acc, 'normal', 120, lv) === 1) c++; return c / N; };
+for (const mode of ['chest', 'race']) for (const g of [3, 6]) t(`${mode === 'chest' ? 'たからばこ' : 'すごろく'} ${g}年：やさしい＞ふつう＞つよい の じゅんに 1位が とりにくい`, () => {
   const out = [];
-  for (const [nm, q, acc] of KIDS) { const [f, l] = ladder(mode, g, q, acc); out.push(`${nm} 1位${Math.round(f * 100)}% 4位${Math.round(l * 100)}%`);
-    assert(f >= .25 && f <= .65 && l <= .30, out.join('／')); }
-  console.log('    ' + out.join('／'));
+  for (const [nm, q, acc] of KIDS) { const r = [1, 2, 3].map(lv => win(mode, g, q, acc, lv)); out.push(`${nm} ${r.map(x => Math.round(x * 100)).join('/')}%`);
+    assert(r[0] > r[1] && r[1] > r[2], out.join('／'));
+    if (nm === 'ふつうの子') assert(r[0] >= .6 && r[1] >= .4 && r[1] <= .7 && r[2] <= .4, out.join('／'));
+    if (nm === 'はやい子') assert(r[1] < .9, '前より むずかしい：' + out.join('／')); }
+  console.log('    1位（やさしい/ふつう/つよい） ' + out.join('／'));
 });
 
-t('前より むずかしい：はやい子でも はじめの 5回の 1位は 80% より 少ない（前の しくみでは ほぼ 毎回 1位）', () => {
-  for (const mode of ['chest', 'race']) { let c = 0, all = 0;
-    for (let k = 0; k < 200; k++) { A.store.m = {}; for (let i = 0; i < 5; i++) { const p = play(mode, 6, 3, .92); A.cpuLvSet(mode, p); all++; if (p === 1) c++; } }
-    assert(c / all < .8, `${mode} ${Math.round(c / all * 100)}%`); }
-});
-
-t('やさしいルールは 前の まま（学年の 係数で ゆっくり・レベルを つかわない）', () => {
-  A.store.m = { mh_cpulv: JSON.stringify({ chest: 14 }) };
-  const b = A.mkBots('chest', 1, 'easy');
-  assert(b.every(x => x.spd && x.s === undefined && x.wait >= 8 * 1.8 && x.wait <= 14 * 1.8));
+t('やさしいルールは 前の まま（学年の 係数で ゆっくり）', () => {
+  const b = A.mkBots(1, 'easy', 2);
+  assert(b.every(x => x.spd && x.s === undefined && x.wait >= 8 * 1.8 && x.wait <= 14 * 1.8 + 1e-9));
   for (let k = 0; k < 50; k++) assert(play('chest', 2, 5, .85, 'easy') >= 1);
 });
 
