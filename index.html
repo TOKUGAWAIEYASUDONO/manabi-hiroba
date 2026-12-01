@@ -481,6 +481,75 @@ body[data-v=teacher]{--t-bg:#fbf6ea;--t-sf:#fffdf6;--t-ln:#e2d3ae;--t-tx:#3b2a1e
 .box.dim{opacity:.35}
 /* バトルの 世界（2026-11-25）：たからばこ＝海ぞくの ほらあな／すごろく＝ぼうけんの 島。背景は image2 の 水彩（vendor/img/battle） */
 body[data-bw]{background:var(--bwc) var(--bwi) center top/cover no-repeat fixed}
+/* バトルの 単元えらび（renderModeSetup。2026-12-01）：洞くつ・島の 地図の 上に 紙の パネル。下に いつも 見える 帯 */
+.bus{--bp:rgba(255,250,240,.96);--be:#5b3a1e;max-width:1000px;margin:0 auto;padding:4px 0 180px;color:#2b1a0e}
+.bus .flu{width:40px;height:40px;object-fit:contain;flex:none}.bus .flu.xs{width:22px;height:22px}.bus .flu.sm{width:28px;height:28px}.bus .flu.md{width:34px;height:34px}.bus .flu.lg{width:56px;height:56px}
+.bus-hero{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.bus-sign{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:linear-gradient(#8a5a2b,#6e4320);border:3px solid #3e2410;border-radius:16px;padding:8px 14px;color:#fff6dc;box-shadow:0 4px 0 #3e2410,inset 0 2px 0 #b07a44}
+.bus-sico svg{width:44px;height:44px;display:block}
+.bus-sign b{display:block;font-size:clamp(18px,4.8vw,22px);letter-spacing:.04em;text-shadow:0 2px 0 #3e2410}
+.bus-sign small{display:block;font-size:12px;opacity:.92;margin-top:2px;line-height:1.5}
+.bus-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.bus-main,.bus-side{min-width:0}
+.bus-riv{display:flex;align-items:center;gap:8px;background:var(--bp);border:3px solid var(--be);border-radius:18px;padding:8px 12px;box-shadow:0 4px 0 var(--be);margin-bottom:14px}
+.bus-faces{display:flex;flex:none}.bus-faces .flu{margin-right:-8px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.bus-rtx{margin-left:10px;font-size:14px;line-height:1.55}.bus-rtx b{display:block;font-size:15px}
+.bus-pn{background:var(--bp);border:3px solid var(--be);border-radius:20px;padding:14px;box-shadow:0 5px 0 var(--be)}
+.bus-step{display:flex;align-items:center;gap:8px;font-size:19px;margin:0 0 10px;text-align:left}
+.bus-no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#c98a4b;color:#fff;border:3px solid var(--be);font-size:16px;flex:none}
+.bus-subj{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.bus-subj .bsj{min-height:64px}
+.bus-subj .bsj:not(.on){opacity:.6}.bus-subj .bsj.on{outline:4px solid #f6c343;outline-offset:2px}
+.bus-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:4px}
+.bus-tabs button{font:inherit;font-size:14px;font-weight:bold;border:2.5px solid var(--be);border-radius:999px;background:#fff;color:inherit;padding:6px 14px;white-space:nowrap;cursor:pointer}
+.bus-tabs .on{background:var(--be);color:#fff}
+.bus-ser{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:15px;color:#6e4320;text-align:left}
+.bus-ser:after{content:"";flex:1;height:2px;background:#e2cfae}
+.bus-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.bus-card{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;background:#fff;border:3px solid var(--be);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--be);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.bus-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--be)}
+.bus-ck{width:30px;height:30px;border:3px solid var(--be);border-radius:9px;display:grid;place-items:center;font-size:18px;font-weight:bold;background:#fff}
+.bus-card.on{background:#fff6d8;border-color:#a8620f;box-shadow:0 3px 0 #a8620f}.bus-card.on .bus-ck{background:#f6c343;border-color:#a8620f}
+.bus-tt{display:block;font-size:16px;line-height:1.45}
+.bus-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.bus-st .mtst{font-size:15px}
+.bus-lvs{display:inline-flex;gap:4px}
+.bus-lvm{display:inline-flex;align-items:center;gap:2px;border-radius:999px;padding:2px 8px 2px 3px;font-size:12px;font-weight:bold;background:#f1e7d6;color:#8a7356}
+.bus-lvm .flu{width:20px;height:20px}
+.bus-lvm.done{background:#dff3e3;color:#1b7a4b}.bus-lvm.next{background:#fff0c2;color:#8a5a00;box-shadow:0 0 0 2px #f2b632 inset}.bus-lvm.off{opacity:.55}.bus-lvm.off .flu{filter:grayscale(1)}
+.bus-card.lk{background:#f6efe4;border-style:dashed;box-shadow:none;color:#6d5a44}.bus-card.lk .bus-ck{border:0;background:none}
+.bus-lkn{display:block;font-size:12px;margin-top:2px}
+.bus-lock{margin-top:14px;border:3px dashed #b89a72;border-radius:16px;background:rgba(255,255,255,.55)}
+.bus-lock summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none;text-align:left}
+.bus-lock summary::-webkit-details-marker{display:none}
+.bus-lock summary b{display:block;font-size:15px}.bus-lock summary small{display:block;font-size:12px;color:#6d5a44}
+.bus-lock summary em{margin-left:auto;font-style:normal;font-weight:bold;color:#6e4320;white-space:nowrap}.bus-lock summary em:after{content:" ▾"}
+.bus-lock[open] summary em:after{content:" ▴"}.bus-lock .bus-grid{padding:0 10px 12px}
+.bus-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;text-align:center;line-height:1.6}
+.bus-dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(#7a4a22,#5e3618);border-top:4px solid #3e2410;padding:10px 14px calc(10px + env(safe-area-inset-bottom));color:#fff6dc;box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+.bus-din{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.bus-pick{min-width:0;text-align:left}.bus-pick>b{display:block;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bus-lvrow{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bus-lvh{font-size:12px}
+.bus-lvp{display:inline-flex;gap:4px}
+.bus-lvb{white-space:nowrap;display:inline-flex;align-items:center;gap:3px;font:inherit;font-size:13px;font-weight:bold;border:2px solid #e8c48f;border-radius:999px;background:transparent;color:#fff6dc;padding:2px 9px 2px 3px;cursor:pointer}
+.bus-lvb.on.l1{background:#3aa35b;border-color:#3aa35b;color:#fff}.bus-lvb.on.l2{background:#d79a12;border-color:#d79a12;color:#fff}.bus-lvb.on.l3{background:#ef7d2d;border-color:#ef7d2d;color:#fff}
+.bus-lvb.off{opacity:.5;cursor:not-allowed}
+.bus-free{display:block;font-size:11px;margin-top:3px;opacity:.9}
+.bus-opts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.bus-opt{font:inherit;font-size:12px;border:2px solid #e8c48f;border-radius:999px;padding:4px 10px;background:transparent;color:#fff6dc;cursor:pointer}
+.bus-opt.on{background:#fff6dc;color:#5e3618;font-weight:bold}
+.bus-go{grid-row:1;grid-column:2;display:flex;align-items:center;gap:6px;font:inherit;font-weight:bold;font-size:20px;color:#fff;background:linear-gradient(#2fa564,#1b7a4b);border:3px solid #0d3f25;border-radius:16px;padding:12px 18px;box-shadow:0 4px 0 #0d3f25;cursor:pointer}
+.bus-go:disabled{filter:grayscale(.8);opacity:.6;cursor:not-allowed}
+@media (min-width:900px){
+  .bus{padding-top:10px}
+  .bus-cols{grid-template-columns:300px minmax(0,1fr);align-items:start}
+  .bus-side{position:sticky;top:12px}
+  .bus-riv{flex-direction:column;align-items:flex-start}.bus-rtx{margin:6px 0 0}
+  .bus-subj{grid-template-columns:repeat(2,minmax(0,1fr))}.bus-subj .bsj{flex-direction:row;min-height:58px;font-size:17px}
+  .bus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bus-din{grid-template-columns:minmax(0,1fr) auto auto}
+  .bus-lvrow{grid-column:1;grid-row:2}.bus-opts{grid-column:2;grid-row:1/3;align-self:center;max-width:300px}.bus-go{grid-column:3;grid-row:1/3}
+}
+
 body[data-bw="chest"]{--bwc:#8a5426;--bwi:url(vendor/img/battle/chest-cave.webp)}
 body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .bww .q,.bww .side{background:linear-gradient(#fdf4dc,#f3e0b4);color:#4a3120;border:4px solid #6b4526;border-radius:16px;box-shadow:0 5px 0 #6b4526}
@@ -2414,6 +2483,13 @@ const TX={
  "ms.unit":["単元《たんげん》を えらぶ","たんげんを えらぶ"],
  "ms.og":["ほかの 学年《がくねん》も 見《み》る","ほかの がくねんも みる"],
  "ms.time":["時間《じかん》","じかん"],"ms.2":["2分《ふん》","2ふん"],"ms.3":["3分《ぷん》","3ふん"],"ms.rule":["ルール"],
+ "bus.subj":["どの 教科《きょうか》？","どの きょうか？"],"bus.unit":["どの 単元《たんげん》で たたかう？","どの たんげんで たたかう？"],
+ "bus.g":[n=>`${n}年《ねん》`,n=>`${n}ねん`],"bus.all":["ぜんぶ"],"bus.next":["つぎ"],"bus.see":["みる"],
+ "bus.lock":[n=>`まだ ひらいていない 単元《たんげん》 ${n}こ`,n=>`まだ ひらいていない たんげん ${n}こ`],
+ "bus.none":["まだ バトルで つかえる 単元《たんげん》が ないよ","まだ バトルで つかえる たんげんが ないよ"],
+ "bus.sel0":["単元《たんげん》を えらんでね","たんげんを えらんでね"],"bus.sel":[n=>`えらんだ 単元《たんげん》 ${n}こ`,n=>`えらんだ たんげん ${n}こ`],
+ "bus.rule":[t=>`${t} ルール`],"bus.go":["たたかう！"],
+ "bus.riv.h":["あいては この 3びき"],"bus.riv.d":["つよい あいてに 1ばんで かつと、★が ふえるよ"],"bus.boss.h":["ボスを おいはらおう"],
  "ms.ustart":["えらんだ 単元《たんげん》で はじめる","えらんだ たんげんで はじめる"],
  "b.pick":["たからばこを1つえらんでね"],"c.box":[n=>`たからばこ ${n}`],
  "b.get":[n=>`コイン ${n} まいゲット！`],"b.x2":["コインが2ばいになった！"],
@@ -5237,57 +5313,69 @@ function udBossHtml(p,r){          // ボスの 結果に 出す うでだめし
   const ud=udRecord(p.ud,"sboss",Math.min(3,r.dn|0)), now=udStars(p.ud)[2];
   return `<div class="udres${ud.up?" up":""}">${uStarH(now,"udrst")}<b>${ud.up?T("ud.r.get",ud.stars):now>=3?T("ud.r.top"):T("ud.boss")}</b></div>`;
 }
+/* ================= バトルの 単元えらび（#modesetup?m=chest|race|sboss。2026-12-01 作り直し） =================
+   たんげん だけを えらぶ（計算スプリント・九九チャレンジ などの ゲームは えらばない。2026-12-01 ユーザー）。
+   ① 教科 → ② ひらいた 単元（まとまりごと。🔒の 単元は たたむ）→ 下の 帯で あいての つよさ・時間・ルール → たたかう。
+   カードには その バトルの うでだめしの ★と、やさしい・ふつう・つよい の どこまで 勝ったか（🌱⭐🔥）を 出す。
+   絵：Fluent Emoji（MIT。vendor/img/fluent/）。背景は バトルの 世界（たからばこ＝ほらあな・すごろく＝島の 地図） */
+const FLU=n=>`vendor/img/fluent/${n}.webp`, fluImg=(n,cls)=>h("img",{src:FLU(n),alt:"",class:cls||"flu",width:48,height:48,decoding:"async",draggable:"false"});
 function renderModeSetup(q){
   const m=SOLOMODES.find(x=>x.id===q.get("m")); if(!m) return go("#home");
   setLG(ui.grade);
-  const G=ui.grade, gOk=x=>G===0||x.g.includes(G);
-  const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>GAMESV.some(x=>x.s===k&&gOk(x))||UREADY.some(u=>u.subj===SJR[k]&&(G===0||u.g===G)));      // その学年で できる 教科だけ（理科は 単元だけでも 出す）
-  let sj=subjs.includes(q.get("s"))?q.get("s"):"";
-  const rule0=G?defaultRule(G):"auto";   // 「ぜんぶ」のときは、えらんだ問題の学年で決める
-  const ruleBtns=G?RULES:[{id:"auto",t:T("ru.auto"),d:T("ru.auto.d")},...RULES];
-  app.innerHTML=`<div class="play${easyG(G)?" easy-ms":""}">
-    <div class="topbar"><button class="back" onclick="go('#ude')">${BK()}</button><b>${svgU(m.art,"ti")} ${m.t}</b><span></span></div>
-    <div class="q"><div style="font-size:15px">${m.d}</div></div>
-    <h2>${T("ms.subj")}</h2>
-    <div class="bsjs" style="--n:${subjs.length}">${subjs.map(k=>`<button type="button" class="bsj s-${k}" data-sj="${k}" aria-pressed="false"><span class="dico">${svgU(DOOR_ART[k])}</span><span>${subjN(k)}</span></button>`).join("")}</div>
-    <div id="modePick"></div>
-    <div id="modeUgo" class="ugobar hidden">${m.solo?`<p class="note udboss">${T("ud.boss")}（${T("ud.lv.free")}）</p>`:`<div id="udLvBox"></div>`}<button class="btn" id="ugo">${ic("play")}${T("ms.ustart")}</button></div>
-    <h2>${T("ms.time")}</h2>
-    <div class="pills" style="justify-content:center"><button class="pill on" data-t="120">${T("ms.2")}</button><button class="pill" data-t="180">${T("ms.3")}</button></div>
-    <h2>${T("ms.rule")}</h2>
-    <div class="pills" style="justify-content:center">${ruleBtns.map(r=>`<button class="pill ${r.id===rule0?"on":""}" data-r="${r.id}">${r.t}<span class="note" style="color:inherit">（${r.d}）</span></button>`).join("")}</div>
-  </div>`;
-  let t=120, rule=rule0, selected=()=>[], lv=2, lvTouched=false;
-  /* あいての つよさ（たからばこ・すごろく）。単元を 1つだけ えらんだ ときは ★が つき、つぎに ちょうせんする つよさを はじめに えらんで おく */
-  const drawLv=()=>{ const box=$("#udLvBox"); if(!box) return; const ids=selected(), single=ids.length===1&&!LESSON, got=single?udStars(ids[0])[UD_MODES.indexOf(m.id)]:0, max=single?Math.min(3,got+1):3;
-    if(!lvTouched) lv=single?max:2; if(lv>max) lv=max;
-    box.replaceChildren(...[h("b",{class:"udlvh",text:T("ud.lv")}),udLvPills(lv,max,got,single,n=>{ lv=n; lvTouched=true; drawLv(); }),single?null:h("p",{class:"note",text:T("ud.lv.free")})].filter(Boolean)); };
-  const ugo=n=>{ $("#modeUgo").classList.toggle("hidden",!n); lvTouched=false; drawLv(); };      // 単元をえらんだら「はじめる」を出す（画面の 下に いつも 見える）
-  const start=(game,g,ids)=>go(`#mode?m=${m.id}&game=${game}&g=${g}&t=${t}&r=${rule==="auto"?defaultRule(g):rule}${ids.length?"&units="+ids.join(","):""}${m.solo?"":"&lv="+(game==="unit"?lv:Math.min(lv,3))}`);
-  const pick=k=>{
-    sj=k; ugo(0);
-    app.querySelector(".bsjs").classList.toggle("picked",!!k);
-    app.querySelectorAll("[data-sj]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sj===k?"true":"false"));
-    const box=$("#modePick"); if(!k){ box.innerHTML=""; selected=()=>[]; return; }
-    const list=GAMESV.filter(x=>x.s===k&&gOk(x));
-    box.innerHTML=`<h2>${T("ms.pick")}</h2><p class="note" style="text-align:center">${list.length?T("ms.pick.n"):""}</p>
-      ${list.length?`<div class="tiles">${list.map(x=>`<button class="tile" data-id="${x.id}"><span class="tico">${svgU(x.art)}</span><span class="tbody"><span class="tt">${x.t}</span>
-      <span class="tstat">${tagHtml(x.s)}</span></span></button>`).join("")}</div>`:""}<div id="modeUnits"></div>`;
-    selected=()=>[];
-    selected=UREADY.some(u=>u.subj===SJR[k])?unitPicker($("#modeUnits"),G,ugo,{subj:SJR[k],lock:!LESSON,udm:m.id}):()=>[];
-    drawLv();
-    box.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{
-      const x=GAMES.find(y=>y.id===b.dataset.id);
-      withGrade(g0=>start(x.id,x.g.includes(g0)?g0:x.g[0],selected()));
-    });
-    try{ history.replaceState(null,"",`#modesetup?m=${m.id}&s=${k}`); }catch(e){}      // もどったとき・読みこみ直しで 同じ 教科が ひらく
-  };
-  app.querySelectorAll("[data-sj]").forEach(b=>b.onclick=()=>{ pick(b.dataset.sj); const p=$("#modePick"); if(p&&p.scrollIntoView) p.scrollIntoView({block:"start",behavior:"smooth"}); });
-  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{t=+b.dataset.t;app.querySelectorAll("[data-t]").forEach(e=>e.classList.toggle("on",e===b));});
-  app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{rule=b.dataset.r;app.querySelectorAll("[data-r]").forEach(e=>e.classList.toggle("on",e===b));});
-  $("#ugo").onclick=()=>{ const ids=selected(); if(!ids.length) return; withGrade(g=>start("unit",g,ids)); };
-  drawLv();
-  if(sj) pick(sj);
+  if(m.id==="chest"||m.id==="race") document.body.dataset.bw=m.id;      // バトルの 世界の 背景（route() で 消す）
+  const G=ui.grade, lock=!LESSON, b=bests(), mi=UD_MODES.indexOf(m.id);
+  const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>UREADY.some(u=>u.subj===SJR[k]));
+  let sj=subjs.includes(q.get("s"))?q.get("s"):subjs[0];
+  const gradesOf=k=>[...new Set(UREADY.filter(u=>u.subj===SJR[k]).map(u=>u.g))].sort((a,c)=>a-c);
+  let fg=0, sel=[], lv=2, lvTouched=false, t=120, rule=G?defaultRule(G):"auto", lockOpen=false;
+  const pickGrade=()=>{ const gs=gradesOf(sj); fg=G&&gs.includes(G)?G:0; };
+  pickGrade();
+  const open=u=>!lock||uBattleOk(u.id,b);
+  const root=h("div",{class:"bus"});
+  const lvMaxOf=()=>sel.length===1&&lock?udLvMax(sel[0],m.id,b):3;
+  /* カード：うでだめしの ★と やさしい・ふつう・つよい の しるし */
+  const lvMarks=u=>{ const st=lock?udStars(u.id,b)[mi]:0;
+    return h("span",{class:"bus-lvs","aria-label":T("ud.r.keep",st)},...[1,2,3].map(n=>h("span",{class:"bus-lvm"+(n<=st?" done":n===st+1?" next":" off")},fluImg("lv"+n),h("small",{text:n<=st?"✓":n===st+1?T("bus.next"):"🔒"})))); };
+  const card=u=>{ const on=sel.includes(u.id);
+    return h("button",{type:"button",class:"bus-card"+(on?" on":""),role:"checkbox","aria-checked":on?"true":"false","data-uid":u.id,onclick:()=>{ const k=sel.indexOf(u.id); if(k>=0) sel.splice(k,1); else if(sel.length<UMAX) sel.push(u.id); lvTouched=false; draw(); }},
+      h("span",{class:"bus-ck","aria-hidden":"true",text:on?"✓":""}),
+      h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),
+        h("span",{class:"bus-meta"},lock?h("span",{class:"bus-st",innerHTML:uStarH(udStars(u.id,b)[mi])}):null,m.solo||!lock?null:lvMarks(u)))); };
+  const lockCard=u=>h("button",{type:"button",class:"bus-card lk","data-uid":u.id,onclick:()=>uLockSheet(u)},
+    h("span",{class:"bus-ck","aria-hidden":"true"},fluImg("lock","flu sm")),h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),h("small",{class:"bus-lkn",text:T("ud.row.lock")})));
+  function draw(){
+    const pool=UREADY.filter(u=>u.subj===SJR[sj]&&(!fg||u.g===fg)), opened=pool.filter(open), locked=pool.filter(u=>!open(u));
+    const groups=[]; for(const u of opened){ const k=(fg?"":u.g+"|")+(u.series||""); let gr=groups.find(x=>x.k===k); if(!gr) groups.push(gr={k,t:(fg?"":T("bus.g",u.g))+(u.series?(fg?"":"・")+u.series:""),us:[]}); gr.us.push(u); }
+    const max=lvMaxOf(); if(!lvTouched) lv=max===3&&sel.length!==1?2:max; if(lv>max) lv=max;
+    const gs=gradesOf(sj);
+    root.replaceChildren(
+      h("div",{class:"bus-hero"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go("#ude")}),
+        h("div",{class:"bus-sign"},h("span",{class:"bus-sico",innerHTML:svgU(m.art)}),h("span",null,h("b",{text:m.t}),h("small",{text:m.d})))),
+      h("div",{class:"bus-cols"},
+        h("div",{class:"bus-side"},
+          m.solo?h("div",{class:"bus-riv"},h("div",{class:"bus-rtx"},h("b",{text:T("bus.boss.h")}),h("span",{text:T("ud.boss")})))
+            :h("div",{class:"bus-riv"},h("div",{class:"bus-faces"},fluImg("panda"),fluImg("rabbit"),fluImg("frog")),h("div",{class:"bus-rtx"},h("b",{text:T("bus.riv.h")}),h("span",{text:T("bus.riv.d")}))),
+          h("section",{class:"bus-pn"},h("h2",{class:"bus-step"},h("span",{class:"bus-no",text:"1"}),T("bus.subj")),
+            h("div",{class:"bus-subj",style:`--n:${subjs.length}`},...subjs.map(k=>h("button",{type:"button",class:"bsj s-"+k+(k===sj?" on":""),"aria-pressed":k===sj?"true":"false",onclick:()=>{ if(k===sj) return; sj=k; sel=[]; lockOpen=false; pickGrade(); draw(); try{ history.replaceState(null,"",`#modesetup?m=${m.id}&s=${k}`); }catch(e){} }},
+              h("span",{class:"dico",innerHTML:svgU(DOOR_ART[k])}),h("span",{text:subjN(k)})))))),
+        h("section",{class:"bus-pn bus-main"},
+          h("h2",{class:"bus-step"},h("span",{class:"bus-no",text:"2"}),T("bus.unit")),
+          gs.length>1?h("div",{class:"bus-tabs",role:"tablist"},...[...gs,0].map(g=>h("button",{type:"button",role:"tab","aria-selected":g===fg?"true":"false",class:g===fg?"on":"",text:g?T("bus.g",g):T("bus.all"),onclick:()=>{ fg=g; draw(); }}))):null,
+          opened.length?h("div",{class:"bus-list"},...groups.map(gr=>[gr.t?h("h3",{class:"bus-ser",text:gr.t}):null,h("div",{class:"bus-grid"},...gr.us.map(card))])):
+            h("div",{class:"bus-empty"},fluImg("lock","flu lg"),h("b",{text:T("bus.none")}),h("span",{text:T("ud.ls.d")}),h("button",{type:"button",class:"btn sub s",text:T("ud.to"),onclick:()=>go(sj==="math"&&SI?"#subj?s=sansu":`#units?kid=1&subj=${SJR[sj]}`)})),
+          locked.length?h("details",{class:"bus-lock",open:lockOpen,ontoggle:e=>{ lockOpen=e.target.open; }},
+            h("summary",null,fluImg("lock","flu md"),h("span",null,h("b",{text:T("bus.lock",locked.length)}),h("small",{text:T("ud.ls.d")})),h("em",{text:T("bus.see")})),
+            h("div",{class:"bus-grid"},...locked.map(lockCard))):null)),
+      h("div",{class:"bus-dock"},h("div",{class:"bus-din"},
+        h("div",{class:"bus-pick"},h("b",{text:sel.length===1?UBY[sel[0]].title:sel.length?T("bus.sel",sel.length):T("bus.sel0")}),
+          sel.length>1&&!m.solo&&lock?h("small",{class:"bus-free",text:T("ud.lv.free")}):null),
+          m.solo?null:h("div",{class:"bus-lvrow"},h("span",{class:"bus-lvh",text:T("ud.lv")}),
+            h("span",{class:"bus-lvp",role:"radiogroup","aria-label":T("ud.lv")},...[1,2,3].map(n=>{ const off=n>max; return h("button",{type:"button",role:"radio","aria-checked":n===lv?"true":"false",class:"bus-lvb l"+n+(n===lv?" on":"")+(off?" off":""),disabled:off,title:off?T("ud.lv.lock",T("ud.lv"+(n-1))):"",onclick:()=>{ lv=n; lvTouched=true; draw(); }},fluImg(off?"lock":"lv"+n,"flu xs"),h("span",{text:T("ud.lv"+n)})); }))),
+        h("div",{class:"bus-opts"},...[[120,"ms.2"],[180,"ms.3"]].map(([v,k])=>h("button",{type:"button",class:"bus-opt"+(t===v?" on":""),text:T(k),onclick:()=>{ t=v; draw(); }})),
+          ...(G?RULES:[{id:"auto",t:T("ru.auto")},...RULES]).map(r=>h("button",{type:"button",class:"bus-opt"+(rule===r.id?" on":""),text:r.id==="auto"?r.t:T("bus.rule",r.t),onclick:()=>{ rule=r.id; draw(); }}))),
+        h("button",{type:"button",class:"bus-go",id:"ugo",disabled:!sel.length,onclick:()=>{ if(!sel.length) return; withGrade(g=>go(`#mode?m=${m.id}&game=unit&g=${g}&t=${t}&r=${rule==="auto"?defaultRule(g):rule}&units=${sel.join(",")}${m.solo?"":"&lv="+lv}`)); }},fluImg("swords","flu sm"),h("span",{text:T("bus.go")})))));
+  }
+  app.replaceChildren(root); draw();
 }
 
 let M=null;

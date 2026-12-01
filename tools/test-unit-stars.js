@@ -51,7 +51,7 @@ assert.equal(S.ustSD('C',10,3),3); assert.equal(S.ustSD('B',15,2),2);
 assert.equal(S.ustClamp(7),3); assert.equal(S.ustClamp(-1),0); assert.equal(S.ustClamp(undefined),0); assert.equal(S.ustClamp('2'),2);
 
 // 画面の ほうの きまり（文字で たしかめる）
-assert(html.includes('lock:!LESSON'),'ひとりで あそぶ バトルだけ ロック（授業モードは かけない）');
+assert(/const G=ui\.grade, lock=!LESSON,/.test(html),'ひとりで あそぶ バトルだけ ロック（授業モードは かけない。2026-12-01 から renderModeSetup の lock）');
 assert(/let roomSelected=unitPicker\(\$\("#roomUnits"\),\+\$\("#ngr"\)\.value\);/.test(html),'先生の へやは ロックなし');
 // うでだめし（2026-11-26）：どの とっくんでも ★3つで ひらく・★の きろく（画面の ほうの きまりを とり出して たしかめる）
 { const a2=html.indexOf('/* UD-BEGIN'), b2=html.indexOf('/* UD-END */'); assert(a2>0&&b2>a2,'UD-BEGIN / UD-END が見つかりません');
