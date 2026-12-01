@@ -492,7 +492,6 @@ body[data-bw]{background:var(--bwc) var(--bwi) center top/cover no-repeat fixed}
 .bus-sign small{display:block;font-size:12px;opacity:.92;margin-top:2px;line-height:1.5}
 .bus-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.bus-main,.bus-side{min-width:0}
 .bus-riv{display:flex;align-items:center;gap:8px;background:var(--bp);border:3px solid var(--be);border-radius:18px;padding:8px 12px;box-shadow:0 4px 0 var(--be);margin-bottom:14px}
-.bus-faces{display:flex;flex:none}.bus-faces .flu{margin-right:-8px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
 .bus-rtx{margin-left:10px;font-size:14px;line-height:1.55}.bus-rtx b{display:block;font-size:15px}
 .bus-pn{background:var(--bp);border:3px solid var(--be);border-radius:20px;padding:14px;box-shadow:0 5px 0 var(--be)}
 .bus-step{display:flex;align-items:center;gap:8px;font-size:19px;margin:0 0 10px;text-align:left}
@@ -2664,7 +2663,7 @@ const TX={
  "bus.none":["まだ バトルで つかえる 単元《たんげん》が ないよ","まだ バトルで つかえる たんげんが ないよ"],
  "bus.sel0":["単元《たんげん》を えらんでね","たんげんを えらんでね"],"bus.sel":[n=>`えらんだ 単元《たんげん》 ${n}こ`,n=>`えらんだ たんげん ${n}こ`],
  "bus.rule":[t=>`${t} ルール`],"bus.go":["たたかう！"],
- "bus.riv.h":["あいては この 3びき"],"bus.riv.d":["つよい あいてに 1ばんで かつと、★が ふえるよ"],"bus.boss.h":["ボスを おいはらおう"],
+ "bus.boss.h":["ボスを おいはらおう"],
  "ms.ustart":["えらんだ 単元《たんげん》で はじめる","えらんだ たんげんで はじめる"],
  "b.pick":["たからばこを1つえらんでね"],"c.box":[n=>`たからばこ ${n}`],
  "b.get":[n=>`コイン ${n} まいゲット！`],"b.x2":["コインが2ばいになった！"],
@@ -5574,7 +5573,7 @@ function renderModeSetup(q){
       h("div",{class:"bus-cols"},
         h("div",{class:"bus-side"},
           m.solo?h("div",{class:"bus-riv"},h("div",{class:"bus-rtx"},h("b",{text:T("bus.boss.h")}),h("span",{text:T("ud.boss")})))
-            :h("div",{class:"bus-riv"},h("div",{class:"bus-faces"},fluImg("panda"),fluImg("rabbit"),fluImg("frog")),h("div",{class:"bus-rtx"},h("b",{text:T("bus.riv.h")}),h("span",{text:T("bus.riv.d")}))),
+            :null,      // たからばこ・すごろくの「あいては この 3びき」は 2026-12-01 ユーザーの ことばで なくした
           h("section",{class:"bus-pn"},h("h2",{class:"bus-step"},h("span",{class:"bus-no",text:"1"}),T("bus.subj")),
             h("div",{class:"bus-subj",style:`--n:${subjs.length}`},...subjs.map(k=>h("button",{type:"button",class:"bsj s-"+k+(k===sj?" on":""),"aria-pressed":k===sj?"true":"false",onclick:()=>{ if(k===sj) return; sj=k; sel=[]; lockOpen=false; pickGrade(); draw(); try{ history.replaceState(null,"",`#modesetup?m=${m.id}&s=${k}`); }catch(e){} }},
               h("span",{class:"dico",innerHTML:svgU(DOOR_ART[k])}),h("span",{text:subjN(k)})))))),
