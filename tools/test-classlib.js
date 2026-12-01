@@ -14,7 +14,8 @@ const { DatabaseSync } = require('node:sqlite');
 assert.equal(CL.PUBLIC,false,'まだ じゅんびちゅう');
 /* こまかい 部品 */
 assert.equal(CL.normCode(' ab-c 23x '),'ABC23X');
-assert.equal(CL.okCode('ABC23X'),true); assert.equal(CL.okCode('ABC10X'),false,'0 と 1 は 使わない'); assert.equal(CL.okCode('ABC'),false);
+assert.equal(CL.okCode('ABC23X'),true); assert.equal(CL.okCode('012345'),true,'数字 6けた');
+assert.equal(CL.normCode('ａｂｃ２３ｘ'),'ABC23X','全角・小文字でも'); assert.equal(CL.normCode('１２３－４５６'),'123456'); assert.equal(CL.okCode('ABC10X'),false,'0 と 1 は 使わない'); assert.equal(CL.okCode('ABC'),false);
 assert.equal(CL.keyOf({x:{id:'calc'},g:3}),'calc:3');
 assert.equal(CL.keyOf({x:{id:'calc'},g:3,u:{ids:['m3-amari']}}),'u:m3-amari');
 assert.equal(CL.keyOf({x:{id:'calc'},g:3,u:{ids:['m3-amari','m3-kake']}}),null,'単元 2つは 入れない');
@@ -65,7 +66,7 @@ assert.equal((await call({a:'mine'})).s,401,'ログインなし');
 const L1=await call({a:'login',cred:await jwt(good)}); assert.equal(L1.s,200); const T1=L1.j.tok;
 const L2=await call({a:'login',cred:await jwt({...good,sub:'2222',email:'b@example.test'})}); const T2=L2.j.tok;
 assert.equal((await call({a:'make',title:''},T1)).s,400);
-const C=(await call({a:'make',title:'3年2組'},T1)).j; assert.ok(CL.okCode(C.code)); assert.equal(C.exp,J(2027,4,1));
+const C=(await call({a:'make',title:'3年2組'},T1)).j; assert.ok(CL.okCode(C.code)); assert.match(C.code,/^[0-9]{6}$/,'新しい コードは 数字 6けた'); assert.equal(C.exp,J(2027,4,1));
 assert.equal((await call({a:'mine'},T1)).j.classes.length,1);
 assert.equal((await call({a:'mine'},T2)).j.classes.length,0,'ほかの 先生の クラスは 見えない');
 assert.equal((await call({a:'members',code:C.code},T2)).s,404,'ほかの 先生は さわれない');
@@ -81,8 +82,8 @@ assert.notEqual(K1.nick,K2.nick,'ニックネームは かぶらない');
 const id=k=>({code:k.code,mid:k.mid,mk:k.mk});
 assert.equal((await call({a:'put',...id(K1),mk:'0'.repeat(32),k:'calc:3',m:'sd',v:5})).s,404,'かぎが ちがう');
 assert.equal((await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:0})).s,400);
-let p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:8}); assert.deepEqual(p.j,{up:true,best:8,rank:1,n:1});
-p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:5}); assert.deepEqual(p.j,{up:false,best:8,rank:1,n:1},'ベストより 下は のこさない');
+let p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:8}); assert.deepEqual({...p.j,near:undefined},{up:true,best:8,rank:1,was:0,n:1,near:undefined}); assert.deepEqual(p.j.near.map(x=>[x.rank,x.me]),[[1,true]]);
+p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:5}); assert.deepEqual({...p.j,near:undefined},{up:false,best:8,rank:1,was:1,n:1,near:undefined},'ベストより 下は のこさない');
 await call({a:'put',...id(K2),k:'calc:3',m:'sd',v:12},null,NOW+1);
 await call({a:'put',...id(K3),k:'calc:3',m:'sd',v:8},null,NOW+2);
 await call({a:'put',...id(K1),k:'u:m3-amari',m:'ta',v:50.25});
@@ -93,6 +94,17 @@ assert.ok(r.top.every(x=>!('mid' in x)),'子どもの 画面には ほかの子�
 assert.deepEqual(r.me,{rank:2,nick:K1.nick,emoji:K1.emoji,v:8});
 r=(await call({a:'rank',...id(K1)})).j; assert.deepEqual(r.kinds.map(x=>[x.k,x.m,x.n]),[['calc:3','sd',3],['u:m3-amari','ta',2]]);
 assert.equal(r.kinds.find(x=>x.k==='u:m3-amari').n,2);
+/* 2026-12-01：URL から 入る 前の peek */
+r=await call({a:'peek',code:K1.code}); assert.equal(r.s,200); assert.deepEqual(Object.keys(r.j).sort(),['code','title']);
+assert.equal((await call({a:'peek',code:'ZZZZZZ'})).s,404); assert.equal((await call({a:'peek',code:'x'})).s,400);
+/* 2026-12-01：じぶんの まわり（near）・前の 順位（was）・ぜんぶの 順位（ranks） */
+r=(await call({a:'rank',...id(K1),k:'calc:3',m:'sd'})).j; assert.deepEqual(r.near.map(x=>[x.rank,x.v,x.me]),[[1,12,false],[2,8,true],[2,8,false]]);
+assert.ok(r.near.every(x=>!('mid' in x)));
+r=(await call({a:'ranks',...id(K1)})).j; assert.deepEqual(r.ranks.map(x=>[x.k,x.m,x.rank,x.n]).sort(),[['calc:3','sd',2,3],['u:m3-amari','ta',2,2]]);
+p=await call({a:'put',...id(K1),k:'u:m3-amari',m:'ta',v:39.5},null,NOW+5); assert.equal(p.j.up,true); assert.equal(p.j.was,2); assert.equal(p.j.rank,1,'2位 → 1位');
+assert.deepEqual(p.j.near.map(x=>[x.rank,x.v,x.me]),[[1,39.5,true],[2,40,false]]);
+r=(await call({a:'ranks',...id(K2)})).j; assert.deepEqual(r.ranks.map(x=>[x.k,x.m,x.rank,x.n]).sort(),[['calc:3','sd',1,3],['u:m3-amari','ta',2,2]]);
+assert.equal((await call({a:'ranks',...id(K1),mk:'0'.repeat(32)})).s,404);
 /* 先生の 画面 */
 const M=(await call({a:'members',code:C.code},T1)).j; assert.equal(M.members.length,3); assert.equal(M.kinds.length,2);
 const B=(await call({a:'board',code:C.code,k:'calc:3',m:'sd'},T1)).j; assert.equal(B.rows[0].mid,K2.mid);
@@ -123,6 +135,38 @@ assert.equal((await call({a:'logout'},L3)).s,200); assert.equal((await call({a:'
 { const t=(await call({a:'login',cred:await jwt(good)})).j.tok, c=(await call({a:'make',title:'大'},t)).j;
   for(let i=0;i<CL.MAX_MEM;i++) assert.equal((await call({a:'join',code:c.code})).s,200);
   assert.equal((await call({a:'join',code:c.code})).s,409,'60人まで'); }
+/* 2026-12-01：クラスの きまり・2つの アカウントを つなぐ */
+{ assert.equal(CL.cleanRule(null),null);
+  const r0=CL.cleanRule({units:['m3-kake','<x>','m3-kake'],modes:['ta','zz'],days:[1,9,1],from:'8:15',to:'99:00',rest:1,when:'always',strict:1});
+  assert.deepEqual(r0,{units:['m3-kake'],modes:['ta'],days:[1],from:'8:15',to:'15:30',rest:true,when:'always',strict:true});
+  assert.deepEqual(CL.cleanRule({}).modes,['n','ta','sd','ud']); assert.equal(CL.cleanRule({}).units,null); assert.equal(CL.cleanRule({}).when,'school');
+  const sc={days:[1,2,3,4,5],from:'8:15',to:'15:30'};
+  assert.equal(CL.inSchool(sc,new Date(2026,11,1,10,0)),true,'火曜 10時'); assert.equal(CL.inSchool(sc,new Date(2026,11,1,15,30)),false,'おわりの 時こくは 学校の 外');
+  assert.equal(CL.inSchool(sc,new Date(2026,11,6,10,0)),false,'日曜'); assert.equal(CL.inSchool(sc,new Date(2026,11,1,7,59)),false);
+  const T1=(await call({a:'login',cred:await jwt(good)})).j.tok, T2=(await call({a:'login',cred:await jwt({...good,sub:'2222'})})).j.tok;
+  const cc=(await call({a:'make',title:'きまり'},T1)).j;
+  assert.equal((await call({a:'rule',code:cc.code,rule:{units:['m3-kake'],modes:['n','ta'],rest:true,strict:true}},T2)).s,404,'ほかの 先生は きめられない');
+  const rr=await call({a:'rule',code:cc.code,rule:{units:['m3-kake'],modes:['n','ta'],rest:true,strict:true}},T1); assert.equal(rr.s,200); assert.deepEqual(rr.j.rule.units,['m3-kake']);
+  assert.deepEqual((await call({a:'members',code:cc.code},T1)).j.rule.modes,['n','ta']);
+  const kk=(await call({a:'join',code:cc.code})).j; const me=(await call({a:'me',code:kk.code,mid:kk.mid,mk:kk.mk})).j;
+  assert.equal(me.rule.strict,true,'子どもにも きまりが とどく'); assert.equal(me.rule.rest,true);
+  assert.equal((await call({a:'rule',code:cc.code,rule:null},T1)).j.rule,null); assert.equal((await call({a:'me',code:kk.code,mid:kk.mid,mk:kk.mk})).j.rule,null);
+  /* つなぐ：アカウント3で クラスを 作って から アカウント1に つなぐ → 3で 入っても 1の クラスが 見える。3を 消しても（もう 使わなくても）1から 見える */
+  const T3=(await call({a:'login',cred:await jwt({...good,sub:'3333'})})).j.tok; const c3=(await call({a:'make',title:'がっこうで つくった'},T3)).j;
+  assert.equal((await call({a:'link',cred:await jwt(good)},T1)).s,409,'じぶんと おなじ');
+  const lk=await call({a:'link',cred:await jwt({...good,sub:'3333'})},T1); assert.equal(lk.s,200); assert.equal(lk.j.moved,1);
+  assert.ok((await call({a:'mine'},T1)).j.classes.some(x=>x.code===c3.code),'つないだ アカウントの クラスが うつる'); assert.equal((await call({a:'mine'},T1)).j.links,1);
+  assert.ok((await call({a:'mine'},T3)).j.classes.some(x=>x.code===cc.code),'いままでの ログインも 同じ 先生に なる');
+  const T3b=(await call({a:'login',cred:await jwt({...good,sub:'3333'})})).j.tok; assert.ok((await call({a:'mine'},T3b)).j.classes.some(x=>x.code===cc.code),'つないだ あとの ログイン');
+  assert.equal((await call({a:'link',cred:'dev:x'},T1)).s,401);
+  for(const x of [cc,c3]) await call({a:'del',code:x.code},T1); }
+/* 2026-12-01：しょうごう（mt）。ID の 形だけ のこす・ちがう 形は はずす */
+{ const T1=(await call({a:'login',cred:await jwt(good)})).j.tok; const cm=(await call({a:'make',title:'しょうごう'},T1)).j;
+  const k1=(await call({a:'join',code:cm.code})).j, k2=(await call({a:'join',code:cm.code})).j, id=k=>({code:k.code,mid:k.mid,mk:k.mk});
+  await call({a:'put',...id(k1),k:'calc:3',m:'sd',v:9,mt:'t-ippo'}); await call({a:'put',...id(k2),k:'calc:3',m:'sd',v:5,mt:'<b>x</b>'});
+  let r=(await call({a:'rank',...id(k1),k:'calc:3',m:'sd'})).j; assert.equal(r.top[0].mt,'t-ippo'); assert.ok(!('mt' in r.top[1]),'ちがう 形は のこさない');
+  await call({a:'rank',...id(k1),k:'calc:3',m:'sd',mt:null}); r=(await call({a:'rank',...id(k1),k:'calc:3',m:'sd'})).j; assert.ok(!('mt' in r.top[0]),'はずせる');
+  await call({a:'del',code:cm.code},T1); }
 /* GET */
 const g=await (await CL.handleGet(new Request('https://x/api/cls'),env)).json(); assert.deepEqual(g,{on:true,cid:CID,dev:false});
 /* ためしの ログイン（手もとの 見本だけ） */
