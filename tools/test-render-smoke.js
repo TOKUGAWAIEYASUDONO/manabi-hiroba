@@ -43,7 +43,8 @@ else if (!window.MH_UNITS.UNITS.some(u=>u.subj==='rika')) throw Error('rika unit
 for(let g=1;g<=6;g++) {
   vm.runInContext(`ui.grade=${g}; renderHome()`,ctx,{filename:`home-${g}`});
   if(vm.runInContext('app.innerHTML',ctx).includes('id="quick"')) throw Error(`quick play remains on home: ${g}`);
-  if(!vm.runInContext('app.innerHTML',ctx).includes(g<=2?'class="zones"':'class="sdoors"')) throw Error(`subject zones missing: ${g}`);      // 3〜6年は 教科の とびら（段階④）
+  if(!vm.runInContext('app.innerHTML',ctx).includes('class="gh-gates"')||!vm.runInContext('app.innerHTML',ctx).includes('id="hDojo"')) throw Error(`home gates missing: ${g}`);      // ホームは 大きな 入り口（どうじょう・うでだめし・たんけん）。2026-12-01
+  if(!vm.runInContext(g<=2?'ghEasyZones(homeZones(),bests())':'homeZones().map(z=>ghSubj(z[0],bests())).join("")',ctx).includes(g<=2?'class="zones"':'data-door="math"')) throw Error(`subject zones missing: ${g}`);      // 教科は「どうじょう」を おすと 出る パネルの 中（1・2年は タイル、3〜6年は 教科の ふだ）
   if(vm.runInContext('app.innerHTML',ctx).includes('rika-warning')) throw Error(`rika AI notice shown: ${g}`);      // 理科の「AI が作り」の注意は出さない（2026-11-18）
 }
 for(const [name,expr] of [['units','renderUnits(new URLSearchParams())'],['teacher','renderTeacher(new URLSearchParams())'],['practice',`renderUnitLink("#u=${window.RIKA_PUBLIC?'r3-living':'m3-amari'}&n=1")`]]) {

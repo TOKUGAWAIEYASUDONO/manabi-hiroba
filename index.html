@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="vendor/img/apple-touch-icon.png">
 <script src="data/move.js?v=707d7965"></script><!-- おひっこし（新しい住所へ）。設定は data/move.js の SITE だけ。いちばん先に 読む -->
 <link rel="stylesheet" href="vendor/fonts/biz-udpgothic.css?v=ecfc8846">
+<link rel="stylesheet" href="vendor/fonts/mochiy-pop-one.css?v=2f97902e">
 <style>
 :root{
   /* ===== 色（トークン）。文字と背景の組み合わせは 4.5:1 以上（数値は README に記載） ===== */
@@ -2434,7 +2435,7 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 </defs></svg>
 <!--ART-END-->
 <header>
-  <h1><button class="logo" id="logo" onclick="go('#home')"><img class="logo-full" src="vendor/img/logo-hirametto-dark.svg" width="143" height="36" alt="ひらめっと"><img class="logo-mark" src="vendor/img/logo-hirametto-mark-dark.svg" width="36" height="36" alt="ひらめっと"></button></h1>
+  <h1><button class="logo" id="logo" onclick="go('#home')"><img class="logo-full" src="vendor/img/logo-hirametto.svg" width="143" height="36" alt="ひらめっと"><img class="logo-mark" src="vendor/img/logo-hirametto-mark.svg" width="36" height="36" alt="ひらめっと"></button></h1>
   <span class="sp"></span>
   <button class="hbtn hx" id="hGrade" onclick="openGradeSheet()"></button>
   <button class="hbtn hx" id="hRec" onclick="go('#record')"></button>
@@ -2534,6 +2535,217 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 .mtres .mtbigst{text-align:center}.mtrl{font-size:18px;font-weight:700;color:var(--muted)}
 .mtres .mtbud{margin-top:10px}
 @media(min-width:760px){.play.mtmenu{max-width:1040px}.mtcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.mtres.res{display:block;max-width:560px;margin:0 auto}.mtres .mtsay{max-width:400px}.mtgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:16px;align-items:start}.play.mtplay{max-width:1100px}.mtq{margin-bottom:0}.mtdw{width:min(100%,62dvh*1.5,640px);display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:8px;align-items:end}.mtdw:not(:has(.mtlens)){grid-template-columns:minmax(0,1fr);width:min(100%,62dvh,460px)}.mtpic .mtlens{position:static;width:100%}}
+</style>
+<style id="game-theme">
+/* ===== ゲームの テーマ（2026-12-01 ユーザー「ソシャゲっぽい ホーム」）：空と海・クリーム色の ふだ・茶色の ふち。
+   見出しの 文字は Mochiy Pop One（vendor/fonts/mochiy-pop-one.css）、絵は Fluent Emoji 3D（vendor/img/fluent/）と 島・たからばこ・ボスの 絵。
+   色の 組み合わせ：--board の 上の 白い文字 8.9:1、クリーム（#fff1cf）の 上の --ink 13:1、--edge の 上の 白い文字 11:1 ===== */
+:root{
+  --board:#0f5266; --field:#dcf3fa; --edge:#5a3306; --line:#dccfa9; --chalk:#cdeef6; --wood:#f0b429;
+  --cream1:#fffdf6; --cream2:#fff1cf; --gold1:#fff36b; --gold2:#ffb300;
+  --gf:'Mochiy Pop One','BIZ UDPGothic',"Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+}
+body{background:linear-gradient(180deg,#a9e4f6 0,#d6f1fa 300px,#eef9f4 100%) fixed #dcf3fa}
+header{background:transparent;border-bottom:0;position:relative;z-index:6;padding:8px 14px 4px}
+.hbtn,.back{background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);border-radius:99px;box-shadow:0 3px 0 var(--edge);font-family:var(--gf);font-weight:400}
+.hbtn rt,.back rt,.gf rt{font-family:'BIZ UDPGothic',sans-serif}
+.hbtn.fgb{font-size:12.5px}
+.back{padding:6px 16px}
+.pill,.btn.sub,.pad button,.gbtn{background:linear-gradient(var(--cream1),var(--cream2))}
+.btn,.pill,.pad button,.gbtn,.timer,.th2,.topbar b,.sheet h3,.tile .tt,.zone h2,.srh,.umbtn b,.fb,.spbadge{font-family:var(--gf);font-weight:400}
+.btn rt,.pill rt,.th2 rt,.topbar b rt,.sheet h3 rt,.tile .tt rt,.zone h2 rt,.srh rt,.umbtn b rt,.fb rt{font-family:'BIZ UDPGothic',sans-serif}
+.btn{border-radius:99px;background:linear-gradient(#35b06f,var(--go))}
+.btn.sub{border-radius:99px}
+.pad button{border-radius:16px}
+.sheetbg{background:rgba(10,40,54,.6)}
+.sheet{background:linear-gradient(#fffaf0,#fff1cf);border-radius:24px;box-shadow:0 6px 0 var(--edge),0 22px 36px rgba(0,0,0,.35)}
+.foot a{color:#3d5560}
+
+/* ---------- ホーム（ロビー） ---------- */
+body[data-v="home"] .wrap{max-width:none;padding:0}
+body[data-v="home"]{background:radial-gradient(120% 70% at 50% 0%,#c4f4ff 0%,#63d7ea 40%,#25b4d3 100%) #39c3dc}
+.gh{display:flex;flex-direction:column;flex:1}
+.gh-lobby{position:relative;margin-top:-64px;height:100vh;height:100dvh;min-height:600px;max-height:980px;overflow:hidden;font-family:var(--gf)}
+.gh-lobby rt{font-family:'BIZ UDPGothic',sans-serif}
+.gh-lobby button{font-family:inherit}
+.gh-isl{position:absolute;left:-6%;top:7%;width:78%;aspect-ratio:1344/896;background:url(vendor/img/island/base-a.webp) center/cover;border-radius:50%;
+  -webkit-mask:radial-gradient(closest-side,#000 78%,transparent 100%);mask:radial-gradient(closest-side,#000 78%,transparent 100%)}
+.gh-hud{position:absolute;left:14px;right:14px;top:66px;display:flex;align-items:center;gap:8px;z-index:3;pointer-events:none}
+.gh-hud>*{pointer-events:auto}
+.gh-prof{display:flex;align-items:center;gap:10px;background:linear-gradient(var(--cream1),#ffe9b8);border:3px solid var(--edge);border-radius:99px;padding:4px 18px 4px 4px;box-shadow:0 4px 0 var(--edge),0 8px 14px rgba(0,0,0,.18);color:var(--ink);text-align:left;min-height:56px}
+.gh-av{flex:none;width:50px;height:50px;border-radius:50%;background:#bdeaf5;border:3px solid #fff;outline:3px solid var(--gold2);overflow:hidden;display:grid;place-items:center;position:relative}
+.gh-av img,.gh-av .art{width:118%;height:118%;max-width:none;object-fit:cover;object-position:center 20%}
+.gh-av .mkw{position:absolute;inset:-9%}.gh-av .mkw img{width:100%;height:100%}
+.gh-pb b{display:block;font-size:18px;line-height:1.5;font-weight:400}
+.gh-bar{display:block;width:150px;height:12px;border-radius:9px;background:var(--edge);position:relative;overflow:hidden}
+.gh-bar i{position:absolute;left:1px;top:1px;bottom:1px;border-radius:9px;background:linear-gradient(var(--gold1),var(--gold2));min-width:6px}
+.gh-pb small{font-size:11px;color:var(--edge);display:block;margin-top:2px}
+.gh-sp{flex:1}
+.gh-cur{display:flex;align-items:center;gap:6px;background:rgba(48,28,4,.82);color:#fff;border:2px solid #ffd76a;border-radius:99px;padding:3px 14px 3px 3px;font-size:19px;box-shadow:0 4px 10px rgba(0,0,0,.25);min-height:40px}
+.gh-cur img{width:32px;height:32px}
+.gh-hero{position:absolute;left:21%;top:34%;width:25%;max-width:330px;z-index:2;animation:ghbob 2.6s ease-in-out infinite;pointer-events:none}
+.gh-hero img,.gh-hero .art{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 8px rgba(30,60,20,.4))}
+.gh-hero .mkw{display:block;position:relative;width:100%;aspect-ratio:1}
+@keyframes ghbob{50%{transform:translateY(-8px)}}
+.gh-say{position:absolute;left:38%;top:24%;z-index:3;max-width:17em;background:#fff;border:3px solid var(--edge);border-radius:22px;padding:9px 16px;font-size:16px;line-height:1.6;box-shadow:0 5px 0 rgba(90,51,6,.35);color:var(--ink)}
+.gh-say:after{content:"";position:absolute;left:28px;bottom:-14px;border:10px solid transparent;border-top:14px solid var(--edge);border-bottom:0}
+.gh-gates{position:absolute;right:20px;top:128px;bottom:104px;width:44%;max-width:640px;display:flex;flex-direction:column;justify-content:center;gap:14px;z-index:4}
+.gh-gate{position:relative;flex:1;max-height:210px;min-height:0;border-radius:22px;border:4px solid #fff;outline:3px solid var(--edge);box-shadow:0 7px 0 var(--edge),0 16px 22px rgba(0,0,0,.28);overflow:hidden;transform:skewX(-5deg);background:#333;padding:0;color:#fff;text-align:left;cursor:pointer}
+.gh-gate:active{transform:skewX(-5deg) translateY(4px);box-shadow:0 3px 0 var(--edge),0 8px 12px rgba(0,0,0,.28)}
+.gh-gate:focus-visible{outline:4px solid #fff36b;outline-offset:2px}
+.gh-gates[data-n="3"] .gh-gate:nth-child(1){margin-left:9%}.gh-gates[data-n="3"] .gh-gate:nth-child(2){margin-left:4.5%;margin-right:4.5%}.gh-gates[data-n="3"] .gh-gate:nth-child(3){margin-right:9%}
+.gh-gates[data-n="2"] .gh-gate:nth-child(1){margin-left:7%}.gh-gates[data-n="2"] .gh-gate:nth-child(2){margin-right:7%}
+.gh-in{position:absolute;inset:0;transform:skewX(5deg) scale(1.08);display:flex;align-items:center;padding:0 7%}
+.gh-bg{position:absolute;inset:-2px -8%;background:center/cover}
+.gh-tint,.gh-shine{position:absolute;inset:0}
+.g-dojo .gh-bg{background-image:url(vendor/img/battle/stage1.webp);background-position:center 35%;filter:hue-rotate(150deg) saturate(1.1) brightness(1.1)}
+.g-dojo .gh-tint{background:linear-gradient(100deg,rgba(196,42,26,.97) 0%,rgba(222,80,24,.88) 45%,rgba(255,170,40,.15) 100%)}
+.g-ude .gh-bg{background-image:url(vendor/img/battle/chest-cave.webp)}
+.g-ude .gh-tint{background:linear-gradient(100deg,rgba(96,52,8,.96) 0%,rgba(150,88,18,.78) 45%,rgba(255,200,60,0) 100%)}
+.g-tan .gh-bg{background-image:url(vendor/img/tanken/map-a.webp);background-position:center 30%}
+.g-tan .gh-tint{background:linear-gradient(100deg,rgba(8,84,112,.96) 0%,rgba(14,134,154,.76) 45%,rgba(60,220,230,0) 100%)}
+.gh-shine{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 42%,transparent 54%);transform:translateX(-120%);animation:ghshine 5s ease-in-out infinite}
+.gh-gate:nth-child(2) .gh-shine{animation-delay:1.2s}.gh-gate:nth-child(3) .gh-shine{animation-delay:2.4s}
+@keyframes ghshine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.gh-txt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;max-width:72%}
+.gh-ttl{font-size:clamp(28px,3.5vw,48px);line-height:1.15;letter-spacing:.02em;-webkit-text-stroke:7px #4a2806;paint-order:stroke fill;text-shadow:0 5px 0 rgba(0,0,0,.25);display:flex;align-items:center;white-space:nowrap}
+.gh-num{-webkit-text-stroke:0;text-shadow:none;display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--edge);font-size:17px;margin-right:8px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.gh-sub{font-size:clamp(12px,1.2vw,15.5px);margin-top:6px;-webkit-text-stroke:4px #4a2806;paint-order:stroke fill;line-height:1.4}
+.gh-chip{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:rgba(40,20,0,.78);border:2px solid #ffd76a;border-radius:99px;padding:2px 12px 2px 5px;font-size:13px;color:#fff3c4;line-height:1.5}
+.gh-chip img{width:20px;height:20px}
+.gh-art{position:absolute;right:5%;bottom:-4%;height:104%;width:auto;z-index:1;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+.g-dojo .gh-art{height:92%;bottom:2%;right:7%}.g-ude .gh-art{height:78%;bottom:5%}.g-tan .gh-art{height:96%;bottom:-2%;right:7%}
+.gh-go{position:absolute;right:3.5%;top:10%;z-index:3;background:linear-gradient(var(--gold1),var(--gold2));border:3px solid var(--edge);border-radius:99px;padding:1px 12px;font-size:13px;color:var(--edge);box-shadow:0 3px 0 var(--edge)}
+.gh-gate.lk .gh-bg{filter:grayscale(.9) brightness(.6)}
+.gh-gate.lk .gh-tint{background:linear-gradient(100deg,rgba(36,44,56,.94),rgba(56,66,80,.72))}
+.gh-gate.lk .gh-art{filter:grayscale(1) brightness(.55)}
+.gh-gate.lk .gh-chip{border-color:#fff;color:#fff;padding-left:12px}
+.gh-lock{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:auto;height:52%;z-index:3;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+.gh-dock{position:absolute;left:0;right:0;bottom:0;height:88px;z-index:5;display:flex;justify-content:center;gap:10px;align-items:flex-end;padding:0 12px 10px;background:linear-gradient(transparent,rgba(8,60,80,.55))}
+.gh-dk{width:112px;height:66px;border-radius:18px 18px 14px 14px;background:linear-gradient(var(--cream1),#ffe2a0);border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 2px 5px;font-size:12.5px;position:relative;color:var(--ink);white-space:nowrap;cursor:pointer}
+.gh-dk img{position:absolute;top:-16px;width:48px;height:48px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.gh-dk.on{background:linear-gradient(var(--gold1),var(--gold2));height:74px}
+.gh-dk:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.gh-dk:disabled{opacity:1;filter:grayscale(.7);cursor:default}
+.gh-dk .gh-soon{position:absolute;right:-8px;top:-12px;background:#3d5560;color:#fff;border:2px solid #fff;border-radius:8px;padding:0 5px;font-size:10px;line-height:1.5}
+.gh-dk .gh-dot{position:absolute;right:-6px;top:-8px;width:22px;height:22px;border-radius:50%;background:#e8344e;border:2px solid #fff;color:#fff;font-size:12px;display:grid;place-items:center}
+.gh .bottom{padding:14px 16px 4px}
+/* どうじょうを えらぶ パネル */
+.sheetbg.gh-sbg{align-items:center;justify-content:center;padding:14px}
+.sheet.gh-sheet{position:relative;width:min(900px,100%);max-height:calc(100dvh - 60px);overflow:visible;padding:46px 20px 20px;margin-top:20px;font-family:var(--gf)}
+.gh-sheet rt{font-family:'BIZ UDPGothic',sans-serif}
+.gh-sheet .gh-scr{max-height:calc(100dvh - 150px);overflow:auto;padding:6px 4px 8px}
+.gh-sheet h3{position:absolute;left:50%;top:-28px;transform:translateX(-50%);white-space:nowrap;margin:0;font-size:24px;color:#fff;background:linear-gradient(#f0642a,#d63220);border:4px solid #fff;outline:3px solid var(--edge);border-radius:99px;padding:4px 30px;-webkit-text-stroke:5px var(--edge);paint-order:stroke fill;line-height:1.6}
+.gh-sheet .gh-sd{text-align:center;font-size:14px;margin:0 0 12px;color:var(--edge)}
+.gh-x{position:absolute;right:-12px;top:-14px;width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--edge);display:grid;place-items:center;font-size:20px;box-shadow:0 3px 0 var(--edge);color:var(--ink);z-index:2;padding:0}
+.gh-subs{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:12px}
+.gh-sj{border-radius:20px;border:4px solid #fff;outline:3px solid var(--edge);box-shadow:0 6px 0 var(--edge);color:#fff;text-align:center;padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;cursor:pointer;min-height:150px}
+.gh-sj:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge)}
+.gh-sj>img{width:72px;height:72px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.gh-sj b{display:block;font-weight:400;font-size:26px;line-height:1.5;-webkit-text-stroke:5px rgba(40,20,0,.55);paint-order:stroke fill}
+.gh-sj .gh-ss{display:inline-flex;align-items:center;gap:3px;background:rgba(0,0,0,.42);border-radius:99px;padding:1px 10px 1px 3px;font-size:14px}
+.gh-sj .gh-ss img{width:18px;height:18px}
+.gh-sj.s-math{background:linear-gradient(#ff6a4a,#cf3d2c)}.gh-sj.s-jp{background:linear-gradient(#5aa2ff,#2f6fd8)}.gh-sj.s-soc{background:linear-gradient(#f7b733,#d98e04)}
+.gh-sj.s-rika{background:linear-gradient(#2fbf98,#176b63)}.gh-sj.s-eng{background:linear-gradient(#a877f0,#7a4cc8)}
+.gh-sheet .zones{gap:10px}
+@media (max-width:760px){
+  .gh-lobby{min-height:640px}
+  .gh-isl{left:-34%;top:6%;width:168%}
+  .gh-hud{left:8px;right:8px;top:60px;gap:6px}
+  .gh-prof{padding:3px 12px 3px 3px;gap:6px;min-height:48px}.gh-av{width:42px;height:42px}.gh-pb b{font-size:14px}.gh-bar{width:100px;height:10px}.gh-pb small{font-size:10px}
+  .gh-cur{font-size:15px;padding:2px 9px 2px 2px;min-height:34px}.gh-cur img{width:26px;height:26px}
+  .gh-hero{left:31%;top:17%;width:38%;max-width:190px}
+  .gh-say{left:auto;right:3%;top:124px;font-size:12.5px;padding:6px 11px;max-width:13.5em}.gh-say:after{left:18px}
+  .gh-gates{left:10px;right:10px;width:auto;max-width:none;top:45%;bottom:88px;gap:11px}
+  .gh-gates[data-n="3"] .gh-gate:nth-child(1){margin:0 6% 0 0}.gh-gates[data-n="3"] .gh-gate:nth-child(2){margin:0 3%}.gh-gates[data-n="3"] .gh-gate:nth-child(3){margin:0 0 0 6%}
+  .gh-gates[data-n="2"] .gh-gate{max-height:150px}
+  .gh-ttl{font-size:30px;-webkit-text-stroke-width:6px}.gh-sub{font-size:11.5px;margin-top:3px}.gh-chip{font-size:11px;margin-top:5px}
+  .gh-num{width:24px;height:24px;font-size:14px}.gh-go{font-size:11px}
+  .gh-dock{gap:6px;height:78px;padding:0 6px 8px}.gh-dk{flex:1;width:auto;height:58px;font-size:10.5px}.gh-dk img{width:40px;height:40px;top:-14px}.gh-dk.on{height:64px}.gh-dk .gh-l{display:none}
+  .gh-subs{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-sj:first-child:nth-last-child(odd){grid-column:1/3}.gh-sj{min-height:0;padding:10px 4px}.gh-sj>img{width:54px;height:54px}.gh-sj b{font-size:22px}
+  .sheet.gh-sheet{padding:40px 12px 14px}.gh-sheet h3{font-size:19px;padding:4px 20px}
+}
+@media (max-width:760px) and (max-height:740px){.gh-lobby{min-height:560px}.gh-sub{display:none}.gh-ttl{font-size:27px}.gh-gates{top:41%;gap:9px}.gh-chip{margin-top:4px}.gh-hero{top:15%;width:32%}}
+@media (min-width:761px) and (max-height:700px){.gh-gates{top:118px;bottom:96px;gap:10px}.gh-hero{top:36%;width:22%}}
+@media (prefers-reduced-motion:reduce){.gh-hero,.gh-shine{animation:none}}
+body[data-v="home"] #hRec{display:none}
+.gh-av .art{width:86%;height:86%}
+/* ---------- どうじょう（教科の へや・単元えらび） ---------- */
+.up.kid.si .topbar{margin-bottom:12px}
+.up.kid.si .uttl{justify-content:center;margin:0}
+.up.kid.si .uttl,.gt-rib{font-family:var(--gf);font-weight:400;font-size:clamp(19px,2.6vw,26px);line-height:1.5}
+.up.kid.si .topbar>.uttl{flex:0 1 auto;margin:0 auto;color:#fff;background:linear-gradient(#f0642a,#cf3d2c);border:4px solid #fff;outline:3px solid var(--edge);border-radius:99px;padding:2px 28px;-webkit-text-stroke:5px var(--edge);paint-order:stroke fill;box-shadow:0 5px 0 var(--edge)}
+.up.kid.si .topbar>.uttl rt{-webkit-text-stroke:0;color:#fff}
+.up.kid.si .topbar>span:empty{width:96px;flex:none}
+.udsteps{background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);border-radius:99px;padding:6px 14px;box-shadow:0 3px 0 var(--edge);font-family:var(--gf)}
+.udsteps rt{font-family:'BIZ UDPGothic',sans-serif}
+.sroom .zone.srz{background:linear-gradient(#fffaf0,#ffefc6);color:var(--ink);border:4px solid var(--edge);border-radius:26px;box-shadow:0 6px 0 var(--edge);padding:30px 14px 16px;margin-top:34px;position:relative}
+.sroom .zone.srz+.zone.srz{margin-top:34px}
+.sroom .srh{position:absolute;left:18px;top:-22px;margin:0;font-size:18px;line-height:1.6;color:#fff;background:linear-gradient(#f0642a,#cf3d2c);border:3px solid #fff;outline:3px solid var(--edge);border-radius:99px;padding:1px 22px;-webkit-text-stroke:4px var(--edge);paint-order:stroke fill}
+.sroom .srh rt{-webkit-text-stroke:0}
+.sroom.smini .zone.srz{padding-top:16px}
+.sroom .tile:not(.srrainbow){background:linear-gradient(#fff,#fff6dd)}.sroom .tile{border-radius:18px;box-shadow:0 5px 0 var(--edge)}
+.sroom .tile:active{box-shadow:0 1px 0 var(--edge)}
+.sroom .tile .tt{font-size:19px}
+.srmark{border-radius:50%;border:3px solid #fff;outline:3px solid var(--edge);color:#fff;background:linear-gradient(#ff7a5c,#cf3d2c);font-family:var(--gf);font-weight:400;-webkit-text-stroke:3px rgba(60,20,0,.55);paint-order:stroke fill;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14)}
+.sritem:nth-child(5n+2) .srmark{background:linear-gradient(#5aa2ff,#2f6fd8)}.sritem:nth-child(5n+3) .srmark{background:linear-gradient(#ffc83a,#e08a00)}
+.sritem:nth-child(5n+4) .srmark{background:linear-gradient(#3fcf9f,#178a70)}.sritem:nth-child(5n+5) .srmark{background:linear-gradient(#b68af5,#7a4cc8)}
+.sroom .tile .td .ustsum{display:inline-block;margin-top:3px;background:rgba(48,28,4,.82);color:#ffe9a8;border-radius:99px;padding:0 10px;font-size:13px;line-height:1.6;font-family:var(--gf)}
+.sroom .tile.srgold{border-color:#e0a100;box-shadow:0 5px 0 #b57f00}
+.si .ucard:not(.urainbow){background:linear-gradient(#fff,#fff6dd)}.si .ucard{border-radius:18px;box-shadow:0 5px 0 var(--edge)}
+.si .ucard .ubody b{font-size:17px}
+.si .ucardw>.uexb{border-radius:18px}
+.si .siplay{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(var(--gold1),var(--gold2));border:2px solid var(--edge);color:var(--edge);font-size:12px;padding-left:2px}
+.si .sih{font-family:var(--gf);font-weight:400}
+.udbadge{background:linear-gradient(#b0742f,#8a5a2b)}
+.pill{border-radius:99px}
+.pill.on{background:linear-gradient(#35b06f,var(--go))}
+/* 「どれで あそぶ？」 */
+.sheetbg:has(.umsheet){align-items:center;justify-content:center;padding:14px}
+.umsheet h3{font-size:24px}
+.umbtn{border-radius:20px;box-shadow:0 5px 0 var(--edge)}
+.umbtn b{font-size:19px}
+.umbtn.um-n{background:linear-gradient(#f2fbf0,#cfeecf)}.umbtn.um-ta{background:linear-gradient(#f0f7ff,#cfe3fa)}.umbtn.um-sd{background:linear-gradient(#fff3ee,#fbd5c7)}
+.umbtn.um-n .umico,.umbtn.um-ta .umico,.umbtn.um-sd .umico{font-size:0;width:48px;height:48px;background:center/contain no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.umbtn.um-n .umico{background-image:url(vendor/img/fluent/stopwatch.webp)}.umbtn.um-ta .umico{background-image:url(vendor/img/fluent/flag.webp)}.umbtn.um-sd .umico{background-image:url(vendor/img/fluent/fire.webp)}
+/* ---------- うでだめし（バトルを えらぶ） ---------- */
+.play.ude>.topbar>b{flex:0 1 auto;margin:0 auto;color:#fff;background:linear-gradient(#b9772c,#8a5a2b);border:4px solid #fff;outline:3px solid var(--edge);border-radius:99px;padding:2px 26px;font-size:clamp(19px,2.6vw,26px);line-height:1.5;-webkit-text-stroke:5px var(--edge);paint-order:stroke fill;box-shadow:0 5px 0 var(--edge)}
+.play.ude>.topbar>b .ic{stroke:#fff}
+.play.ude>.topbar>span:empty{width:96px;flex:none}
+.play.ude>h2{font-family:var(--gf);font-weight:400}
+.play.ude .udtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:18px;max-width:900px;margin:8px auto 12px;width:100%}
+.play.ude .udtiles .tile{position:relative;min-height:170px;border:4px solid #fff;outline:3px solid var(--edge);border-radius:24px;box-shadow:0 7px 0 var(--edge),0 14px 20px rgba(0,0,0,.2);color:#fff;align-items:flex-end;padding:14px 16px;overflow:hidden;background:linear-gradient(180deg,rgba(40,20,0,0) 30%,rgba(40,20,0,.82) 100%),var(--udbg,#8a5a2b) center/cover}
+.play.ude .udtiles .tile[data-m="chest"]{--udbg:url(vendor/img/battle/chest-cave.webp)}
+.play.ude .udtiles .tile[data-m="race"]{--udbg:url(vendor/img/battle/race-map.webp)}
+.play.ude .udtiles .tile[data-m="sboss"],.play.ude .udtiles .tile[data-m="boss"]{--udbg:url(vendor/img/battle/stage1.webp)}
+.play.ude .udtiles .tile .tico{width:72px;height:72px;background:#fff;border-radius:18px;border:3px solid var(--edge);display:grid;place-items:center}
+.play.ude .udtiles .tile .tico .art{width:60px;height:60px}
+.play.ude .udtiles .tile .tt{font-size:21px;-webkit-text-stroke:5px #4a2806;paint-order:stroke fill;color:#fff}
+.play.ude .udtiles .tile .td{color:#fff}
+.play.ude .udm{border-radius:18px}
+@media (max-width:760px){.play.ude>.topbar>span:empty{display:none}.play.ude .udtiles .tile{min-height:120px}}
+/* ---------- 問題の 画面 ---------- */
+.play .topbar b{font-size:17px}
+.tbar{height:20px;border-radius:99px;background:#4a2806;border-color:var(--edge);box-shadow:0 3px 0 rgba(90,51,6,.35);padding:2px}
+.tbar>i{border-radius:99px;background:linear-gradient(#8ff0a4,#27b35f)}
+.tbar.warn>i{background:linear-gradient(#ff9a8a,#d7372c)}
+.timer{font-size:26px;color:var(--edge)}
+.q{border:5px solid var(--wood);border-radius:26px;background:radial-gradient(120% 140% at 50% 0%,#17708a 0%,var(--board) 60%,#0a3f50 100%);box-shadow:0 0 0 3px var(--edge),0 8px 0 var(--edge),inset 0 0 0 3px rgba(255,255,255,.12);margin-bottom:18px;position:relative}
+.play.pg .q::before,.play.pg .q::after{content:"";position:absolute;width:26px;height:26px;background:url(vendor/img/fluent/sparkles.webp) center/contain no-repeat;opacity:.9;pointer-events:none}
+.play.pg .q::before{left:10px;top:8px}.play.pg .q::after{right:10px;bottom:8px;transform:scaleX(-1)}
+.ufld{border-radius:14px 14px 0 0;min-width:76px}
+.ufld.at{background:#fff8dc;border-bottom-color:var(--gold2)}
+.pad button{font-size:28px;box-shadow:0 4px 0 var(--edge)}
+.pad button.ok{background:linear-gradient(#ffd23e,#ff9a1a);color:#4a2806;font-size:24px;border-radius:99px}
+.choice{border-radius:20px;border:4px solid #fff;outline:3px solid var(--edge);box-shadow:0 6px 0 var(--edge)}
+.fb.ok{color:#0b7a3e}
+.score{font-family:var(--gf);color:var(--edge)}
+.score rt{font-family:'BIZ UDPGothic',sans-serif}
+@media (max-width:760px){
+  .up.kid.si .topbar>span:empty{display:none}
+  .up.kid.si .topbar>.uttl{padding:1px 16px;font-size:18px}
+  .udsteps{border-radius:18px;padding:6px 8px}
+}
 </style>
 <script src="data/questions.js?v=4b6cb4e6"></script>
 <script src="data/config.js?v=493aa644"></script>
@@ -2872,6 +3084,12 @@ const TX={
  "hd.dj":["どうじょう"],"hd.dojo":["① どうじょうで とっくん","どうじょうで とっくん"],"hd.dojo.s":["★を あつめよう"],
  "hd.ude":["② うでだめし","うでだめし"],"hd.ude.d":["とっくんの ちからを バトルで ためそう"],"hd.tan":["③ たんけん","たんけん"],"hd.tan.d":["ちずを すすんで ボスを おいはらおう"],
  "hd.st":[(a,k)=>k?`★ ${a}　ひらいた ${k}こ`:`★ ${a}`],
+ "gh.dojo":["どうじょう"],"gh.dojo.d":["とっくんで ★を あつめよう"],"gh.ude":["うでだめし"],"gh.tan":["たんけん"],"gh.star":[n=>`あつめた ★ ${n}`],
+ "gh.ude.n":[n=>`つかえる 単元《たんげん》 ${n}こ`,n=>`つかえる たんげん ${n}こ`],"gh.ude.lock":["とっくんで ★3を とると ひらく"],"gh.tan.n":[n=>`ちょうせん できる 単元《たんげん》 ${n}こ`,n=>`ちょうせん できる たんげん ${n}こ`],"gh.tan.lock":["うでだめしで かつと ひらく"],
+ "gh.grade":[g=>`${g}年《ねん》生《せい》`],"gh.nograde":["学年《がくねん》を えらぼう"],
+ "gh.say0":["まずは どうじょうで とっくん しよう！"],"gh.say1":["★が ふえたね！ うでだめしに いってみよう"],"gh.say2":["きょうも とっくん しよう！"],"gh.say3":["たんけんで ボスに ちょうせん しよう！"],
+ "gh.sheet":["どうじょうを えらぼう"],"gh.sheet.d":["とっくんで ★3を とると、その 単元《たんげん》で うでだめしが できるよ"],"gh.close":["とじる"],"gh.menu":["メニュー"],
+ "gh.home":["ホーム"],"gh.hiroba":[`<span class="gh-l">じぶんの </span>ひろば`],"gh.kise":["きせかえ"],"gh.rec":["きろく"],"gh.code":[`コード<span class="gh-l">で はいる</span>`],
  "ud.t":["うでだめし"],"ud.which":["どの バトルに する？"],"ud.note":["どうじょうの とっくんで ★3つ とった 単元《たんげん》を、バトルで つかえるよ","どうじょうの とっくんで ★3つ とった たんげんを、バトルで つかえるよ"],
  "ud.unit":["単元《たんげん》","たんげん"],"ud.chg":["かえる"],"ud.go":["はじめる"],
  "ud.lv":["あいての つよさ"],"ud.lv1":["やさしい"],"ud.lv2":["ふつう"],"ud.lv3":["つよい"],
@@ -3697,17 +3915,84 @@ const udBossOff=()=>SGOPEN&&HBOPEN, udModes=()=>SOLOMODES.filter(m=>!(m.solo&&ud
 const TAN_NEED=2, tanUnitOk=(id,b)=>{ if(!udBossOff()||LESSON) return true; const st=udStars(id,b); return Math.max(st[0],st[1])>=TAN_NEED; };
 const tanBtn=()=>udBossOff()&&COLOK?`<button type="button" class="udebtn tanbtn" id="hTan"><span class="dico">${svgU("a-boss")}</span><span class="dbody"><span class="dt">${T("hd.tan")}</span><span class="dd">${T("hd.tan.d")}</span></span><span class="udego" aria-hidden="true">▶</span></button>`:"";
 const udeBtn=()=>`<button type="button" class="udebtn" id="hUde"><span class="dico">${svgU(udBossOff()?udModes()[0].art:"a-boss")}</span><span class="dbody"><span class="dt">${T("hd.ude")}</span><span class="dd">${T("hd.ude.d")}</span></span><span class="udego" aria-hidden="true">▶</span></button>`;
+/* ===== ホーム（ロビー）：2026-12-01 ユーザー「どうじょう・うでだめし・たんけんの 3つを 出した ソシャゲっぽい ホーム」 =====
+   島の 絵＋じぶんの まなびっこ＋大きな 入り口 3つ＋下の メニュー。教科は「どうじょう」を おすと 出る パネルで えらぶ。
+   絵：vendor/img/fluent/（Fluent Emoji 3D・MIT）、島・たからばこ・ボス・ちずは 今までの 絵。 */
+const GH_SJ={math:"abacus",jp:"memo",soc:"worldmap",rika:"microscope",eng:"abc"};
+const fl=(n,c)=>`<img${c?` class="${c}"`:""} src="vendor/img/fluent/${n}.webp" alt="" decoding="async">`;
+const ghMath=()=>{ const g=ui.grade||0; return UNITS_OK?UREADY.filter(u=>u.subj==="sansu"&&(!g||u.g===g)):[]; };
+/* 1・2年の どうじょうの 中身：今までの ホームの タイル（教科ごと） */
+function ghEasyZones(zones,b){
+  return `<div class="zones" data-n="${zones.length+1}">${zones.map(([k,l])=>`<section class="zone s-${k}"><h2>${subjN(k)}</h2><div class="tiles">${k==="math"?mathUnitTile():""}${l.map(x=>gameTile(x,b)).join("")}${k==="math"?meterTile()+extTiles():""}${k==="rika"?`<button class="tile unitgo" data-un="rika"><span class="tico">${svgU("a-rika")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span></span></button>`:""}</div></section>`).join("")}<section class="zone s-math"><div class="tiles">${unitTile("math")}</div></section></div>`;
+}
+/* 3〜6年・「ぜんぶ」の どうじょうの 中身：教科の ふだ（その学年の ★の 数） */
+function ghSubj(k,b){
+  const g=ui.grade, us=UNITS_OK&&SJR[k]?UREADY.filter(u=>u.subj===SJR[k]&&(!g||u.g===g)):[], st=us.reduce((n,u)=>n+uStarSum(u.id,b),0);
+  return `<button type="button" class="gh-sj sdoor s-${k}" data-door="${k}">${fl(GH_SJ[k]||"books")}<b class="dt">${subjN(k)}</b>${us.length?`<span class="gh-ss">${fl("star")}${st}</span>`:""}</button>`;
+}
+/* タイル・ふだを おしたとき（ホームの パネルの 中）。pre：先に パネルを とじる */
+function homeWire(root,pre){
+  const P0=f=>()=>{ if(pre) pre(); f(); };
+  const mtt=root.querySelector("#mtTile"); if(mtt) mtt.onclick=P0(()=>go("#meter"));
+  root.querySelectorAll("[data-id]").forEach(e=>e.onclick=P0(()=>{
+    const x=GAMES.find(y=>y.id===e.dataset.id);
+    withGrade(g0=>x.id==="calc"?go("#units?kid=1&subj=sansu"):openGame(x,g0));      // タイルは 1・2年だけ（3〜6年は 教科の ふだ）
+  }));
+  root.querySelectorAll("[data-door]").forEach(e=>e.onclick=P0(()=>{
+    const k=e.dataset.door;
+    if(k==="math") withGrade(g0=>go(g0>=3&&SI?"#subj?s=sansu":"#units?kid=1&subj=sansu"));      // 3〜6年は 算数の どうじょう
+    else go(`#subj?s=${SJR[k]}`);
+  }));
+  root.querySelectorAll("[data-un]").forEach(e=>e.onclick=P0(()=>e.dataset.un==="sansu"?withGrade(()=>go("#units?kid=1&subj=sansu")):go("#units?kid=1")));      // 1・2年だけ
+}
+function openDojoSheet(){
+  if(document.getElementById("ghsheet")) return;
+  const b=bests(), easy=easyG(LG), zones=homeZones();
+  if(!zones.length) return;
+  const el=document.createElement("div"); el.className="sheetbg gh-sbg"; el.id="ghsheet";
+  el.innerHTML=`<div class="sheet gh-sheet${easy?" easy":""}" role="dialog" aria-modal="true" aria-label="${esc(rbp(T("gh.sheet")))}"><h3>${T("gh.sheet")}</h3><button type="button" class="gh-x" id="ghX" aria-label="${esc(rbp(T("gh.close")))}">✕</button>
+    <div class="gh-scr">${easy?ghEasyZones(zones,b):`<p class="gh-sd">${T("gh.sheet.d")}</p><div class="gh-subs" style="--n:${zones.length}">${zones.map(([k])=>ghSubj(k,b)).join("")}</div>`}</div></div>`;
+  const onKey=e=>{ if(e.key==="Escape") close(); };
+  const close=()=>{ el.remove(); document.removeEventListener("keydown",onKey); window.removeEventListener("hashchange",close); };
+  el.onclick=e=>{ if(e.target===el) close(); };
+  el.querySelector("#ghX").onclick=()=>{ close(); const d=document.getElementById("hDojo"); if(d) d.focus(); };
+  homeWire(el,close);
+  document.addEventListener("keydown",onKey); window.addEventListener("hashchange",close); document.body.appendChild(el);
+  const f=el.querySelector("[data-door],[data-id],[data-un]")||el.querySelector("#ghX"); f.focus();
+}
 function renderHome(){
   setLG(ui.grade);
   if(COLOK) m1HomeCheck();      // 100マス計算から もどったとき：どんぐり（オフでは 何もしない。授業モードは 記録だけ）
-  const b=bests(), easy=easyG(LG), zones=homeZones();
-  const btl=udeBtn()+tanBtn();
-  app.innerHTML=`<div class="home${easy?" easy":""}">
-    ${easy?`<div class="guide">${mbs("n")}<span class="say">${T("home.guide")}</span></div>`:""}
-    ${COLOK?colDoor():""}
-    ${easy?`<div class="zones" data-n="${zones.length+1}">${zones.map(([k,l])=>`<section class="zone s-${k}"><h2>${subjN(k)}</h2><div class="tiles">${k==="math"?mathUnitTile():""}${l.map(x=>gameTile(x,b)).join("")}${k==="math"?meterTile()+extTiles():""}${k==="rika"?`<button class="tile unitgo" data-un="rika"><span class="tico">${svgU("a-rika")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span></span></button>`:""}</div></section>`).join("")}<section class="zone s-math"><div class="tiles">${unitTile("math")}</div></section>
-</div>${btl}`
-      :`<h2 class="hdh">${T("hd.dojo")}<small>${T("hd.dojo.s")}</small></h2><div class="sdoors" data-n="${zones.length}">${zones.map(([k,l])=>doorTile(k,l,b)).join("")}</div><div class="udarr" aria-hidden="true">▼</div>${btl}`}
+  const old=document.getElementById("ghsheet"); if(old) old.remove();
+  const b=bests(), easy=easyG(LG), zones=homeZones(), g=ui.grade||0;
+  const on=COLOK&&colMode()==="on", S=on?colTouch():null, stars=starTotal();
+  const mus=ghMath(), okU=mus.filter(u=>uBattleOk(u.id,b)), nUd=okU.length, tan=udBossOff()&&COLOK, nTan=tan?okU.filter(u=>tanUnitOk(u.id,b)).length:0;
+  const udAny=okU.some(u=>udStars(u.id,b).some(v=>v>0));
+  const me=on&&S.sb&&S.sb.c?sbDress(S.sb.c,256,COL.kzOf(S,"sb")):"", meS=on&&S.sb&&S.sb.c?sbDress(S.sb.c,128,COL.kzOf(S,"sb")):"";
+  const say=!stars?T("gh.say0"):nUd&&!udAny?T("gh.say1"):tan&&nTan?T("gh.say3"):T("gh.say2");
+  const gate=(cls,id,n,ttl,sub,chip,art,lk)=>`<button type="button" class="gh-gate ${cls}${lk?" lk":""}" id="${id}"><span class="gh-in"><span class="gh-bg"></span><span class="gh-tint"></span><span class="gh-shine"></span><span class="gh-txt"><span class="gh-ttl"><span class="gh-num" aria-hidden="true">${n}</span>${ttl}</span><span class="gh-sub">${sub}</span><span class="gh-chip">${chip}</span></span><img class="gh-art" src="${art}" alt="" decoding="async">${lk?fl("lock","gh-lock"):`<span class="gh-go" aria-hidden="true">GO ▶</span>`}</span></button>`;
+  const gates=[gate("g-dojo","hDojo",1,T("gh.dojo"),T("gh.dojo.d"),fl("star")+T("gh.star",stars),"vendor/img/fluent/castle.webp",false),
+    gate("g-ude","hUde",2,T("gh.ude"),T("hd.ude.d"),nUd?fl("swords")+T("gh.ude.n",nUd):T("gh.ude.lock"),tan?"vendor/img/battle/chest-closed.webp":"vendor/img/battle/boss1-normal.webp",!nUd)];
+  if(tan) gates.push(gate("g-tan","hTan",3,T("gh.tan"),T("hd.tan.d"),nTan?fl("compass")+T("gh.tan.n",nTan):T("gh.tan.lock"),"vendor/img/battle/boss3-normal.webp",!nTan));
+  const dk=(id,ico,lab,extra,dis)=>`<button type="button" class="gh-dk${id==="ghHome"?" on":""}" id="${id}"${dis?" disabled":""}>${fl(ico)}<span>${lab}</span>${extra||""}</button>`;
+  const nw=on&&(colHave(S)>S.vp||colStageSum(S)>S.vz||COL.mkAvail(S)>0);
+  const dock=dk("ghHome","house",T("gh.home"))
+    +(on?dk("colDoor","island",T("gh.hiroba"),nw?`<i class="gh-dot" aria-hidden="true">!</i>`:"")+dk("ghKise","gi",T("gh.kise")):(!HBOPEN&&COLOK&&!LESSON?dk("ghSoon","island",T("gh.hiroba"),`<i class="gh-soon">${T("col.soon.b")}</i>`,true):""))
+    +dk("ghRec","trophy",T("gh.rec"))+dk("ghCode","key",T("gh.code"));
+  app.innerHTML=`<div class="home gh${easy?" easy":""}">
+    <div class="gh-lobby">
+      <div class="gh-isl" aria-hidden="true"></div>
+      <div class="gh-hud">
+        <button type="button" class="gh-prof" id="ghProf"><span class="gh-av" aria-hidden="true">${meS||mbs("n")}</span><span class="gh-pb"><b>${g?T("gh.grade",g):T("gh.nograde")}</b></span></button>
+        <span class="gh-sp"></span>
+        <span class="gh-cur" role="img" aria-label="${esc(rbp(T("gh.star",stars)))}">${fl("star")}${stars}</span>
+        ${on?`<span class="gh-cur" role="img" aria-label="${esc(rbp(T("col.door.d",COL.balance(S))))}">${fl("chestnut")}${COL.balance(S)}</span>`:""}
+      </div>
+      <div class="gh-say" id="ghSay">${say}</div>
+      <div class="gh-hero" aria-hidden="true">${me||mbs("h")}</div>
+      <div class="gh-gates" data-n="${gates.length}">${gates.join("")}</div>
+      <nav class="gh-dock" aria-label="${esc(rbp(T("gh.menu")))}">${dock}</nav>
+    </div>
     ${zones.length?"":`<div class="empty">${T("home.empty")}</div>`}
     <div class="bottom">
       <button class="hbtn" id="hJoin2">${ic("key-round")}${T("h.join")}</button>
@@ -3719,20 +4004,12 @@ function renderHome(){
       <a class="gdlink" href="guide/index.html">${T("home.guide.l")}</a>`}
       <a class="gdlink" href="#feedback">こまったこと・こうしてほしいこと</a>
     </div></div>`;     // 先生・ICT向けのリンクは、1〜2年には出さない
-  const dr=$("#colDoor"); if(dr) dr.onclick=()=>go("#hiroba");
+  const $i=id=>document.getElementById(id), onc=(id,f)=>{ const e=$i(id); if(e) e.onclick=f; };
+  onc("hDojo",openDojoSheet); onc("hUde",()=>go("#ude")); onc("hTan",()=>go(colTanken()?"#tanken":"#hiroba"));
+  onc("ghProf",openGradeSheet); onc("ghHome",()=>window.scrollTo({top:0,behavior:"smooth"}));
+  onc("colDoor",()=>go("#hiroba")); onc("ghKise",()=>{ if(S.sb&&S.sb.c){ HS.sbTab="kz"; HS.pane="me"; HS.shop=false; } go("#hiroba"); });
+  onc("ghRec",()=>go("#record")); onc("ghCode",()=>go("#join"));
   $("#hJoin2").onclick=()=>go("#join"); $("#hTeach2").onclick=()=>go("#teacher");
-  const mtt=$("#mtTile"); if(mtt) mtt.onclick=()=>go("#meter");
-  app.querySelectorAll("[data-id]").forEach(e=>e.onclick=()=>{
-    const x=GAMES.find(y=>y.id===e.dataset.id);
-    withGrade(g0=>x.id==="calc"?go("#units?kid=1&subj=sansu"):openGame(x,g0));      // タイルは 1・2年の ホームだけ（3〜6年は とびら）
-  });
-  app.querySelectorAll("[data-door]").forEach(e=>e.onclick=()=>{
-    const k=e.dataset.door;
-    if(k==="math") withGrade(g0=>go(g0>=3&&SI?"#subj?s=sansu":"#units?kid=1&subj=sansu"));      // 3〜6年は 算数の へや（段階③）
-    else go(`#subj?s=${SJR[k]}`);
-  });
-  const hu=$("#hUde"); if(hu) hu.onclick=()=>go("#ude"); const ht=$("#hTan"); if(ht) ht.onclick=()=>go(colTanken()?"#tanken":"#hiroba");
-  app.querySelectorAll("[data-un]").forEach(e=>e.onclick=()=>e.dataset.un==="sansu"?withGrade(()=>go("#units?kid=1&subj=sansu")):go("#units?kid=1"));      // 1・2年の ホームだけ
 }
 /* 右上の学年：押すと選び直し */
 function openGradeSheet(){

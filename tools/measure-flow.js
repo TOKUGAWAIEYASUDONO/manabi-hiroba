@@ -72,7 +72,7 @@ async function main() {
           card = await page.evaluate(() => location.hash);
           await page.click('.kidunits .ucard');
         } else {
-          await page.click('.sdoor[data-door="math"]');
+          await page.click('#hDojo'); await page.click('.sdoor[data-door="math"]');      // ホーム → どうじょう → 教科の ふだ（2026-12-01）
           await page.waitForSelector('.sroom .sritem'); await look('算数のへや');
           if (!(await page.evaluate(() => location.hash)).startsWith('#subj?s=sansu')) bad(where, '算数の とびらが へやに いかない');
           await page.click('.sroom .sritem');
