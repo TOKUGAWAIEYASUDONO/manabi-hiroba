@@ -618,7 +618,12 @@ t("きせかえ：友だち対戦で 送る ぼうしは 表の ぼうしだけ�
   for (const mh of ["p-book", "t-ippo", "b-sea", "nope", "__proto__", "<b>", 1, null, {}, ["h-cap"], "h-cap ", "h".repeat(40)]) assert.deepStrictEqual(C.mkWire("sankakuru", 1, mh), { mk: "sankakuru", ms: 1 });
   assert.strictEqual(C.mkWire("nope", 1, "h-cap"), null);
   const S = kzState(); C.kzBuy(S, "h-cap"); C.kzWear(S, "kotohane", "h", "h-cap"); C.kzBuy(S, "p-book"); C.kzWear(S, "kotohane", "p", "p-book");
-  assert.deepStrictEqual(C.mkAvatar(S), { mk: "kotohane", ms: 1, mh: "h-cap" });   // もちもの・はいけい・しょうごうは 送らない
+  assert.deepStrictEqual(C.mkAvatar(S), { mk: "kotohane", ms: 1, mh: "h-cap" });   // もちもの・はいけいは 送らない
+  C.kzWear(S, "kotohane", "t", "t-ippo"); assert.deepStrictEqual(C.mkAvatar(S), { mk: "kotohane", ms: 1, mh: "h-cap", mt: "t-ippo" });   // しょうごうは ID だけ 送る（2026-12-01）
+  C.kzWear(S, "kotohane", "t", "");
+  assert.deepStrictEqual(C.mkWire("sankakuru", 1, "h-crown", "t-ippo"), { mk: "sankakuru", ms: 1, mh: "h-crown", mt: "t-ippo" });
+  for (const mt of ["h-cap", "p-book", "b-sea", "nope", "__proto__", "<b>", 1, null, {}, ["t-ippo"], "t-ippo ", "t".repeat(40)]) assert.deepStrictEqual(C.mkWire("sankakuru", 1, "", mt), { mk: "sankakuru", ms: 1 });
+  assert.deepStrictEqual(C.mkWire("neko", 0, "", "t-owl"), { mk: "neko", ms: 0, mt: "t-owl" });
   assert.deepStrictEqual(C.mkAvatar(S, "sankakuru"), { mk: "sankakuru", ms: 2 });
 });
 t("きせかえ：バックアップ HR3 で 往復（買った物・つけている物）。きせかえが なければ 今まで通り HR2／HR1", () => {
