@@ -2533,7 +2533,7 @@ const TX={
  "ms.subj":["① どの 教科《きょうか》の 問題《もんだい》で たたかう？","① どの きょうかで たたかう？"],
  "ms.pick":["② どの 問題《もんだい》に する？","② どの もんだいに する？"],
  "ms.pick.n":["ゲームを おすと すぐ はじまるよ。単元《たんげん》を えらぶと 下《した》に「はじめる」が 出《で》るよ。","おすと すぐ はじまるよ。"],
- "ms.unit":["単元《たんげん》を えらぶ","たんげんを えらぶ"],
+ "ms.unit":["単元《たんげん》を えらぶ","たんげんを えらぶ"],"ms.pick.sg":["② どの 単元《たんげん》で たたかう？","② どの たんげんで たたかう？"],"ms.pick.sgn":["単元《たんげん》を 1つ えらぶと 下《した》に「はじめる」が 出《で》るよ。","たんげんを 1つ えらぶと したに「はじめる」が でるよ。"],
  "ms.og":["ほかの 学年《がくねん》も 見《み》る","ほかの がくねんも みる"],
  "ms.time":["時間《じかん》","じかん"],"ms.2":["2分《ふん》","2ふん"],"ms.3":["3分《ぷん》","3ふん"],"ms.rule":["ルール"],
  "ms.ustart":["えらんだ 単元《たんげん》で はじめる","えらんだ たんげんで はじめる"],
@@ -5434,8 +5434,8 @@ function udBossHtml(p,r){          // ボスの 結果に 出す うでだめし
 function renderModeSetup(q){
   const m=SOLOMODES.find(x=>x.id===q.get("m")); if(!m) return go("#home");
   setLG(ui.grade);
-  const G=ui.grade, gOk=x=>G===0||x.g.includes(G);
-  const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>GAMES.some(x=>x.s===k&&gOk(x))||UREADY.some(u=>u.subj===SJR[k]&&(G===0||u.g===G)));      // その学年で できる 教科だけ（理科は 単元だけでも 出す）
+  const G=ui.grade, gOk=x=>G===0||x.g.includes(G), sg=m.solo&&SGOPEN;      // sg（2026-12-01）：ステージ版の ボスバトルは 単元を 1つだけ えらぶ（ゲームの タイル・単元の まぜあわせ・時間は 出さない。記録が 単元ごと だから）
+  const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>(!sg&&GAMES.some(x=>x.s===k&&gOk(x)))||UREADY.some(u=>u.subj===SJR[k]&&(G===0||u.g===G)));      // その学年で できる 教科だけ（理科は 単元だけでも 出す）
   let sj=subjs.includes(q.get("s"))?q.get("s"):"";
   const rule0=G?defaultRule(G):"auto";   // 「ぜんぶ」のときは、えらんだ問題の学年で決める
   const ruleBtns=G?RULES:[{id:"auto",t:T("ru.auto"),d:T("ru.auto.d")},...RULES];
@@ -5449,10 +5449,10 @@ function renderModeSetup(q){
     <div class="bsjs" style="--n:${subjs.length}">${subjs.map(k=>`<button type="button" class="bsj s-${k}" data-sj="${k}" aria-pressed="false"><span class="dico">${svgU(DOOR_ART[k])}</span><span>${subjN(k)}</span></button>`).join("")}</div>
     <div id="modePick"></div>
     <div id="modeUgo" class="ugobar hidden">${m.solo?`<p class="note udboss">${T("ud.boss")}（${T("ud.lv.free")}）</p>`:`<div id="udLvBox"></div>`}<button class="btn" id="ugo">${ic("play")}${T("ms.ustart")}</button></div>
-    ${tst>=0?"":`<h2>${T("ms.time")}</h2>
+    ${sg?"":`<h2>${T("ms.time")}</h2>
     <div class="pills" style="justify-content:center"><button class="pill on" data-t="120">${T("ms.2")}</button><button class="pill" data-t="180">${T("ms.3")}</button></div>`}
-    ${tst>=0?"":`<h2>${T("ms.rule")}</h2>
-    <div class="pills" style="justify-content:center">${ruleBtns.map(r=>`<button class="pill ${r.id===rule0?"on":""}" data-r="${r.id}">${r.t}<span class="note" style="color:inherit">（${r.d}）</span></button>`).join("")}</div>`}
+    <h2>${T("ms.rule")}</h2>
+    <div class="pills" style="justify-content:center">${ruleBtns.map(r=>`<button class="pill ${r.id===rule0?"on":""}" data-r="${r.id}">${r.t}<span class="note" style="color:inherit">（${r.d}）</span></button>`).join("")}</div>
   </div>`;
   let t=120, rule=rule0, selected=()=>[], lv=2, lvTouched=false;
   /* あいての つよさ（たからばこ・すごろく）。単元を 1つだけ えらんだ ときは ★が つき、つぎに ちょうせんする つよさを はじめに えらんで おく */
@@ -5466,12 +5466,12 @@ function renderModeSetup(q){
     app.querySelector(".bsjs").classList.toggle("picked",!!k);
     app.querySelectorAll("[data-sj]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sj===k?"true":"false"));
     const box=$("#modePick"); if(!k){ box.innerHTML=""; selected=()=>[]; return; }
-    const list=GAMES.filter(x=>x.s===k&&gOk(x));
-    box.innerHTML=`<h2>${T("ms.pick")}</h2><p class="note" style="text-align:center">${list.length?T("ms.pick.n"):""}</p>
+    const list=sg?[]:GAMES.filter(x=>x.s===k&&gOk(x));
+    box.innerHTML=`<h2>${T(sg?"ms.pick.sg":"ms.pick")}</h2><p class="note" style="text-align:center">${sg?T("ms.pick.sgn"):list.length?T("ms.pick.n"):""}</p>
       ${list.length?`<div class="tiles">${list.map(x=>`<button class="tile" data-id="${x.id}"><span class="tico">${svgU(x.art)}</span><span class="tbody"><span class="tt">${x.t}</span>
       <span class="tstat">${tagHtml(x.s)}${m.solo&&SGOPEN&&sgUBoss("g:"+x.id)?`<span class="ubz">👑 ${T("sg.ubz",sgUBoss("g:"+x.id))}</span>`:""}</span></span></button>`).join("")}</div>`:""}<div id="modeUnits"></div>`;
     selected=()=>[];
-    selected=UREADY.some(u=>u.subj===SJR[k])?unitPicker($("#modeUnits"),G,ugo,{subj:SJR[k],lock:!LESSON,udm:m.id,badge:m.solo&&SGOPEN&&tst<0?id=>{ const n=sgUBoss("u:"+id); return n?"👑 "+T0("sg.ubz",n):""; }:null,badgeH:tst>=0?id=>sgCrH(sgURec("u:"+id)[tst]):null}):()=>[];
+    selected=UREADY.some(u=>u.subj===SJR[k])?unitPicker($("#modeUnits"),G,ugo,{subj:SJR[k],lock:!LESSON,udm:m.id,single:sg,badge:m.solo&&SGOPEN&&tst<0?id=>{ const n=sgUBoss("u:"+id); return n?"👑 "+T0("sg.ubz",n):""; }:null,badgeH:tst>=0?id=>sgCrH(sgURec("u:"+id)[tst]):null}):()=>[];
     drawLv();
     box.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{
       const x=GAMES.find(y=>y.id===b.dataset.id);
@@ -8668,11 +8668,11 @@ function unitPicker(root,grade,onChange,opt){
     if(!easy&&!gradesOpen) controls.append(h("button",{type:"button",class:"pill small ogbtn",text:T("ms.og"),onclick:()=>{gradesOpen=true;draw();}}));
     else if(!easy) controls.append(h("div",{class:"pills grade-pills"},...([0,1,2,3,4,5,6].map(g=>upill(g?g+"年《ねん》":"ぜんぶ",filter===g,()=>{filter=g;draw();})))));
     const bb=opt.lock?bests():null, open=u=>!bb||uBattleOk(u.id,bb), shown0=pool.filter(u=>!filter||u.g===filter), shown=bb?[...shown0.filter(open),...shown0.filter(u=>!open(u)).map((u,i)=>[uOpenLeft(u.id,bb),i,u]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])]:shown0, nLock=shown.filter(u=>!open(u)).length;      // opt.lock：ひとりで あそぶ バトル。算数の 単元は いつものの ★3で えらべる（えらべる 単元を 上に ならべる）
-    const cards=h("div",{class:"ugrid"+(easy?" kidunits":"")},...shown.map(u=>open(u)?h("button",{type:"button",class:"ucard","data-uid":u.id,role:"checkbox","aria-checked":selected.includes(u.id)?"true":"false",onclick:()=>{const i=selected.indexOf(u.id);if(i>=0)selected.splice(i,1);else if(selected.length<UMAX)selected.push(u.id);draw();}},
+    const cards=h("div",{class:"ugrid"+(easy?" kidunits":"")},...shown.map(u=>open(u)?h("button",{type:"button",class:"ucard","data-uid":u.id,role:"checkbox","aria-checked":selected.includes(u.id)?"true":"false",onclick:()=>{const i=selected.indexOf(u.id);if(opt.single)selected.splice(0,selected.length,...(i>=0?[]:[u.id]));else if(i>=0)selected.splice(i,1);else if(selected.length<UMAX)selected.push(u.id);draw();}},
       h("span",{class:"ubox",text:selected.includes(u.id)?"✅":""}),h("span",{class:"ubody"},h("b",{text:u.title}),!easy?h("span",{class:"unote",text:u.note}):null,opt.badge&&opt.badge(u.id)?h("span",{class:"ubz",text:opt.badge(u.id)}):null,opt.badgeH?h("span",{class:"ubz",innerHTML:opt.badgeH(u.id)}):null),bb&&opt.udm?h("span",{class:"udmst",innerHTML:uStarH(udStars(u.id,bb)[UD_MODES.indexOf(opt.udm)])}):null)
       :h("button",{type:"button",class:"ucard ulock","data-uid":u.id,onclick:()=>uLockSheet(u)},h("span",{class:"ubox","aria-hidden":"true",text:"🔒"}),h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"ulockn",text:T("ust.lock",uOpenLeft(u.id,bb))})),h("span",{class:"ulgo",text:T("ud.to")+" ▶"}))));
     const lockNote=nLock?h("div",{class:"note ulocknote",text:T("ust.lock.n",nLock)}):null;
-    const setList=easy?[]:(UN.UNIT_SETS||[]).filter(s=>s.units.length>1&&s.units.every(id=>UBY[id]&&UBY[id].subj===subject&&open(UBY[id]))).map(s=>{ const b=upill("",false,()=>{selected.splice(0,selected.length,...s.units.slice(0,UMAX));setsOpen=false;draw();}); b.replaceChildren(...setLabel(s.title)); return b; });
+    const setList=easy||opt.single?[]:(UN.UNIT_SETS||[]).filter(s=>s.units.length>1&&s.units.every(id=>UBY[id]&&UBY[id].subj===subject&&open(UBY[id]))).map(s=>{ const b=upill("",false,()=>{selected.splice(0,selected.length,...s.units.slice(0,UMAX));setsOpen=false;draw();}); b.replaceChildren(...setLabel(s.title)); return b; });
     const sets=setList.length?h("details",{class:"upsets usetd",open:setsOpen,ontoggle:e=>{ setsOpen=e.target.open; }},h("summary",{text:"⭐ おすすめの組《く》み合《あ》わせ"}),h("div",{class:"set-grid"},...setList)):null;      // おすすめは たたんでおく（単元カードを先に見せる）
     root.replaceChildren(...[h("h2",{text:fixed?T("ms.unit"):"単元《たんげん》をえらぶ（えらばなければ学年《がくねん》の問題《もんだい》）"}),showCtl?controls:null,sets,
       h("div",{class:"note",text:selected.length?selected.map(id=>UBY[id].title).join("・"):"単元《たんげん》は まだえらんでいません"}),lockNote,cards].filter(Boolean));
