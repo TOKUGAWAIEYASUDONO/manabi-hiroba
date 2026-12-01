@@ -2224,6 +2224,52 @@ body[data-gr="1"] #hGrade{display:inline-flex}
   .play.pg.tlopen .choices{grid-template-columns:repeat(2,minmax(0,1fr))}.play.pg.tlopen .choice{min-height:64px}
   .play.pg.tlopen .q .big{font-size:clamp(34px,4vw,56px)}.play.pg.tlopen .tlsvg{max-height:46dvh}}
 </style>
+<style id="ansfit-style">
+/* 答えの ボタンが 画面の 下に はみ出さないように（Chromebook など たてが みじかい 画面。2026-12-01 ユーザー報告）。
+   ansFit() が 問題ごとに はかって、はみ出すときだけ html[data-fit=1〜3] で だんだん つめる */
+html[data-fit] header{padding-top:2px;padding-bottom:2px}
+html[data-fit] #app.wrap{padding-top:6px;padding-bottom:6px}
+html[data-fit] #app .topbar{margin-bottom:4px}
+html[data-fit] #app .tbar{margin-bottom:6px}
+html[data-fit] #app .q{padding-top:8px;padding-bottom:8px;margin-bottom:6px}
+html[data-fit] #app .q .small:empty{display:none}
+html[data-fit] #app .fb{min-height:24px;margin:0 0 4px}
+html[data-fit] #app .choices{gap:8px}
+html[data-fit] #app .choice{min-height:60px;padding-top:6px;padding-bottom:6px}
+html[data-fit] #app .pad{gap:5px}
+html[data-fit] #app .pad button{min-height:46px}
+html[data-fit] #app .uans{min-height:46px;margin-bottom:4px}
+html[data-fit] #app .chg{padding:3px 10px;margin-bottom:4px}
+html[data-fit] #app .chgt small{display:none}
+html[data-fit] #app .chgs i{width:30px;height:30px}
+html[data-fit] #app .q svg{max-height:34dvh}
+html[data-fit] #app .mgrid.race .side>.sgbd{max-height:calc(100dvh - 236px);height:auto}
+html[data-fit] #app .play.pg{min-height:calc(100dvh - 64px)}
+html[data-fit="2"] #app .q .big{font-size:clamp(24px,6.5dvh,44px)}
+html[data-fit="2"] #app .q .big.long{font-size:clamp(17px,3.6dvh,24px);line-height:1.45}
+html[data-fit="2"] #app .q .big.xlong{font-size:clamp(15px,3dvh,20px);line-height:1.45}
+html[data-fit="2"] #app .q .hissan{font-size:clamp(24px,6dvh,44px)}
+html[data-fit="2"] #app .hsc{--cs:min(44px,6.4dvh)}
+html[data-fit="2"] #app .q svg{max-height:26dvh}
+html[data-fit="2"] #app .choice{min-height:50px;font-size:clamp(17px,3.8dvh,26px)}
+html[data-fit="2"] #app .pad button{min-height:40px}
+html[data-fit="2"] #app .umarks{min-height:22px;font-size:18px}
+html[data-fit="2"] #app .uans{min-height:40px;font-size:28px}
+html[data-fit="2"] #app .chg{display:none}
+html[data-fit="3"] header{display:none}
+html[data-fit="3"] #app .play.pg{min-height:calc(100dvh - 14px)}
+html[data-fit="3"] #app .mgrid.race .side>.sgbd{max-height:calc(100dvh - 188px)}
+html[data-fit="3"] #app .q .big{font-size:clamp(20px,5.5dvh,36px)}
+html[data-fit="3"] #app .q .big.long{font-size:clamp(15px,3.2dvh,20px)}
+html[data-fit="3"] #app .q .big.xlong{font-size:clamp(14px,2.7dvh,18px)}
+html[data-fit="3"] #app .q .hissan{font-size:clamp(20px,5dvh,36px)}
+html[data-fit="3"] #app .hsc{--cs:min(44px,5.4dvh)}
+html[data-fit="3"] #app .q svg{max-height:20dvh}
+html[data-fit="3"] #app .choice{min-height:44px;font-size:clamp(16px,3.4dvh,22px)}
+html[data-fit="3"] #app .pad button{min-height:36px}
+html[data-fit="3"] #app .fb{min-height:18px;font-size:16px}
+html[data-fit] #app .q svg{width:auto;max-width:100%}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
@@ -9702,6 +9748,25 @@ function route(){
 }
 setInterval(()=>{let l;try{l=JSON.parse(sessionStorage.getItem("mh_lesson_lock")||"null");}catch(e){} if(l&&(Date.now()-l.at>=5400000||new Date(l.at).toDateString()!==new Date().toDateString()))lessonUnlock();},10000);
 window.addEventListener("hashchange",route);
+/* 答えの ボタン（4たく・すうじの キー）が 画面の 下に はみ出す ときだけ、html[data-fit] で だんだん つめる（#ansfit-style）。
+   問題が かわる たびに 0 から はかりなおす（えがく 前に きめるので ちらつかない）。2026-12-01 Chromebook で はみ出す 報告 */
+const ANSFIT_V=["play","mode","ulink","qlink","lobby","meter","subj","units","tanken","join","hiroba"];
+let ansFitKey="";
+function ansFitEls(){
+  const app=document.getElementById("app"); if(!app||!ANSFIT_V.includes(document.body.dataset.v)) return [];
+  return [...app.querySelectorAll(".choices .choice,.pad button")].filter(e=>e.offsetParent!==null);
+}
+function ansFit(force){
+  const els=ansFitEls(), root=document.documentElement;
+  const key=els.length?els.length+":"+innerWidth+"x"+innerHeight+":"+(els[0].closest(".choices,.pad")?.textContent||"")+":"+(document.querySelector("#app .q")?.textContent||"").slice(0,80):"";
+  if(!force&&key===ansFitKey) return; ansFitKey=key;
+  if(!els.length){ if(root.dataset.fit) delete root.dataset.fit; return; }
+  const over=()=>Math.max(...els.map(e=>e.getBoundingClientRect().bottom+scrollY))>innerHeight-4;
+  delete root.dataset.fit;
+  for(let lv=1;lv<=3&&over();lv++) root.dataset.fit=String(lv);
+}
+new MutationObserver(()=>ansFit(false)).observe(document.getElementById("app"),{childList:true,subtree:true});
+window.addEventListener("resize",()=>ansFit(true));
 fgFromHash(); fgWalk(document.body); refreshMedals(); route();
 </script>
 </body>
