@@ -2703,7 +2703,7 @@ const TX={
  "ust.h.sd":[n=>`${n}問《もん》 れんぞくで せいかい`,n=>`${n}もん れんぞくで せいかい`],
  "ust.h.d":["○は 1回《かい》目《め》で せいかい（ずで かんがえた 問題《もんだい》は 入《はい》らない）。どれかで ★3つ とると、うでだめしで この たんげんを えらべるよ","○は 1かいめで せいかい（ずで かんがえた もんだいは はいらない）。どれかで ★3つ とると、うでだめしで この たんげんを えらべるよ"],
  "ust.lock":[n=>`あと ★${n}つで ひらくよ`],
- "ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくんの どれかで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
+ "tn.gate":[n=>`うでだめしで「${n}」に かつと ひらくよ`],"tn.gate.map":[n=>`まず うでだめしで「${n}」に かとう。かった たんげんで ボスに ちょうせんできるよ`],"tn.gate.to":["うでだめしへ"],"tn.gate.n":[n=>`⚔の たんげんは、うでだめしの たからばこか すごろくで「${n}」に かつと、ボスに ちょうせんできるよ`],"ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくんの どれかで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
  "hd.dj":["どうじょう"],"hd.dojo":["① どうじょうで とっくん","どうじょうで とっくん"],"hd.dojo.s":["★を あつめよう"],
  "hd.ude":["② うでだめし","うでだめし"],"hd.ude.d":["とっくんの ちからを バトルで ためそう"],"hd.tan":["③ たんけん","たんけん"],"hd.tan.d":["ちずを すすんで ボスを おいはらおう"],
  "hd.st":[(a,k)=>k?`★ ${a}　ひらいた ${k}こ`:`★ ${a}`],
@@ -3521,6 +3521,8 @@ function doorTile(k,l,b){      // 2026-11-26：とびらは「どうじょう」
 /* ホームの「うでだめし」：バトルの 中身は 出さず、ボタン 1つ（2026-11-26 ユーザー指示）。おすと #ude で バトルを えらぶ */
 /* ひろばを 公開したら（2026-12-01 ユーザー決定）：ボスバトルは たんけんだけ。うでだめしは たからばこ・すごろくの 2つに なる */
 const udBossOff=()=>SGOPEN&&HBOPEN, udModes=()=>SOLOMODES.filter(m=>!(m.solo&&udBossOff()));
+/* たんけんの ボスに ちょうせんできる 単元（2026-12-01 ユーザー「うでだめしで 一定の レベルを クリアしてから」）：うでだめしの たからばこか すごろくで ★TAN_NEED（2＝ふつうに かつ）いじょう */
+const TAN_NEED=2, tanUnitOk=(id,b)=>{ if(!udBossOff()||LESSON) return true; const st=udStars(id,b); return Math.max(st[0],st[1])>=TAN_NEED; };
 const tanBtn=()=>udBossOff()&&COLOK?`<button type="button" class="udebtn tanbtn" id="hTan"><span class="dico">${svgU("a-boss")}</span><span class="dbody"><span class="dt">${T("hd.tan")}</span><span class="dd">${T("hd.tan.d")}</span></span><span class="udego" aria-hidden="true">▶</span></button>`:"";
 const udeBtn=()=>`<button type="button" class="udebtn" id="hUde"><span class="dico">${svgU(udBossOff()?udModes()[0].art:"a-boss")}</span><span class="dbody"><span class="dt">${T("hd.ude")}</span><span class="dd">${T("hd.ude.d")}</span></span><span class="udego" aria-hidden="true">▶</span></button>`;
 function renderHome(){
@@ -4782,7 +4784,7 @@ function exItems(S){ return ["h-school"].concat(COL.parts(S).filter(p=>p.have).m
 const TN_MAP="vendor/img/tanken/map-a.webp?v=1", TN_AT=[[14.3,59],[47.3,54.5],[23,32.5],[51.2,21],[71.2,37.5],[84.6,16]], TN_HOME=[25,81];      // 森 → おかし → 竹林 → おまつり → 雲 → お城（絵の 点線の 順）
 let TN={sel:null,rare:false,zk:false};
 function tanMap(){
-  setLG(ui.grade); TN={sel:null,rare:sgBz().rp>0,zk:false};
+  setLG(ui.grade); TN={sel:null,rare:sgBz().rp>0,zk:false}; const b0=bests(); TN.none=!UREADY.some(u=>uBattleOk(u.id,b0)&&tanUnitOk(u.id,b0));
   app.innerHTML=`<div class="tnk"></div>`; window.scrollTo(0,0); tanDraw(true);
 }
 function tanDraw(first){
@@ -4805,7 +4807,7 @@ function tanDraw(first){
       ${[0,1,2,3,4,5].map(node).join("")}</div></div>
     <div class="hud tl"><button class="back" onclick="go('#hiroba')">${BK()}</button><span class="tn-ttl">${svgU("a-boss")}<b>${T("tn.t")}</b></span></div>
     <div class="hud tr"><span class="acn" aria-label="${esc(T("col.door.d",bal))}">${acornSvg()}<b>${bal}</b></span><button type="button" class="hq" id="tnZk" aria-label="${esc(T("sg.zukan"))}" aria-expanded="${TN.zk}">${ic("book-open")}</button></div>
-    ${sel===null&&!TN.zk?`<p class="tn-hint" role="status">${TN.msg||T("tn.hint")}</p><div class="tn-rare sg-rare"><div><b>${T("sg.rare.t")}</b><span class="note">${B.rp?T("sg.rare.paid"):T("sg.rare.d",COL.BZ_RARE)}</span></div>
+    ${sel===null&&!TN.zk?`<p class="tn-hint" role="status">${TN.msg||(TN.none?T("tn.gate.map",T("ud.lv"+TAN_NEED)):T("tn.hint"))}</p><div class="tn-rare sg-rare"><div><b>${T("sg.rare.t")}</b><span class="note">${B.rp?T("sg.rare.paid"):T("sg.rare.d",COL.BZ_RARE)}</span></div>
       <button type="button" class="btn sub" id="sgRare" aria-pressed="${TN.rare}" ${can?"":"disabled"}>${acornSvg()} ${B.rp?T("sg.rare.go"):TN.rare?T("sg.rare.on"):T("sg.rare.off",COL.BZ_RARE)}</button>
       <span class="note">${B.rp?"":B.rd===today?T("sg.rare.done"):bal<COL.BZ_RARE?T("sg.rare.short",bal):T("sg.rare.bal",bal)}</span></div>`:""}
     ${card}
@@ -5475,7 +5477,7 @@ function renderModeSetup(q){
       ${list.length?`<div class="tiles">${list.map(x=>`<button class="tile" data-id="${x.id}"><span class="tico">${svgU(x.art)}</span><span class="tbody"><span class="tt">${x.t}</span>
       <span class="tstat">${tagHtml(x.s)}${m.solo&&SGOPEN&&sgUBoss("g:"+x.id)?`<span class="ubz">👑 ${T("sg.ubz",sgUBoss("g:"+x.id))}</span>`:""}</span></span></button>`).join("")}</div>`:""}<div id="modeUnits"></div>`;
     selected=()=>[];
-    selected=UREADY.some(u=>u.subj===SJR[k])?unitPicker($("#modeUnits"),G,ugo,{subj:SJR[k],lock:!LESSON,udm:m.solo&&udBossOff()?null:m.id,single:sg,badge:m.solo&&SGOPEN&&tst<0?id=>{ const n=sgUBoss("u:"+id); return n?"👑 "+T0("sg.ubz",n):""; }:null,badgeH:tst>=0?id=>sgCrH(sgURec("u:"+id)[tst]):null}):()=>[];
+    selected=UREADY.some(u=>u.subj===SJR[k])?unitPicker($("#modeUnits"),G,ugo,{subj:SJR[k],lock:!LESSON,udm:m.solo&&udBossOff()?null:m.id,single:sg,gate:m.solo&&udBossOff()?tanUnitOk:null,badge:m.solo&&SGOPEN&&tst<0?id=>{ const n=sgUBoss("u:"+id); return n?"👑 "+T0("sg.ubz",n):""; }:null,badgeH:tst>=0?id=>sgCrH(sgURec("u:"+id)[tst]):null}):()=>[];
     drawLv();
     box.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{
       const x=GAMES.find(y=>y.id===b.dataset.id);
@@ -8671,11 +8673,12 @@ function unitPicker(root,grade,onChange,opt){
     if(!fixed&&(!easy||subjects.length>1)) controls.append(h("div",{class:"pills subject-pills"},...subjects.map(s=>upill(SUBJ_JA[s],s===subject,()=>{subject=s;filter=easy?grade:gradeOf(s);draw();}))));
     if(!easy&&!gradesOpen) controls.append(h("button",{type:"button",class:"pill small ogbtn",text:T("ms.og"),onclick:()=>{gradesOpen=true;draw();}}));
     else if(!easy) controls.append(h("div",{class:"pills grade-pills"},...([0,1,2,3,4,5,6].map(g=>upill(g?g+"年《ねん》":"ぜんぶ",filter===g,()=>{filter=g;draw();})))));
-    const bb=opt.lock?bests():null, open=u=>!bb||uBattleOk(u.id,bb), shown0=pool.filter(u=>!filter||u.g===filter), shown=bb?[...shown0.filter(open),...shown0.filter(u=>!open(u)).map((u,i)=>[uOpenLeft(u.id,bb),i,u]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])]:shown0, nLock=shown.filter(u=>!open(u)).length;      // opt.lock：ひとりで あそぶ バトル。算数の 単元は いつものの ★3で えらべる（えらべる 単元を 上に ならべる）
-    const cards=h("div",{class:"ugrid"+(easy?" kidunits":"")},...shown.map(u=>open(u)?h("button",{type:"button",class:"ucard","data-uid":u.id,role:"checkbox","aria-checked":selected.includes(u.id)?"true":"false",onclick:()=>{const i=selected.indexOf(u.id);if(opt.single)selected.splice(0,selected.length,...(i>=0?[]:[u.id]));else if(i>=0)selected.splice(i,1);else if(selected.length<UMAX)selected.push(u.id);draw();}},
+    const bb=opt.lock?bests():null, open=u=>!bb||uBattleOk(u.id,bb), shown0=pool.filter(u=>!filter||u.g===filter), gate=u=>!opt.gate||opt.gate(u.id,bb), shown=bb?[...shown0.filter(u=>open(u)&&gate(u)),...shown0.filter(u=>open(u)&&!gate(u)),...shown0.filter(u=>!open(u)).map((u,i)=>[uOpenLeft(u.id,bb),i,u]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])]:shown0, nLock=shown.filter(u=>!open(u)).length;      // opt.lock：ひとりで あそぶ バトル。算数の 単元は いつものの ★3で えらべる（えらべる 単元を 上に ならべる）
+    const cards=h("div",{class:"ugrid"+(easy?" kidunits":"")},...shown.map(u=>open(u)&&!gate(u)?h("button",{type:"button",class:"ucard ulock ugate","data-uid":u.id,onclick:()=>{ RUNBACK=location.hash; go("#ude?u="+u.id); }},h("span",{class:"ubox","aria-hidden":"true",text:"⚔"}),h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"ulockn",text:T("tn.gate",T("ud.lv"+TAN_NEED))})),h("span",{class:"ulgo",text:T("tn.gate.to")+" ▶"}))
+      :open(u)?h("button",{type:"button",class:"ucard","data-uid":u.id,role:"checkbox","aria-checked":selected.includes(u.id)?"true":"false",onclick:()=>{const i=selected.indexOf(u.id);if(opt.single)selected.splice(0,selected.length,...(i>=0?[]:[u.id]));else if(i>=0)selected.splice(i,1);else if(selected.length<UMAX)selected.push(u.id);draw();}},
       h("span",{class:"ubox",text:selected.includes(u.id)?"✅":""}),h("span",{class:"ubody"},h("b",{text:u.title}),!easy?h("span",{class:"unote",text:u.note}):null,opt.badge&&opt.badge(u.id)?h("span",{class:"ubz",text:opt.badge(u.id)}):null,opt.badgeH?h("span",{class:"ubz",innerHTML:opt.badgeH(u.id)}):null),bb&&opt.udm?h("span",{class:"udmst",innerHTML:uStarH(udStars(u.id,bb)[UD_MODES.indexOf(opt.udm)])}):null)
       :h("button",{type:"button",class:"ucard ulock","data-uid":u.id,onclick:()=>uLockSheet(u)},h("span",{class:"ubox","aria-hidden":"true",text:"🔒"}),h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"ulockn",text:T("ust.lock",uOpenLeft(u.id,bb))})),h("span",{class:"ulgo",text:T("ud.to")+" ▶"}))));
-    const lockNote=nLock?h("div",{class:"note ulocknote",text:T("ust.lock.n",nLock)}):null;
+    const nGate=shown.filter(u=>open(u)&&!gate(u)).length, lockNote=nLock||nGate?h("div",{class:"note ulocknote"},...[nGate?h("div",{text:T("tn.gate.n",T("ud.lv"+TAN_NEED))}):null,nLock?h("div",{text:T("ust.lock.n",nLock)}):null].filter(Boolean)):null;
     const setList=easy||opt.single?[]:(UN.UNIT_SETS||[]).filter(s=>s.units.length>1&&s.units.every(id=>UBY[id]&&UBY[id].subj===subject&&open(UBY[id]))).map(s=>{ const b=upill("",false,()=>{selected.splice(0,selected.length,...s.units.slice(0,UMAX));setsOpen=false;draw();}); b.replaceChildren(...setLabel(s.title)); return b; });
     const sets=setList.length?h("details",{class:"upsets usetd",open:setsOpen,ontoggle:e=>{ setsOpen=e.target.open; }},h("summary",{text:"⭐ おすすめの組《く》み合《あ》わせ"}),h("div",{class:"set-grid"},...setList)):null;      // おすすめは たたんでおく（単元カードを先に見せる）
     root.replaceChildren(...[h("h2",{text:fixed?T("ms.unit"):"単元《たんげん》をえらぶ（えらばなければ学年《がくねん》の問題《もんだい》）"}),showCtl?controls:null,sets,
