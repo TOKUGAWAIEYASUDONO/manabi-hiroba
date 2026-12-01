@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>回答スピードの集計</title>
-<!-- 運営者だけの ページ（合言葉つき）。どこからも リンクしない。中身の きまりは data/statlib.js -->
+<!-- 運営者だけの ページ。どこからも リンクしない。中身の きまりは data/statlib.js
+     合言葉は 入力らんでは なく URL の「#k=合言葉」で わたす（パスワードの 入力らんが あると、Google セーフ ブラウジングに「個人情報を入れさせるページ」と まちがわれるため。2026-12-01）。
+     「#」の 後ろは サーバーに 送られず、読んだら すぐ URL から 消す。 -->
 <style>
 :root{--bg:#f7f7f4;--card:#fff;--ink:#1f2328;--sub:#5b636b;--line:#dfe2e5;--acc:#2f6f4f;--bar:#7fb89a}
 @media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#e8eaed;--sub:#a3abb3;--line:#353a40;--acc:#7fcfa4;--bar:#3f7d5c}}
@@ -40,7 +42,6 @@ td.n{text-align:right}
 <p class="sub">ひとりの練習が1回終わるたびに届く、名前のない数字の合計です。回数が少ない（<span id="min">10</span>回未満の）組み合わせは出しません。</p>
 <div class="card">
 <form id="f">
-<input id="key" type="password" placeholder="合言葉" autocomplete="current-password" required>
 <select id="days"><option value="7">この1週間</option><option value="30" selected>この30日</option><option value="0">ぜんぶ</option></select>
 <button>見る</button>
 <span id="st" class="msg"></span>
@@ -81,7 +82,9 @@ td.n{text-align:right}
   var UT={}; try{ (window.UNITS||[]).forEach(function(u){ UT[u.id]=u.title; }); }catch(e){}
   var $=function(id){return document.getElementById(id)}, rows=[], sortK="rounds", sortD=-1;
   if(window.MH_STAT) $("min").textContent=MH_STAT.MIN_ROUNDS;
-  try{ var k=sessionStorage.getItem("mh_stats_key"); if(k) $("key").value=k; }catch(e){}
+  var KEY=""; try{ KEY=sessionStorage.getItem("mh_stats_key")||""; }catch(e){}
+  var hk=/^#k=(.+)$/.exec(location.hash); if(hk){ try{ KEY=decodeURIComponent(hk[1]); }catch(e){ KEY=hk[1]; } try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
+  if(!KEY){ $("st").textContent="URL の さいごに「#k=合言葉」を つけて ひらいてください。"; }
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   function paint(){
     var max=Math.max.apply(null,rows.map(function(r){return r.sec}).concat([1]));
@@ -94,9 +97,9 @@ td.n{text-align:right}
   document.querySelectorAll("th").forEach(function(th){ th.onclick=function(){ var k=th.dataset.k; sortD=k===sortK?-sortD:(k==="name"?1:-1); sortK=k; paint(); }; });
   $("f").onsubmit=function(e){
     e.preventDefault(); $("st").className="msg"; $("st").textContent="読みこみ中…";
-    var key=$("key").value;
+    var key=KEY; if(!key){ $("st").className="err"; $("st").textContent="URL の さいごに「#k=合言葉」を つけて ひらいてください。"; return; }
     fetch("/api/stats?days="+$("days").value,{headers:{"x-stats-key":encodeURIComponent(key)},cache:"no-store"}).then(function(r){
-      if(r.status===401) throw new Error("合言葉がちがいます。");
+      if(r.status===401){ KEY=""; try{ sessionStorage.removeItem("mh_stats_key"); }catch(e){} throw new Error("合言葉がちがいます。URL の「#k=」の 後ろを たしかめてください。"); }
       if(r.status===503) throw new Error("データベースがまだつながっていません。");
       if(!r.ok) throw new Error("読みこめませんでした（"+r.status+"）。");
       return r.json();
