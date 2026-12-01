@@ -656,12 +656,33 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 /* クラスの とっくんランキング */
 .clsme{display:flex;align-items:center;gap:10px}.clsme .e{font-size:40px;line-height:1}.clsme small{display:block;font-size:13px;color:var(--muted)}.clsme b{font-size:20px}
 .clsrec input{font-size:22px;letter-spacing:.15em;text-transform:uppercase;max-width:12em}
-a.clsres{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:8px;padding:8px 12px;border-radius:999px;background:#fff6d6;border:2px solid #e8b931;color:var(--ink);font-weight:700;text-decoration:none}
 .clsbody{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:#fff;border:2px solid var(--line);border-radius:4px;padding:12px 14px}
 .clsk{display:grid;gap:4px}.clsk select{font-size:16px;min-height:44px;width:100%;max-width:100%;box-sizing:border-box}
 .clslist{list-style:none;margin:0;padding:0;display:grid;gap:4px}.clslist li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#f6f3ea}
 .clslist li.me{background:#fff2b8;outline:2px solid #e8b931}.clslist .rk{width:3.2em;font-weight:800}.clslist .e{font-size:26px}.clslist .nk{flex:1;min-width:0;font-weight:700}.clslist .nk small{margin-left:6px;font-size:12px;color:var(--muted)}
 .clsmeout{border-top:2px dotted var(--line);padding-top:6px}
+/* 2026-12-01：単元カード・どれで あそぶ？・リザルトの クラスの 順位（案B） */
+.clsrk{display:inline-flex;align-items:center;gap:1px;margin-left:4px;padding:0 6px;border-radius:99px;background:#fff3c4;border:1.5px solid #d9a521;color:#7a4b00;font-size:11px;font-weight:800;line-height:1.5;font-style:normal;white-space:nowrap}
+.clsrk.g1{background:linear-gradient(#ffe27a,#ffc21a);border-color:#b07a00;color:#5a3500}
+.clsband{display:flex;align-items:center;gap:10px;justify-content:center;margin:2px auto 10px;padding:6px 14px;border-radius:99px;background:#fffbea;border:2.5px solid #8a5a2b;box-shadow:0 3px 0 #8a5a2b;font-weight:800;color:#4a2a10;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;font-size:14px;text-decoration:none;transition:transform .08s,box-shadow .08s}
+.clsband .e{font-size:20px}.clsband .go{color:#b05a00;white-space:nowrap}
+.clsband:active{transform:translateY(3px);box-shadow:0 0 0 #8a5a2b}
+@media (hover:hover){.clsband:hover{transform:translateY(-1px)}}
+.clsmini{margin:6px 4px 2px;padding:8px 10px;border-radius:14px;background:#fffbea;border:2px dashed #d2a45a;color:#4a2a10;font-size:13px}
+.clsmini .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:800;margin-bottom:4px}.clsmini .hd b{font-size:15px;color:#b05a00}
+.clsmini .gap,.clsresc .gap{margin-top:4px;font-weight:800;color:#c0392b;text-align:right}
+.clsnear{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.clsnear li{display:grid;grid-template-columns:3em 1.6em minmax(0,1fr) auto;align-items:center;gap:4px;padding:2px 6px;border-radius:8px}
+.clsnear li.me{background:#ffe7a3;font-weight:800}.clsnear .rk{font-weight:800;color:#8a5a2b}.clsnear .nk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clsresc{margin:12px 0 4px;padding:12px 14px;border-radius:18px;background:linear-gradient(#fffdf2,#fff3cc);border:3px solid #8a5a2b;box-shadow:0 4px 0 #8a5a2b;color:#4a2a10;text-align:left}
+.clsresc .top{display:flex;align-items:center;gap:6px 10px;font-weight:800;flex-wrap:wrap}.clsresc .tr{font-size:30px;line-height:1}
+.clsresc .big{font-size:26px;color:#b05a00}.clsresc .arr{font-size:18px;color:#8a5a2b;font-style:normal}
+.clsresc .clsup{margin-left:auto;flex:0 0 auto;width:auto;padding:2px 10px;border-radius:99px;background:#e8452c;color:#fff;font-size:14px;animation:clsup 1s ease-in-out infinite alternate}
+@keyframes clsup{to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.clsresc .clsup{animation:none}}
+.up.kid .ucard .ustrow.clsw{flex-wrap:wrap}
+.clsresc .clsnear{margin-top:8px;gap:4px}.clsresc .clsnear li{background:#fff;padding:4px 8px;font-size:15px}.clsresc .clsnear li.me{background:#ffe7a3;outline:2px solid #e0a020}
+.clsresc .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-weight:800;font-size:14px}.clsresc .ft a{color:#b05a00;text-decoration:none}
 .clsbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.clsmk{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.clsmk label{display:grid;gap:4px}
 .clscards{display:grid;gap:10px}.clscard{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;border:1px solid var(--t-ln);border-radius:10px;padding:12px 14px}.clscard.on{border-color:#3d7be0;box-shadow:0 0 0 2px #3d7be033}
 .clscard small{display:block;color:var(--muted)}.clscode{font:800 28px/1 ui-monospace,monospace;letter-spacing:.12em}.clsbtns{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
@@ -2504,7 +2525,7 @@ html[data-fit] #app .q svg{width:auto;max-width:100%}
 <script src="data/tools-viz.js?v=0582ba52"></script>
 <script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
-<script src="data/classlib.js?v=80e82286"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
+<script src="data/classlib.js?v=6fc22d6c"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
 <script src="data/collection.js?v=a190a804"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
@@ -2591,6 +2612,11 @@ const TX={
  "cl.rank":[r=>`${r}位《い》`,r=>`${r}い`],"cl.top":[n=>`上《うえ》から ${n}人《にん》まで 出《で》るよ。`,n=>`うえから ${n}にんまで でるよ。`],
  "cl.calc":[g=>`計算《けいさん》 ${g}年《ねん》`,g=>`けいさん ${g}ねん`],
  "cl.off":["この クラスは もう ありません。"],"cl.wait":["よみこみちゅう…"],
+ "cl.of":[(r,n)=>`${r}位《い》 / ${n}人《にん》`,(r,n)=>`${r}い / ${n}にん`],"cl.amid":[n=>`${n}人《にん》 ちゅう`,n=>`${n}にん ちゅう`],
+ "cl.gap.ta":[(r,x)=>`${r}位《い》まで あと ${x}秒《びょう》！`,(r,x)=>`${r}いまで あと ${x}びょう！`],"cl.gap.sd":[(r,x)=>`${r}位《い》まで あと ${x}問《もん》！`,(r,x)=>`${r}いまで あと ${x}もん！`],
+ "cl.keep":["1位《い》を まもろう！","1いを まもろう！"],"cl.nome":["あそぶと クラスの ランキングに のるよ！"],
+ "cl.res2":["クラスで"],"cl.upn":[n=>`⬆ ${n}つ あがった！`],"cl.newin":["ランキングに のったよ！"],
+ "cl.all":["ランキングを ぜんぶ 見《み》る","ランキングを ぜんぶ みる"],"cl.rkgo":["ランキング"],
  "rec.t":["じぶんの きろく"],
  "rec.total":["メダルの ごうけい"],
  "rec2.star":["あつめた ★"],"rec2.star.d":["どうじょうの ★の ごうけい"],
@@ -3966,7 +3992,7 @@ function finish(){
     ${badge?`<div class="newbest rs-badge">${badge}</div>`:""}
     <div class="num">${numHtml}</div>
     <div class="stats"><span>${T("r.answered")} <b>${T("r.n",total)}</b></span><span>${T("r.acc")} <b>${acc}%</b></span>${bestHtml}</div>
-    ${p.task||!nextMsg?"":`<div class="nextm">${medalize(esc(nextMsg))}</div>`}${spNote?`<div class="note">${esc(spNote)}</div>`:""}${spr&&spr.counted&&clsOn()&&clsMine()?`<div id="clsres" class="note" role="status"></div>`:""}
+    ${p.task||!nextMsg?"":`<div class="nextm">${medalize(esc(nextMsg))}</div>`}${spNote?`<div class="note">${esc(spNote)}</div>`:""}${spr&&clsOn()&&clsMine()&&CL.keyOf(p)&&!p.task&&!LESSON?`<div id="clsres" role="status"></div>`:""}
     ${paid>0?`<div class="rs-pill">${acornSvg()}${T("col.r.get",paid)}</div>`:""}
     </div>
     <div class="rs-act">
@@ -8724,6 +8750,7 @@ function uModeSheet(u,choice,start,setHow){
       first,btn("ta","🏁",s.ta),btn("sd","🔥",s.sd),udRow,
       h("button",{type:"button",class:"btn sub s umx",text:T("back"),onclick:close})));
   document.addEventListener("keydown",onKey); document.body.appendChild(el); firstB.focus();
+  clsSheet(u,el);      // クラスに 入って いる 子だけ：クラスの 順位（2026-12-01）
 }
 /* 例題（ひとことの解き方）を見せる */
 function uEx(u){
@@ -9788,14 +9815,74 @@ function clsRecBind(){
   };
 }
 /* とっくんの おわり：ベストを クラスに 送る（タイムアタックは かぞえた 回だけ） */
+/* リザルト：クラスの 順位を いつも 出す（2026-12-01 ユーザー「リザルトでは 必ず」）。記録に なる 回は 送って 順位の 変化、ならない 回は いまの 順位 */
 function clsSend(p,spr){
   if(!clsOn()) return;
-  const c=clsMine(), box=$("#clsres"); if(!c||!box||!spr||!spr.counted||p.task||LESSON) return;
-  const k=CL.keyOf(p), m=p.sm, v=CL.cleanScore(k||"",m,m==="ta"?p.el:p.ok); if(!k||v==null) return;
+  const c=clsMine(), box=$("#clsres"); if(!c||!box||!spr||p.task||LESSON) return;
+  const k=CL.keyOf(p), m=p.sm; if(!k||!CL.MODES.includes(m)) return;
+  const v=spr.counted?CL.cleanScore(k,m,m==="ta"?p.el:p.ok):null;
   box.textContent=T("cl.wait");
-  clsApi({a:"put",...clsId(c),k,m,v}).then(j=>{
-    box.innerHTML=`<a href="#crank?k=${encodeURIComponent(k)}&m=${m}" class="clsres">${ic("trophy")}<span>${j.up?`<b>${T("cl.res.up")}</b><br>`:""}${T("cl.res",j.rank,j.n)}</span></a>`;
+  (v!=null?clsApi({a:"put",...clsId(c),k,m,v}):clsApi({a:"rank",...clsId(c),k,m}).then(j=>({rank:j.me?j.me.rank:0,n:j.n,near:j.near||[]}))).then(j=>{
+    clsRkSet(k,m,j.rank,j.n);
+    box.innerHTML=clsResHtml(j,k,m);
   },e=>{ if(e&&e.status===404){ store.set(CL.KEEP,null); box.textContent=T("cl.off"); } else box.textContent=""; });
+}
+function clsResHtml(j,k,m){
+  const rk=j.rank, was=j.was|0;
+  const badge=!j.up?"":!was?T("cl.newin"):was>rk?T("cl.upn",was-rk):T("cl.res.up");
+  const head=rk?`${T("cl.res2")} ${was&&was!==rk?`<i class="arr">${T("cl.rank",was)} →</i> `:""}<b class="big">${T("cl.rank",rk)}</b>`:T("cl.nome");
+  return `<div class="clsresc"><div class="top"><span class="tr" aria-hidden="true">🏆</span><span>${head}</span>${badge?`<span class="clsup">${badge}</span>`:""}</div>
+    ${j.near&&j.near.length?clsNearHtml(j.near,m):""}${rk?clsGapHtml(j.near,m):""}
+    <div class="ft"><span>${j.n?T("cl.amid",j.n):""}</span><a href="#crank?k=${encodeURIComponent(k)}&m=${m}">${T("cl.all")} ▶</a></div></div>`;
+}
+const clsNearHtml=(rows,m)=>`<ol class="clsnear">${rows.map(x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span aria-hidden="true">${esc(x.emoji)}</span><span class="nk">${esc(x.nick)}${x.me?`（${T("cl.me")}）`:""}</span><b>${clsVal(m,x.v)}</b></li>`).join("")}</ol>`;
+/* 「○位まで あと …」：じぶんより 上の いちばん 近い 子と くらべる（同じ 数は 同じ 順位） */
+function clsGapHtml(rows,m){
+  const me=(rows||[]).find(x=>x.me); if(!me) return "";
+  if(me.rank===1) return `<div class="gap">${T("cl.keep")}</div>`;
+  const up=rows.filter(x=>x.rank<me.rank).pop(); if(!up) return "";
+  const d=m==="ta"?spFmt(Math.max(0.1,Math.round((me.v-up.v)*10)/10)):Math.max(1,up.v-me.v);
+  return `<div class="gap">${T(m==="ta"?"cl.gap.ta":"cl.gap.sd",up.rank,d)}</div>`;
+}
+/* じぶんの 順位の 一覧（単元カード用）。1分 ためて おく。送ったら その 種類だけ なおす */
+let CLS_RK=null;
+function clsRkSet(k,m,rank,n){ if(CLS_RK&&rank) CLS_RK.map[k+"|"+m]={rank,n}; }
+function clsRanks(){
+  const c=clsMine(); if(!c) return Promise.resolve(null);
+  if(CLS_RK&&CLS_RK.code===c.code&&Date.now()-CLS_RK.at<60000) return CLS_RK.p;
+  const R={code:c.code,at:Date.now(),map:{},info:null};
+  R.p=clsApi({a:"ranks",...clsId(c)}).then(j=>{ (j.ranks||[]).forEach(r=>R.map[r.k+"|"+r.m]={rank:r.rank,n:r.n}); R.info=j; return R; },e=>{ if(e&&e.status===404) store.set(CL.KEEP,null); if(CLS_RK===R) CLS_RK=null; return null; });
+  CLS_RK=R; return R.p;
+}
+/* 単元カードに 順位（タイム・サドンの ★の よこ）と、上に クラスの 帯。カードを かく 場所は さわらず、出たら あとから 足す */
+function clsDeco(){
+  if(!clsOn()||!clsMine()||!app.querySelector(".ucard[data-id] .ustrow")) return;
+  clsRanks().then(R=>{
+    if(!R) return;
+    app.querySelectorAll(".ucard[data-id]").forEach(cd=>{
+      const g=cd.querySelectorAll(".ustrow .ustg"); if(g.length<3||cd.querySelector(".clsrk")) return;
+      if(["ta","sd"].some(m=>R.map["u:"+cd.dataset.id+"|"+m])) cd.querySelector(".ustrow").classList.add("clsw");
+      ["ta","sd"].forEach((m,i)=>{ const r=R.map["u:"+cd.dataset.id+"|"+m]; if(!r) return;
+        g[i+1].appendChild(h("em",{class:"clsrk"+(r.rank===1?" g1":""),title:T0("cl.of",r.rank,r.n),text:(r.rank===1?"👑":"🏆")+T0("cl.rank",r.rank)})); });
+    });
+    const grid=app.querySelector(".ugrid"), info=R.info;
+    if(grid&&info&&!app.querySelector(".clsband")) grid.before(h("a",{class:"clsband",href:"#crank"},h("span",{class:"e","aria-hidden":"true",text:info.emoji}),h("span",{text:`${info.title}の ${info.nick}`}),h("span",{class:"go",text:"🏆 "+T0("cl.rkgo")+" ▶"})));
+  });
+}
+if(typeof MutationObserver!=="undefined") new MutationObserver(()=>{ clearTimeout(clsDeco.t); clsDeco.t=setTimeout(clsDeco,30); }).observe(app,{childList:true,subtree:true});
+/* どれで あそぶ？：タイムアタック・サドンデスの 下に 上位と じぶん、「あと …」 */
+function clsSheet(u,el){
+  if(!clsOn()||LESSON) return; const c=clsMine(); if(!c) return;
+  ["ta","sd"].forEach(m=>{
+    const at=el.querySelector(".umwrap.um-"+m)||el.querySelector(".umbtn.um-"+m); if(!at) return;
+    const k="u:"+u.id, box=h("div",{class:"clsmini",role:"note"}); box.textContent=T0("cl.wait");
+    if(at.classList.contains("umwrap")) at.appendChild(box); else at.after(box);
+    clsApi({a:"rank",...clsId(c),k,m}).then(j=>{
+      const me=j.me; if(me) clsRkSet(k,m,me.rank,j.n);
+      box.innerHTML=`<div class="hd"><span>🏆 ${T("cl.t")}</span><span>${me?`<b>${T("cl.of",me.rank,j.n)}</b>`:j.n?T("cl.n",j.n):""}</span></div>
+        ${j.near&&j.near.length?clsNearHtml(j.near,m):`<div>${T("cl.none")}</div>`}${me?clsGapHtml(j.near,m):`<div class="gap">${T("cl.nome")}</div>`}`;
+    },e=>{ if(e&&e.status===404) store.set(CL.KEEP,null); box.remove(); });
+  });
 }
 /* #crank?k=…&m=… ：クラスの ランキング */
 function renderClsRank(q){

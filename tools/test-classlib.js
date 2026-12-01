@@ -81,8 +81,8 @@ assert.notEqual(K1.nick,K2.nick,'ニックネームは かぶらない');
 const id=k=>({code:k.code,mid:k.mid,mk:k.mk});
 assert.equal((await call({a:'put',...id(K1),mk:'0'.repeat(32),k:'calc:3',m:'sd',v:5})).s,404,'かぎが ちがう');
 assert.equal((await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:0})).s,400);
-let p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:8}); assert.deepEqual(p.j,{up:true,best:8,rank:1,n:1});
-p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:5}); assert.deepEqual(p.j,{up:false,best:8,rank:1,n:1},'ベストより 下は のこさない');
+let p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:8}); assert.deepEqual({...p.j,near:undefined},{up:true,best:8,rank:1,was:0,n:1,near:undefined}); assert.deepEqual(p.j.near.map(x=>[x.rank,x.me]),[[1,true]]);
+p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:5}); assert.deepEqual({...p.j,near:undefined},{up:false,best:8,rank:1,was:1,n:1,near:undefined},'ベストより 下は のこさない');
 await call({a:'put',...id(K2),k:'calc:3',m:'sd',v:12},null,NOW+1);
 await call({a:'put',...id(K3),k:'calc:3',m:'sd',v:8},null,NOW+2);
 await call({a:'put',...id(K1),k:'u:m3-amari',m:'ta',v:50.25});
@@ -93,6 +93,14 @@ assert.ok(r.top.every(x=>!('mid' in x)),'子どもの 画面には ほかの子�
 assert.deepEqual(r.me,{rank:2,nick:K1.nick,emoji:K1.emoji,v:8});
 r=(await call({a:'rank',...id(K1)})).j; assert.deepEqual(r.kinds.map(x=>[x.k,x.m,x.n]),[['calc:3','sd',3],['u:m3-amari','ta',2]]);
 assert.equal(r.kinds.find(x=>x.k==='u:m3-amari').n,2);
+/* 2026-12-01：じぶんの まわり（near）・前の 順位（was）・ぜんぶの 順位（ranks） */
+r=(await call({a:'rank',...id(K1),k:'calc:3',m:'sd'})).j; assert.deepEqual(r.near.map(x=>[x.rank,x.v,x.me]),[[1,12,false],[2,8,true],[2,8,false]]);
+assert.ok(r.near.every(x=>!('mid' in x)));
+r=(await call({a:'ranks',...id(K1)})).j; assert.deepEqual(r.ranks.map(x=>[x.k,x.m,x.rank,x.n]).sort(),[['calc:3','sd',2,3],['u:m3-amari','ta',2,2]]);
+p=await call({a:'put',...id(K1),k:'u:m3-amari',m:'ta',v:39.5},null,NOW+5); assert.equal(p.j.up,true); assert.equal(p.j.was,2); assert.equal(p.j.rank,1,'2位 → 1位');
+assert.deepEqual(p.j.near.map(x=>[x.rank,x.v,x.me]),[[1,39.5,true],[2,40,false]]);
+r=(await call({a:'ranks',...id(K2)})).j; assert.deepEqual(r.ranks.map(x=>[x.k,x.m,x.rank,x.n]).sort(),[['calc:3','sd',1,3],['u:m3-amari','ta',2,2]]);
+assert.equal((await call({a:'ranks',...id(K1),mk:'0'.repeat(32)})).s,404);
 /* 先生の 画面 */
 const M=(await call({a:'members',code:C.code},T1)).j; assert.equal(M.members.length,3); assert.equal(M.kinds.length,2);
 const B=(await call({a:'board',code:C.code,k:'calc:3',m:'sd'},T1)).j; assert.equal(B.rows[0].mid,K2.mid);

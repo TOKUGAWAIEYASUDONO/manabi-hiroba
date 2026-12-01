@@ -136,6 +136,13 @@
     return ranked(await all(env.DB, "SELECT s.mid, s.v, s.at, m.nick, m.emoji FROM cl_score s JOIN cl_mem m ON m.code = s.code AND m.mid = s.mid WHERE s.code = ?1 AND s.k = ?2 AND s.m = ?3", code, k, m), m);
   }
   const strip = r => ({ rank: r.rank, nick: r.nick, emoji: r.emoji, v: r.v });
+  /* じぶんの まわり：1位・じぶんの 1つ上・じぶん・1つ下（3人に みたなければ 下を 足す）。2026-12-01 単元カード・モードえらび・リザルト用 */
+  function near(bd, mid) {
+    const i = bd.findIndex(x => x.mid === mid); if (i < 0) return bd.slice(0, 3).map(x => ({ ...strip(x), me: false }));
+    const ix = new Set([0, i - 1, i, i + 1].filter(j => j >= 0 && j < bd.length));
+    for (let j = 0; ix.size < 3 && j < bd.length; j++) ix.add(j);
+    return [...ix].sort((a, b) => a - b).map(j => ({ ...strip(bd[j]), me: bd[j].mid === mid }));
+  }
 
   /* GET /api/cls：ログインに つかう 番号（Google の クライアント ID）だけ */
   function handleGet(request, env) {
@@ -170,7 +177,7 @@
       await q(db, "INSERT INTO cl_mem (code, mid, mk, nick, emoji, joined) VALUES (?1, ?2, ?3, ?4, ?5, ?6)", code, mid, await sha(mk), n[0], n[1], now).run();
       return res(200, { code, mid, mk, nick: n[0], emoji: n[1], title: c.title, exp: c.exp });
     }
-    if (a === "me" || a === "put" || a === "rank" || a === "leave") {
+    if (a === "me" || a === "put" || a === "rank" || a === "leave" || a === "ranks") {
       const me = await member(env, b, now); if (!me) return E(404, "member");
       if (a === "me") return res(200, { nick: me.nick, emoji: me.emoji, title: me.title, exp: me.exp });
       if (a === "leave") {
@@ -178,20 +185,26 @@
         await q(db, "DELETE FROM cl_mem WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
         return res(200, {});
       }
+      /* ranks：じぶんの 記録が ある 種類ぜんぶの 順位（単元カードに 出す。同じ 数は 同じ 順位＝ranked と おなじ） */
+      if (a === "ranks") {
+        const rs = await all(db, "SELECT s.k, s.m, (SELECT COUNT(*) FROM cl_score t WHERE t.code = s.code AND t.k = s.k AND t.m = s.m AND ((s.m = 'ta' AND t.v < s.v) OR (s.m = 'sd' AND t.v > s.v))) + 1 AS rank, (SELECT COUNT(*) FROM cl_score t WHERE t.code = s.code AND t.k = s.k AND t.m = s.m) AS n FROM cl_score s WHERE s.code = ?1 AND s.mid = ?2", me.code, me.mid);
+        return res(200, { title: me.title, nick: me.nick, emoji: me.emoji, ranks: rs.map(r => ({ k: r.k, m: r.m, rank: r.rank, n: r.n })) });
+      }
       if (a === "put") {
         const v = cleanScore(b.k, b.m, b.v); if (v == null) return E(400, "score");
         const old = await one(db, "SELECT v FROM cl_score WHERE code = ?1 AND mid = ?2 AND k = ?3 AND m = ?4", me.code, me.mid, b.k, b.m);
         const up = better(b.m, v, old ? old.v : null);
+        let was = 0; if (up && old) { const b0 = await board(env, me.code, b.k, b.m), m0 = b0.find(x => x.mid === me.mid); was = m0 ? m0.rank : 0; }      // 記録が よくなる 前の 順位（はじめての 記録は 0）
         if (up) await q(db, "INSERT INTO cl_score (code, mid, k, m, v, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT (code, mid, k, m) DO UPDATE SET v = excluded.v, at = excluded.at",
           me.code, me.mid, b.k, b.m, v, now).run();
         const bd = await board(env, me.code, b.k, b.m), mine = bd.find(x => x.mid === me.mid);
-        return res(200, { up, best: mine ? mine.v : v, rank: mine ? mine.rank : 0, n: bd.length });
+        return res(200, { up, best: mine ? mine.v : v, rank: mine ? mine.rank : 0, was: up ? was : (mine ? mine.rank : 0), n: bd.length, near: near(bd, me.mid) });
       }
       /* rank：k・m が なければ 種類の 一覧 */
       if (b.k == null) return res(200, { title: me.title, nick: me.nick, emoji: me.emoji, kinds: await kinds(env, me.code) });
       if (typeof b.k !== "string" || !KEY_RE.test(b.k) || !MODES.includes(b.m)) return E(400, "k");
       const bd = await board(env, me.code, b.k, b.m), mine = bd.find(x => x.mid === me.mid);
-      return res(200, { title: me.title, n: bd.length, top: bd.slice(0, TOP).map(x => ({ ...strip(x), me: x.mid === me.mid })), me: mine ? strip(mine) : null });
+      return res(200, { title: me.title, n: bd.length, top: bd.slice(0, TOP).map(x => ({ ...strip(x), me: x.mid === me.mid })), me: mine ? strip(mine) : null, near: near(bd, me.mid) });
     }
     /* ここから 先生（ログインが いる） */
     const who = await teacher(request, env, now); if (!who) return E(401, "login");
