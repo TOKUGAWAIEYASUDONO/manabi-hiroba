@@ -9844,7 +9844,8 @@ function clsRecBind(){
 }
 /* とっくんの おわり：ベストを クラスに 送る（タイムアタックは かぞえた 回だけ） */
 /* クラスに 入って いない 子：順位の かわりに「先生に たのんでみよう」（2026-12-01 ユーザー：あとで 有料版の クラスに つなげる） */
-const clsAskHtml=()=>`<div class="clsask" role="note"><span class="e" aria-hidden="true">🏆</span><span><b>${T("cl.ask.t")}</b>${T("cl.ask")}</span></div>`;
+const CLS_ASK=false;      // 2026-12-01 ユーザー「まだ 出さない」。有料版の クラスが できたら true
+const clsAskHtml=()=>!CLS_ASK?"":`<div class="clsask" role="note"><span class="e" aria-hidden="true">🏆</span><span><b>${T("cl.ask.t")}</b>${T("cl.ask")}</span></div>`;
 /* リザルト：クラスの 順位を いつも 出す（2026-12-01 ユーザー「リザルトでは 必ず」）。記録に なる 回は 送って 順位の 変化、ならない 回は いまの 順位 */
 function clsSend(p,spr){
   if(!clsOn()) return;
@@ -9905,7 +9906,7 @@ if(typeof MutationObserver!=="undefined") new MutationObserver(()=>{ clearTimeou
 /* どれで あそぶ？：タイムアタック・サドンデスの 下に 上位と じぶん、「あと …」 */
 function clsSheet(u,el){
   if(!clsOn()||LESSON) return; const c=clsMine();
-  if(!c){ const at=el.querySelector(".umwrap.um-sd")||el.querySelector(".umbtn.um-sd"); if(at) (at.classList.contains("umwrap")?at:at.parentNode).insertBefore(h("div",{class:"clsmini",role:"note",innerHTML:"🏆 "+T("cl.ask.s")}),at.classList.contains("umwrap")?null:at.nextSibling); return; }
+  if(!c){ if(!CLS_ASK) return; const at=el.querySelector(".umwrap.um-sd")||el.querySelector(".umbtn.um-sd"); if(at) (at.classList.contains("umwrap")?at:at.parentNode).insertBefore(h("div",{class:"clsmini",role:"note",innerHTML:"🏆 "+T("cl.ask.s")}),at.classList.contains("umwrap")?null:at.nextSibling); return; }
   ["ta","sd"].forEach(m=>{
     const at=el.querySelector(".umwrap.um-"+m)||el.querySelector(".umbtn.um-"+m); if(!at) return;
     const k="u:"+u.id, box=h("div",{class:"clsmini",role:"note"}); box.textContent=T0("cl.wait");
