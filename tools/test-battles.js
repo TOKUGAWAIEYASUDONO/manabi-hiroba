@@ -143,6 +143,16 @@ function play(E, N, acc, sec, seed, f) {
     E.hp = 20; E.sp = CO.SG.SP; E.arm(true); const r = A(true); assert.ok(r.ko && r.sp); E.tick(now + 60000);
     assert.strictEqual(E.ph, "end"); assert.deepStrictEqual(E.res.cr, [true, false, true]); assert.ok(E.res.rare); assert.strictEqual(E.res.hearts, 1);
   });
+  await t("ステージ：レアボスの とくいわざ（いたずらが 1もん 早い・半分で 1回だけ おこる＝回復＋さらに 早く）。ふつうの ボスは おこらない", () => {
+    const E = CO.soloStage({ g: 3, stage: 0, rare: true, rand: rng(6) }); E.begin(0); let now = sgZako(E); const A = ok => { now += 3000; return E.ans(ok, now); };
+    assert.strictEqual(E.tLeft(), CO.SG.TN[0] - CO.SG.RARE_TN);
+    E.hp = Math.floor(E.H * CO.SG.RAGE) + 5; const r = A(true); assert.ok(r.raged); assert.strictEqual(r.rage, Math.round(E.H * CO.SG.RAGE_HEAL)); assert.ok(E.rage);
+    assert.strictEqual(E.tn, Math.max(CO.SG.TN_MIN, CO.SG.TN[0] - CO.SG.RARE_TN - CO.SG.RAGE_TN));
+    E.hp = 20; const r2 = A(true); assert.ok(!r2.raged, "おこるのは 1回だけ");
+    for (let st = 0; st < CO.SG.N; st++) { const R = CO.soloStage({ g: 3, stage: st, rare: true }); R.begin(0); sgZako(R); assert.ok(R.tn >= CO.SG.TN_MIN); }
+    const N = CO.soloStage({ g: 3, stage: 0, rand: rng(6) }); N.begin(0); let n2 = sgZako(N); N.hp = 20; assert.ok(!N.ans(true, n2 + 3000).raged); assert.ok(!N.rage);
+    const Z = CO.soloStage({ g: 3, stage: 0, rare: true }); Z.begin(0); assert.strictEqual(Z.tLeft(), -1, "ざこは いたずらを しない");
+  });
   /* ---------- 1b) ひとりで ボスバトル（1人用・soloBoss） ---------- */
   await t("ひとりで ボス：げんきは 学年・やさしいで きまり、つぎのボスほど 1.15ばい（10ぴきめまで）", () => {
     assert.strictEqual(CO.soloHp(1, false, 0), 40); assert.strictEqual(CO.soloHp(3, false, 0), 50); assert.strictEqual(CO.soloHp(5, false, 0), 60);

@@ -369,7 +369,7 @@ function soloBoss(o){
      いつ 使うかは 子どもが えらぶ（ざこで 使わず ボスに とっておく・いたずらの 前に 使う）
    ・res：clear／hearts（のこり）／spFin（ひっさつで ボスに とどめ）／cl（クリアした ステージ。[] か [st]）／zk／rare／sps／left（のこった げんき）／H／miss
    ・おうかん（res.cr）：[クリア, ハートを SG.CR_HEART こ いじょう のこして クリア, ひっさつで とどめ] */
-const SG={N:6,ZAKO:2,ZHP:20,SP:3,SPD:30,RARE:1.3,RUN:2200,ZRUN:1000,HEART:3,HEART_EASY:5,BHP:[60,80,100,120,140,160],TN:[5,5,4,4,4,4],CR_HEART:2};
+const SG={N:6,ZAKO:2,ZHP:20,SP:3,SPD:30,RARE:1.3,RUN:2200,ZRUN:1000,HEART:3,HEART_EASY:5,BHP:[60,80,100,120,140,160],TN:[5,5,4,4,4,4],CR_HEART:2,RARE_TN:1,RAGE:.5,RAGE_HEAL:.15,RAGE_TN:1,TN_MIN:3};
 function soloStage(o){
   const {easy,g,sc}=optsOf(o), T=ms=>Math.round(ms*sc);
   const st0=intIn(o&&o.stage,0,SG.N-1)?o.stage:0, rare0=!!(o&&o.rare), HM=easy?SG.HEART_EASY:SG.HEART;
@@ -377,7 +377,8 @@ function soloStage(o){
   function spawn(){
     if(E.zi<SG.ZAKO){ E.kind="z"; E.rare=false; E.H=SG.ZHP; }
     else { E.kind="b"; E.rare=rare0; E.H=Math.round(SG.BHP[E.st]*(E.rare?SG.RARE:1)/10)*10; }
-    E.hp=E.H; E.tc=0;
+    E.hp=E.H; E.tc=0; E.rage=false;
+    E.tn=Math.max(SG.TN_MIN,SG.TN[E.st]-(E.kind==="b"&&E.rare?SG.RARE_TN:0));      // レアボスの とくいわざ①：いたずらが 1もん 早い
   }
   function finish(){ if(E.ph==="end") return; const clear=E.cl.length>0; E.ph="end"; E.armed=false;
     E.res={clear,dn:E.dn,zk:E.zk,td:E.td,an:E.an,ok:E.ok,miss:E.miss,st:E.st,kind:E.kind,cl:E.cl.slice(),rare:E.rareKo,sps:E.sps,spFin:E.spFin,hearts:E.hearts,HM,left:clear?0:E.hp,H:E.H,
@@ -391,7 +392,7 @@ function soloStage(o){
   /* 答えた。かえす値：dm／heal／ko／sp（ひっさつが 出た）／kind／hurt（ハートが へった数）／trick（数えて 来た いたずら）／wrong／dead（ハートが 0）／late */
   E.ans=(ok,now)=>{
     if(E.ph!=="play") return {late:true};
-    E.an++; const kind=E.kind; let dm=0,heal=0,sp=false,ko=false,hurt=0,trick=false;
+    E.an++; const kind=E.kind; let dm=0,heal=0,sp=false,ko=false,hurt=0,trick=false,rage=0,raged=false;
     if(!ok){
       E.miss++; E.cb=0; E.sp=Math.max(0,E.sp-1); if(E.sp<SG.SP) E.armed=false;
       if(kind==="b"){ heal=Math.min(E.H-E.hp,soloHeal(E.H)); E.hp+=heal; E.tc=0; }
@@ -404,11 +405,14 @@ function soloStage(o){
       if(E.hp<=0){ ko=true;
         if(kind==="z") E.zk++; else { E.dn++; E.cl.push(E.st); if(E.rare) E.rareKo=true; E.spFin=sp; }
         E.ph="run"; E.pe=now+T(kind==="z"?SG.ZRUN:SG.RUN); }
-      else if(kind==="b"){ E.tc++; if(E.tc>=E.tn){ trick=true; hurt=1; E.tc=0; } }
+      else if(kind==="b"){
+        /* レアボスの とくいわざ②「おこる」：げんきが 半分に なると 1回だけ、げんきを とりもどし、いたずらが さらに 1もん 早く なる */
+        if(E.rare&&!E.rage&&E.hp<=E.H*SG.RAGE){ E.rage=true; rage=Math.min(E.H-E.hp,Math.round(E.H*SG.RAGE_HEAL)); E.hp+=rage; E.tn=Math.max(SG.TN_MIN,E.tn-SG.RAGE_TN); raged=true; }
+        E.tc++; if(E.tc>=E.tn){ trick=true; hurt=1; E.tc=0; } }
     }
     let dead=false;
     if(hurt){ E.hearts=Math.max(0,E.hearts-hurt); if(E.hearts<=0&&!ko){ dead=true; finish(); } }
-    return {dm,heal,ko,sp,kind,hurt,trick,wrong:!ok,dead};
+    return {dm,heal,ko,sp,kind,hurt,trick,wrong:!ok,dead,raged,rage};
   };
   E.tick=now=>{
     if(E.ph!=="run"||now<E.pe) return false;
