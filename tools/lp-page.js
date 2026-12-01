@@ -232,7 +232,7 @@ const body = N => `<header class="hero"><div class="in">
       <div class="sticker" id="sticker" aria-hidden="true"><b id="mins">5</b><small>分</small></div>
       <div class="screen">
         <img class="on" src="vendor/img/lp/lp-quiz.webp" width="1280" height="800" alt="教室に映す漢字よみクイズ。大きな字の問題と、色分けされた4つの答え">
-        <img src="vendor/img/lp/lp-practice.webp" width="1280" height="800" loading="lazy" alt="計算スプリントで、たし算のひっ算をといている画面">
+        <img src="vendor/img/lp/lp-practice.webp" width="1280" height="800" loading="lazy" alt="単元の練習で、たし算のひっ算をといている画面">
         <img src="vendor/img/lp/lp-room.webp" width="1280" height="800" loading="lazy" alt="先生の画面「クラスであそぶ」。たからばこ・すごろく・ロケットはっしゃなどがならぶ">
         <img src="vendor/img/lp/lp-teacher.webp" width="1280" height="800" loading="lazy" alt="先生の画面「授業でどう使うか」。導入・練習・みんなで・ふりかえりの4つの列">
       </div>
@@ -248,7 +248,7 @@ const body = N => `<header class="hero"><div class="in">
       <p>前の時間のふりかえりや、朝の会に。児童の端末は使いません。</p>
       <ul><li>3分・5分・10分からえらべます</li><li>漢字・県庁所在地・英単語</li></ul>
     </article>
-    <article class="step" data-cap="計算スプリント（3年・ひっ算）" data-min="20">
+    <article class="step" data-cap="単元の練習（3年・ひっ算）" data-min="20">
       <span class="big" aria-hidden="true">20分</span>
       <span class="when">練習・ひとりずつ</span>
       <h2>いまの単元を、<br>自分のペースで</h2>
