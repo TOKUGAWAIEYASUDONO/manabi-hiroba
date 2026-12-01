@@ -9245,7 +9245,9 @@ function renderFeedback(){
    子ども：「じぶんの きろく」で クラスコードを 入れる → 自動ニックネームで 入る → タイムアタック・サドンデスの ベストを 送る（#crank で ランキング）
    先生：「クラスの記録」の タブで Google で ログイン → クラスを つくる。名前の メモは この端末の 中だけ（mh_clsmemo） */
 const CL=window.MH_CLS||null;
-function clsOn(){ return !!CL&&(CL.PUBLIC||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)); }
+/* 公開まえの ためし：#teacher?clstry=1 で その端末だけ 出す（clstry=0 で もどす） */
+function clsTry(){ const m=/[?&]clstry=([01])(?![0-9])/.exec(location.hash); if(m) store.set("mh_clstry",m[1]==="1"?1:null); return store.get("mh_clstry",null)===1; }
+function clsOn(){ return !!CL&&(CL.PUBLIC||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||clsTry()); }
 const clsMine=()=>{ const c=store.get(CL?CL.KEEP:"mh_cls",null); return c&&CL&&CL.okCode(c.code)&&c.mid&&c.mk?c:null; };
 const clsId=c=>({code:c.code,mid:c.mid,mk:c.mk});
 async function clsApi(body,tok){
