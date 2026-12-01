@@ -166,6 +166,12 @@
       await q(db, "INSERT INTO cl_sess (tok, who, exp) VALUES (?1, ?2, ?3)", await sha(tok), await sha("cls:" + u.sub), exp).run();
       return res(200, { tok, exp, email: u.email });          // メールアドレスは 先生の 画面に 出すだけ（サーバーには のこさない）
     }
+    /* peek：URL から 入る 前に クラスの 名前だけ 見せる（2026-12-01） */
+    if (a === "peek") {
+      const code = normCode(b.code); if (!okCode(code)) return E(400, "code");
+      const c = await one(db, "SELECT title, exp FROM cl_class WHERE code = ?1", code); if (!c || c.exp <= now) return E(404, "code");
+      return res(200, { code, title: c.title });
+    }
     if (a === "join") {
       const code = normCode(b.code); if (!okCode(code)) return E(400, "code");
       await sweep(db, now);

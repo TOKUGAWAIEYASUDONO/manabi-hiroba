@@ -93,6 +93,9 @@ assert.ok(r.top.every(x=>!('mid' in x)),'子どもの 画面には ほかの子�
 assert.deepEqual(r.me,{rank:2,nick:K1.nick,emoji:K1.emoji,v:8});
 r=(await call({a:'rank',...id(K1)})).j; assert.deepEqual(r.kinds.map(x=>[x.k,x.m,x.n]),[['calc:3','sd',3],['u:m3-amari','ta',2]]);
 assert.equal(r.kinds.find(x=>x.k==='u:m3-amari').n,2);
+/* 2026-12-01：URL から 入る 前の peek */
+r=await call({a:'peek',code:K1.code}); assert.equal(r.s,200); assert.deepEqual(Object.keys(r.j).sort(),['code','title']);
+assert.equal((await call({a:'peek',code:'ZZZZZZ'})).s,404); assert.equal((await call({a:'peek',code:'x'})).s,400);
 /* 2026-12-01：じぶんの まわり（near）・前の 順位（was）・ぜんぶの 順位（ranks） */
 r=(await call({a:'rank',...id(K1),k:'calc:3',m:'sd'})).j; assert.deepEqual(r.near.map(x=>[x.rank,x.v,x.me]),[[1,12,false],[2,8,true],[2,8,false]]);
 assert.ok(r.near.every(x=>!('mid' in x)));
