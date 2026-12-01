@@ -230,7 +230,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 - vendor/img/coin.png（コイン（たからばこの大画面））: Kenney「Puzzle Pack 2」coin_01 / https://kenney.nl/assets/puzzle-pack-2
 
 ## Fluent Emoji（microsoft/fluentui-emoji。3D の絵を 96px の webp にして vendor/img/fluent/ に同梱。2026-12-01 取得）
-# バトルの 単元えらびの 絵（パンダ・ウサギ・カエル・ふたば・星・ほのお・王冠・かぎ・剣・きらきら）
+# バトルの 単元えらびの 絵（ふたば・星・ほのお・王冠・かぎ・剣・きらきら）
 # 配布元：https://github.com/microsoft/fluentui-emoji
     MIT License
 
