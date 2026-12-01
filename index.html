@@ -2988,9 +2988,9 @@ body[data-v="home"] #hRec{display:none}
 <!-- 単元ごとの問題の型（単元から出題） -->
 <script src="data/gen/core.js?v=6d93eab5"></script>
 <script>window.RIKA_PUBLIC=true;</script>
-<script>window.BOSS_STAGE_PUBLIC=false;      // ひとりで ボスバトルの ステージ版（ステージ・ざこ・ひっさつわざ・ずかん）：false の あいだは 公開ページでは 今までの ボスバトル。手もと（localhost）では 出る。ひろばの 公開と いっしょに true に する</script>
+<script>window.BOSS_STAGE_PUBLIC=true;       // ひとりで ボスバトルの ステージ版（ステージ・ざこ・ひっさつわざ・ずかん）：false の あいだは 公開ページでは 今までの ボスバトル。手もと（localhost）では 出る。ひろばの 公開と いっしょに true に する</script>
 <script>window.TANKEN_PUBLIC=false;      // ひろばの「たんけん」と チケット：中身が まだ きまって いないので、true に するまで どこにも 出さない（手もとでも 出さない。2026-11-28 ユーザー決定）</script>
-<script>window.HIROBA_PUBLIC=false;      // じぶんの ひろば：false の あいだは 公開ページで「もうすぐ くるよ」（入れない・どんぐりも ふえない）。手もとの確認（localhost・127.0.0.1）では ひらく</script>
+<script>window.HIROBA_PUBLIC=true;       // じぶんの ひろば：false の あいだは 公開ページで「もうすぐ くるよ」（入れない・どんぐりも ふえない）。手もとの確認（localhost・127.0.0.1）では ひらく</script>
 <script>if(window.RIKA_PUBLIC) document.write('<script src="data/gen/rika.js?v=4f58fe09"><\/script>');</script>
 <script src="data/gen/other.js?v=0a3ecac9"></script>
 <script src="data/gen/sansu-12.js?v=6804d0aa"></script>
@@ -3360,7 +3360,7 @@ const TX={
  "ks.r.1":["ノーマル"],"ks.r.2":["レア"],"ks.r.3":["スーパーレア"],"ks.r.4":["でんせつ"],"ks.rs.1":["ノーマル"],"ks.rs.2":["レア"],"ks.rs.3":["Sレア"],"ks.rs.4":["でんせつ"],"ks.leg":["レアど"],"ks.worn":["いま つけている もの"],
  "ks.how.st":[n=>`どうじょうで ★を ぜんぶで ${n}こ あつめると もらえるよ`],
  "ks.how.boss":[(nm,st)=>`たんけんの ステージ${st}で ボス「${nm}」を たおすと もらえるよ`],
- "ks.how.rare":[(nm,st,d)=>`たんけんの ステージ${st}の レアボス「${nm}」を たおすと もらえるよ。レアボスには どんぐり ${d}こで ちょうせん できるよ`],
+ "ks.how.rare":[(nm,st,d)=>`たんけんの ステージ${st}の レアボス「${nm}」を たおすと もらえるよ。どれかの 単元で その ステージの おうかんを 3つ あつめると、どんぐり ${d}こで ちょうせん できるよ`],
  "ks.how.nk":[n=>`ひろばの なかまと なかよく なると もらえるよ。なかまの きょうかを れんしゅうして、なかよしを ${n}に しよう`],
  "ks.how.a.c":[n=>`もんだいに ぜんぶで ${n}もん せいかいすると もらえるよ`],
  "ks.how.a.nm":[n=>`1もんも まちがえないで おわる れんしゅうを ${n}かい すると もらえるよ`],
