@@ -1308,6 +1308,7 @@ canvas.sg-fx{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-
 .mplay.sgw .timer,.mplay.sgw .tbar{display:none}
 @media (min-width:641px) and (max-height:860px){.sg-scene{height:clamp(210px,33vh,280px)}.mplay.sgw .sg-road{margin-bottom:4px}.mplay.sgw .q{padding:6px 14px;margin-bottom:6px;min-height:0}.mplay.sgw .q .big{font-size:clamp(34px,6vh,56px)}.mplay.sgw .fb{margin:0 0 6px;min-height:30px;font-size:21px}.mplay.sgw .choice{min-height:62px;padding:8px}.mplay.sgw .topbar{margin-bottom:6px}}
 .sg-rb{display:inline-block;color:#fff;border:3px solid #5b3a22;border-radius:99px;padding:4px 22px;font-size:24px;font-weight:800;background:#e8452c;margin-bottom:6px}.sgres.lose .sg-rb{background:#6b6fb5}
+.sg-scene.rage .sg-mon{filter:drop-shadow(0 0 10px #ff3b1f) saturate(1.35)}.sg-scene.rage .sg-nm b{color:#ffd0c4}
 .sg-cu{font-size:14px;line-height:1.2;display:inline-flex;gap:1px;margin-right:4px}.sg-cu i{font-style:normal;filter:grayscale(1);opacity:.35}.sg-cu i.on{filter:none;opacity:1}
 .sgsel .sg-un{text-align:center;font-weight:800;margin:-4px 0 8px;color:#fff3cf;font-size:15px}.sg-crh{font-weight:800;margin-top:10px}.ubz{display:inline-block;background:#fff7d6;border:2px solid #c98a12;color:#5a3a06;border-radius:99px;padding:0 8px;font-size:13px;font-weight:800;margin-top:3px;align-self:flex-start}
 .sg-crl{list-style:none;padding:0;margin:10px auto;max-width:440px;text-align:left}.sg-crl li{display:flex;justify-content:space-between;gap:8px;background:#fff;border:2px solid var(--edge);border-radius:12px;padding:6px 12px;margin:6px 0;font-weight:800;opacity:.6}
@@ -1333,8 +1334,12 @@ canvas.sg-fx{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-
 .sg-card .sg-art{position:absolute;left:50%;bottom:20%;height:52%;transform:translateX(-50%)}.sg-art.sil{filter:brightness(0) opacity(.35)}
 .sg-cn{position:absolute;left:6px;top:6px;background:#fbf1d8;border:2px solid #5b3a22;border-radius:12px;padding:1px 9px;font-size:13px;font-weight:800;text-align:left;line-height:1.25}.sg-cn b{display:block;font-size:16px}
 .sg-cs{position:absolute;left:0;right:0;bottom:0;background:#fbf1d8e6;font-size:14px;font-weight:800;padding:3px 6px;display:flex;gap:4px;align-items:center;justify-content:center}
-.sg-rare{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;margin-top:12px;padding:10px 12px;border:3px solid #c98a12;border-radius:16px;background:#fff7d6}
-.sg-rare>div{flex:1 1 260px;text-align:left}.sg-rare b{display:block;font-size:18px}.sg-rare .btn svg{width:22px;height:22px;vertical-align:-4px}.sg-rare .btn[aria-pressed=true]{background:#ffd43b}
+.sg-rare{margin-top:14px;padding:10px 12px 12px;border:3px solid #c98a12;border-radius:16px;background:linear-gradient(#3b2a5c,#2a1d45)}.sgsel .sg-rare h2{margin:0 0 8px;color:#ffe9a8}.sgsel .sg-rare h2 .note{color:#e9dcff;font-size:14px}
+.sg-rcs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.sg-rc{position:relative;font:inherit;cursor:pointer;border:3px solid #c98a12;border-radius:14px;background:#fff7d6;color:#4a3120;padding:6px 4px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.sg-rc .sg-art{height:62px;display:block}.sg-rc b{font-size:13px;line-height:1.2}.sg-rc small{font-size:11px;opacity:.8}.sg-rcm{font-size:11px;font-weight:800;line-height:1.25;background:#fff;border-radius:8px;padding:2px 4px;margin-top:2px;width:100%;display:flex;gap:2px;align-items:center;justify-content:center}.sg-rcm svg{width:12px;height:12px;flex:none}
+.sg-rc.lock{background:#e6dfd0;border-color:#8b8170}.sg-rc.lock .sg-art{opacity:.55}.sg-rc.on{outline:4px solid #ffd43b;outline-offset:1px}.sg-rc.rp{background:#ffe680}.sg-rc:disabled{opacity:.5;cursor:default}
+.sg-rp{margin-top:10px;background:#fff7d6;border:3px solid #c98a12;border-radius:14px;padding:10px 12px;text-align:left;color:#4a3120}.sg-rp>b{font-size:17px}.sg-rp ul{margin:4px 0 8px;padding-left:1.2em;font-size:14px;font-weight:700}.sg-rp .btn{display:inline-flex;align-items:center;gap:6px}.sg-rp .btn svg{width:22px;height:22px}.sg-rp .note{margin-left:8px}.sg-rstop{margin:0;font-weight:800;color:#a23a12;background:#fff;border-radius:10px;padding:6px 10px}
+@media (max-width:640px){.sg-rcs{grid-template-columns:repeat(3,1fr)}}
 .sg-zk{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}.sgsel .sg-zk{grid-template-columns:repeat(7,1fr)}
 .sg-zc{background:#fff;border:3px solid var(--edge);border-radius:14px;padding:6px 4px;text-align:center;font-size:13px;font-weight:800}.sg-zc .sg-art{height:64px;display:block;margin:0 auto 2px;filter:none}.sg-zc .sg-art.sil{filter:brightness(0) opacity(.25)}
 .sg-zc.rr{border-color:#c98a12;background:#fff7d6}.sg-zc.no{color:var(--muted)}
@@ -2453,7 +2458,7 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 <script src="data/quizlib.js?v=b43d5f5f"></script>
 <script src="data/mathview.js?v=cdf1f036"></script>
 <script src="data/ngwords.js?v=8e481828"></script>
-<script src="data/cooplib.js?v=d2391187"></script>
+<script src="data/cooplib.js?v=d79f8ece"></script>
 <!-- 単元ごとの問題の型（単元から出題） -->
 <script src="data/gen/core.js?v=6d93eab5"></script>
 <script>window.RIKA_PUBLIC=true;</script>
@@ -3076,14 +3081,15 @@ const TX={
  "sg.st0":["よるの もり"],"sg.st1":["おかしの くに"],"sg.st2":["つきよの たけばやし"],"sg.st3":["おまつり ひろば"],"sg.st4":["くもの うえ"],"sg.st5":["おもちゃの おうこく"],
  "sg.rare0":["ほたるん"],"sg.rare1":["ぷりんひめ"],"sg.rare2":["たけのこまる"],"sg.rare3":["はなびん"],"sg.rare4":["そらりゅう"],"sg.rare5":["びっくりん"],
  "sg.zako":["ちびもく"],"sg.stn":[n=>`ステージ${n}`],"sg.pick":["ステージを えらぼう"],"sg.new":["ちょうせん！"],"sg.seen":[n=>`${n}を おいはらった！`],"sg.lock":["まえの ボスを おいはらうと ひらくよ"],
- "sg.rp":["レアボスが まっているよ"],"sg.rare.t":["レアボスに ちょうせん"],"sg.rare.d":[n=>`どんぐり ${n}こで、えらんだ ステージの ボスが レアボスに かわるよ（1にち 1かい）`],
- "sg.rare.paid":["どんぐりは もう はらってあるよ。ステージを えらんで はじめよう"],"sg.rare.go":["レアボスの ステージへ"],"sg.rare.on":["つかう（ステージを えらんでね）"],"sg.rare.off":[n=>`どんぐり ${n}こ つかう`],
+ "sg.rp":["レアボスが まっているよ"],"sg.rare.t":["レアボスに ちょうせん"],"sg.rr.sub":[n=>`どんぐり ${n}こ・1にち 1かい`],"sg.rr.lock":["ステージが まだ ひらいて いないよ"],"sg.rr.unit":["たんげんを 1つ えらぶと ちょうせん できるよ"],"sg.rr.crown":[n=>`👑 おうかん ${n}/3`],"sg.rr.crown.d":[(u,s,n)=>`「${u}」で「${s}」の おうかんを 3つ あつめると ちょうせん できるよ（いま ${n}つ）`],"sg.rr.seen":["おいはらった！"],"sg.rr.go":["ちょうせん できる！"],
+ "sg.rr.h":[(n,s)=>`${n}「${s}」の レアボス`],"sg.rr.i1":["げんきが ふつうの ボスの 1.3ばい"],"sg.rr.i2":["いたずらが 1もん はやく くる"],"sg.rr.i3":["げんきが はんぶんに なると おこる（げんきを とりもどして、いたずらが さらに はやく なる）"],"sg.rr.i4":["おいはらうと、でんせつの きせかえが もらえる"],"sg.rr.pay":[n=>`どんぐり ${n}こで ちょうせん！`],"sg.rare.d":[n=>`どんぐり ${n}こで、えらんだ ステージの ボスが レアボスに かわるよ（1にち 1かい）`],
+ "sg.rare.paid":["どんぐりは もう はらってあるよ"],"sg.rare.go":["レアボスの ステージへ"],"sg.rare.on":["つかう（ステージを えらんでね）"],"sg.rare.off":[n=>`どんぐり ${n}こ つかう`],
  "sg.rare.done":["きょうは もう ちょうせんしたよ。また あした！"],"sg.rare.short":[n=>`どんぐりが たりないよ（いま ${n}こ）`],"sg.rare.bal":[n=>`いま ${n}こ もっているよ`],
  "sg.zukan":["ボスずかん"],"sg.zukan.n":[(a,b)=>`${a} / ${b}`],"sg.zko":["⭕ ちびもくが にげだした！"],"sg.sp":["ひっさつ"],"sg.sphit":[n=>`⭕ ひっさつ くすぐり！ ＋${n}`],
  "sg.next":["つぎの ステージへ…"],"sg.leftz":[n=>`あと くすぐり ${n} で おいはらえた！`],"sg.newzk":["ずかんに のったよ！"],"sg.opened":[(n,t)=>`ステージ${n}「${t}」が ひらいた！`],
  "sg.sps":[n=>`ひっさつ ${n}かい`],"sg.spn":[n=>`${n}かい`],"sg.tosel":["ステージを えらぶ"],
  "sg.hpl":["げんき"],"sg.heart":["きみの ハート"],"sg.heart.n":[n=>`ハート のこり ${n}こ`],"sg.hurt":["ハート −1"],"sg.combo":[n=>`<b>${n}</b>れんぞく！`],
- "sg.tk":["ボスの いたずらまで"],"sg.tk1":["⚠ つぎで いたずらが くる！"],"sg.use":["⚡ ひっさつを つかう"],"sg.armed":["⚡ かまえた！（やめる）"],
+ "sg.tk":["ボスの いたずらまで"],"sg.rage":["💢 レアボスが おこった！ げんきを とりもどして、いたずらが はやく なるよ！"],"sg.tk1":["⚠ つぎで いたずらが くる！"],"sg.use":["⚡ ひっさつを つかう"],"sg.armed":["⚡ かまえた！（やめる）"],
  "sg.gh0":[n=>`せいかい あと${n}もんで たまるよ`],"sg.gh1":["たまった！ いつ つかう？"],"sg.gh2":["つぎの せいかいで ひっさつ！"],"sg.cut":["ひっさつ！ くすぐり タイフーン"],
  "sg.clear":["ステージ クリア！"],"sg.win":["ステージ クリア！"],"sg.lose":["ざんねん… にげられた"],"sg.win.t":[n=>`${n}を おいはらった！`],"sg.lose.t":[n=>`あと げんき ${n} だった！`],
  "sg.cr0":["クリア"],"sg.cr1":[n=>`ハートを ${n}こ いじょう のこす`],"sg.cr2":["ひっさつで とどめ"],"sg.crnew":["✓ はじめて！"],"sg.urec":[n=>`「${n}」で とった おうかん`],"sg.umix":["たんげんを 1つだけ えらんで たたかうと、その たんげんの おうかんが のこるよ"],"sg.ucr":[n=>`「${n}」の おうかん`],"sg.ubz":[n=>`ボス ${n}/6`],"sg.uall":[n=>`「${n}」で ボスを ぜんぶ おいはらった！`],"sg.ucn":[(a,b)=>`おうかん ${a}/${b}`],"sg.crhad":["まえに とった"],
@@ -5992,32 +5998,43 @@ const sgURec=key=>COLOK&&key?COL.bzUnit(colGet(),key):[0,0,0,0,0,0];
 const sgUBoss=key=>sgURec(key).filter(v=>v&1).length;      // その 単元で おいはらった ボスの 数（0〜6）
 const sgCrH=v=>`<span class="sg-cu" aria-label="${T0("sg.ucn",[1,2,4].filter(b=>v&b).length,3)}">${[1,2,4].map(b=>`<i class="${v&b?"on":""}">👑</i>`).join("")}</span>`;
 /* はじめる前：ステージを えらぶ（ひらいた ところまで）・レアボスに ちょうせん（どんぐり）・ボスずかん */
+/* レアボスに ちょうせん できるか（2026-12-01）：その 単元で その ステージの おうかんを 3つ そろえて いること（でんせつの ごほうびを かんたんに とれない ように）。
+   かえす値：""＝できる／"lock" ステージが まだ／"unit" 単元を 1つ えらんで いない／"crown" おうかんが たりない */
+const sgRareWhy=(key,st,B)=>st>(B||sgBz()).o?"lock":!key?"unit":sgURec(key)[st]!==7?"crown":"";
 function sgSelect(q,m,x,g){
   const B=sgBz(), on=colMode()==="on", S=on?colGet():null, today=on?colToday():0;
   const base=location.hash.replace(/[&?](st|rare)=[^&]*/g,"");
-  let rare=B.rp>0; document.body.dataset.sg="s";
+  let rsel=B.rp>0?B.rp-1:-1; document.body.dataset.sg="s";      // rsel：えらんで いる レアボス（-1＝なし）
   const uids=(q.get("units")||"").split(",").filter(id=>UBY[id]), ukey=sgUKey(x,uids), urec=sgURec(ukey);
   const draw=()=>{
-    const bal=on?COL.balance(S):0, can=on&&(B.rp>0||COL.bzRareOk(S,today));
+    const bal=on?COL.balance(S):0, dayOk=on&&B.rd!==today, payOk=on&&COL.bzRareOk(S,today);
+    const rcard=st=>{ const id="r"+(st+1), seen=B.s.includes(id), why=sgRareWhy(ukey,st,B), paid=B.rp===st+1, n=[1,2,4].filter(v=>urec[st]&v).length;
+      const msg=paid?T("sg.rp"):why==="lock"?ic("lock")+T("sg.rr.lock"):why==="unit"?T("sg.rr.unit"):why==="crown"?T("sg.rr.crown",n):seen?T("sg.rr.seen"):T("sg.rr.go");
+      return `<button type="button" class="sg-rc${why&&!paid?" lock":""}${rsel===st?" on":""}${paid?" rp":""}" data-rst="${st}" aria-pressed="${rsel===st}" ${B.rp&&!paid?"disabled":""}>
+        ${sgImg(id,0,seen?"":"sil")}<b>${seen?esc(sgName(id)):"？？？"}</b><small>${T("sg.stn",st+1)}</small><span class="sg-rcm">${msg}</span></button>`; };
+    const rpanel=()=>{ if(rsel<0) return ""; const why=sgRareWhy(ukey,rsel,B), paid=B.rp===rsel+1, n=[1,2,4].filter(v=>urec[rsel]&v).length;
+      const stop=paid?"":why==="lock"?T("sg.rr.lock"):why==="unit"?T("sg.rr.unit"):why==="crown"?T("sg.rr.crown.d",ukey?sgUName(x,uids):"",sgStName(rsel),n):!dayOk?T("sg.rare.done"):bal<COL.BZ_RARE?T("sg.rare.short",bal):"";
+      return `<div class="sg-rp"><b>${T("sg.rr.h",T("sg.stn",rsel+1),sgStName(rsel))}</b>
+        <ul><li>${T("sg.rr.i1")}</li><li>${T("sg.rr.i2")}</li><li>${T("sg.rr.i3")}</li><li>${T("sg.rr.i4")}</li></ul>
+        ${stop?`<p class="sg-rstop">${stop}</p>`:`<button type="button" class="btn" id="sgRgo">${paid?T("sg.rare.go"):acornSvg()+" "+T("sg.rr.pay",COL.BZ_RARE)}</button><span class="note">${paid?T("sg.rare.paid"):T("sg.rare.bal",bal)}</span>`}</div>`; };
     app.innerHTML=`<div class="play sgsel">
       <div class="topbar"><button class="back" onclick="history.back()">${BK()}</button><b>${svgU(m.art,"ti")} ${m.t}</b><span></span></div>
       <h2>${T("sg.pick")}</h2>
       <p class="note sg-un">${ukey?T("sg.urec",sgUName(x,uids)):T("sg.umix")}</p>
-      <div class="sg-cards">${[0,1,2,3,4,5].map(st=>{ const open=st<=B.o, seen=B.s.includes("b"+(st+1)), rp=B.rp===st+1;
-        return `<button type="button" class="sg-card${open?"":" lock"}${rp?" rp":""}" data-st="${st}" ${open?"":"disabled"} style="background-image:url(${SG_IMG}stage${st+1}.webp)">
+      <div class="sg-cards">${[0,1,2,3,4,5].map(st=>{ const open=st<=B.o, seen=B.s.includes("b"+(st+1));
+        return `<button type="button" class="sg-card${open?"":" lock"}" data-st="${st}" ${open&&!B.rp?"":"disabled"} style="background-image:url(${SG_IMG}stage${st+1}.webp)">
           <span class="sg-cn">${T("sg.stn",st+1)}<b>${sgStName(st)}</b></span>${sgImg("b"+(st+1),0,seen?"":"sil")}
-          <span class="sg-cs">${ukey&&open?sgCrH(urec[st]):""}${open?(rp?T("sg.rp"):seen?T("sg.seen",sgName("b"+(st+1))):T("sg.new")):ic("lock")+T("sg.lock")}</span></button>`; }).join("")}</div>
-      ${on?`<div class="sg-rare"><div><b>${T("sg.rare.t")}</b><span class="note">${B.rp?T("sg.rare.paid"):T("sg.rare.d",COL.BZ_RARE)}</span></div>
-        <button type="button" class="btn sub" id="sgRare" aria-pressed="${rare}" ${can?"":"disabled"}>${acornSvg()} ${B.rp?T("sg.rare.go"):rare?T("sg.rare.on"):T("sg.rare.off",COL.BZ_RARE)}</button>
-        <span class="note">${B.rp?"":B.rd===today?T("sg.rare.done"):bal<COL.BZ_RARE?T("sg.rare.short",bal):T("sg.rare.bal",bal)}</span></div>`:""}
+          <span class="sg-cs">${ukey&&open?sgCrH(urec[st]):""}${open?(seen?T("sg.seen",sgName("b"+(st+1))):T("sg.new")):ic("lock")+T("sg.lock")}</span></button>`; }).join("")}</div>
+      ${on?`<div class="sg-rare"><h2>${T("sg.rare.t")} <span class="note">${T("sg.rr.sub",COL.BZ_RARE)}</span></h2>
+        <div class="sg-rcs">${[0,1,2,3,4,5].map(rcard).join("")}</div>${rpanel()}</div>`:""}
       <h2>${T("sg.zukan")} <span class="note">${T("sg.zukan.n",B.s.length,COL?COL.BZ_IDS.length:13)}</span></h2>
       <div class="sg-zk">${(COL?COL.BZ_IDS:[]).map(id=>{ const seen=B.s.includes(id); return `<div class="sg-zc${seen?"":" no"}${id[0]==="r"?" rr":""}">${sgImg(id,seen?2:0,seen?"":"sil")}<span>${seen?esc(sgName(id)):"？？？"}</span></div>`; }).join("")}</div>
     </div>`;
-    app.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{ const st=+b.dataset.st;
-      if(B.rp&&B.rp!==st+1&&rare){ /* はらってある レアボスは その ステージだけ */ }
-      if(on&&rare&&!B.rp){ if(!COL.bzRarePay(S,today,st)) return; colSave(); sfx("coin"); }
-      go(base+"&st="+st); });
-    const rb=$("#sgRare"); if(rb) rb.onclick=()=>{ if(B.rp) return go(base+"&st="+(B.rp-1)); rare=!rare; draw(); };
+    app.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>go(base+"&st="+b.dataset.st));
+    app.querySelectorAll("[data-rst]").forEach(b=>b.onclick=()=>{ const st=+b.dataset.rst; rsel=rsel===st&&!B.rp?-1:st; draw(); const p=app.querySelector(".sg-rp"); if(p&&p.scrollIntoView) p.scrollIntoView({block:"nearest",behavior:"smooth"}); });
+    const rg=$("#sgRgo"); if(rg) rg.onclick=()=>{ const st=rsel; if(st<0) return;
+      if(B.rp!==st+1){ if(sgRareWhy(ukey,st,B)||!COL.bzRarePay(S,today,st)) return; colSave(); sfx("coin"); }
+      go(base+"&st="+st); };
     app.querySelectorAll(".sg-art").forEach(im=>im.onerror=()=>{ im.style.visibility="hidden"; });
   };
   draw();
@@ -6126,6 +6143,11 @@ const SGFX={ok:false,px:false,p:null,app:null,sc:null,layer:null,TX:null,
         SGFX.num(T0("sg.hurt"),m.x+m.w*.5,m.y-m.h*.6,"heart"); done(); },"+=.3")
       .add(()=>{ if(!r.heal) return; const b2=SGFX.R(bo); if(SGFX.stage()&&T) SGFX.em({x:b2.x,y:b2.y+b2.h*.2,tex:[T.particle,T.star],life:[.6,1],freq:.02,dur:.6,speed:[160,60],scale:[.5,.1],color:["aaffdd","4de0a0"],ang:[255,285],add:1,shape:{type:"rect",data:{x:-b2.w*.3,y:-10,w:b2.w*.6,h:40}}}); SGFX.num("＋"+r.heal,b2.x-b2.w*.3,b2.y-b2.h*.1,"heal"); },"+=.35");
   },
+  rage(r){ const bo=$("#sbart"), T=SGFX.TX; if(!bo) return; if(!SGFX.ok){ if(r.rage) sgPop("＋"+r.rage,"heal"); return; } const b=SGFX.R(bo);      // レアボスが おこる：赤い ひばな・ゆれ・げんきの 回復
+    gsap.fromTo(bo,{scale:1},{scale:1.18,duration:.18,yoyo:true,repeat:3,ease:"power1.inOut"}); SGFX.shake(10*SGFX.k());
+    if(SGFX.stage()&&T){ SGFX.em({x:b.x,y:b.y,tex:[T.Sparks,T.particle],life:[.4,.8],freq:.008,dur:.7,max:300,speed:[420,60],scale:[1.6,.3],color:["ffd0a0","ff3b1f"],add:1});
+      SGFX.em({x:b.x,y:b.y+b.h*.3,tex:T.smokeparticle,life:[.6,1],freq:.03,dur:.6,speed:[200,40],scale:[.4,1.4],alpha:[.5,0],color:["ff8a5c","ff3b1f"],ang:[240,300]}); }
+    if(r.rage) setTimeout(()=>{ if($("#sbart")===bo){ const b2=SGFX.R(bo); SGFX.num("＋"+r.rage,b2.x-b2.w*.3,b2.y-b2.h*.1,"heal"); } },450); },
   puff(){ const bo=$("#sbart"), T=SGFX.TX; if(!SGFX.ok||!bo||!SGFX.stage()||!T) return; const b=SGFX.R(bo); SGFX.em({x:b.x,y:b.y+b.h*.35,tex:T.CartoonSmoke,life:[.5,.9],wave:12,dur:.1,speed:[240,20],scale:[.5,1.4],alpha:[.9,0],spin:90}); },
   gauge(i){ const g=$("#sgsp")&&$("#sgsp").children[i], T=SGFX.TX; if(!SGFX.ok||!g) return; gsap.fromTo(g,{scale:1.8},{scale:1,duration:.4,ease:"back.out(3)"}); if(SGFX.stage()&&T){ const r=SGFX.R(g); SGFX.em({x:r.x,y:r.y,tex:T.star,life:[.3,.5],wave:6,dur:.05,speed:[160,0],scale:[.4,.1],color:["ffe066","ff9f1a"],spin:300}); } }
 };
@@ -6140,9 +6162,9 @@ function sbAns(right){
   if(right){
     fb.textContent=r.ko?T(r.kind==="z"?"sg.zko":"sb.ko"):r.sp?T("sg.sphit",r.dm):T("bs.hit",r.dm);
     const hitMs=r.sp?(SGFX.ok?2200:0):(SGFX.ok?420:0);
-    const after=()=>{ unlock(); if(r.ko){ SGFX.puff(); if(r.kind==="b"){ sfx("star"); setTimeout(()=>{ if(alive()&&M.sb.res&&M.sb.res.clear) sbRun(); },500); } } };
+    const after=()=>{ if(r.raged&&M===mm){ M.sgTrk=T("sg.rage"); M.sgTrkT=Date.now()+2600; sfx("ng"); } unlock(); if(r.raged&&alive()) SGFX.rage(r); if(r.ko){ SGFX.puff(); if(r.kind==="b"){ sfx("star"); setTimeout(()=>{ if(alive()&&M.sb.res&&M.sb.res.clear) sbRun(); },500); } } };
     if(r.sp){ sfx("star"); SGFX.special(r,after); } else SGFX.attack(r,B.cb,after);
-    wait=hitMs+(r.sp?700:480);
+    wait=hitMs+(r.sp?700:480)+(r.raged?(SGFX.ok?1300:600):0);
     if(r.trick){ setTimeout(()=>{ if(M===mm&&!M.over) trick(unlock); },wait); wait+=sgTrickMs(); }
     M.sgBusy=Date.now()+wait;
     if(r.ko){ M.phase="wait"; M.sgKo=true; }
@@ -6194,6 +6216,7 @@ function sbSide(){
     const n=$("#sbhn"); n.classList.remove("hpop"); void n.offsetWidth; n.classList.add("hpop"); }
   const he=$("#sghe"), hk=B.hearts+"/"+B.HM; if(he.dataset.k!==hk){ he.dataset.k=hk; he.innerHTML=`<b>${T("sg.heart")}</b>`+Array.from({length:B.HM},(_,i)=>`<span class="h${i<B.hearts?" on":""}">♥</span>`).join(""); he.setAttribute("aria-label",T0("sg.heart.n",B.hearts)); }
   const tk=$("#sgtk"), tl=B.ph==="play"?B.tLeft():-1, tkk=tl+":"+B.tn; if(tk.dataset.k!==tkk){ tk.dataset.k=tkk;
+    const scn=$("#sgsc"); if(scn) scn.classList.toggle("rage",!!B.rage&&B.kind==="b");
     tk.className="sg-tk"+(tl<0?" off":tl<=1?" warn":""); tk.innerHTML=tl<0?"":`<span>${tl<=1?T("sg.tk1"):T("sg.tk")}</span><em>${Array.from({length:B.tn},(_,i)=>`<i class="${i<B.tn-tl?"on":""}"></i>`).join("")}</em>`; }
   const sp=$("#sgsp"), full=B.spFull(), spk=B.sp+":"+B.armed; if(sp.dataset.n!==spk){ sp.dataset.n=spk; [...sp.children].forEach((e,i)=>e.classList.toggle("on",i<B.sp));
     const bt=$("#sgspb"); bt.disabled=!full; bt.classList.toggle("on",full); bt.classList.toggle("armed",B.armed); bt.setAttribute("aria-pressed",B.armed); bt.innerHTML=T(B.armed?"sg.armed":"sg.use");
