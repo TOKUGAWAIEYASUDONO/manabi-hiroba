@@ -80,6 +80,7 @@ assert.ok(/id="statOn"/.test(html)&&/ST\.CFG,\{on:so\.checked\?1:0\}/.test(html)
 const st=fs.readFileSync(path.join(root,'stats.html'),'utf8');
 assert.ok(st.includes('"x-stats-key":encodeURIComponent(key)'),'合言葉は エンコードして 送る');
 assert.ok(/name="robots" content="noindex/.test(st),'見る画面は 検索に 出さない');
+assert.ok(!/type=["']?password/i.test(st),'パスワードの 入力らんを 置かない（セーフ ブラウジングに フィッシングと まちがわれる）');
 assert.ok(!html.includes('stats.html'),'児童の 画面から 見る画面へ リンクしない');
 for(const f of ['stat.js','stats.js']) assert.ok(/from "\.\.\/\.\.\/data\/statlib\.js"/.test(fs.readFileSync(path.join(root,'functions/api',f),'utf8')),f);
 const sm=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8'); assert.ok(!sm.includes('stats'),'sitemap に 入れない');
