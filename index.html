@@ -2825,6 +2825,20 @@ body[data-v="home"] #hRec{display:none}
 @media (max-width:760px){.ks-stage{height:236px}.ks-me{height:128px}.ks-worn{margin:1px 0}.ks-w .ks-r{font-size:10px;padding:0 6px}.ks-leg{gap:4px 8px;margin-bottom:10px}.ks-lg{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.ks-it.r4 .ks-pic{animation:none}}
 /* ---------- 押した 手ごたえ（2026-12-01 ユーザー「クリック感が 前みたいに ほしい」）：どの ふだも おすと しずむ・かげが へる ---------- */
+/* ===== ひろば：ホームと 同じ 部品の 見た目に そろえる（2026-12-01。島が 画面いっぱい・上に うく 部品・下の タブ という 配置は そのまま） ===== */
+.hb .acn,.tnk .acn{background:rgba(48,28,4,.82);color:#fff;border:2px solid #ffd76a;box-shadow:0 4px 10px rgba(0,0,0,.25);font-family:var(--gf);font-size:19px;min-height:40px}
+.hud.nav{background:none;box-shadow:none;padding:0;gap:10px;align-items:flex-end}
+.hnb{min-height:62px;border-radius:18px 18px 14px 14px;background:linear-gradient(var(--cream1),#ffe2a0);border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);color:var(--ink);font-family:var(--gf);font-weight:400;font-size:13px}
+.hnb.on{background:linear-gradient(var(--gold1),var(--gold2));color:var(--edge)}
+.hnb:active{box-shadow:0 1px 0 var(--edge)}
+@media (min-width:900px){.hnb{min-width:108px}}
+.hme,.hrb,.hsheet h3,.hb-kgo{font-family:var(--gf)}.hme b,.hrb b,.hsheet h3,.hb-kgo b{font-weight:400}
+.hme,.hrb{background:linear-gradient(var(--cream1),var(--cream2))}
+.hrb.go{background:linear-gradient(#ff8a5c,#e2452f);color:#fff}
+.hsheet{background:var(--cream1);box-shadow:0 7px 0 var(--edge),0 16px 22px rgba(0,0,0,.28)}
+.hb-kgo{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:8px 12px;border-radius:16px;border:3px solid #0f4f94;box-shadow:0 4px 0 #0f4f94;background:linear-gradient(180deg,#4bb7ff,#1f7fd6);color:#fff;text-align:left;cursor:pointer}
+.hb-kgo img{width:40px;height:40px;flex:none}.hb-kgo span{display:grid;flex:1;line-height:1.3}.hb-kgo b{font-size:17px}.hb-kgo small{font-size:12px}.hb-kgo i{font-style:normal}
+.hb-kgo:active{transform:translateY(3px);box-shadow:0 1px 0 #0f4f94}
 .gh-gate,.gh-dk,.gh-sj,.gh-prof,.gh-x,.ucard,.umbtn,.udm{transition:transform .07s ease-out,box-shadow .07s ease-out,filter .07s ease-out;-webkit-tap-highlight-color:transparent}
 .gh-gate:active{transform:translateY(6px);filter:brightness(.93)}.gh-gate:active .gh-fr{box-shadow:0 1px 0 var(--edge),0 4px 8px rgba(0,0,0,.25)}
 .gh-dk:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--edge);filter:brightness(.95)}
@@ -3204,6 +3218,7 @@ const TX={
  "ks.tag.boss":["ボス"],"ks.tag.rare":["レアボス"],"ks.tag.nk":["なかま"],"ks.tag.ach":["きろく"],"sg.kzgot":[n=>`きせかえ「${n}」を もらったよ！`],
  "col.kz.i.h-bz1":["きのこの ぼうし"],"col.kz.i.p-bz2":["キャンディの つえ"],"col.kz.i.p-bz3":["ささの は"],"col.kz.i.p-bz4":["おまつり だいこ"],"col.kz.i.b-bz5":["くもの うえ"],"col.kz.i.h-bz6":["ほうせきの かんむり"],
  "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],
+ "hb.kise":["きせかえの へやへ いく"],"hb.kise.d":["ぼうし・もちもの・すがたを えらべるよ"],"hb.star":[n=>`あつめた ★ ${n}`],
  "ks.hint":["もっている ものは おすと つけられるよ。まだの ものは おすと ためしに つけられるよ。"],"ks.cancel":["やめる"],"ks.bought":[n=>`「${n}」を ゲット！`],
  "gh.home":["ホーム"],"gh.hiroba":[`<span class="gh-l">じぶんの </span>ひろば`],"gh.kise":["きせかえ"],"gh.rec":["きろく"],"gh.code":[`コード<span class="gh-l">で はいる</span>`],
  "ud.t":["うでだめし"],"ud.which":["どの バトルに する？"],"ud.note":["どうじょうの とっくんで ★3つ とった 単元《たんげん》を、バトルで つかえるよ","どうじょうの とっくんで ★3つ とった たんげんを、バトルで つかえるよ"],
@@ -4123,7 +4138,7 @@ function renderHome(){
   const $i=id=>document.getElementById(id), onc=(id,f)=>{ const e=$i(id); if(e) e.onclick=f; };
   onc("hDojo",openDojoSheet); if(window.GH_AUTO){ window.GH_AUTO=0; setTimeout(()=>{ if(params().path==="home"||!params().path) openDojoSheet(); },0); } onc("hUde",()=>go("#ude")); onc("hTan",()=>go(colTanken()?"#tanken":"#hiroba"));
   onc("ghProf",openGradeSheet); onc("ghHome",()=>window.scrollTo({top:0,behavior:"smooth"}));
-  onc("colDoor",()=>go("#hiroba")); onc("ghKise",()=>go("#kisekae"));
+  onc("colDoor",()=>go("#hiroba")); onc("ghKise",()=>{ KS.back="#home"; go("#kisekae"); });
   onc("ghRec",()=>go("#record")); onc("ghCode",()=>go("#join"));
   $("#hJoin2").onclick=()=>go("#join"); $("#hTeach2").onclick=()=>go("#teacher");
 }
@@ -4195,7 +4210,7 @@ function ksDraw(keep){
       <div class="ks-shelf"><div class="ks-tabs" role="tablist" aria-label="${esc(rbp(T("ks.t")))}">${tabs}</div>
         <div class="ks-leg" role="group" aria-label="${esc(rbp(T("ks.leg")))}">${[1,2,3,4].map(r=>{ const [a,n]=rsum(r); return n?`<span class="ks-lg">${ksRb(r,true)}<b>${a} / ${n}</b></span>`:""; }).join("")}</div>
         <div class="ks-grid${tab==="t"?" tt":""}" role="group">${items.map(card).join("")}</div>${act}</div></div></div>`;
-  $("#ksBk").onclick=()=>go("#home");
+  $("#ksBk").onclick=()=>go(KS.back||"#home");
   app.querySelectorAll("[data-kstab]").forEach(b=>b.onclick=()=>{ KS.tab=b.dataset.kstab; KS.sel=null; KS.msg=""; ksDraw({tab:KS.tab}); });
   app.querySelectorAll("[data-ks]").forEach(b=>b.onclick=()=>{ const x=items.find(y=>y.id===b.dataset.ks); if(!x) return; KS.msg="";
     if(has(x)){ KS.sel=null; if(x.sb?COL.sbSet(S,x.id):COL.kzWear(S,"sb",tab,x.id)) colSave(); }
@@ -5137,14 +5152,14 @@ function hbDraw(first){
   const root=app.querySelector(".hb"); if(!root) return;
   if(first){ if(HS.sbNew) HS.pane="me"; else if(mkPickHtml(S)) HS.pane="mate"; window.scrollTo(0,0); }
   const pane=HS.shop?"shop":HS.pane, tk=colTkOn()?COL.tkState(S,today,colTkLimit()):null, pick=pane==="mate"?"":mkPickHtml(S);
-  const paneHtml=pane==="shop"?`<section class="shop" id="shopBox"><h3>${T("col.shop")}</h3><div class="pills stabs" role="group" aria-label="${esc(T("col.kz.tabs"))}">${["d","k"].map(k=>`<button type="button" class="pill small${HS.tab===k?" on":""}" data-stab="${k}" aria-pressed="${HS.tab===k}">${T("col.kz.tab."+k)}</button>`).join("")}</div>${HS.tab==="k"?kzShopHtml(S,bal):shop}</section>`
-    :pane==="mate"?`${mkPickHtml(S)}${mkRowHtml(S)}${mkZkHtml(S)}`:pane==="me"?sbHtml(S,bal):pane==="ya"?`${done}${yaHtml(S)}<p class="note">${T("col.local")}</p>`
+  const paneHtml=pane==="shop"?`<section class="shop" id="shopBox"><h3>${T("col.shop")}</h3>${S.sb.c?`<button type="button" class="hb-kgo" data-pane="me">${fl("gi")}<span><b>${T("hb.kise")}</b><small>${T("hb.kise.d")}</small></span><i aria-hidden="true">▶</i></button>`:""}${shop}</section>`
+    :pane==="mate"?`${mkPickHtml(S)}${mkRowHtml(S)}${mkZkHtml(S)}`:pane==="me"?hbMeHtml(S):pane==="ya"?`${done}${yaHtml(S)}<p class="note">${T("col.local")}</p>`
     :pane==="help"?`<h3>${T("col.hud.help")}</h3><dl class="hhelp">${[["st","★"],["ac",acornSvg("ac")],["can","✅"]].concat(colTanken()?[["tan",svgU("a-boss")]]:[],tk?[["tk",svgU("h-ticket")]]:[]).map(([k,i])=>`<dt><i aria-hidden="true">${i}</i>${T("col.hud.h."+k)}</dt><dd>${T("col.hud.h."+k+".d")}</dd>`).join("")}</dl>`:"";
   const nb=(k,icon,label,dot)=>`<button type="button" class="hnb${(pane||"home")===k?" on":""}" data-pane="${k}" aria-pressed="${(pane||"home")===k}">${icon}<span>${label}</span>${dot?`<i class="dot" aria-hidden="true"></i>`:""}</button>`;
   root.className="hb hbg t"+S.theme+(pane?" open":"")+(sel?" placing":""); root.style.top=(document.querySelector("header")||{offsetHeight:0}).offsetHeight+"px";
   root.innerHTML=`<div class="isle" id="hbIsle"></div>
     <div class="hud tl"><button class="back" onclick="go('#home')">${BK()}</button>
-      <button type="button" class="hme" data-pane="me"${S.sb.c?"":" disabled"}>${S.sb.c?`<img src="vendor/img/soutai/${S.sb.c}-128.webp" alt="" width="52" height="52" decoding="async">`:""}<span><b>${T("col.name")}</b><small>${T("col.hud.can",COL.summary(S).can)}</small></span></button><button type="button" class="hq" data-pane="help" aria-label="${esc(T("col.hud.help"))}">？</button></div>
+      <button type="button" class="hme" data-pane="me"${S.sb.c?"":" disabled"}>${S.sb.c?`<img src="vendor/img/soutai/${S.sb.c}-128.webp" alt="" width="52" height="52" decoding="async">`:""}<span><b>${T("col.name")}</b><small>${T("hb.star",COL.stSum(S))}</small></span></button><button type="button" class="hq" data-pane="help" aria-label="${esc(T("col.hud.help"))}">？</button></div>
     <div class="hud tr"><span class="acn" aria-label="${esc(T("col.door.d",bal))}">${acornSvg()}<b>${bal}</b></span>${tk?`<span class="acn tk" role="img" aria-label="${esc(T("col.tk.n",tk.n))}">${svgU("h-ticket")}<b>${tk.n}<small> / ${COL.TK_MAX}</small></b></span>`:""}</div>
     <div class="hud ms">
       ${HS.gift?`<div class="hmsg">${acornSvg("ac")} ${T("col.gift")}</div>`:""}
@@ -5171,7 +5186,10 @@ function hbDraw(first){
   root.querySelectorAll("[data-kzbuy]").forEach(b=>b.onclick=()=>{ const id=b.dataset.kzbuy; if(!COL.kzBuy(S,id)) return; HS.kzMsg=id; sfx("coin"); colSave(); hbDraw(false); const f=app.querySelector("#kzGoWear"); if(f) f.focus(); });
   if(root.querySelector("#kzGoWear")) root.querySelector("#kzGoWear").onclick=()=>{ if(S.sb.c){ HS.sbTab="kz"; HS.pane="me"; HS.sbMsg=null; HS.sbNew=null; HS.shop=false; HS.kzMsg=null; hbDraw(false); const e=app.querySelector("#sbBox"); if(e) e.scrollIntoView({block:"start"}); return; } HS.pane="mate"; HS.mkInfo=S.mk.sh.find(id=>S.mk.own[id])||COL.MK_IDS.find(id=>S.mk.own[id])||null; HS.shop=false; HS.kzMsg=null; hbDraw(false); const e=app.querySelector("#mkInfo"); if(e){ e.scrollIntoView({block:"start"}); const f=e.querySelector(".kzb2.on,.kzb2"); if(f) f.focus({preventScroll:true}); } };
   const q=id=>root.querySelector(id);
-  root.querySelectorAll("[data-pane]").forEach(b=>b.onclick=()=>{ const k=b.dataset.pane, same=k===pane; HS.shop=k==="shop"&&!same; HS.pane=(k==="home"||k==="shop"||same)?null:k; if(k!=="home"&&!same) HS.sel=null; hbDraw(false); const f=app.querySelector("#hbX")||app.querySelector(`.hnb[data-pane="${k}"]`); if(f) f.focus({preventScroll:true}); });
+  root.querySelectorAll("[data-pane]").forEach(b=>b.onclick=()=>{ const k=b.dataset.pane, same=k===pane;
+    /* 2026-12-01：きせかえは きせかえの へや（#kisekae）1つに まとめた（ひろばの 中の きせかえ・おみせの きせかえは やめた） */
+    if(k==="me"){ KS.back="#hiroba"; return go("#kisekae"); }
+    HS.shop=k==="shop"&&!same; HS.pane=(k==="home"||k==="shop"||same)?null:k; if(k!=="home"&&!same) HS.sel=null; hbDraw(false); const f=app.querySelector("#hbX")||app.querySelector(`.hnb[data-pane="${k}"]`); if(f) f.focus({preventScroll:true}); });
   root.querySelectorAll(".hud.ms .hmsg").forEach(e=>e.onclick=()=>{ HS.gift=0; HS.cap=0; HS.mkGrow=[]; hbDraw(false); });      // お知らせは おすと 消える
   if(q("#hbX")) q("#hbX").onclick=()=>{ HS.shop=false; HS.pane=null; hbDraw(false); const f=app.querySelector('.hnb[data-pane="home"]'); if(f) f.focus({preventScroll:true}); };
   q("#hbZk").onclick=()=>go("#zukan");
@@ -5214,6 +5232,13 @@ function sbDress(id,px,eq){
   const ov=h||p?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${h?`<text x="${hx}" y="${hy+9}" font-size="24" text-anchor="middle" transform="rotate(-8 ${hx} ${hy})">${h.ch}</text>`:""}${p?`<text x="${px2}" y="${py+8}" font-size="20" text-anchor="middle">${p.ch}</text>`:""}</svg>`:"";
   const bm=b?`<svg class="kzb" viewBox="0 0 100 100" aria-hidden="true"><text x="15" y="24" font-size="18" text-anchor="middle" opacity=".6">${b.ch}</text><text x="88" y="44" font-size="12" text-anchor="middle" opacity=".45">${b.ch}</text></svg>`:"";
   return `<span class="mkw${b?" kzbg":""}"${b?` style="${kzBgCss(b)}"`:""}>${bm}${img}${ov}</span>`;
+}
+/* ひろばの「じぶんの まなびっこ」：はじめて きまった ときの お知らせと、きせかえの へやへの ボタンだけ */
+function hbMeHtml(S){
+  const id=S.sb.c; if(!id) return ""; const eq=COL.kzOf(S,"sb");
+  return `<section class="sbbox hb-me" id="sbBox" aria-labelledby="sbT">${HS.sbNew?`<div class="hmsg">${T("col.sb.new",sbNm(HS.sbNew))}</div>`:""}
+    <div class="sbtop"><div class="sbme">${sbDress(id,256,eq)}</div><div class="sbinfo"><h3 id="sbT">${T("col.sb.t")}</h3><b class="sbnm">${sbNm(id)}</b>${kzTitle(eq)}
+      <div class="sbbtns"><button type="button" class="btn ks-buy ks-go" data-pane="me">${T("hb.kise")} ▶</button></div></div></div></section>`;
 }
 function sbHtml(S,bal){
   const id=S.sb.c; if(!id) return "";
@@ -10551,7 +10576,7 @@ function devOpenAll(){
 }
 function devBar(){
   const el=document.createElement("div"); el.id="devbar";
-  el.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9999;display:flex;gap:6px;align-items:center;background:rgba(20,20,30,.82);color:#fff;border-radius:99px;padding:4px 6px 4px 12px;font:700 12px/1.4 sans-serif";
+  el.style.cssText="position:fixed;left:50%;top:4px;transform:translateX(-50%);white-space:nowrap;z-index:9999;display:flex;gap:6px;align-items:center;background:rgba(20,20,30,.82);color:#fff;border-radius:99px;padding:4px 6px 4px 12px;font:700 11px/1.4 sans-serif";
   el.innerHTML=`<span>テストよう：${DEVFILL?"ぜんぶ ひらいて いるよ":"はじめからの じょうたい"}</span><a href="http://${DEVFILL?"127.0.0.1":"localhost"}:${location.port}/" style="border-radius:99px;padding:3px 10px;background:#ffd34d;color:#3a2200;text-decoration:none">${DEVFILL?"はじめからの ページへ":"ぜんぶ ひらいた ページへ"}</a>`;
   document.body.appendChild(el);
 }
