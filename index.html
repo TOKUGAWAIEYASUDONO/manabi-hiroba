@@ -8925,8 +8925,8 @@ function renderSubjRoom(q){
   const items=gs.map(x=>{ const el=tile("sritem",mark(x.id),siName(x.t),T("sr.n",x.units.length)+(x.tools.length?"＋"+x.tools.map(t=>siName(t.t)).join("・"):""),()=>go(`#subj?s=sansu&item=${x.id}`));
     const got=x.units.reduce((n,u)=>n+uStarSum(u.id,bb),0), max=x.units.length*9, td=el.querySelector(".td");      // まとまりの ★の ようす（ぜんぶで 👑）
     if(td&&max) td.append(h("br"),h("span",{class:"ustsum",text:T("ust.sum",got,max)+(got>=max?" 👑":"")}));
-    /* まとまりの 色がわり：中の 単元が ぜんぶ 虹色（★9こ）＝ 虹色の タイル、ぜんぶ いつものの ★3＝ 金の タイル（単元カードの uGlow と 同じ 2だんかい） */
-    if(max){ if(got>=max) el.classList.add("srrainbow"); else if(x.units.every(u=>uStars(u.id,bb).n>=3)) el.classList.add("srgold"); }
+    /* まとまりの 色がわり：中の 単元が ぜんぶ 虹色（★9こ）＝ 虹色の タイル、中の カードが ぜんぶ 金の ふち（いつもの・タイム・サドンの どれかで ★3）＝ 金の タイル（単元カードの uGlow と 同じ きまり） */
+    if(max){ if(got>=max) el.classList.add("srrainbow"); else if(x.units.every(u=>uGlow(u.id,bb))) el.classList.add("srgold"); }      // 金は 単元カードの ふち（uGlow）と 同じ きまり：中の カードが ぜんぶ 金か 虹色
     return el; });
   const tools=tk.map(t=>tile("srtool",(tkIco[t.id]||(()=>mark("")))(),siName(t.t),siName(t.d),()=>t.go.startsWith("url:")?(location.href=t.go.slice(4)):go(t.go)));
   app.replaceChildren(h("div",{class:"up kid si sroom"},
