@@ -41,6 +41,7 @@ async function flow(label, base, opt) {
       await t(`${label}：${name}：とちゅうから入って あそべる・ばんごうが出る・しめきり`, async () => {
         await T.goto(base + "#home"); await T.goto(base + "#teacher?tab=room");
         await T.click(`.tc-mode[data-m="${mode}"]`);
+        await T.evaluate(() => { const g = document.getElementById("ng"); if (g.value === "unit") { g.value = "kanji"; g.onchange(); } });      // 2026-11-30：計算スプリントを なくし、はじめは「単元から えらぶ」。けんさは 漢字の ゲームで
         await T.click("#mkroom");
         await T.waitForSelector(".bigcode");
         const code = (await T.textContent(".bigcode")).trim();

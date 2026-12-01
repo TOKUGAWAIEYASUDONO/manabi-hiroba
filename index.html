@@ -482,6 +482,75 @@ body[data-v=teacher]{--t-bg:#fbf6ea;--t-sf:#fffdf6;--t-ln:#e2d3ae;--t-tx:#3b2a1e
 .box.dim{opacity:.35}
 /* バトルの 世界（2026-11-25）：たからばこ＝海ぞくの ほらあな／すごろく＝ぼうけんの 島。背景は image2 の 水彩（vendor/img/battle） */
 body[data-bw]{background:var(--bwc) var(--bwi) center top/cover no-repeat fixed}
+/* バトルの 単元えらび（renderModeSetup。2026-12-01）：洞くつ・島の 地図の 上に 紙の パネル。下に いつも 見える 帯 */
+.bus{--bp:rgba(255,250,240,.96);--be:#5b3a1e;max-width:1000px;margin:0 auto;padding:4px 0 180px;color:#2b1a0e}
+.bus .flu{width:40px;height:40px;object-fit:contain;flex:none}.bus .flu.xs{width:22px;height:22px}.bus .flu.sm{width:28px;height:28px}.bus .flu.md{width:34px;height:34px}.bus .flu.lg{width:56px;height:56px}
+.bus-hero{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.bus-sign{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:linear-gradient(#8a5a2b,#6e4320);border:3px solid #3e2410;border-radius:16px;padding:8px 14px;color:#fff6dc;box-shadow:0 4px 0 #3e2410,inset 0 2px 0 #b07a44}
+.bus-sico svg{width:44px;height:44px;display:block}
+.bus-sign b{display:block;font-size:clamp(18px,4.8vw,22px);letter-spacing:.04em;text-shadow:0 2px 0 #3e2410}
+.bus-sign small{display:block;font-size:12px;opacity:.92;margin-top:2px;line-height:1.5}
+.bus-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.bus-main,.bus-side{min-width:0}
+.bus-riv{display:flex;align-items:center;gap:8px;background:var(--bp);border:3px solid var(--be);border-radius:18px;padding:8px 12px;box-shadow:0 4px 0 var(--be);margin-bottom:14px}
+.bus-faces{display:flex;flex:none}.bus-faces .flu{margin-right:-8px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.bus-rtx{margin-left:10px;font-size:14px;line-height:1.55}.bus-rtx b{display:block;font-size:15px}
+.bus-pn{background:var(--bp);border:3px solid var(--be);border-radius:20px;padding:14px;box-shadow:0 5px 0 var(--be)}
+.bus-step{display:flex;align-items:center;gap:8px;font-size:19px;margin:0 0 10px;text-align:left}
+.bus-no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#c98a4b;color:#fff;border:3px solid var(--be);font-size:16px;flex:none}
+.bus-subj{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.bus-subj .bsj{min-height:64px}
+.bus-subj .bsj:not(.on){opacity:.6}.bus-subj .bsj.on{outline:4px solid #f6c343;outline-offset:2px}
+.bus-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:4px}
+.bus-tabs button{font:inherit;font-size:14px;font-weight:bold;border:2.5px solid var(--be);border-radius:999px;background:#fff;color:inherit;padding:6px 14px;white-space:nowrap;cursor:pointer}
+.bus-tabs .on{background:var(--be);color:#fff}
+.bus-ser{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:15px;color:#6e4320;text-align:left}
+.bus-ser:after{content:"";flex:1;height:2px;background:#e2cfae}
+.bus-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.bus-card{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;background:#fff;border:3px solid var(--be);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--be);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.bus-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--be)}
+.bus-ck{width:30px;height:30px;border:3px solid var(--be);border-radius:9px;display:grid;place-items:center;font-size:18px;font-weight:bold;background:#fff}
+.bus-card.on{background:#fff6d8;border-color:#a8620f;box-shadow:0 3px 0 #a8620f}.bus-card.on .bus-ck{background:#f6c343;border-color:#a8620f}
+.bus-tt{display:block;font-size:16px;line-height:1.45}
+.bus-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.bus-st .mtst{font-size:15px}
+.bus-lvs{display:inline-flex;gap:4px}
+.bus-lvm{display:inline-flex;align-items:center;gap:2px;border-radius:999px;padding:2px 8px 2px 3px;font-size:12px;font-weight:bold;background:#f1e7d6;color:#8a7356}
+.bus-lvm .flu{width:20px;height:20px}
+.bus-lvm.done{background:#dff3e3;color:#1b7a4b}.bus-lvm.next{background:#fff0c2;color:#8a5a00;box-shadow:0 0 0 2px #f2b632 inset}.bus-lvm.off{opacity:.55}.bus-lvm.off .flu{filter:grayscale(1)}
+.bus-card.lk{background:#f6efe4;border-style:dashed;box-shadow:none;color:#6d5a44}.bus-card.lk .bus-ck{border:0;background:none}
+.bus-lkn{display:block;font-size:12px;margin-top:2px}
+.bus-lock{margin-top:14px;border:3px dashed #b89a72;border-radius:16px;background:rgba(255,255,255,.55)}
+.bus-lock summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none;text-align:left}
+.bus-lock summary::-webkit-details-marker{display:none}
+.bus-lock summary b{display:block;font-size:15px}.bus-lock summary small{display:block;font-size:12px;color:#6d5a44}
+.bus-lock summary em{margin-left:auto;font-style:normal;font-weight:bold;color:#6e4320;white-space:nowrap}.bus-lock summary em:after{content:" ▾"}
+.bus-lock[open] summary em:after{content:" ▴"}.bus-lock .bus-grid{padding:0 10px 12px}
+.bus-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;text-align:center;line-height:1.6}
+.bus-dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(#7a4a22,#5e3618);border-top:4px solid #3e2410;padding:10px 14px calc(10px + env(safe-area-inset-bottom));color:#fff6dc;box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+.bus-din{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.bus-pick{min-width:0;text-align:left}.bus-pick>b{display:block;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bus-lvrow{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bus-lvh{font-size:12px}
+.bus-lvp{display:inline-flex;gap:4px}
+.bus-lvb{white-space:nowrap;display:inline-flex;align-items:center;gap:3px;font:inherit;font-size:13px;font-weight:bold;border:2px solid #e8c48f;border-radius:999px;background:transparent;color:#fff6dc;padding:2px 9px 2px 3px;cursor:pointer}
+.bus-lvb.on.l1{background:#3aa35b;border-color:#3aa35b;color:#fff}.bus-lvb.on.l2{background:#d79a12;border-color:#d79a12;color:#fff}.bus-lvb.on.l3{background:#ef7d2d;border-color:#ef7d2d;color:#fff}
+.bus-lvb.off{opacity:.5;cursor:not-allowed}
+.bus-free{display:block;font-size:11px;margin-top:3px;opacity:.9}
+.bus-opts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.bus-opt{font:inherit;font-size:12px;border:2px solid #e8c48f;border-radius:999px;padding:4px 10px;background:transparent;color:#fff6dc;cursor:pointer}
+.bus-opt.on{background:#fff6dc;color:#5e3618;font-weight:bold}
+.bus-go{grid-row:1;grid-column:2;display:flex;align-items:center;gap:6px;font:inherit;font-weight:bold;font-size:20px;color:#fff;background:linear-gradient(#2fa564,#1b7a4b);border:3px solid #0d3f25;border-radius:16px;padding:12px 18px;box-shadow:0 4px 0 #0d3f25;cursor:pointer}
+.bus-go:disabled{filter:grayscale(.8);opacity:.6;cursor:not-allowed}
+@media (min-width:900px){
+  .bus{padding-top:10px}
+  .bus-cols{grid-template-columns:300px minmax(0,1fr);align-items:start}
+  .bus-side{position:sticky;top:12px}
+  .bus-riv{flex-direction:column;align-items:flex-start}.bus-rtx{margin:6px 0 0}
+  .bus-subj{grid-template-columns:repeat(2,minmax(0,1fr))}.bus-subj .bsj{flex-direction:row;min-height:58px;font-size:17px}
+  .bus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bus-din{grid-template-columns:minmax(0,1fr) auto auto}
+  .bus-lvrow{grid-column:1;grid-row:2}.bus-opts{grid-column:2;grid-row:1/3;align-self:center;max-width:300px}.bus-go{grid-column:3;grid-row:1/3}
+}
+
 body[data-bw="chest"]{--bwc:#8a5426;--bwi:url(vendor/img/battle/chest-cave.webp)}
 body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .bww .q,.bww .side{background:linear-gradient(#fdf4dc,#f3e0b4);color:#4a3120;border:4px solid #6b4526;border-radius:16px;box-shadow:0 5px 0 #6b4526}
@@ -2435,6 +2504,7 @@ const TX={
  "px.ev.none":["もんだいに こたえて すすもう！"],"px.ev.who":["だれか"],
  /* ゲーム */
  "g.calc.t":["計算《けいさん》スプリント","けいさん スプリント"],"g.calc.d":["時間内《じかんない》に何《なん》問《もん》とけるかな？学年《がくねん》に合《あ》わせた計算《けいさん》","じかんの なかで いくつ とけるかな？"],
+ "h.math.unit":["算数《さんすう》の 練習《れんしゅう》","さんすうの れんしゅう"],
  "g.calc.home.d":["単元《たんげん》をえらんで 1分《ぷん》でとこう","たんげんを えらんで 1ぷんで とこう"],
  "g.kuku.t":["九九《くく》チャレンジ","くく チャレンジ"],"g.kuku.d":["九九《くく》をすばやく答《こた》えよう","くくを はやく こたえよう"],
  "g.kanji.t":["漢字《かんじ》よみクイズ","かんじ よみクイズ"],"g.kanji.d":["漢字《かんじ》の読《よ》みを4つから選《えら》ぼう","かんじの よみを 4つから えらぼう"],
@@ -2534,6 +2604,13 @@ const TX={
  "ms.unit":["単元《たんげん》を えらぶ","たんげんを えらぶ"],"ms.pick.sg":["② どの 単元《たんげん》で たたかう？","② どの たんげんで たたかう？"],"ms.pick.sgn":["単元《たんげん》を 1つ えらぶと 下《した》に「はじめる」が 出《で》るよ。","たんげんを 1つ えらぶと したに「はじめる」が でるよ。"],
  "ms.og":["ほかの 学年《がくねん》も 見《み》る","ほかの がくねんも みる"],
  "ms.time":["時間《じかん》","じかん"],"ms.2":["2分《ふん》","2ふん"],"ms.3":["3分《ぷん》","3ふん"],"ms.rule":["ルール"],
+ "bus.subj":["どの 教科《きょうか》？","どの きょうか？"],"bus.unit":["どの 単元《たんげん》で たたかう？","どの たんげんで たたかう？"],
+ "bus.g":[n=>`${n}年《ねん》`,n=>`${n}ねん`],"bus.all":["ぜんぶ"],"bus.next":["つぎ"],"bus.see":["みる"],
+ "bus.lock":[n=>`まだ ひらいていない 単元《たんげん》 ${n}こ`,n=>`まだ ひらいていない たんげん ${n}こ`],
+ "bus.none":["まだ バトルで つかえる 単元《たんげん》が ないよ","まだ バトルで つかえる たんげんが ないよ"],
+ "bus.sel0":["単元《たんげん》を えらんでね","たんげんを えらんでね"],"bus.sel":[n=>`えらんだ 単元《たんげん》 ${n}こ`,n=>`えらんだ たんげん ${n}こ`],
+ "bus.rule":[t=>`${t} ルール`],"bus.go":["たたかう！"],
+ "bus.riv.h":["あいては この 3びき"],"bus.riv.d":["つよい あいてに 1ばんで かつと、★が ふえるよ"],"bus.boss.h":["ボスを おいはらおう"],
  "ms.ustart":["えらんだ 単元《たんげん》で はじめる","えらんだ たんげんで はじめる"],
  "b.pick":["たからばこを1つえらんでね"],"c.box":[n=>`たからばこ ${n}`],
  "b.get":[n=>`コイン ${n} まいゲット！`],"b.x2":["コインが2ばいになった！"],
@@ -2699,9 +2776,9 @@ const TX={
  "ust.h.ta":[(t,n)=>`${n}問《もん》を ${t}より はやく とく`,(t,n)=>`${n}もんを ${t}より はやく とく`],
  "ust.h.ta3":[(t,k,n)=>`${n}問《もん》を ${t}より はやく とく ＋ ${k}問《もん》 いじょう せいかい`,(t,k,n)=>`${n}もんを ${t}より はやく とく ＋ ${k}もん いじょう せいかい`],
  "ust.h.sd":[n=>`${n}問《もん》 れんぞくで せいかい`,n=>`${n}もん れんぞくで せいかい`],
- "ust.h.d":["○は 1回《かい》目《め》で せいかい（ずで かんがえた 問題《もんだい》は 入《はい》らない）。どれかで ★3つ とると、うでだめしで この たんげんを えらべるよ","○は 1かいめで せいかい（ずで かんがえた もんだいは はいらない）。どれかで ★3つ とると、うでだめしで この たんげんを えらべるよ"],
+ "ust.h.d":["○は 1回《かい》目《め》で せいかい（ずで かんがえた 問題《もんだい》は 入《はい》らない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ","○は 1かいめで せいかい（ずで かんがえた もんだいは はいらない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ"],
  "ust.lock":[n=>`あと ★${n}つで ひらくよ`],
- "ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくんの どれかで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
+ "ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
  "hd.dj":["どうじょう"],"hd.dojo":["① どうじょうで とっくん","どうじょうで とっくん"],"hd.dojo.s":["★を あつめよう"],
  "hd.ude":["② うでだめし","うでだめし"],"hd.ude.d":["とっくんの ちからを バトルで ためそう"],
  "hd.st":[(a,k)=>k?`★ ${a}　ひらいた ${k}こ`:`★ ${a}`],
@@ -2712,14 +2789,14 @@ const TX={
  "ud.lv.free":["★が もらえるのは、単元《たんげん》を 1つだけ えらんだ とき","★が もらえるのは、たんげんを 1つだけ えらんだ とき"],
  "ud.boss":["ボスを 1ぴき おいはらうと ★1つ、2ひきで ★2つ、3びきで ★3つ"],"ud.boss.sg":["ボスを おいはらうと ★1つ。おうかんを 2つ とると ★2つ、3つで ★3つ"],
  "ud.sum":[n=>`うでだめしの ★ ${n} / 9`],
- "ud.row.d":["バトルで ちからを ためそう"],"ud.row.lock":["とっくんの どれかで ★3つ とると ひらくよ"],
+ "ud.row.d":["バトルで ちからを ためそう"],"ud.row.lock":["とっくん 3つ ぜんぶで ★3つ とると ひらくよ"],
  "ud.badge":["うでだめしOK"],"ud.near":[n=>`あと ★${n}つで うでだめし`],
- "ud.ls.t":[t=>`「${t}」は まだ ひらいて いないよ`],"ud.ls.d":["どうじょうの とっくんの どれかで ★3つ とると ひらくよ"],"ud.ls.left":[n=>`あと ★${n}つ`],"ud.ls.near":[n=>`あと ★${n}つ！ いちばん ちかい`],"ud.ls.f":["おすと その とっくんが はじまるよ"],
+ "ud.ls.t":[t=>`「${t}」は まだ ひらいて いないよ`],"ud.ls.d":["どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ"],"ud.ls.left":[n=>`あと ★${n}つ`],"ud.ls.near":[n=>`あと ★${n}つ！ いちばん ちかい`],"ud.ls.ok":["★3つ とれた！"],"ud.ls.f":["おすと その とっくんが はじまるよ"],
  "ud.to":["とっくんへ"],
  "ud.r.get":[n=>`うでだめしの ★${n}つ ゲット！`],"ud.r.keep":[n=>`うでだめしの ★${n}つ`],"ud.r.need":[(t,n)=>`「${t}」で 1ばんに なると ★${n}つ`],"ud.r.next":[t=>`つぎは「${t}」に ちょうせん`],"ud.r.top":["★3つ！ さいこう！"],
  "ud.r.boss":[n=>`あと ${n}ひき おいはらうと ★が ふえるよ`],
  "ud.open.go":["この 単元《たんげん》で うでだめし","この たんげんで うでだめし"],
- "st1":["どうじょうで とっくん"],"st2":["どれかで ★3つ"],"st3":["うでだめしが ひらく！"],
+ "st1":["どうじょうで とっくん"],"st2":["3つ ぜんぶ ★3つ"],"st3":["うでだめしが ひらく！"],
  "ust.sum":[(a,b)=>`★ ${a} / ${b}`],
  "how.sp":[(t,n,p)=>`${t}秒《びょう》で ${n}問《もん》 せいかい（${accW(p)}）`,(t,n,p)=>`${t}びょうで ${n}もん せいかい（${accW(p,1)}）`],
  "how.sp.mix":["4つから えらぶ 問題《もんだい》が まざると、いる 数《かず》が 少《すこ》し へるよ。ずで かんがえて せいかいした 問題《もんだい》は 数《かぞ》えないよ","4つから えらぶ もんだいが まざると、いる かずが すこし へるよ。ずで かんがえて せいかいした もんだいは かぞえないよ"],
@@ -2994,6 +3071,7 @@ const TX={
  "bs.h.n":[n=>`いま ${n}にんで あそんでいるよ`],
  "bs.h.lv":[n=>`${n}ひきめ`],
  "m.sboss.t":["ひとりで ボスバトル"],
+ "m.sboss.sgd":["正解《せいかい》で いたずらモンスターを おいはらおう！ まちがえたり、ボスの いたずらを うけると ハートが へるよ。ハートが なくなる 前《まえ》に ボスを おいはらえるかな？","せいかいで いたずらモンスターを おいはらおう！ まちがえたり、ボスの いたずらを うけると ハートが へるよ。ハートが なくなる まえに ボスを おいはらえるかな？"],
  "m.sboss.d":["正解《せいかい》で いたずらモンスターを くすぐって おいはらおう！ まちがえると、ボスが げんきを すこし とりもどすよ。時間《じかん》の 中《なか》で 何《なん》びき おいはらえるかな？","せいかいで いたずらモンスターを くすぐって おいはらおう！ まちがえると、ボスが げんきを すこし とりもどすよ。じかんの なかで なんびき おいはらえるかな？"],
  "sg.st0":["よるの もり"],"sg.st1":["おかしの くに"],"sg.st2":["つきよの たけばやし"],"sg.st3":["おまつり ひろば"],"sg.st4":["くもの うえ"],"sg.st5":["おもちゃの おうこく"],
  "sg.rare0":["ほたるん"],"sg.rare1":["ぷりんひめ"],"sg.rare2":["たけのこまる"],"sg.rare3":["はなびん"],"sg.rare4":["そらりゅう"],"sg.rare5":["びっくりん"],
@@ -3257,13 +3335,14 @@ const kDiff=x=>{ const a=rbp(x.a), q=rbp(x.q); return a.includes("（")||q.repla
 
 /* ゲーム一覧（自分で作るゲーム）。名前（t）と説明（d）は上の表 TX から取る */
 const GAMES=[
- {id:"calc",ico:"🧮",art:"a-soroban",s:"math",g:[1,2,3,4,5,6],type:"input"},
+ {id:"calc",ico:"🧮",art:"a-soroban",s:"math",g:[1,2,3,4,5,6],type:"input",hidden:true},      // 計算スプリント：2026-11-30 えらぶ ところ（子ども・先生）から なくした（ユーザー指示）。古い リンク・記録・100マスの 部屋の ために 中では のこす
  {id:"kuku",ico:"✖️",art:"a-kuku",s:"math",g:[2,3],type:"input"},
  {id:"kanji",ico:"📖",art:"a-kanji",s:"jp",g:[1,2,3,4,5,6],type:"choice"},
  {id:"kencho",ico:"🗾",art:"a-japan",s:"soc",g:[4,5,6],type:"choice"},
  {id:"eigo",ico:"🔤",art:"a-abc",s:"eng",g:[5,6],type:"choice"}
 ];
 GAMES.forEach(x=>{ tget(x,"t","g."+x.id+".t"); tget(x,"d","g."+x.id+".d"); });
+const GAMESV=GAMES.filter(x=>!x.hidden);      // えらぶ ところに 出す ゲーム（計算スプリントは 出さない。算数は 単元で あそぶ）
 
 /* ほかの学習サイト（紹介とリンクのみ） */
 const LINKS=[
@@ -3500,10 +3579,12 @@ function unitTile(k){
   const g=ui.grade, has=UREADY.some(u=>(easyG(g)?u.g===g:u.subj===SJR[k])&&(g===0||(easyG(g)?u.g===g:true)));
   return has?`<button class="tile unitgo" data-un="${SJR[k]}"><span class="tico">${ic("clipboard")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span><span class="td">${T("u.pick.d")}</span></span></button>`:"";
 }
-/* ホームに出す 教科（ゲームが ある 教科と、3年からの 理科） */
+/* 1・2年の ホームの 算数の 入り口：単元を えらぶ（2026-11-30 計算スプリントの タイルの かわり） */
+const mathUnitTile=()=>`<button class="tile unitgo" data-un="sansu"><span class="tico">${svgU("a-soroban")}</span><span class="tbody"><span class="tt">${T("h.math.unit")}</span><span class="td">${T("g.calc.home.d")}</span></span></button>`;
+/* ホームに出す 教科（ゲームが ある 教科・算数の 単元が ある 学年の 算数・3年からの 理科） */
 function homeZones(){
-  const games=GAMES.filter(x=>ui.grade===0||x.g.includes(ui.grade));
-  return SUBJ_ORDER.map(k=>[k,games.filter(x=>x.s===k)]).filter(z=>z[1].length || (z[0]==="rika" && (ui.grade===0 || ui.grade>=3) && UREADY.some(u=>u.subj==="rika")));
+  const games=GAMESV.filter(x=>ui.grade===0||x.g.includes(ui.grade));
+  return SUBJ_ORDER.map(k=>[k,games.filter(x=>x.s===k)]).filter(z=>z[1].length || (z[0]==="math" && UREADY.some(u=>u.subj==="sansu"&&(ui.grade===0||u.g===ui.grade))) || (z[0]==="rika" && (ui.grade===0 || ui.grade>=3) && UREADY.some(u=>u.subj==="rika")));
 }
 const DOOR_ART={math:"a-soroban",jp:"a-kanji",soc:"a-japan",rika:"a-rika",eng:"a-abc"};
 /* 教科の とびら（3〜6年・「ぜんぶ」）。docs/screen-split.md 3章の 段階④ */
@@ -3522,7 +3603,7 @@ function renderHome(){
   app.innerHTML=`<div class="home${easy?" easy":""}">
     ${easy?`<div class="guide">${mbs("n")}<span class="say">${T("home.guide")}</span></div>`:""}
     ${COLOK?colDoor():""}
-    ${easy?`<div class="zones" data-n="${zones.length+1}">${zones.map(([k,l])=>`<section class="zone s-${k}"><h2>${subjN(k)}</h2><div class="tiles">${l.map(x=>gameTile(x,b)).join("")}${k==="math"?meterTile()+extTiles():""}${k==="rika"?`<button class="tile unitgo" data-un="rika"><span class="tico">${svgU("a-rika")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span></span></button>`:""}</div></section>`).join("")}<section class="zone s-math"><div class="tiles">${unitTile("math")}</div></section>
+    ${easy?`<div class="zones" data-n="${zones.length+1}">${zones.map(([k,l])=>`<section class="zone s-${k}"><h2>${subjN(k)}</h2><div class="tiles">${k==="math"?mathUnitTile():""}${l.map(x=>gameTile(x,b)).join("")}${k==="math"?meterTile()+extTiles():""}${k==="rika"?`<button class="tile unitgo" data-un="rika"><span class="tico">${svgU("a-rika")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span></span></button>`:""}</div></section>`).join("")}<section class="zone s-math"><div class="tiles">${unitTile("math")}</div></section>
 </div>${btl}`
       :`<h2 class="hdh">${T("hd.dojo")}<small>${T("hd.dojo.s")}</small></h2><div class="sdoors" data-n="${zones.length}">${zones.map(([k,l])=>doorTile(k,l,b)).join("")}</div><div class="udarr" aria-hidden="true">▼</div>${btl}`}
     ${zones.length?"":`<div class="empty">${T("home.empty")}</div>`}
@@ -3549,7 +3630,7 @@ function renderHome(){
     else go(`#subj?s=${SJR[k]}`);
   });
   const hu=$("#hUde"); if(hu) hu.onclick=()=>go("#ude");
-  app.querySelectorAll("[data-un]").forEach(e=>e.onclick=()=>go("#units?kid=1"));      // 1・2年の ホームだけ
+  app.querySelectorAll("[data-un]").forEach(e=>e.onclick=()=>e.dataset.un==="sansu"?withGrade(()=>go("#units?kid=1&subj=sansu")):go("#units?kid=1"));      // 1・2年の ホームだけ
 }
 /* 右上の学年：押すと選び直し */
 function openGradeSheet(){
@@ -3607,6 +3688,7 @@ let P=null;
 const MEDAL_IN=[8,14,20], MEDAL_CH=[6,10,14], MEDAL_ACC=[60,70,80];   // 1分あたりの正解数（入力式／4択）と、メダルに必要な正答率(%)
 function renderPlay(q){
   const x=GAMES.find(y=>y.id===q.get("game")); if(!x) return go("#home");
+  if(x.hidden) return go("#units?kid=1&subj=sansu");      // 計算スプリントの 古い リンク・ブックマーク：算数の 単元えらびへ
   let g=+q.get("g")||x.g[0]; if(!x.g.includes(g)) g=x.g[0];
   const t=Math.min(300,Math.max(20,+q.get("t")||60));
   const task=q.get("task")==="1";
@@ -3806,7 +3888,7 @@ function finish(){
   else if(sst) nextMsg=sst.stars>=3?T("ust.top"):sst.stars>=sst.cap?T("ust.cap.ch"):sp==="ta"?(sst.stars+1===3&&p.ok<UST_TA_OK3?T("ust.next.ta3",UST_TA_OK3):T("ust.next.ta",sst.stars+1,spFmtMS(UST_TA[sst.tier][sst.stars]))):T("ust.next",sst.stars+1,UST_SD[sst.tier][sst.stars]-p.ok);
   const spNote=sp&&!bx&&!sst?T("sp.nomedal"):"";
   const stN=starRun?medal:sst?sst.stars:-1, stUp=starRun?ures.some(r=>r.up):!!(sst&&sst.up);      // stN：大きく 出す ★の 数（-1＝★の 回では ない）
-  const stOpen=!!openId&&!wasOpen&&uBattleOk(openId);      // どれかの とっくんで はじめて ★3：うでだめしが ひらいた
+  const stOpen=!!openId&&!wasOpen&&uBattleOk(openId);      // 3つの とっくんが ぜんぶ ★3に なった：うでだめしが ひらいた
   const uHow=()=>{ const r=starRun?ures.reduce((a,b)=>!a||b.medal>a.medal||(b.medal===a.medal&&b.o>a.o)?b:a,null):null, id=r?r.id:p.u.ids[0]; return howUStar(UBY[id],!!p.u.choice,sp||"n",starRun?ures.length:1); };
   const boxLeft=bx?boxFor(p.u.box.subj).length:0;
   if(bx) nextMsg=boxLeft?T("sp.box.left",boxLeft):T("sp.box.clear");
@@ -4220,11 +4302,11 @@ const uTier=(u,choice)=>ustTier({...uTierInfo(u),choice:!!choice});
 const uCap=(u,choice,k)=>k>1?2:(choice&&u.g>=3&&uTierInfo(u).ans!=="choice4"?2:3);      // まぜた ときは ★2まで。3年より 上の 入力の 単元を 4つから えらぶと ★2まで
 function uStars(id,b){ const e=(b||bests())["u:"+id]||{}; return {n:ustClamp(e.medal),ta:ustClamp(e.ta),sd:ustClamp(e.sd)}; }
 const uStarSum=(id,b)=>{ const s=uStars(id,b); return s.n+s.ta+s.sd; };
-/* ★が そろった 単元カードの ふち：いつものの ★3つ＝金（バトルに 出せる）、9こ ぜんぶ＝虹色（ゆっくり 光る。動くのは ふちの 色だけ） */
+/* ★が そろった 単元カードの ふち：どれかで ★3つ＝金、9こ ぜんぶ＝虹色（バトルに 出せる）（ゆっくり 光る。動くのは ふちの 色だけ） */
 const uGlow=(id,b)=>{ if(!uIsStar(id)) return ""; const s=uStars(id,b); return s.n+s.ta+s.sd>=9?" urainbow":Math.max(s.n,s.ta,s.sd)>=3?" ugold":""; };
 /* UD-BEGIN うでだめしの かぎと ★の きまり（tools/test-unit-stars.js で検査） */
-const uBattleOk=(id,b)=>{ if(!uIsMath(id)) return true; const s=uStars(id,b); return Math.max(s.n,s.ta,s.sd)>=3; };      // 算数の 単元は、いつもの・タイムアタック・サドンデスの どれかで ★3つ とると うでだめし（ひとりの バトル）に 出せる（2026-11-26：いつもの だけ → どれでも）
-const uOpenLeft=(id,b)=>{ const s=uStars(id,b); return 3-Math.max(s.n,s.ta,s.sd); };      // ひらくまで あと ★いくつ（いちばん ちかい とっくんで）
+const uBattleOk=(id,b)=>{ if(!uIsMath(id)) return true; const s=uStars(id,b); return Math.min(s.n,s.ta,s.sd)>=3; };      // 算数の 単元は、いつもの・タイムアタック・サドンデスの 3つ ぜんぶで ★3つ とると うでだめし（ひとりの バトル・ボス）に 出せる（2026-11-26：いつもの だけ → どれでも、2026-12-01 ユーザー：3つ ぜんぶ）
+const uOpenLeft=(id,b)=>{ const s=uStars(id,b); return (3-s.n)+(3-s.ta)+(3-s.sd); };      // ひらくまで あと ★いくつ（3つの とっくんの たりない ★の ごうけい）
 /* ---- うでだめしの ★（2026-11-26）：単元 × バトル（たからばこ・すごろく・ボス）ごとに ★3つ。1単元で ★9こまで（どうじょうの ★9こと 同じ形）
    ・たからばこ・すごろく：あいての つよさ（やさしい・ふつう・つよい）で 1ばんに なると ★1・2・3。ふつうは やさしいの ★、つよいは ふつうの ★を とると ひらく
    ・ボス：1回で おいはらった 数（1・2・3びき）で ★1・2・3
@@ -5005,7 +5087,7 @@ function toolTeacherHtml(){
   return `<div class="form">
       <h3 class="tc-h3">ずで かんがえる どうぐ（🧰）</h3>
       <span class="prep"><b>準備：なし</b>（この端末の中だけに保存されます）</span>
-      <span class="note">計算スプリント（1人で練習）と単元練習の算数で、問題に合う図（ブロック・さくらんぼ・アレイ・位取り表・分数バー）を出すボタンです。合う図が無い問題では出ません。図を開いた問題は「ヒントあり」として、答えた数には入りますが、単元の「できた」・メダル・自己ベストの正解には数えません（タイムアタックは記録に残しません）。課題リンクの結果の文には、図を使った問題の数が付きます。</span>
+      <span class="note">単元練習の算数で、問題に合う図（ブロック・さくらんぼ・アレイ・位取り表・分数バー）を出すボタンです。合う図が無い問題では出ません。図を開いた問題は「ヒントあり」として、答えた数には入りますが、単元の「できた」・メダル・自己ベストの正解には数えません（タイムアタックは記録に残しません）。課題リンクの結果の文には、図を使った問題の数が付きます。</span>
       <label style="display:flex;gap:10px;align-items:center;font-size:16px"><input type="checkbox" id="toolOn"${tlCfgOn()?" checked":""} style="width:24px;height:24px"> この端末で ずで かんがえる どうぐを つかう</label>
       <span class="note">オフにすると、この端末では授業モード（課題リンク）でもボタンが出ません。リンクの末尾に <b>&amp;tool=0</b> を付けると、そのリンクだけ出しません。<b>オフが優先</b>なので、オフの端末では、リンクに tool=1 を付けてもオンになりません。</span>
     </div>`;
@@ -5026,7 +5108,7 @@ const TCFLOW=[
     {t:"めもり名人（数直線→はかり）",d:"3年「重さ」の前に、数直線の目もりを読む練習から。ステージをえらんで課題リンクに。",m:["3年","時間をはからない"],go:"link:tmst"}]},
   {h:"練習",s:"ひとりで・自分のペース",a:[
     {t:"単元をえらんで練習",d:"教科・学年・単元でしぼって、練習リンクと QR を作ります。授業中はほかの画面に行かせない設定も。",m:["全教科","リンク・QR"],go:"units",b:"単元をえらぶ"},
-    {t:"課題リンク（ゲーム）",d:"計算スプリント・九九・漢字・県庁所在地などを、時間や段を決めて配ります。",m:["課題","Classroom・Teams"],go:"link:tg"},
+    {t:"課題リンク（ゲーム）",d:"九九・漢字・県庁所在地・英単語を、時間や段を決めて配ります。",m:["課題","Classroom・Teams"],go:"link:tg"},
     {t:"100マス計算",d:"たし算・ひき算・かけ算の 100マス。記録は児童の端末にのこります。",m:["算数","端末に記録"],go:"url:apps/100masu/index.html",b:"ひらく"}]},
   {h:"みんなで",s:"端末をつないで",a:[
     {t:"友だち対戦（たからばこ・すごろく）",d:"単元や先生の問題で対戦。名前は先生の端末だけに置きます。",m:["児童端末","3〜5分"],go:"room:chest"},
@@ -5037,8 +5119,8 @@ const TCFLOW=[
     {t:"まとめの問題をつくる",d:"今日のまとめを 4択・○× で作って、次の時間の導入にも使えます。",m:["端末に保存","表から取りこみ"],go:"make"}]}];
 function renderTeacher(q){
   setLG(0); QSETS=null; const qsets=qsGet();
-  const opt=GAMES.map(x=>`<option value="${x.id}">${x.ico} ${x.t}（${subjN(x.s)}）</option>`).join("");
-  const choiceOpt=GAMES.filter(x=>x.type==="choice").map(x=>`<option value="${x.id}">${x.ico} ${x.t}</option>`).join("");
+  const opt=GAMESV.map(x=>`<option value="${x.id}">${x.ico} ${x.t}（${subjN(x.s)}）</option>`).join("");
+  const choiceOpt=GAMESV.filter(x=>x.type==="choice").map(x=>`<option value="${x.id}">${x.ico} ${x.t}</option>`).join("");
   const setOpt=qsets.length?`<optgroup label="先生のもんだい">${qsets.map(s=>`<option value="set:${esc(s.id)}">📝 ${esc(s.title||"（なまえなし）")}（${s.qs.length}問）</option>`).join("")}</optgroup>`:"";
   app.innerHTML=`<div class="tc">
     <div class="tc-top">
@@ -5062,7 +5144,7 @@ function renderTeacher(q){
       <div class="tc-modes" role="radiogroup" aria-label="あそびかた">${TCMODES.map(m=>`<button type="button" class="tc-mode" role="radio" aria-checked="false" data-m="${m[0]}"><span class="tc-mp" aria-hidden="true"><img src="vendor/img/teacher/mode-${m[0]}.webp" alt="" width="480" height="200" decoding="async"></span><b>${m[2]}</b><small>${m[3]}</small><span class="tc-tag">${m[4]}</span></button>`).join("")}</div>
       <div class="tcols rooms">
         <label class="tc-sr">あそびかた<select id="nm" tabindex="-1" aria-hidden="true">${[...MODES,RKMODE,BSMODE,JNMODE,QMODE,M1MODE].map(m=>`<option value="${m.id}">${m.ico} ${m.t}</option>`).join("")}</select></label>
-        <label id="ngl">問題<select id="ng">${opt}${setOpt}</select></label>
+        <label id="ngl">問題<select id="ng"><option value="unit">📋 単元から えらぶ（下で えらぶ）</option>${opt}${setOpt}</select></label>
         <label>学年<select id="ngr"></select></label>
         <label id="nsl" class="hidden">ステージの数<select id="nstg"><option value="5" selected>ふつう（5ステージ・約5分）</option><option value="3">みじかい（3ステージ・約3分）</option></select></label>
         <label id="ntl">時間<select id="nt"><option value="120">2分</option><option value="180" selected>3分</option><option value="300">5分</option></select></label>
@@ -5116,7 +5198,7 @@ function renderTeacher(q){
       <label>制限時間<select id="tt"><option value="30">30秒</option><option value="60" selected>60秒</option><option value="90">90秒</option><option value="120">120秒</option></select></label>
       <label>ふりがな<select id="tfg"><option value="">児童の設定のまま</option><option value="1">いつもあり</option><option value="0">いつもなし</option></select></label>
       <label class="chk"><input type="checkbox" id="tnh"> ひろばを出さない（リンクの末尾に <b>&amp;col=0</b> を付けます）</label>
-      <label class="chk"><input type="checkbox" id="tnt"> 計算スプリントで 🧰 ずでかんがえるどうぐを出さない（<b>&amp;tool=0</b>）</label>
+      <label class="chk"><input type="checkbox" id="tnt"> 算数で 🧰 ずでかんがえるどうぐを出さない（<b>&amp;tool=0</b>）</label>
       <button class="tc-btn" id="mk">リンクを作る</button>
       <div class="out hidden" id="lo"></div>
     </div>
@@ -5157,7 +5239,7 @@ function renderTeacher(q){
     </div></div>`;
   const fillG=(sel,gsel)=>{ const v=$(sel).value;
     if(v.startsWith("set:")){ $(gsel).innerHTML=[1,2,3,4,5,6].map(n=>`<option value="${n}">${n}年</option>`).join(""); const st=qsFind(v.slice(4)); $(gsel).value=String(st&&st.g?st.g:3); return; }
-    const x=GAMES.find(y=>y.id===v); $(gsel).innerHTML=x.g.map(n=>`<option value="${n}">${n}年</option>`).join(""); };
+    const x=v==="unit"?{g:[1,2,3,4,5,6]}:GAMES.find(y=>y.id===v); $(gsel).innerHTML=x.g.map(n=>`<option value="${n}">${n}年</option>`).join(""); };
   $("#mkq").onclick=()=>go("#make");
   /* 左の メニュー（ホーム／部屋／映す／リンク／問題／設定／情報）。#teacher?tab=room|proj|link|make|set|guide で開く（前の tab=play は 部屋） */
   const showTab=(k,focus)=>{ if(!TCNAV.some(n=>n[0]===k)) k="home";
@@ -5213,6 +5295,7 @@ function renderTeacher(q){
       if(mode!=="quiz"&&!c.set.qs.some(x=>x.t==="mc")) throw new Error("たからばこ・すごろくで使うには、4択の問題が1つ以上いります");
       return {...base,game:mode==="quiz"?"quiz":"mine",setId:st.id,gt:c.set.title,qs:c.set.qs}; }
     if(mode==="quiz") throw new Error("クイズは先生のもんだいで出します。「問題」で、先生のセットをえらんでください");
+    if(gv==="unit") throw new Error("下の「単元をえらぶ」で、単元を 1つ以上 えらんでください");
     return {...base,game:gv}; };
   /* 「つぎの あそびを えらぶ」から来たとき（#teacher?tab=room&next=1）：同じ部屋・同じコードのまま、あそびだけ えらびなおす */
   let NX=null;
@@ -5376,10 +5459,10 @@ function uLockSheet(u){
   if(document.getElementById("ulsheet")) return;
   const onKey=e=>{ if(e.key==="Escape") close(); };
   const close=()=>{ el.remove(); document.removeEventListener("keydown",onKey); };
-  const s=uStars(u.id), ch0=uChoice([u.id],UPK.choice), choice=uCap(u,ch0,1)<3?false:ch0, best=Math.max(s.n,s.ta,s.sd), near=["n","ta","sd"].find(m=>s[m]===best);
+  const s=uStars(u.id), ch0=uChoice([u.id],UPK.choice), choice=uCap(u,ch0,1)<3?false:ch0, todo=["n","ta","sd"].filter(m=>s[m]<3), best=Math.max(...todo.map(m=>s[m])), near=todo.find(m=>s[m]===best);      // まだ ★3で ない とっくんの うち いちばん ちかい もの
   const btn=(m,ico)=>h("button",{type:"button",class:"umbtn um-"+m+(m===near?" umhot":""),"data-ulm":m,onclick:()=>{ close(); RUNBACK=location.hash; SPM=m; startUnitRun({ids:[u.id],n:20,t:20,seed:uSeed(),mix:true,choice}); }},
     h("span",{class:"umico","aria-hidden":"true",text:ico}),
-    h("span",{class:"umbody"},h("b",{text:T("sp."+m)}),h("span",{class:"umg",text:m===near?T("ud.ls.near",3-s[m]):T("ud.ls.left",3-s[m])})),
+    h("span",{class:"umbody"},h("b",{text:T("sp."+m)}),h("span",{class:"umg",text:s[m]>=3?T("ud.ls.ok"):m===near?T("ud.ls.near",3-s[m]):T("ud.ls.left",3-s[m])})),
     h("span",{class:"umst",innerHTML:uStarH(s[m])}));
   const first=btn("n","⏱");
   const el=h("div",{class:"sheetbg exbg",id:"ulsheet",onclick:e=>{ if(e.target===el) close(); }},
@@ -5400,63 +5483,76 @@ function udBossHtml(p,r){          // ボスの 結果に 出す うでだめし
   const ud=udRecord(p.ud,"sboss",Array.isArray(r.cr)?r.cr.filter(Boolean).length:Math.min(3,r.dn|0)), now=udStars(p.ud)[2];
   return `<div class="udres${ud.up?" up":""}">${uStarH(now,"udrst")}<b>${ud.up?T("ud.r.get",ud.stars):now>=3?T("ud.r.top"):T(Array.isArray(r.cr)?"ud.boss.sg":"ud.boss")}</b></div>`;
 }
+/* ================= バトルの 単元えらび（#modesetup?m=chest|race|sboss。2026-12-01 作り直し） =================
+   たんげん だけを えらぶ（計算スプリント・九九チャレンジ などの ゲームは えらばない。2026-12-01 ユーザー）。
+   ① 教科 → ② ひらいた 単元（まとまりごと。🔒の 単元は たたむ）→ 下の 帯で あいての つよさ・時間・ルール → たたかう。
+   カードには その バトルの うでだめしの ★と、やさしい・ふつう・つよい の どこまで 勝ったか（🌱⭐🔥）を 出す。
+   絵：Fluent Emoji（MIT。vendor/img/fluent/）。背景は バトルの 世界（たからばこ＝ほらあな・すごろく＝島の 地図） */
+const FLU=n=>`vendor/img/fluent/${n}.webp`, fluImg=(n,cls)=>h("img",{src:FLU(n),alt:"",class:cls||"flu",width:48,height:48,decoding:"async",draggable:"false"});
 function renderModeSetup(q){
   const m=SOLOMODES.find(x=>x.id===q.get("m")); if(!m) return go("#home");
   setLG(ui.grade);
-  const G=ui.grade, gOk=x=>G===0||x.g.includes(G), sg=m.solo&&SGOPEN;      // sg（2026-12-01）：ステージ版の ボスバトルは 単元を 1つだけ えらぶ（ゲームの タイル・単元の まぜあわせ・時間は 出さない。記録が 単元ごと だから）
-  const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>(!sg&&GAMES.some(x=>x.s===k&&gOk(x)))||UREADY.some(u=>u.subj===SJR[k]&&(G===0||u.g===G)));      // その学年で できる 教科だけ（理科は 単元だけでも 出す）
-  let sj=subjs.includes(q.get("s"))?q.get("s"):"";
-  const rule0=G?defaultRule(G):"auto";   // 「ぜんぶ」のときは、えらんだ問題の学年で決める
-  const ruleBtns=G?RULES:[{id:"auto",t:T("ru.auto"),d:T("ru.auto.d")},...RULES];
-  app.innerHTML=`<div class="play${easyG(G)?" easy-ms":""}">
-    <div class="topbar"><button class="back" onclick="go('#ude')">${BK()}</button><b>${svgU(m.art,"ti")} ${m.t}</b><span></span></div>
-    <div class="q"><div style="font-size:15px">${m.d}</div></div>
-    <h2>${T("ms.subj")}</h2>
-    <div class="bsjs" style="--n:${subjs.length}">${subjs.map(k=>`<button type="button" class="bsj s-${k}" data-sj="${k}" aria-pressed="false"><span class="dico">${svgU(DOOR_ART[k])}</span><span>${subjN(k)}</span></button>`).join("")}</div>
-    <div id="modePick"></div>
-    <div id="modeUgo" class="ugobar hidden">${m.solo?`<p class="note udboss">${T(sg?"ud.boss.sg":"ud.boss")}（${T("ud.lv.free")}）</p>`:`<div id="udLvBox"></div>`}<button class="btn" id="ugo">${ic("play")}${T("ms.ustart")}</button></div>
-    ${sg?"":`<h2>${T("ms.time")}</h2>
-    <div class="pills" style="justify-content:center"><button class="pill on" data-t="120">${T("ms.2")}</button><button class="pill" data-t="180">${T("ms.3")}</button></div>`}
-    <h2>${T("ms.rule")}</h2>
-    <div class="pills" style="justify-content:center">${ruleBtns.map(r=>`<button class="pill ${r.id===rule0?"on":""}" data-r="${r.id}">${r.t}<span class="note" style="color:inherit">（${r.d}）</span></button>`).join("")}</div>
-  </div>`;
-  let t=120, rule=rule0, selected=()=>[], lv=2, lvTouched=false;
-  /* あいての つよさ（たからばこ・すごろく）。単元を 1つだけ えらんだ ときは ★が つき、つぎに ちょうせんする つよさを はじめに えらんで おく */
-  const drawLv=()=>{ const box=$("#udLvBox"); if(!box) return; const ids=selected(), single=ids.length===1&&!LESSON, got=single?udStars(ids[0])[UD_MODES.indexOf(m.id)]:0, max=single?Math.min(3,got+1):3;
-    if(!lvTouched) lv=single?max:2; if(lv>max) lv=max;
-    box.replaceChildren(...[h("b",{class:"udlvh",text:T("ud.lv")}),udLvPills(lv,max,got,single,n=>{ lv=n; lvTouched=true; drawLv(); }),single?null:h("p",{class:"note",text:T("ud.lv.free")})].filter(Boolean)); };
-  const ugo=n=>{ $("#modeUgo").classList.toggle("hidden",!n); lvTouched=false; drawLv(); };      // 単元をえらんだら「はじめる」を出す（画面の 下に いつも 見える）
-  const start=(game,g,ids)=>go(`#mode?m=${m.id}&game=${game}&g=${g}&t=${t}&r=${rule==="auto"?defaultRule(g):rule}${ids.length?"&units="+ids.join(","):""}${m.solo?"":"&lv="+(game==="unit"?lv:Math.min(lv,3))}`);
-  const pick=k=>{
-    sj=k; ugo(0);
-    app.querySelector(".bsjs").classList.toggle("picked",!!k);
-    app.querySelectorAll("[data-sj]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sj===k?"true":"false"));
-    const box=$("#modePick"); if(!k){ box.innerHTML=""; selected=()=>[]; return; }
-    const list=sg?[]:GAMES.filter(x=>x.s===k&&gOk(x));
-    box.innerHTML=`<h2>${T(sg?"ms.pick.sg":"ms.pick")}</h2><p class="note" style="text-align:center">${sg?T("ms.pick.sgn"):list.length?T("ms.pick.n"):""}</p>
-      ${list.length?`<div class="tiles">${list.map(x=>`<button class="tile" data-id="${x.id}"><span class="tico">${svgU(x.art)}</span><span class="tbody"><span class="tt">${x.t}</span>
-      <span class="tstat">${tagHtml(x.s)}${m.solo&&SGOPEN&&sgUBoss("g:"+x.id)?`<span class="ubz">👑 ${T("sg.ubz",sgUBoss("g:"+x.id))}</span>`:""}</span></span></button>`).join("")}</div>`:""}<div id="modeUnits"></div>`;
-    selected=()=>[];
-    selected=UREADY.some(u=>u.subj===SJR[k])?unitPicker($("#modeUnits"),G,ugo,{subj:SJR[k],lock:!LESSON,udm:m.id,single:sg,badge:m.solo&&SGOPEN?id=>{ const n=sgUBoss("u:"+id); return n?"👑 "+T0("sg.ubz",n):""; }:null}):()=>[];
-    drawLv();
-    box.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{
-      const x=GAMES.find(y=>y.id===b.dataset.id);
-      withGrade(g0=>start(x.id,x.g.includes(g0)?g0:x.g[0],selected()));
-    });
-    try{ history.replaceState(null,"",`#modesetup?m=${m.id}&s=${k}`); }catch(e){}      // もどったとき・読みこみ直しで 同じ 教科が ひらく
-  };
-  app.querySelectorAll("[data-sj]").forEach(b=>b.onclick=()=>{ pick(b.dataset.sj); const p=$("#modePick"); if(p&&p.scrollIntoView) p.scrollIntoView({block:"start",behavior:"smooth"}); });
-  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{t=+b.dataset.t;app.querySelectorAll("[data-t]").forEach(e=>e.classList.toggle("on",e===b));});
-  app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{rule=b.dataset.r;app.querySelectorAll("[data-r]").forEach(e=>e.classList.toggle("on",e===b));});
-  $("#ugo").onclick=()=>{ const ids=selected(); if(!ids.length) return; withGrade(g=>start("unit",g,ids)); };
-  drawLv();
-  if(sj) pick(sj);
+  if(m.id==="chest"||m.id==="race") document.body.dataset.bw=m.id;      // バトルの 世界の 背景（route() で 消す）
+  const G=ui.grade, lock=!LESSON, b=bests(), mi=UD_MODES.indexOf(m.id), sg=m.solo&&SGOPEN;      // sg（2026-12-01）：ステージ版の ボスバトルは 単元を 1つだけ えらぶ（まぜない・時間なし。おうかんの 記録が 単元ごと だから）
+  const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>UREADY.some(u=>u.subj===SJR[k]));
+  let sj=subjs.includes(q.get("s"))?q.get("s"):subjs[0];
+  const gradesOf=k=>[...new Set(UREADY.filter(u=>u.subj===SJR[k]).map(u=>u.g))].sort((a,c)=>a-c);
+  let fg=0, sel=[], lv=2, lvTouched=false, t=120, rule=G?defaultRule(G):"auto", lockOpen=false;
+  const pickGrade=()=>{ const gs=gradesOf(sj); fg=G&&gs.includes(G)?G:0; };
+  pickGrade();
+  const open=u=>!lock||uBattleOk(u.id,b);
+  const root=h("div",{class:"bus"});
+  const lvMaxOf=()=>sel.length===1&&lock?udLvMax(sel[0],m.id,b):3;
+  /* カード：うでだめしの ★と やさしい・ふつう・つよい の しるし */
+  const lvMarks=u=>{ const st=lock?udStars(u.id,b)[mi]:0;
+    return h("span",{class:"bus-lvs","aria-label":T("ud.r.keep",st)},...[1,2,3].map(n=>h("span",{class:"bus-lvm"+(n<=st?" done":n===st+1?" next":" off")},fluImg("lv"+n),h("small",{text:n<=st?"✓":n===st+1?T("bus.next"):"🔒"})))); };
+  const card=u=>{ const on=sel.includes(u.id);
+    return h("button",{type:"button",class:"bus-card"+(on?" on":""),role:"checkbox","aria-checked":on?"true":"false","data-uid":u.id,onclick:()=>{ const k=sel.indexOf(u.id); if(sg) sel=k>=0?[]:[u.id]; else if(k>=0) sel.splice(k,1); else if(sel.length<UMAX) sel.push(u.id); lvTouched=false; draw(); }},
+      h("span",{class:"bus-ck","aria-hidden":"true",text:on?"✓":""}),
+      h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),
+        h("span",{class:"bus-meta"},lock?h("span",{class:"bus-st",innerHTML:uStarH(udStars(u.id,b)[mi])}):null,m.solo||!lock?null:lvMarks(u),sg&&sgUBoss("u:"+u.id)?h("span",{class:"ubz",text:"👑 "+T0("sg.ubz",sgUBoss("u:"+u.id))}):null))); };
+  const lockCard=u=>h("button",{type:"button",class:"bus-card lk","data-uid":u.id,onclick:()=>uLockSheet(u)},
+    h("span",{class:"bus-ck","aria-hidden":"true"},fluImg("lock","flu sm")),h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),h("small",{class:"bus-lkn",text:T("ud.row.lock")})));
+  function draw(){
+    const pool=UREADY.filter(u=>u.subj===SJR[sj]&&(!fg||u.g===fg)), opened=pool.filter(open), locked=pool.filter(u=>!open(u));
+    const groups=[]; for(const u of opened){ const k=(fg?"":u.g+"|")+(u.series||""); let gr=groups.find(x=>x.k===k); if(!gr) groups.push(gr={k,t:(fg?"":T("bus.g",u.g))+(u.series?(fg?"":"・")+u.series:""),us:[]}); gr.us.push(u); }
+    const max=lvMaxOf(); if(!lvTouched) lv=max===3&&sel.length!==1?2:max; if(lv>max) lv=max;
+    const gs=gradesOf(sj);
+    root.replaceChildren(
+      h("div",{class:"bus-hero"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go("#ude")}),
+        h("div",{class:"bus-sign"},h("span",{class:"bus-sico",innerHTML:svgU(m.art)}),h("span",null,h("b",{text:m.t}),h("small",{text:sg?T("m.sboss.sgd"):m.d})))),
+      h("div",{class:"bus-cols"},
+        h("div",{class:"bus-side"},
+          m.solo?h("div",{class:"bus-riv"},h("div",{class:"bus-rtx"},h("b",{text:T("bus.boss.h")}),h("span",{text:T(sg?"ud.boss.sg":"ud.boss")})))
+            :h("div",{class:"bus-riv"},h("div",{class:"bus-faces"},fluImg("panda"),fluImg("rabbit"),fluImg("frog")),h("div",{class:"bus-rtx"},h("b",{text:T("bus.riv.h")}),h("span",{text:T("bus.riv.d")}))),
+          h("section",{class:"bus-pn"},h("h2",{class:"bus-step"},h("span",{class:"bus-no",text:"1"}),T("bus.subj")),
+            h("div",{class:"bus-subj",style:`--n:${subjs.length}`},...subjs.map(k=>h("button",{type:"button",class:"bsj s-"+k+(k===sj?" on":""),"aria-pressed":k===sj?"true":"false",onclick:()=>{ if(k===sj) return; sj=k; sel=[]; lockOpen=false; pickGrade(); draw(); try{ history.replaceState(null,"",`#modesetup?m=${m.id}&s=${k}`); }catch(e){} }},
+              h("span",{class:"dico",innerHTML:svgU(DOOR_ART[k])}),h("span",{text:subjN(k)})))))),
+        h("section",{class:"bus-pn bus-main"},
+          h("h2",{class:"bus-step"},h("span",{class:"bus-no",text:"2"}),T("bus.unit")),
+          gs.length>1?h("div",{class:"bus-tabs",role:"tablist"},...[...gs,0].map(g=>h("button",{type:"button",role:"tab","aria-selected":g===fg?"true":"false",class:g===fg?"on":"",text:g?T("bus.g",g):T("bus.all"),onclick:()=>{ fg=g; draw(); }}))):null,
+          opened.length?h("div",{class:"bus-list"},...groups.map(gr=>[gr.t?h("h3",{class:"bus-ser",text:gr.t}):null,h("div",{class:"bus-grid"},...gr.us.map(card))])):
+            h("div",{class:"bus-empty"},fluImg("lock","flu lg"),h("b",{text:T("bus.none")}),h("span",{text:T("ud.ls.d")}),h("button",{type:"button",class:"btn sub s",text:T("ud.to"),onclick:()=>go(sj==="math"&&SI?"#subj?s=sansu":`#units?kid=1&subj=${SJR[sj]}`)})),
+          locked.length?h("details",{class:"bus-lock",open:lockOpen,ontoggle:e=>{ lockOpen=e.target.open; }},
+            h("summary",null,fluImg("lock","flu md"),h("span",null,h("b",{text:T("bus.lock",locked.length)}),h("small",{text:T("ud.ls.d")})),h("em",{text:T("bus.see")})),
+            h("div",{class:"bus-grid"},...locked.map(lockCard))):null)),
+      h("div",{class:"bus-dock"},h("div",{class:"bus-din"},
+        h("div",{class:"bus-pick"},h("b",{text:sel.length===1?UBY[sel[0]].title:sel.length?T("bus.sel",sel.length):T("bus.sel0")}),
+          sel.length>1&&!m.solo&&lock?h("small",{class:"bus-free",text:T("ud.lv.free")}):null),
+          m.solo?null:h("div",{class:"bus-lvrow"},h("span",{class:"bus-lvh",text:T("ud.lv")}),
+            h("span",{class:"bus-lvp",role:"radiogroup","aria-label":T("ud.lv")},...[1,2,3].map(n=>{ const off=n>max; return h("button",{type:"button",role:"radio","aria-checked":n===lv?"true":"false",class:"bus-lvb l"+n+(n===lv?" on":"")+(off?" off":""),disabled:off,title:off?T("ud.lv.lock",T("ud.lv"+(n-1))):"",onclick:()=>{ lv=n; lvTouched=true; draw(); }},fluImg(off?"lock":"lv"+n,"flu xs"),h("span",{text:T("ud.lv"+n)})); }))),
+        h("div",{class:"bus-opts"},...(sg?[]:[[120,"ms.2"],[180,"ms.3"]]).map(([v,k])=>h("button",{type:"button",class:"bus-opt"+(t===v?" on":""),text:T(k),onclick:()=>{ t=v; draw(); }})),
+          ...(G?RULES:[{id:"auto",t:T("ru.auto")},...RULES]).map(r=>h("button",{type:"button",class:"bus-opt"+(rule===r.id?" on":""),text:r.id==="auto"?r.t:T("bus.rule",r.t),onclick:()=>{ rule=r.id; draw(); }}))),
+        h("button",{type:"button",class:"bus-go",id:"ugo",disabled:!sel.length,onclick:()=>{ if(!sel.length) return; withGrade(g=>go(`#mode?m=${m.id}&game=unit&g=${g}&t=${t}&r=${rule==="auto"?defaultRule(g):rule}&units=${sel.join(",")}${m.solo?"":"&lv="+lv}`)); }},fluImg("swords","flu sm"),h("span",{text:T("bus.go")})))));
+  }
+  app.replaceChildren(root); draw();
 }
 
 let M=null;
 function renderMode(q){
   const m=SOLOMODES.find(x=>x.id===q.get("m")), x=q.get("game")==="unit"?UNITX:GAMES.find(y=>y.id===q.get("game"));
   if(!m||!x) return go("#home");
+  if(x.hidden) return go(`#modesetup?m=${m.id}&s=math`);      // 計算スプリントの 古い リンク：単元を えらぶ 画面へ
   let g=+q.get("g")||x.g[0]; if(!x.g.includes(g)) g=x.g[0];
   const unitIds=(q.get("units")||"").split(",").filter(id=>UBY[id]).slice(0,UMAX);
   const unitQs=unitIds.length?unitModeQuestions(unitIds):null;
@@ -5470,8 +5566,8 @@ function renderMode(q){
   if(m.solo&&SGOPEN&&!q.has("st")) return sgSelect(q,m,x,g);      // ひとりで ボスバトル（ステージ版）：さきに ステージを えらぶ
   M={m,x,g,t,task,rule,lv,ud:udId,unitQs,unitIndex:0,ev:evOf(rule),ok:0,ng:0,chg:0,clean:true,misses:[],missObjs:[],phase:"q",end:Date.now()+t*1000,
      me:{n:T("b.me"),e:(l=>l[rnd(l.length)][1])(NICK_ANI.filter(a=>!BOTS.some(b=>b.e===a[1]))),v:0,me:true,...(mkAvMine()||{})},
-     bots:m.solo?[]:BOTS.map((b,i)=>({...b,v:0,wait:rr(8,14)*botK(g)*UD_LVK[lv-1],spd:[1,1.15,0.85][i]})),
-     over:false};
+     bots:m.solo?[]:mkBots(g,rule,lv),
+     over:false,t0:Date.now(),rw:0};
   if(m.solo&&SGOPEN){ const st=Math.min(sgBz().o,Math.max(0,+q.get("st")|0)), rare=sgBz().rp===st+1;
     M.sg=true; M.sbRare=rare; M.sgKey=sgUKey(x,unitIds); M.sgUN=sgUName(x,unitIds); M.sb=COOP.soloStage({g,easy:rule==="easy",stage:st,rare}); M.sb.begin(Date.now()); M.end=M.sb.ae; }      // ステージ版は 時間では なく ハートで おわる（M.end は ずっと 先）
   else if(m.solo){ M.sb=COOP.soloBoss({g,easy:rule==="easy",t}); M.sb.begin(Date.now()); M.end=M.sb.ae; }
@@ -5519,7 +5615,7 @@ function mPick(b){
   const mm=M; sfx(right?"ok":"ng");
   if(right){ M.ok++; fb.className="fb ok"; fb.textContent=T("fb.ok"); if(M.sb) sbAns(true);
     else { M.chg++; chgDraw(true);
-      if(M.chg>=CHG){ const bonus=M.clean; M.chg=0; M.clean=true; setTimeout(()=>M===mm&&!M.over&&reward(bonus),650); }
+      if(M.chg>=CHG){ const bonus=M.clean; M.chg=0; M.rw++; if(bonus) M.rwb=(M.rwb||0)+1; M.clean=true; setTimeout(()=>M===mm&&!M.over&&reward(bonus),650); }
       else setTimeout(()=>M===mm&&!M.over&&showQ(),650); } }
   else { M.ng++; if(!M.sb&&M.clean&&M.chg>0){ M.clean=false; chgDraw(); } const mo=mineMiss(); M.misses.push(`${mo.q} → ${mo.a}`); M.missObjs.push(mo); fb.className="fb ng"; fb.textContent=T("fb.ng",mo.a); if(M.sb) sbAns(false); setTimeout(()=>M===mm&&showQ(),1800); }   // まちがえたあとは1.8秒待つ
 }
@@ -5654,8 +5750,28 @@ function raceRoll(nd,bonus,title,first){
 }
 
 /* --- CPU の動き --- */
-/* CPUの待ち時間：学年の係数（1〜2年は1.8倍ゆっくり、3〜4年は1.3倍、5〜6年は1倍）。
-   さらに、自分が最下位のCPUより大きく負けているときは、CPUの待ちを1.5秒のばす（ゴムひも）。 */
+/* ふつうのルール（2026-11-30 つよく した）：CPUは「その子の ペース」に あわせて うごく。
+   その子が 3問 正解して ごほうびを もらうまでの 時間（はかった 平均）を もとに、CPUの つぎの 番までの 時間を きめる。
+   はやく こたえる子には はやい CPU、ゆっくりの子には ゆっくりの CPU。そのうえで うでだめしの「あいての つよさ」（やさしい・ふつう・つよい。M.lv）で
+   強さを かえる（CPU_UDK。2026-12-01 ユーザー：自動で 上がる レベルでなく、うでだめしの 3つに まとめる）。
+   その子が れんぞくボーナスを よく とるときは、CPUも ときどき ボーナス（CPU_BON）。CPUの 3びきは 強い・ふつう・よわい（CPU_SPD）。自分が いちばん うしろの ときは、前の CPUを 少し ゆっくりに する（ゴムひも）。
+   模擬（tools/test-solo-cpu.js）で、ふつうの子の 1位は やさしい 7〜8わり・ふつう 5わり・つよい 3わりくらい。
+   やさしいルール（1〜2年の 初期値。順位を 出さない）は 今までの まま：学年の 係数（botK）と UD_LVK で ゆっくり うごく。 */
+const CPU_UDK=[0.7,1,1.3], CPU_SPD=[1,0.86,0.72];
+const CPU_MK={chest:1.05,race:1.1}, CPU_BON=0.5;      // あそびごとの 強さの 補正（すごろくは 人の サイコロが 強めなので 少し ひかえる）
+const cpuPrior=g=>g<=2?26:g<=4?22:19;     // まだ はかれていない ときの「1回の ごほうびまで」の 時間（びょう）
+function mkBots(g,rule,lv){
+  const L=lv===1||lv===3?lv:2;
+  if(ruleOf(rule)==="easy") return BOTS.map((b,i)=>({...b,v:0,wait:rr(8,14)*botK(g)*UD_LVK[L-1],spd:[1,1.15,0.85][i]}));
+  const k=CPU_UDK[L-1];
+  return BOTS.map((b,i)=>({...b,v:0,s:CPU_SPD[i]*k,wait:cpuPrior(g)/(CPU_SPD[i]*k)*rr(0.9,1.3)}));
+}
+function cpuPace(){      // その子の「1回の ごほうびまで」の 時間（びょう）。はじめは 学年の めやすと まぜる
+  const n=M.rw+M.chg/CHG, pr=cpuPrior(M.g), obs=n>0?(Date.now()-M.t0)/1000/n:pr, w=Math.min(n,4);
+  return (pr*0.5+obs*w)/(0.5+w)/CPU_MK[M.m.id];
+}
+/* やさしいルールの CPUの待ち時間：学年の係数（1〜2年は1.8倍ゆっくり、3〜4年は1.3倍、5〜6年は1倍）。
+   さらに、自分が最下位のとき、上位のCPUの待ちをのばす（ゴムひも）。 */
 const botK=g=>g<=2?1.8:g<=4?1.3:1;
 function botRubber(b){
   const low=Math.min(...M.bots.map(x=>x.v));
@@ -5664,16 +5780,23 @@ function botRubber(b){
 const RUBBER=2;
 const BOT_NORMAL={x2:0.08,gain:[10,20,20,30,50]}, BOT_EASY={x2:0.04,gain:[10,10,10,10,20,20]};   // CPUがたからばこでもらう量（やさしいルールは少なめ）
 function botTick(dt){
+  const easy=M.rule==="easy";
   for(const b of M.bots){
-    b.wait-=dt*b.spd; if(b.wait>0) continue;
+    if(easy){ b.wait-=dt*b.spd; if(b.wait>0) continue; }
+    else {
+      b.wait-=dt; if(b.wait>0) continue;
+      b.wait=cpuPace()/b.s*rr(0.8,1.2)*(botRubber(b)?1.3:1);
+    }
+    const bon=!easy&&M.rw>0&&Math.random()<CPU_BON*(M.rwb||0)/M.rw;      // ふつう：その子が れんぞくボーナスを とる 割合の 半分くらい、CPUも ボーナス
     if(M.m.id==="chest"){
-      b.wait=rr(11,19)*botK(M.g)*UD_LVK[(M.lv||2)-1]+botRubber(b)*2;      // 3問《もん》で 1回 あける ので、人と 同じくらいの はやさに
-      const r=Math.random();
-      const E=M.rule==="easy"?BOT_EASY:BOT_NORMAL;
-      if(r<E.x2) b.v*=2; else if(r<0.14&&M.rule!=="easy") b.v=Math.round(b.v*0.75); else b.v+=E.gain[rnd(E.gain.length)];   // やさしいルールのCPUは、たまにもらう量も少なめ
+      if(easy) b.wait=rr(11,19)*botK(M.g)*UD_LVK[(M.lv||2)-1]+botRubber(b)*2;      // 3問《もん》で 1回 あける ので、人と 同じくらいの はやさに
+      const E=easy?BOT_EASY:BOT_NORMAL;
+      for(let k=bon?2:1;k>0;k--){ const r=Math.random();
+        if(r<E.x2) b.v*=2; else if(r<0.14&&!easy) b.v=Math.round(b.v*0.75); else b.v+=E.gain[rnd(E.gain.length)]; }   // やさしいルールのCPUは、たまにもらう量も少なめ
     } else {
-      b.wait=rr(13,21)*botK(M.g)*UD_LVK[(M.lv||2)-1]+botRubber(b)*2;
-      if(raceMove(b,2+rnd(4)+rnd(4),M.rule,null,false).again) b.v=Math.min(GOAL,b.v+1+rnd(6));      // 人は サイコロ2こ（平均7）。CPUは 少し ひかえめ（平均5）      // CPUは 人と ばしょを こうかん しない。もう1回は そのまま すすむ だけ
+      if(easy) b.wait=rr(13,21)*botK(M.g)*UD_LVK[(M.lv||2)-1]+botRubber(b)*2;
+      const n=easy?2+rnd(4)+rnd(4):2+rnd(6)+rnd(6)+(bon?1+rnd(6):0);      // ふつう：人と 同じ サイコロ2こ（平均7）。やさしい：少し ひかえめ（平均5）
+      if(raceMove(b,n,M.rule,null,false).again) b.v=Math.min(GOAL,b.v+1+rnd(6));      // CPUは 人と ばしょを こうかん しない。もう1回は そのまま すすむ だけ
       if(b.v>=GOAL){ if(!M.finishing){ M.finishing=true; M.phase="wait"; setTimeout(()=>modeFinish(),1500); } return; }
     }
   }
@@ -8633,7 +8756,7 @@ function unitPicker(root,grade,onChange,opt){
     if(!fixed&&(!easy||subjects.length>1)) controls.append(h("div",{class:"pills subject-pills"},...subjects.map(s=>upill(SUBJ_JA[s],s===subject,()=>{subject=s;filter=easy?grade:gradeOf(s);draw();}))));
     if(!easy&&!gradesOpen) controls.append(h("button",{type:"button",class:"pill small ogbtn",text:T("ms.og"),onclick:()=>{gradesOpen=true;draw();}}));
     else if(!easy) controls.append(h("div",{class:"pills grade-pills"},...([0,1,2,3,4,5,6].map(g=>upill(g?g+"年《ねん》":"ぜんぶ",filter===g,()=>{filter=g;draw();})))));
-    const bb=opt.lock?bests():null, open=u=>!bb||uBattleOk(u.id,bb), shown0=pool.filter(u=>!filter||u.g===filter), shown=bb?[...shown0.filter(open),...shown0.filter(u=>!open(u)).map((u,i)=>[uOpenLeft(u.id,bb),i,u]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])]:shown0, nLock=shown.filter(u=>!open(u)).length;      // opt.lock：ひとりで あそぶ バトル。算数の 単元は いつものの ★3で えらべる（えらべる 単元を 上に ならべる）
+    const bb=opt.lock?bests():null, open=u=>!bb||uBattleOk(u.id,bb), shown0=pool.filter(u=>!filter||u.g===filter), shown=bb?[...shown0.filter(open),...shown0.filter(u=>!open(u)).map((u,i)=>[uOpenLeft(u.id,bb),i,u]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])]:shown0, nLock=shown.filter(u=>!open(u)).length;      // opt.lock：ひとりで あそぶ バトル。算数の 単元は とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶ ★3で えらべる（えらべる 単元を 上に ならべる）
     const cards=h("div",{class:"ugrid"+(easy?" kidunits":"")},...shown.map(u=>open(u)?h("button",{type:"button",class:"ucard","data-uid":u.id,role:"checkbox","aria-checked":selected.includes(u.id)?"true":"false",onclick:()=>{const i=selected.indexOf(u.id);if(opt.single)selected.splice(0,selected.length,...(i>=0?[]:[u.id]));else if(i>=0)selected.splice(i,1);else if(selected.length<UMAX)selected.push(u.id);draw();}},
       h("span",{class:"ubox",text:selected.includes(u.id)?"✅":""}),h("span",{class:"ubody"},h("b",{text:u.title}),!easy?h("span",{class:"unote",text:u.note}):null,opt.badge&&opt.badge(u.id)?h("span",{class:"ubz",text:opt.badge(u.id)}):null,opt.badgeH?h("span",{class:"ubz",innerHTML:opt.badgeH(u.id)}):null),bb&&opt.udm?h("span",{class:"udmst",innerHTML:uStarH(udStars(u.id,bb)[UD_MODES.indexOf(opt.udm)])}):null)
       :h("button",{type:"button",class:"ucard ulock","data-uid":u.id,onclick:()=>uLockSheet(u)},h("span",{class:"ubox","aria-hidden":"true",text:"🔒"}),h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"ulockn",text:T("ust.lock",uOpenLeft(u.id,bb))})),h("span",{class:"ulgo",text:T("ud.to")+" ▶"}))));
@@ -8681,7 +8804,7 @@ function uModeSheet(u,choice,start){
     return h("div",{class:"umwrap um-"+m},b,tog,list);
   };
   const first=btn("n","⏱",s.n), firstB=first.tagName==="BUTTON"?first:first.firstChild;
-  /* 4つ目：うでだめし。ひらいた 単元は ここから そのまま バトルへ。まだの 単元は 🔒（どれかで ★3つ） */
+  /* 4つ目：うでだめし。ひらいた 単元は ここから そのまま バトルへ。まだの 単元は 🔒（3つ ぜんぶ ★3つ） */
   const udRow=LESSON?null:uBattleOk(u.id)?h("button",{type:"button",class:"umbtn um-ud",onclick:()=>{ close(); go("#ude?u="+u.id); }},
       h("span",{class:"umico","aria-hidden":"true",innerHTML:ic("swords")}),h("span",{class:"umbody"},h("b",{text:T("ud.t")}),h("span",{class:"umd",text:T("ud.row.d")})),h("span",{class:"umst udn9",text:"★ "+udSum(u.id)+" / 9"}))
     :h("div",{class:"umbtn um-ud lock",role:"note"},h("span",{class:"umico","aria-hidden":"true",text:"🔒"}),h("span",{class:"umbody"},h("b",{text:T("ud.t")}),h("span",{class:"umd",text:T("ud.row.lock")})));
