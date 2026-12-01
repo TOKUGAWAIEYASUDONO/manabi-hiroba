@@ -10542,21 +10542,22 @@ window.addEventListener("hashchange",route);
 /* ===== テスト用：ぜんぶ ひらく（2026-12-01 ユーザー「ローカルで 開いている ものは すべて 解放」） =====
    じぶんの PC の server.js を DEV_OPEN=1 で 起動した とき（window.DEV_OPEN）で、しかも localhost の ときだけ。本番の サイトでは 何も しない。
    かぎは ぜんぶ 記録（mh_best の ★・うでだめしの ★、ひろばの bz.o）から きまるので、記録を うめる：ぜんぶの 単元で ★3つ×3・うでだめし ★9、どんぐり 999、ボスの ステージ ぜんぶ */
+/* しるしの 保存名 devopen_test は テスト用の PC でしか 作られない（公開サイトの 保存データでは ないので mh_ の 名前に しない） */
 const DEVOPEN=window.DEV_OPEN===true&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 function devOpenAll(){
   const b=bests(); for(const u of UREADY){ const k="u:"+u.id; b[k]={score:0,...b[k],medal:3,...(uIsMath(u.id)?{ta:3,sd:3,ud:[3,3,3]}:{})}; }
   store.set("mh_best",b);
   if(COLOK){ const S=colGet(), bal=COL.balance(S); if(bal<999) S.ac.e+=999-bal; S.bz.o=COL.BZ_N-1; colStSync(S); colSave(); }
-  store.set("mh_dev",1);
+  store.set("devopen_test",1);
 }
 function devBar(){
-  const on=store.get("mh_dev",0)===1, el=document.createElement("div"); el.id="devbar";
+  const on=store.get("devopen_test",0)===1, el=document.createElement("div"); el.id="devbar";
   el.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9999;display:flex;gap:6px;align-items:center;background:rgba(20,20,30,.82);color:#fff;border-radius:99px;padding:4px 6px 4px 12px;font:700 12px/1.4 sans-serif";
   el.innerHTML=`<span>テスト用：${on?"ぜんぶ ひらいて いるよ":"はじめからの じょうたい"}</span><button type="button" style="border:0;border-radius:99px;padding:3px 10px;font:inherit;cursor:pointer;background:#ffd34d;color:#3a2200">${on?"はじめから ためす":"ぜんぶ ひらく"}</button>`;
-  el.querySelector("button").onclick=()=>{ if(on){ ["mh_best","mh_col","mh_spbest"].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); store.set("mh_dev",0); } else devOpenAll(); location.hash="#home"; location.reload(); };
+  el.querySelector("button").onclick=()=>{ if(on){ ["mh_best","mh_col","mh_spbest"].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); store.set("devopen_test",0); } else devOpenAll(); location.hash="#home"; location.reload(); };
   document.body.appendChild(el);
 }
-if(DEVOPEN){ try{ if(store.get("mh_dev",null)===null) devOpenAll(); devBar(); }catch(e){} }
+if(DEVOPEN){ try{ if(store.get("devopen_test",null)===null) devOpenAll(); devBar(); }catch(e){} }
 fgFromHash(); fgWalk(document.body); refreshMedals(); route();
 </script>
 </body>
