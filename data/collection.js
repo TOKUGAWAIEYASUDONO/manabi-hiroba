@@ -489,14 +489,17 @@
   /* アバター（v3.1-a）：友だち対戦で 送るのは MK_IDS の ID と すがたの段階（0〜2）と（v3.3）つけている ぼうしの ID だけ。名前・文字・絵は 送らない。
      mkWire は 受けとった 値を 調べる：ID は 表（MK_IDS）に あって 絵の ある子だけ。段階は 0〜2 に まるめる（ちがえば 0）。だめなら null。
      ぼうし（mh）は KZ_IDS の ぼうし（s:"h"）の ときだけ 返す（ちがえば 付けない） */
-  function mkWire(id, ms, mh) {
-    if (typeof id === "string" && SB_BY.has(id)) { const r = { mk: id, ms: 0 }; if (kzHatOk(mh)) r.mh = mh; return r; }      // じぶんの まなびっこ（素体。2026-11-30）：素体の ID・段階は いつも 0
+  function mkWire(id, ms, mh, mt) {
+    if (typeof id === "string" && SB_BY.has(id)) { const r = { mk: id, ms: 0 }; if (kzHatOk(mh)) r.mh = mh; if (kzTtlOk(mt)) r.mt = mt; return r; }      // じぶんの まなびっこ（素体。2026-11-30）：素体の ID・段階は いつも 0
     if (typeof id !== "string" || id.length > 16 || !MK_IDS.includes(id) || !MK_BY[id] || !MK_BY[id].art) return null;
     const st = typeof ms === "number" && Number.isInteger(ms) && ms >= 0 && ms <= 2 ? ms : 0;
     const r = { mk: id, ms: st };
     if (kzHatOk(mh)) r.mh = mh;
+    if (kzTtlOk(mt)) r.mt = mt;
     return r;
   }
+  /* しょうごう（mt。2026-12-01 ユーザー「しょうごうを ニックネームと いっしょに 出したい」）：KZ_IDS の しょうごう（s:"t"）の ID だけ。文字は 送らない（名前は 受けとった 側が 表から 出す） */
+  const kzTtlOk = mt => typeof mt === "string" && mt.length <= 16 && KZ_IDS.includes(mt) && KZ_BY.get(mt).s === "t";
   const kzHatOk = mh => typeof mh === "string" && mh.length <= 16 && KZ_IDS.includes(mh) && KZ_BY.get(mh).s === "h";
   /* 自分の アバター：pref が "" なら「なし」。pref が もっている子なら その子。それ以外は ひろばの 1ばんめ→もっている 1ばんめ→なし */
   function mkAvatar(S, pref) {
@@ -504,12 +507,13 @@
     const ok = id => !!(id && S.mk.own[id] && MK_BY[id] && MK_BY[id].art);
     if (pref === "") return null;
     if (S.sb && S.sb.c && !ok(pref)) {        // じぶんの まなびっこが いれば、教科の 子を えらんでいない かぎり その子（きせかえの ぼうしも）
-      const r = { mk: S.sb.c, ms: 0 }, h = kzOf(S, "sb").h; if (h) r.mh = h; return r;
+      const r = { mk: S.sb.c, ms: 0 }, e = kzOf(S, "sb"); if (e.h) r.mh = e.h; if (e.t) r.mt = e.t; return r;
     }
     const id = ok(pref) ? pref : S.mk.sh.find(ok) || MK_IDS.find(ok);
     if (!id) return null;
-    const r = { mk: id, ms: mkStageP(S.mk.own[id].p) }, h = kzOf(S, id).h;
+    const r = { mk: id, ms: mkStageP(S.mk.own[id].p) }, e = kzOf(S, id), h = e.h;
     if (h) r.mh = h;
+    if (e.t) r.mt = e.t;
     return r;
   }
   /* つぎの すがたまで：{ st 段階0〜2, left あと いくつ（さいごなら 0）, p } */
@@ -1112,7 +1116,7 @@
   return { BZ_N, BZ_RARE, BZ_IDS, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
     MK, MK_IDS, MK_SOON, MK_STAGE, MK_CAND, MK_SHOW, MK_ART, mkFresh,
     SB, SB_IDS, SB_PRICE, sbFresh, sbStart, sbBuy, sbSet,
-    KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzWear, kzOf, kzHatOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
+    KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzWear, kzOf, kzHatOk, kzTtlOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
     YA_ACH, YA_SUBJ, YA_KIRA_C, YA_KIRA_K, yaFresh, yaRank, yaRankNow, yaRankOld, yaNeed, stSync, stOf, stSum, kpFresh, keepUp, yaRankCount, yaCheck, yaList,
     RV_MAX, PD_EVERY, PD_GIVE, count, parts, stage, pending, recordRun, m100Run, claimGift, buy, cellOf, place, unplace, checkDone, summary, hrMake, hrParse, hrMerge, YA_BK };
 });

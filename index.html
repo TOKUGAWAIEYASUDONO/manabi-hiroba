@@ -2954,6 +2954,8 @@ body[data-v="home"] #hRec{display:none}
 .tn-card #tnGo{background:linear-gradient(#ff8a5c,#e2452f);border-color:var(--edge);box-shadow:0 4px 0 var(--edge);font-family:var(--gf);font-weight:400}
 .tn-rare{background:linear-gradient(var(--cream1),var(--cream2));border-color:var(--edge);box-shadow:0 4px 0 var(--edge)}.tn-rare b{font-family:var(--gf);font-weight:400}
 .bus .tn-bt{background:linear-gradient(var(--cream1),var(--cream2));border-color:var(--edge);color:var(--ink)}.bus .tn-bt b{font-family:var(--gf);font-weight:400}
+.nmt{display:inline-flex;align-items:center;gap:2px;margin-right:5px;padding:0 8px;border-radius:99px;background:linear-gradient(#fff6c9,#ffd76a);border:1.5px solid #b07a00;color:#5a3306;font-size:.72em;font-weight:700;line-height:1.6;white-space:nowrap;vertical-align:middle}
+.lb-kid .nt{display:block;line-height:1}.lb-kid .nt .nmt{margin:0 0 1px;font-size:10px}.lb-kid .nt:empty{display:none}
 .gh-gate,.gh-dk,.gh-sj,.gh-prof,.gh-x,.ucard,.umbtn,.udm{transition:transform .07s ease-out,box-shadow .07s ease-out,filter .07s ease-out;-webkit-tap-highlight-color:transparent}
 .gh-gate:active{transform:translateY(6px);filter:brightness(.93)}.gh-gate:active .gh-fr{box-shadow:0 1px 0 var(--edge),0 4px 8px rgba(0,0,0,.25)}
 .gh-dk:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--edge);filter:brightness(.95)}
@@ -3002,7 +3004,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
 <script src="data/classlib.js?v=bab395c4"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=17d06480"></script>
+<script src="data/collection.js?v=8e87548d"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -5474,7 +5476,7 @@ function kzWearHtml(S,id,at){      // ずかんの くわしい所：もって�
 const MKAV="mh_mkav";
 const mkAvOn=()=>colMode()==="on"&&!LESSON;
 function mkAvMine(){ if(!mkAvOn()) return null; const c=store.get(MKAV,null); return COL.mkAvatar(colGet(),c&&typeof c.id==="string"?c.id:undefined); }
-const mkAvBody=()=>{ const a=mkAvMine(); return a?{mk:a.mk,ms:a.ms,...(a.mh?{mh:a.mh}:{})}:{}; };     // v3.3：つけている ぼうしの ID も（表の ぼうしだけ）
+const mkAvBody=()=>{ const a=mkAvMine(); return a?{mk:a.mk,ms:a.ms,...(a.mh?{mh:a.mh}:{}),...(a.mt?{mt:a.mt}:{})}:{}; };     // v3.3：つけている ぼうしの ID も（表の ぼうしだけ）
 function mkAv(mk,ms,mh){
   if(!mkAvOn()) return ""; const w=COL.mkWire(mk,ms,mh); if(!w) return "";
   const sb=COL.SB.find(x=>x.id===w.mk);
@@ -5496,12 +5498,12 @@ function lbPlaza(box,players,kids){
   const first=!kids.size;
   ps.forEach(p=>{
     let el=kids.get(p.pid);
-    if(!el){ el=document.createElement("button"); el.type="button"; el.className="lb-kid"+(first?"":" in"); el.dataset.pid=p.pid; el.innerHTML=`<span class="av"></span><span class="nm"></span>`; kids.set(p.pid,el); }
+    if(!el){ el=document.createElement("button"); el.type="button"; el.className="lb-kid"+(first?"":" in"); el.dataset.pid=p.pid; el.innerHTML=`<span class="av"></span><span class="nt"></span><span class="nm"></span>`; kids.set(p.pid,el); }
     const own=isSbAv(p.mk), sb=own?p.mk:LB_SB[p.emoji], fk=p.emoji+(p.mk||"")+(p.ms|0)+(p.mh||"");
     if(el.dataset.e!==fk){ el.dataset.e=fk; const av=el.firstChild; av.className="av"+(sb?"":" em");
       av.innerHTML=(sb?`<img class="sb" src="vendor/img/soutai/${sb}-256.webp" alt="" width="256" height="256" decoding="async">`+(own?lbHat(p):""):face(p.emoji))+(own?"":mkAv(p.mk,p.ms,p.mh));
       const im=av.querySelector(".sb"); if(im) im.onerror=()=>{ av.className="av em"; im.outerHTML=face(p.emoji); }; }      // 絵が 読めないときは 顔の バッジ
-    el.lastChild.textContent=p.name;
+    el.lastChild.textContent=p.name; { const nt=el.children[1], t=nmT(p); if(nt.dataset.t!==(p.mt||"")){ nt.dataset.t=p.mt||""; nt.innerHTML=t; } }
     if(el.parentNode!==box) box.appendChild(el);      // 入った じゅんに ならぶ
   });
   box.querySelectorAll(".lb-none,.lb-morek").forEach(e=>e.remove());
@@ -5521,7 +5523,9 @@ function lbFit(box){
   box.style.visibility=!nm&&!fits(k,false)?"hidden":"";      // どうしても 入らない（じんとりの チーム表が ある ときなど）は 出さない
 }
 function lbHat(p){ const b=COL.SB.find(x=>x.id===p.mk), h=p.mh&&kzC(p.mh); return b&&h?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true"><text x="${b.h[0]}" y="${b.h[1]+9}" font-size="24" text-anchor="middle" transform="rotate(-8 ${b.h[0]} ${b.h[1]})">${h.ch}</text></svg>`:""; }      // 待合室の じぶんの まなびっこの ぼうし
-const mkPubOf=p=>p&&p.mk?{mk:p.mk,ms:p.ms|0,...(p.mh?{mh:p.mh}:{})}:{};     // 部屋の表から 送るとき（先生の端末で 調べた 値だけが 入っている）
+const mkPubOf=p=>p&&p.mk?{mk:p.mk,ms:p.ms|0,...(p.mh?{mh:p.mh,mt:p.mt}:{}),...(p.mt?{mt:p.mt}:{})}:{};
+/* しょうごう（2026-12-01）：なまえの 前に 出す 札。表に ある しょうごうの ID の ときだけ（文字は 表から 出すので、ほかの 子の 画面に 出るのは きまった ことばだけ） */
+const nmT=p=>{ const k=p&&typeof p.mt==="string"&&kzC(p.mt); return k&&k.s==="t"?`<span class="nmt">${k.ch} ${kzNm(k.id)}</span>`:""; };     // 部屋の表から 送るとき（先生の端末で 調べた 値だけが 入っている）
 function mkAvPicker(){          // 待合室：もっている子から えらぶ（もっていなければ 出さない）
   if(!mkAvOn()) return "";
   const S=colGet(), have=COL.MK.filter(c=>c.art&&S.mk.own[c.id]); if(!have.length&&!S.sb.c) return "";
@@ -6451,7 +6455,7 @@ function mPick(b){
   else { M.ng++; if(!M.sb&&M.clean&&M.chg>0){ M.clean=false; chgDraw(); } const mo=mineMiss(); M.misses.push(`${mo.q} → ${mo.a}`); M.missObjs.push(mo); fb.className="fb ng"; fb.textContent=T("fb.ng",mo.a); if(M.sb) sbAns(false); setTimeout(()=>M===mm&&showQ(),1800); }   // まちがえたあとは1.8秒待つ
 }
 function players(){
-  if(M.net) return M.state.players.map(p=>({n:p.name,e:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,v:p.v,me:p.pid===NET.pid}));
+  if(M.net) return M.state.players.map(p=>({n:p.name,e:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,mt:p.mt,v:p.v,me:p.pid===NET.pid}));
   return [M.me,...M.bots];
 }
 function topList(ps){ // 人数が多いときは上位8人＋自分だけ表示
@@ -6461,7 +6465,7 @@ function topList(ps){ // 人数が多いときは上位8人＋自分だけ表示
 function leaderBot(){ return [...M.bots].sort((a,b)=>b.v-a.v)[0]; }
 /* やさしいルール：順位の数字は出さず、上の3人と自分だけ（最下位は出さない） */
 function easyList(ps){ const top=ps.slice(0,3).map(p=>[p,0]), i=ps.findIndex(p=>p.me); return i>=3?[...top,[ps[i],0]]:top; }
-const rankRows=(rows,unit)=>rows.map(([p,i])=>`<div class="rank ${p.me?"me":""}">${i?i+". ":""}${pIc(p.e,p.mk,p.ms,p.mh)} ${esc(p.n)}<span class="v">${unit(p)}</span></div>`).join("");
+const rankRows=(rows,unit)=>rows.map(([p,i])=>`<div class="rank ${p.me?"me":""}">${i?i+". ":""}${pIc(p.e,p.mk,p.ms,p.mh)} ${nmT(p)}${esc(p.n)}<span class="v">${unit(p)}</span></div>`).join("");
 
 /* --- ごほうび（モードごと） --- */
 function reward(bonus){ M.phase="reward"; if(M.m.id==="chest") chestReward(bonus); else raceReward(bonus); }
@@ -6638,7 +6642,7 @@ function drawSide(){
   const ps=[...players()].sort((a,b)=>b.v-a.v);
   if(M.net){          // 児童の端末：自分の点と順位だけ。全体の順位表と盤は前の大画面で見る
     const i=ps.findIndex(p=>p.me), me=ps[i]||M.me, easy=M.rule==="easy";
-    $("#mside").innerHTML=`<span class="me1">${pIc(M.me.e,M.me.mk,M.me.ms,M.me.mh)}<b>${esc(M.me.n)}</b></span><span>${M.m.id==="chest"?"🪙 "+me.v:T("b.line.me",me.v)+(M.loop?`（${T("b.lapn",Math.floor(me.v/GOAL)+1)}）`:"")}</span>${easy?"":`<span>${T("z.rank",i+1,ps.length)}</span>`}`;
+    $("#mside").innerHTML=`<span class="me1">${pIc(M.me.e,M.me.mk,M.me.ms,M.me.mh)}${nmT(M.me)}<b>${esc(M.me.n)}</b></span><span>${M.m.id==="chest"?"🪙 "+me.v:T("b.line.me",me.v)+(M.loop?`（${T("b.lapn",Math.floor(me.v/GOAL)+1)}）`:"")}</span>${easy?"":`<span>${T("z.rank",i+1,ps.length)}</span>`}`;
     return;
   }
   if(M.m.id==="chest"){
@@ -7244,7 +7248,7 @@ function hrRate(r,conn){
   conn._jt.push(now); r.jt.push(at); return at-now;
 }
 /* 児童から 来た まなびっこ：ID の表に ある子だけ（COL.mkWire）。この端末（先生）で コレクションが オフなら 受けとらない */
-const hrAv=b=>{ const w=mkAvOn()&&COL.mkWire(b.mk,b.ms,b.mh); return w?{mk:w.mk,ms:w.ms,mh:w.mh||""}:{mk:"",ms:0,mh:""}; };
+const hrAv=b=>{ const w=mkAvOn()&&COL.mkWire(b.mk,b.ms,b.mh,b.mt); return w?{mk:w.mk,ms:w.ms,mh:w.mh||"",mt:w.mt||""}:{mk:"",ms:0,mh:"",mt:""}; };
 const hrNames=(r,except)=>[...r.players.values()].filter(q=>q!==except).map(q=>q.name);
 function hrApi(r,name,b){
   const pl=()=>{const p=r.players.get(b.pid); return p&&p.token===b.token?p:null;};
@@ -7336,7 +7340,7 @@ function hrApi(r,name,b){
 function hrJoin(r,conn,m,body){
   const old=!hrJoinBlock(r)&&conn._pid&&r.players.get(conn._pid);      // 同じ接続でもう一度入るときは、前の分を外す（1つの接続で人数をふやさない）
   if(old){ r.players.delete(old.pid); if(r.qz) r.qz.remove(old.pid); if(r.co) r.co.remove(old.pid); conn._pid=""; }
-  const res=hrApi(r,"join",{name:body.name,mk:body.mk,ms:body.ms,mh:body.mh}); if(res[0]===200){ r.conns.add(conn); conn._pid=res[1].pid; } else if(old) hrBroadcast(r);
+  const res=hrApi(r,"join",{name:body.name,mk:body.mk,ms:body.ms,mh:body.mh,mt:body.mt}); if(res[0]===200){ r.conns.add(conn); conn._pid=res[1].pid; } else if(old) hrBroadcast(r);
   hrReply(r,conn,m,res);
 }
 function hrReply(r,conn,m,res){
@@ -7443,7 +7447,7 @@ function hrNext(r,s){
   let gm; try{ gm=hrBuild(s); }catch(e){ return [400,{error:e.message}]; }
   Object.assign(r,gm,{status:"lobby",endAt:0,rd:(r.rd|0)+1});
   for(const [pid,p] of r.players){      // 名前・アイコンだけ引きつぐ。点数・記録は 0 から
-    r.players.set(pid,{pid,token:p.token,name:p.name,emoji:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,v:0,ok:0,ng:0});
+    r.players.set(pid,{pid,token:p.token,name:p.name,emoji:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,mt:p.mt,v:0,ok:0,ng:0});
     if(r.qz) r.qz.add(pid); if(r.co) r.co.add(pid);
   }
   hrTick(r); hrBroadcast(r,true); return [200,{ok:true,rd:r.rd}];
@@ -7505,7 +7509,7 @@ async function api(name,body){
     const [c,o]=hrApi(HR,name,body); if(c!==200) throw new Error(o.error); return o;
   }
   if(name==="info"){ await kcConnect(String(body.code)); return kcReq("info",{}); }
-  if(name==="join"){ const code=String(body.code); if(!KC||KC.code!==code||!KC.conn||!KC.conn.open) await kcConnect(code); return kcReq("join",{name:body.name,mk:body.mk,ms:body.ms,mh:body.mh}); }
+  if(name==="join"){ const code=String(body.code); if(!KC||KC.code!==code||!KC.conn||!KC.conn.open) await kcConnect(code); return kcReq("join",{name:body.name,mk:body.mk,ms:body.ms,mh:body.mh,mt:body.mt}); }
   return kcReq(name,body);
 }
 function listen(code,onState,onLost){
@@ -7689,7 +7693,7 @@ function startNetGame(s){
   const end=s.endAt-off, startAt=end-s.t*1000;
   const mine=s.players.find(p=>p.pid===NET.pid);
   M={m,x,g:s.g,t:s.t,task:false,rule:ruleOf(s.rule),ev:evOf(s.rule),ok:mine.ok||0,ng:mine.ng||0,chg:0,clean:true,loop:m.id==="race",misses:[],missObjs:[],phase:"count",end,net:true,state:s,
-     me:{n:mine.name,e:mine.emoji,mk:mine.mk,ms:mine.ms,mh:mine.mh,v:mine.v,me:true},bots:[],over:false};
+     me:{n:mine.name,e:mine.emoji,mk:mine.mk,ms:mine.ms,mh:mine.mh,mt:mine.mt,v:mine.v,me:true},bots:[],over:false};
   app.innerHTML=`<div class="mplay">
     <div class="topbar"><span class="note" style="white-space:nowrap">${T("l.room")} ${s.code}</span><span><b>${m.ico} ${m.t}</b> <span class="note">${x.t}・${s.g}年《ねん》・${ruleName(s.rule)}</span></span><span class="timer" id="tm" aria-hidden="true">${s.t}</span></div>
     <div class="tbar" id="tbar"><i id="tb"></i></div>
@@ -7712,7 +7716,7 @@ function startNetGame(s){
 }
 function netResultHtml(s,meId,easy){
   const ps=sorted(s.players), u=s.mode==="quiz"?T("z.unit"):unitOf(s);
-  const rows=ps.map(p=>({n:p.name,e:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,v:p.v,me:p.pid===meId}));
+  const rows=ps.map(p=>({n:p.name,e:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,mt:p.mt,v:p.v,me:p.pid===meId}));
   const i=rows.findIndex(p=>p.me);          // 児童の端末：自分の行だけ（全体の順位表は前の画面）
   return i<0?"":`<div style="margin:10px auto;max-width:360px">${rankRows([[rows[i],easy?0:i+1]],p=>p.v+" "+u)}</div>`;
 }
@@ -7891,7 +7895,7 @@ function popStep(s){
   const prev=PST.prev; PST.prev=s;
   if(PST.st!==s.status){ if(s.status==="playing") popReset(); PST.st=s.status; for(const o of PST.live) o.el.remove(); PST.live=[]; }     // ゲームのはじまりで「まだ出ていない」を数えなおす
   if(!prev||prev.code!==s.code||prev.status!==s.status) return;
-  const was=new Map(prev.players.map(p=>[p.pid,p])), evs=[], mk=(p,k,o)=>({pid:p.pid,name:p.name,emoji:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,k,...o});
+  const was=new Map(prev.players.map(p=>[p.pid,p])), evs=[], mk=(p,k,o)=>({pid:p.pid,name:p.name,emoji:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,mt:p.mt,k,...o});
   for(const p of s.players){
     const o=was.get(p.pid);
     if(s.status==="lobby"){ if(!o) evs.push(mk(p,"join")); continue; }
@@ -8308,7 +8312,7 @@ function rkRowDraw(){
 function rkPop(s){
   const R=RKH, b=R&&R.co&&R.co.bb; if(!b||b.i===R.bbi) return; R.bbi=b.i;
   const by=new Map(s.players.map(p=>[p.ix,p])), evs=[];
-  for(const [ix,kind] of b.l){ const p=by.get(ix); if(!p) continue; rkRowPut(p); evs.push({pid:p.pid,name:p.name,emoji:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,k:"rk"+kind}); }
+  for(const [ix,kind] of b.l){ const p=by.get(ix); if(!p) continue; rkRowPut(p); evs.push({pid:p.pid,name:p.name,emoji:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,mt:p.mt,k:"rk"+kind}); }
   if(evs.length) popFeed(evs);
 }
 function rkHostUpd(s){
@@ -8528,7 +8532,7 @@ function coHostBuild(px,s){
 function coPop(s){
   const R=CH, b=R&&R.co&&R.co.bb; if(!b||b.i===R.bbi) return; R.bbi=b.i;
   const by=new Map(s.players.map(p=>[p.ix,p])), evs=[], pre=R.co.k;
-  for(const [ix,kind] of b.l){ const p=by.get(ix); if(p) evs.push({pid:p.pid,name:p.name,emoji:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,k:pre+kind}); }
+  for(const [ix,kind] of b.l){ const p=by.get(ix); if(p) evs.push({pid:p.pid,name:p.name,emoji:p.emoji,mk:p.mk,ms:p.ms,mh:p.mh,mt:p.mt,k:pre+kind}); }
   if(evs.length) popFeed(evs);
 }
 function coHostUpd(s){
@@ -9385,7 +9389,7 @@ function qzKidDraw(){
     return;
   }
   if(Z.phase==="board"){
-    const rows=[[{n:me.name,e:me.emoji,mk:me.mk,ms:me.ms,mh:me.mh,v:me.v,me:true},place]];      // 自分だけ。上位の表は前の画面
+    const rows=[[{n:me.name,e:me.emoji,mk:me.mk,ms:me.ms,mh:me.mh,mt:me.mt,v:me.v,me:true},place]];      // 自分だけ。上位の表は前の画面
     const box=h("div",{style:"margin:10px auto;max-width:360px"});
     box.innerHTML=rankRows(rows,p=>p.v+"");          // 名前は esc 済み（ニックネームだけ）
     app.replaceChildren(h("div",{class:"play"},h("div",{class:"res"},h("div",{class:"num",text:T("z.rank",place,ps.length)}),box,h("div",{class:"fb",text:T("z.wait")}))));
