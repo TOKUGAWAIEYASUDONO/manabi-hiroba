@@ -747,18 +747,24 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 @media (max-width:480px){.rhprop{width:70px;height:70px}.rhprop.p2{width:78px;height:78px}.rsjn{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.ritem.niji .rring,.ritem.niji .rmk{animation:none}}
 /* 算数の 単元の ★（単元カード・きろく）。いつもの・タイム・サドン の 3つ */
-.ustrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:4px}
-.ustg{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.ustrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;margin-top:4px}
+.up.kid .ucard .ustrow{flex-wrap:nowrap}      /* 2026-12-01：PCで サドンだけ 2行目に おちるので 1行に おさめる（せまい カードは 下の @container で 小さく） */
+.ustg{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
 .ustg small{font-size:11px;font-weight:700;color:var(--muted)}
 .ustrow .mtst i{font-size:15px;letter-spacing:0}
 .ustrow.all .mtst i.on{color:#e07b00}
 .ustall{font-size:16px;line-height:1}
+.up.kid .ucard{position:relative}.up.kid .ucard .ustall{position:absolute;top:6px;right:8px;font-size:18px}      /* 👑は カードの 右上に（★の 行を 1行に おさめる） */
+.up.kid .ucard{container:ucard/inline-size}
+@container ucard (max-width:276px){.ustrow{gap:2px 4px}.ustg{gap:1px}.ustg small{font-size:10px}.ustrow .mtst i{font-size:13px;letter-spacing:-1px}}
+@container ucard (max-width:236px){.up.kid .ucard .ustrow{flex-wrap:wrap}}      /* とても せまい ときだけ 2行に */
 .stamp.ustamp{flex-wrap:wrap;gap:4px 10px}.stamp.ustamp .sn{flex:1 1 100%}.stamp.ustamp .ustrow{margin-top:0;flex:none}
 .umsheet{width:min(100%,460px);max-height:calc(100vh - 28px);overflow:auto}
 .umsheet h3{font-size:22px;text-align:center;margin:0}
 .umu{text-align:center;margin:2px 0 10px;font-weight:700;color:var(--muted);font-size:15px}
 .umbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:3px solid var(--edge);border-radius:14px;box-shadow:0 4px 0 var(--edge);padding:10px 12px;margin:0 0 12px;min-height:84px;cursor:pointer;font:inherit;color:inherit}
 .umbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.umhow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:0 0 12px}.umhow .pill{min-height:44px;margin:0}.umhow .pl{margin-right:2px}
 .umbtn.um-n{background:#e6f4e8}.umbtn.um-ta{background:#e5f0fb}.umbtn.um-sd{background:#fdebe4}
 .umico{font-size:30px;flex:none;width:38px;text-align:center}
 .umbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -2142,7 +2148,7 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 .up.si .uexb{min-width:52px;font-size:20px}
 .up.si .siplay{margin-left:auto;flex:none;font-size:18px;color:var(--go)}
 .up.si .simode{display:flex;justify-content:center;gap:6px;margin:14px 0 6px}.up.si .simode .pill{min-height:44px;margin:0}
-.up.si .sihow{flex-wrap:wrap;align-items:center;margin:8px 0 4px}.up.si .sihow .pl{margin-right:2px}
+.up.si .sihow{flex-wrap:wrap;align-items:center;margin:8px 0 4px}.up.si .sihow .pl{margin-right:2px}.up.si .sihow[hidden]{display:none}
 .up.si .sifoot[hidden]{display:none}
 .up.si .sifoot .err:empty{display:none}
 .up.si .sitools{margin-top:16px}.up.si .sitool{width:100%;max-width:520px}
@@ -8638,7 +8644,7 @@ function unitModeQuestions(ids){
 }
 /* 単元カードを おした あと：「どれで あそぶ？」（いつもの・タイムアタック・サドンデス）。それぞれに ★と、つぎの ★の もらいかた。
    2026-11-25：カードの 上の 切りかえに 気づかない・まよう 子が いたので、1つずつ 聞く 形に した */
-function uModeSheet(u,choice,start){
+function uModeSheet(u,choice,start,setHow){
   if(document.getElementById("umsheet")) return;
   const onKey=e=>{ if(e.key==="Escape") close(); };
   const close=()=>{ el.remove(); document.removeEventListener("keydown",onKey); };
@@ -8669,9 +8675,13 @@ function uModeSheet(u,choice,start){
   const udRow=LESSON?null:uBattleOk(u.id)?h("button",{type:"button",class:"umbtn um-ud",onclick:()=>{ close(); go("#ude?u="+u.id); }},
       h("span",{class:"umico","aria-hidden":"true",innerHTML:ic("swords")}),h("span",{class:"umbody"},h("b",{text:T("ud.t")}),h("span",{class:"umd",text:T("ud.row.d")})),h("span",{class:"umst udn9",text:"★ "+udSum(u.id)+" / 9"}))
     :h("div",{class:"umbtn um-ud lock",role:"note"},h("span",{class:"umico","aria-hidden":"true",text:"🔒"}),h("span",{class:"umbody"},h("b",{text:T("ud.t")}),h("span",{class:"umd",text:T("ud.row.lock")})));
+  /* 2026-12-01 ユーザー：こたえかた（すうじ／4つから）は 単元の ページで なく、いつもの・タイム・サドンを えらぶ ところで えらぶ。
+     かえると この シートを かきなおす（4たくで ★2まで などの きまりも かわる） */
+  const howRow=setHow?h("div",{class:"pills umhow",role:"group","aria-label":T("u.how")},h("b",{class:"pl",text:T("u.how")}),
+      ...[[false,"u.type"],[true,"u.c4"]].map(([v,k])=>upill(T(k),choice===v,()=>{ if(choice===v) return; setHow(v); close(); uModeSheet(u,v,start,setHow); const nb=document.querySelector("#umsheet .umhow .pill.on"); if(nb) nb.focus(); }))):null;
   const el=h("div",{class:"sheetbg exbg",id:"umsheet",onclick:e=>{ if(e.target===el) close(); }},
     h("div",{class:"sheet umsheet",role:"dialog","aria-modal":"true","aria-label":T("um.t")},
-      h("h3",{text:T("um.t")}),h("p",{class:"umu",text:u.title}),
+      h("h3",{text:T("um.t")}),h("p",{class:"umu",text:u.title}),howRow,
       first,btn("ta","🏁",s.ta),btn("sd","🔥",s.sd),udRow,
       h("button",{type:"button",class:"btn sub s umx",text:T("back"),onclick:close})));
   document.addEventListener("keydown",onKey); document.body.appendChild(el); firstB.focus();
@@ -9028,8 +9038,10 @@ function renderSubjItem(q){
   const startBtn=h("button",{type:"button",class:"btn again ustart",text:T("u.go"),onclick:()=>{ if(!sel.length){ msg.textContent=T("u.none"); return; } go(uHash({ids:sel.slice(),n:20,t:20,seed:uSeed(),mix:true,choice:cho()})); }});
   const cnt=h("span",{class:"usum"});
   foot.append(cnt,msg,startBtn);
-  const run=u=>startUnitRun({ids:[u.id],n:20,t:20,seed:uSeed(),mix:true,choice:cho()});
-  const one=u=>spOn(false)?uModeSheet(u,cho(),m=>{ SPM=m; run(u); }):run(u);      // カードの あとに「どれで あそぶ？」（授業モードは いつもの だけなので すぐ はじめる）
+  const run=u=>startUnitRun({ids:[u.id],n:20,t:20,seed:uSeed(),mix:true,choice:uChoice([u.id],UPK.choice)});
+  const sheet=()=>spOn(false);      // カードの あとに「どれで あそぶ？」（授業モードは いつもの だけなので すぐ はじめる）
+  /* 2026-12-01 ユーザー：こたえかたは「どれで あそぶ？」の 中で えらぶ。単元の ページには「いくつか まぜる」と 授業モードの ときだけ 出す */
+  const one=u=>sheet()?uModeSheet(u,uChoice([u.id],UPK.choice),m=>{ SPM=m; run(u); },v=>{ UPK.choice=v; uSave(); }):run(u);
   function drawCards(){
     const bb=bests();
     cards.replaceChildren(...(list.length?list.map(u=>{ const on=sel.includes(u.id);
@@ -9040,7 +9052,7 @@ function renderSubjItem(q){
             LESSON||!uIsMath(u.id)?null:uBattleOk(u.id,bb)?h("span",{class:"udbadge",text:T("ud.badge")}):uOpenLeft(u.id,bb)===1?h("span",{class:"udnear",text:T("ud.near",1)}):null),
           mix?null:h("span",{class:"siplay","aria-hidden":"true",text:"▶"})),
         h("button",{type:"button",class:"btn sub s uexb",text:"💡","aria-label":T("u.ex")+"："+u.title,title:T("u.ex"),onclick:()=>uEx(u)})); }):[h("div",{class:"empty",text:T("si.none")})]));
-    foot.hidden=!mix; cnt.textContent=T("u.sel",sel.length); startBtn.disabled=!sel.length;
+    foot.hidden=!mix; cnt.textContent=T("u.sel",sel.length); startBtn.disabled=!sel.length; howRow.hidden=sheet()&&!mix;
   }
   function toggle(id){
     const i=sel.indexOf(id);
