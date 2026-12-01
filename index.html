@@ -686,6 +686,7 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .clslock{opacity:.45;filter:grayscale(1);cursor:not-allowed}
 .clslock::after{content:"🔒";position:absolute;top:6px;right:8px;font-size:16px;filter:none}
 .ucard.clslock,.sritem.clslock,.umbtn.clslock{position:relative}
+.clsask{display:flex;gap:10px;align-items:center;margin:12px 0 4px;padding:10px 12px;border-radius:16px;background:#fffbea;border:2px dashed #d2a45a;color:#4a2a10;text-align:left;font-size:14px}.clsask .e{font-size:28px;line-height:1;filter:grayscale(.2)}.clsask b{display:block;font-size:15px}
 .clstip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#4a2a10;color:#fff;padding:10px 16px;border-radius:99px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .clsrule{display:grid;gap:10px}.clsrule fieldset{border:1px solid var(--t-ln,#cfdcd2);border-radius:10px;padding:10px 12px;margin:0}.clsrule legend{font-weight:700;padding:0 4px}
 .clsrule .row{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}.clsrule .row label,.clsgrp summary label,.clsgrp .units label{display:inline-flex!important;flex-direction:row!important;gap:6px;align-items:center;margin:0}.clsrule input[type=checkbox],.clsrule input[type=radio]{width:auto;min-height:0;margin:0}.clsrule input[type=time]{width:auto}.clsgrp summary{display:flex;gap:8px;align-items:center}
@@ -2630,6 +2631,8 @@ const TX={
  "cl.keep":["1位《い》を まもろう！","1いを まもろう！"],"cl.nome":["あそぶと クラスの ランキングに のるよ！"],
  "cl.res2":["クラスで"],"cl.upn":[n=>`⬆ ${n}つ あがった！`],"cl.newin":["ランキングに のったよ！"],
  "cl.all":["ランキングを ぜんぶ 見《み》る","ランキングを ぜんぶ みる"],"cl.rkgo":["ランキング"],
+ "cl.ask.t":["クラスの ランキング"],"cl.ask":["クラスの みんなと タイムや れんぞくを くらべられるよ。先生《せんせい》に「ひらめっとで クラスを つくって！」と たのんでみよう！","クラスの みんなと タイムや れんぞくを くらべられるよ。せんせいに「ひらめっとで クラスを つくって！」と たのんでみよう！"],
+ "cl.ask.s":["クラスに 入《はい》ると、ここに クラスの 順位《じゅんい》が 出《で》るよ。先生《せんせい》に たのんでみよう！","クラスに はいると、ここに クラスの じゅんいが でるよ。せんせいに たのんでみよう！"],
  "cl.url.q":[t=>`「${t}」に 入《はい》る？`,t=>`「${t}」に はいる？`],"cl.url.d":["名前《なまえ》は 入《い》れなくて いいよ。じどうで ニックネームが つくよ。","なまえは いれなくて いいよ。じどうで ニックネームが つくよ。"],
  "cl.url.move":[t=>`いまは「${t}」に 入《はい》って いるよ。こちらに うつると、いまの クラスの きろくは きえるよ。`,t=>`いまは「${t}」に はいって いるよ。こちらに うつると、いまの クラスの きろくは きえるよ。`],
  "cl.url.in":["もう この クラスに 入《はい》って いるよ！","もう この クラスに はいって いるよ！"],"cl.url.ok":["クラスに 入《はい》ったよ！","クラスに はいったよ！"],
@@ -4014,7 +4017,7 @@ function finish(){
     ${badge?`<div class="newbest rs-badge">${badge}</div>`:""}
     <div class="num">${numHtml}</div>
     <div class="stats"><span>${T("r.answered")} <b>${T("r.n",total)}</b></span><span>${T("r.acc")} <b>${acc}%</b></span>${bestHtml}</div>
-    ${p.task||!nextMsg?"":`<div class="nextm">${medalize(esc(nextMsg))}</div>`}${spNote?`<div class="note">${esc(spNote)}</div>`:""}${spr&&clsOn()&&clsMine()&&CL.keyOf(p)&&!p.task&&!LESSON?`<div id="clsres" role="status"></div>`:""}
+    ${p.task||!nextMsg?"":`<div class="nextm">${medalize(esc(nextMsg))}</div>`}${spNote?`<div class="note">${esc(spNote)}</div>`:""}${spr&&clsOn()&&CL.keyOf(p)&&!p.task&&!LESSON?(clsMine()?`<div id="clsres" role="status"></div>`:clsAskHtml()):""}
     ${paid>0?`<div class="rs-pill">${acornSvg()}${T("col.r.get",paid)}</div>`:""}
     </div>
     <div class="rs-act">
@@ -4517,7 +4520,7 @@ function renderRecord(msg){
     <div class="topbar"><button class="back" onclick="go('#home')">${BK()}</button><b>${T("rec.t")}</b><span></span></div>
     ${recHero(b)}
     ${recProg(b)}
-    ${clsOn()?clsRecHtml():""}
+    ${clsOn()&&clsMine()?clsRecHtml():""}
     <details class="recmore"><summary>${T("rec2.more")}</summary>${unitBook(b)}</details>
     <p class="note">${T("rec.safe")}</p>
     <div class="bak"><h3>${ic("save")} ${T("rec.bk")}</h3>
@@ -4532,7 +4535,7 @@ function renderRecord(msg){
     ${moveAgainHtml()}
   </div>`;
   recBind();
-  colBackupBind(); if(clsOn()) clsRecBind();
+  colBackupBind(); if(clsOn()&&clsMine()) clsRecBind();      // クラスに 入って いない 子には 出さない（2026-12-01 ユーザー）
   $("#bkMake").onclick=()=>{ $("#bkCode").textContent=bkMake(); $("#bkOut").classList.remove("hidden"); };
   $("#bkCopy").onclick=()=>navigator.clipboard?.writeText($("#bkCode").textContent).then(()=>$("#bkCopy").textContent=T("r.copied"),()=>{});
   $("#bkGo").onclick=()=>{
@@ -9840,6 +9843,8 @@ function clsRecBind(){
   };
 }
 /* とっくんの おわり：ベストを クラスに 送る（タイムアタックは かぞえた 回だけ） */
+/* クラスに 入って いない 子：順位の かわりに「先生に たのんでみよう」（2026-12-01 ユーザー：あとで 有料版の クラスに つなげる） */
+const clsAskHtml=()=>`<div class="clsask" role="note"><span class="e" aria-hidden="true">🏆</span><span><b>${T("cl.ask.t")}</b>${T("cl.ask")}</span></div>`;
 /* リザルト：クラスの 順位を いつも 出す（2026-12-01 ユーザー「リザルトでは 必ず」）。記録に なる 回は 送って 順位の 変化、ならない 回は いまの 順位 */
 function clsSend(p,spr){
   if(!clsOn()) return;
@@ -9899,7 +9904,8 @@ function clsDeco(){
 if(typeof MutationObserver!=="undefined") new MutationObserver(()=>{ clearTimeout(clsDeco.t); clsDeco.t=setTimeout(clsDeco,30); }).observe(app,{childList:true,subtree:true});
 /* どれで あそぶ？：タイムアタック・サドンデスの 下に 上位と じぶん、「あと …」 */
 function clsSheet(u,el){
-  if(!clsOn()||LESSON) return; const c=clsMine(); if(!c) return;
+  if(!clsOn()||LESSON) return; const c=clsMine();
+  if(!c){ const at=el.querySelector(".umwrap.um-sd")||el.querySelector(".umbtn.um-sd"); if(at) (at.classList.contains("umwrap")?at:at.parentNode).insertBefore(h("div",{class:"clsmini",role:"note",innerHTML:"🏆 "+T("cl.ask.s")}),at.classList.contains("umwrap")?null:at.nextSibling); return; }
   ["ta","sd"].forEach(m=>{
     const at=el.querySelector(".umwrap.um-"+m)||el.querySelector(".umbtn.um-"+m); if(!at) return;
     const k="u:"+u.id, box=h("div",{class:"clsmini",role:"note"}); box.textContent=T0("cl.wait");
@@ -9914,7 +9920,7 @@ function clsSheet(u,el){
 /* #crank?k=…&m=… ：クラスの ランキング */
 function renderClsRank(q){
   setLG(ui.grade);
-  const c=clsOn()?clsMine():null;
+  const c=clsOn()?clsMine():null; if(!c) return go("#home");      // クラスに 入って いない 子には ランキングを 出さない（2026-12-01 ユーザー）
   app.innerHTML=`<div class="rec clsrank"><div class="topbar"><button class="back" onclick="go('#record')">${BK()}</button><b>${T("cl.t")}</b><span></span></div><div id="clsBody" class="clsbody">${c?T("cl.wait"):T("cl.join.d")}</div></div>`;
   if(!c) return;
   const body=$("#clsBody");
