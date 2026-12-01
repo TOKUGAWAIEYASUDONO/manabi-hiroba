@@ -111,27 +111,32 @@
   const QCODE = "*mjser";        // q の中身：* はじめの1たい／m j s e r その教科の「できた」
   /* きせかえ（v3.3）。s＝つける場所（h ぼうし／p もちもの／b はいけい／t しょうごう）。ch＝絵文字（Unicode 12 までの物だけ。Windows 10・ChromeOS で 出る）。
      price＝どんぐり（1日に もらえるのは 10こまで。毎日10分の子で 1日 4〜6こ なので、3〜4こ＝1日、5〜8こ＝1〜2日、10〜15こ＝2〜4日）。
-     un＝買わずに 学びで もらえる：["can",n] できた以上の単元が n こ／["mst",n] マスターが n こ／["nk",st] どれかの まなびっこが なかよしの すがた st。
+     un＝買わずに 学びで もらえる：["st",n] どうじょうの ★の 合計が n こ（2026-12-01：「できた」「マスター」の 数から ★に かえた。子どもに 見える しるしは ★だけ なので）／["bz",id] たんけんで その ボスを たおした／["can",0] なかまが いれば／["nk",st] どれかの まなびっこが なかよしの すがた st。
      bg＝はいけいの 色（上→下）。名前は 画面の文言の表（col.kz.i.*）。KZ_IDS は バックアップと 友だち対戦で 送る 番号なので、追加だけ。順番を変えない。
      品は Qalc（MIT, GIGAyama）src/data/shop.js の ぼうし・もちもの・はいけい・しょうごうから 学校に 合う物を えらび、値段を どんぐりに 合わせた */
   const KZ = [
     { id: "h-ribbon", s: "h", ch: "🎀", price: 3 }, { id: "h-leaf", s: "h", ch: "🍃", price: 3 }, { id: "h-cap", s: "h", ch: "🧢", price: 4 },
     { id: "h-flower", s: "h", ch: "🌸", price: 5 }, { id: "h-straw", s: "h", ch: "👒", price: 6 }, { id: "h-clover", s: "h", ch: "🍀", price: 6 },
     { id: "h-star", s: "h", ch: "🌟", price: 8 }, { id: "h-sunflower", s: "h", ch: "🌻", price: 8 }, { id: "h-tophat", s: "h", ch: "🎩", price: 10 },
-    { id: "h-crown", s: "h", ch: "👑", price: 15 }, { id: "h-sprout", s: "h", ch: "🌱", un: ["can", 1] }, { id: "h-grad", s: "h", ch: "🎓", un: ["mst", 3] },
+    { id: "h-crown", s: "h", ch: "👑", price: 15 }, { id: "h-sprout", s: "h", ch: "🌱", un: ["st", 3] }, { id: "h-grad", s: "h", ch: "🎓", un: ["st", 100] },
     { id: "p-pencil", s: "p", ch: "✏️", price: 3 }, { id: "p-book", s: "p", ch: "📖", price: 4 }, { id: "p-ball", s: "p", ch: "⚽", price: 4 },
     { id: "p-palette", s: "p", ch: "🎨", price: 6 }, { id: "p-ruler", s: "p", ch: "📐", price: 6 }, { id: "p-telescope", s: "p", ch: "🔭", price: 10 },
-    { id: "p-bag", s: "p", ch: "🎒", un: ["nk", 1] }, { id: "p-abacus", s: "p", ch: "🧮", un: ["can", 10] },
+    { id: "p-bag", s: "p", ch: "🎒", un: ["nk", 1] }, { id: "p-abacus", s: "p", ch: "🧮", un: ["st", 30] },
     { id: "b-forest", s: "b", ch: "🌳", price: 6, bg: ["#e6f5d9", "#a9d98f"] }, { id: "b-sakura", s: "b", ch: "🌸", price: 8, bg: ["#fff0f5", "#f6bfd3"] },
     { id: "b-sea", s: "b", ch: "🌊", price: 8, bg: ["#e3f4fc", "#94cdee"] }, { id: "b-momiji", s: "b", ch: "🍁", price: 8, bg: ["#fff1dc", "#f2b183"] },
     { id: "b-sunrise", s: "b", ch: "🌅", price: 10, bg: ["#fff4c7", "#ffb999"] }, { id: "b-rainbow", s: "b", ch: "🌈", price: 12, bg: ["#ffe3e3", "#fff4c2", "#dcf5d6", "#d9ecff", "#eadcff"] },
     { id: "b-snow", s: "b", ch: "🏔️", price: 12, bg: ["#f6f9fc", "#c3d7ec"] }, { id: "b-stars", s: "b", ch: "🌠", un: ["nk", 2], bg: ["#c9d2f5", "#8f86d1"] },
     { id: "t-ippo", s: "t", ch: "🌱", un: ["can", 0] }, { id: "t-renshu", s: "t", ch: "✏️", price: 3 }, { id: "t-lucky", s: "t", ch: "🍀", price: 4 },
     { id: "t-chall", s: "t", ch: "🎲", price: 5 }, { id: "t-monoshiri", s: "t", ch: "📚", price: 6 }, { id: "t-tantei", s: "t", ch: "🔍", price: 8 },
-    { id: "t-hirameki", s: "t", ch: "🧠", price: 10 }, { id: "t-star", s: "t", ch: "🌟", price: 12 }, { id: "t-kotsu", s: "t", ch: "🐢", un: ["can", 3] },
-    { id: "t-friend", s: "t", ch: "🤝", un: ["nk", 1] }, { id: "t-owl", s: "t", ch: "🦉", un: ["mst", 1] }, { id: "t-100", s: "t", ch: "💯", un: ["mst", 5] },
+    { id: "t-hirameki", s: "t", ch: "🧠", price: 10 }, { id: "t-star", s: "t", ch: "🌟", price: 12 }, { id: "t-kotsu", s: "t", ch: "🐢", un: ["st", 10] },
+    { id: "t-friend", s: "t", ch: "🤝", un: ["nk", 1] }, { id: "t-owl", s: "t", ch: "🦉", un: ["st", 60] }, { id: "t-100", s: "t", ch: "💯", un: ["st", 150] },
     { id: "t-yac1000", s: "t", ch: "🏅", un: ["ach", "c1000"] }, { id: "t-yanm30", s: "t", ch: "🎯", un: ["ach", "nm30"] }, { id: "t-yaniji", s: "t", ch: "🌈", un: ["ach", "r4_10"] },
-    { id: "t-yam100", s: "t", ch: "⏱️", un: ["ach", "m100t60"] }, { id: "t-yameter", s: "t", ch: "🧭", un: ["ach", "mtall"] }, { id: "t-yakira", s: "t", ch: "✨", un: ["ach", "kira1"] }
+    { id: "t-yam100", s: "t", ch: "⏱️", un: ["ach", "m100t60"] }, { id: "t-yameter", s: "t", ch: "🧭", un: ["ach", "mtall"] }, { id: "t-yakira", s: "t", ch: "✨", un: ["ach", "kira1"] },
+    /* 2026-12-01：たんけんの ボスを たおすと もらえる（["bz", ずかんの id]。b1〜b6 ステージボス／r1〜r6 レアボス）。うしろに 足すだけ */
+    { id: "h-bz1", s: "h", ch: "🍄", un: ["bz", "b1"] }, { id: "p-bz2", s: "p", ch: "🍭", un: ["bz", "b2"] }, { id: "p-bz3", s: "p", ch: "🎋", un: ["bz", "b3"] },
+    { id: "p-bz4", s: "p", ch: "🥁", un: ["bz", "b4"] }, { id: "b-bz5", s: "b", ch: "☁️", un: ["bz", "b5"], bg: ["#bfe3ff", "#f4fbff"] }, { id: "h-bz6", s: "h", ch: "💎", un: ["bz", "b6"] },
+    { id: "b-bzr1", s: "b", ch: "✨", un: ["bz", "r1"], bg: ["#274b3c", "#7fb58f"] }, { id: "h-bzr2", s: "h", ch: "🍮", un: ["bz", "r2"] }, { id: "p-bzr3", s: "p", ch: "🎍", un: ["bz", "r3"] },
+    { id: "b-bzr4", s: "b", ch: "🎆", un: ["bz", "r4"], bg: ["#2a2f6b", "#8a6fc7"] }, { id: "p-bzr5", s: "p", ch: "🐉", un: ["bz", "r5"] }, { id: "h-bzr6", s: "h", ch: "🎁", un: ["bz", "r6"] }
   ];
   const KZ_IDS = KZ.map(k => k.id), KZ_SLOT = ["h", "p", "b", "t"];
   const KZ_BY = new Map(KZ.map(k => [k.id, k]));
@@ -179,6 +184,7 @@
     const fresh = [], B = S.bz; let opened = -1;
     for (const id of ids || []) if (BZ_IDS.includes(id) && !B.s.includes(id)) { B.s.push(id); fresh.push(id); }
     for (const st of cl || []) if (st >= 0 && st < BZ_N - 1 && st + 1 > B.o) { B.o = st + 1; opened = B.o; }
+    if (fresh.length) keepUp(S);      // ボスの きせかえを もらった物（kp.z）に のこす
     return { fresh, opened };
   }
   /* おうかん：その ステージで とれた じょうけん cr（[クリア, ハート, ひっさつ]）を 足す。key（単元の キー）が あれば 単元ごとの 記録（u）にも 足す。
@@ -519,6 +525,8 @@
     if (S.kp && S.kp.z.includes(k.id)) return true;                      // 一度 もらった物は のこす（kp.z）
     const [c, n] = k.un;
     if (c === "ach") return !!(S.y && S.y.a.includes(n));
+    if (c === "st") return stSum(S) >= n;
+    if (c === "bz") return !!(S.bz && S.bz.s.includes(n));
     if (c === "nk") return Object.keys(S.mk.own).some(id => mkStageP(S.mk.own[id].p) >= n);
     const sm = summary(S);
     return c === "can" ? sm.can >= n : c === "mst" ? sm.master >= n : false;
@@ -894,7 +902,7 @@
   /* もらった物は、いまの 記録から 計算できない 物（前の 基準で もらった物）だけ 入れる。読んだ あとの keepUp が のこりを 計算する */
   function kpOnly(S) {
     const K = S.kp, P = new Map(PARTS.map(p => [p.id, p])), N = { ...S, kp: kpFresh() };      // N：もらった物を わすれた ときの 計算
-    return { p: K.p.filter(id => !partHave(N, P.get(id))), z: K.z.filter(id => !kzUnlocked(N, KZ_BY.get(id))), r: UNIT_IDS.filter(id => K.r[id] > yaRankNow(S, id)) };
+    return { p: K.p.filter(id => !partHave(N, P.get(id))), z: K.z.filter(id => KZ_BY.get(id).un[0] === "bz" || !kzUnlocked(N, KZ_BY.get(id))), r: UNIT_IDS.filter(id => K.r[id] > yaRankNow(S, id)) };
   }
   function kpStr(S) {
     const K = kpOnly(S);

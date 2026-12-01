@@ -550,16 +550,16 @@ t("アバター：自分の 子は もっている子だけ。きめていなけ
 });
 /* ---------- v3.3：きせかえ（Qalc 合体 段階4。どんぐりで 買う・学びで もらう） ---------- */
 const kzState = () => { const S = mkState(); S.ac.e = 200; S.ac.s = 0; return S; };
-t("きせかえ：品の表（ぼうし12・もちもの8・はいけい8・しょうごう18：うち6つは やりこみの じっせきで もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
+t("きせかえ：品の表（ぼうし16・もちもの13・はいけい11・しょうごう18：うち6つは やりこみの じっせきで、12こは たんけんの ボスから もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
   const by = sl => C.KZ.filter(k => k.s === sl).length;
-  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [12, 8, 8, 18]);
+  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [16, 13, 11, 18]);
   assert.strictEqual(new Set(C.KZ_IDS).size, C.KZ_IDS.length);
   assert(C.KZ_IDS.length <= 1294, "番号＋1 が 2字に 入る");
   for (const k of C.KZ) {
     assert(/^[hpbt]-[a-z0-9]+$/.test(k.id) && k.id.length <= 16 && k.id[0] === k.s, k.id);
     assert(!!k.price !== !!k.un, k.id + "：買う物か もらう物の どちらか");
     if (k.price) assert(Number.isInteger(k.price) && k.price >= 1 && k.price <= C.CAP * 2, k.id);
-    if (k.un) assert((["can", "mst", "nk"].includes(k.un[0]) && Number.isInteger(k.un[1])) || (k.un[0] === "ach" && C.YA_ACH.some(a => a.id === k.un[1])), k.id);
+    if (k.un) assert((["can", "st", "nk"].includes(k.un[0]) && Number.isInteger(k.un[1])) || (k.un[0] === "bz" && C.BZ_IDS.includes(k.un[1])) || (k.un[0] === "ach" && C.YA_ACH.some(a => a.id === k.un[1])), k.id);
     if (k.s === "b") assert(Array.isArray(k.bg) && k.bg.length >= 2 && k.bg.every(c => /^#[0-9a-f]{6}$/.test(c)), k.id);
     for (const ch of k.ch) { const cp = ch.codePointAt(0); assert(cp < 0x1FA70 || cp === 0xFE0F, k.id + " " + cp.toString(16)); }   // 1FA70〜（Unicode 12 の後半〜）は つかわない
   }
@@ -576,15 +576,19 @@ t("きせかえ：買う（どんぐりが へる・二重に 買えない・足
   const F = C.fresh(D); F.ac.e = 50; assert(!C.kzBuy(F, "h-ribbon"));
   assert(C.kzHas(S, "h-crown")); assert(!C.kzHas(S, "h-cap"));
 });
-t("きせかえ：学びで もらう物（できた・マスター・なかよし）。条件を こえると もっている。下がらない", () => {
+t("きせかえ：学びで もらう物（★の 合計・なかよし・ボス）。条件を こえると もっている。下がらない", () => {
   const S = kzState(), sm = C.summary(S);
   assert(C.kzHas(S, "t-ippo"));                                                   // まなびっこが いれば はじめから
-  assert.strictEqual(C.kzHas(S, "h-sprout"), sm.can >= 1);
-  assert.strictEqual(C.kzHas(S, "t-owl"), sm.master >= 1);
+  assert.strictEqual(C.kzHas(S, "h-sprout"), C.stSum(S) >= 3);
+  assert.strictEqual(C.kzHas(S, "t-owl"), C.stSum(S) >= 60);
   assert(C.kzHas(S, "p-bag") && C.kzHas(S, "t-friend") && C.kzHas(S, "b-stars"));  // さんかくるが いっしょに まなぶ（p=9）
   const F = C.fresh(D); assert(!C.kzHas(F, "t-ippo"));                            // まなびっこが いなければ まだ
   F.mk.own.eimaru = { d: D, p: 0, ld: D, k: 0, v: 0 }; assert(C.kzHas(F, "t-ippo")); assert(!C.kzHas(F, "h-sprout")); assert(!C.kzHas(F, "p-bag"));
-  F.u["m3-amari"] = [2, D, D]; assert(C.kzHas(F, "h-sprout")); assert(!C.kzHas(F, "t-owl"));
+  C.stSync(F, { "m3-amari": [3, 0, 0] }); assert(C.kzHas(F, "h-sprout")); assert(!C.kzHas(F, "t-kotsu"));      // ★3こ（2026-12-01：★の 合計で もらう）
+  C.stSync(F, { "m3-amari": [3, 3, 3], "m3-man": [1, 0, 0] }); assert(C.kzHas(F, "t-kotsu")); assert(!C.kzHas(F, "p-abacus"));
+  assert(!C.kzHas(F, "h-bz1")); const g = C.bzKo(F, ["z", "b1"], [0]); assert(g.fresh.includes("b1") && C.kzHas(F, "h-bz1") && !C.kzHas(F, "p-bz2") && F.kp.z.includes("h-bz1"));      // ボスを たおすと もらえる
+  F.bz.s = []; assert(C.kzHas(F, "h-bz1"), "一度 もらった物は のこる");
+  const B = C.hrParse(C.hrMake(F)); assert(B && B.kp.z.includes("h-bz1"), "ボスの きせかえは バックアップに 入る");
   F.mk.own.eimaru.p = 3; assert(C.kzHas(F, "p-bag")); assert(!C.kzHas(F, "b-stars"));
 });
 t("きせかえ：つける・はずす・つけかえる（その場所の物で、もっている物だけ。もっていない子には つけない）", () => {

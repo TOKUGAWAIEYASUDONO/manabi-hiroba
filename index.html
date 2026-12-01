@@ -2590,12 +2590,15 @@ body[data-v="home"]{background:radial-gradient(120% 70% at 50% 0%,#c4f4ff 0%,#63
 .gh-say{position:absolute;left:38%;top:24%;z-index:3;max-width:17em;background:#fff;border:3px solid var(--edge);border-radius:22px;padding:9px 16px;font-size:16px;line-height:1.6;box-shadow:0 5px 0 rgba(90,51,6,.35);color:var(--ink)}
 .gh-say:after{content:"";position:absolute;left:28px;bottom:-14px;border:10px solid transparent;border-top:14px solid var(--edge);border-bottom:0}
 .gh-gates{position:absolute;right:20px;top:128px;bottom:104px;width:44%;max-width:640px;display:flex;flex-direction:column;justify-content:center;gap:14px;z-index:4}
-.gh-gate{position:relative;flex:1;max-height:210px;min-height:0;border-radius:22px;border:4px solid #fff;outline:3px solid var(--edge);box-shadow:0 7px 0 var(--edge),0 16px 22px rgba(0,0,0,.28);overflow:hidden;transform:skewX(-5deg);background:#333;padding:0;color:#fff;text-align:left;cursor:pointer}
-.gh-gate:active{transform:skewX(-5deg) translateY(4px);box-shadow:0 3px 0 var(--edge),0 8px 12px rgba(0,0,0,.28)}
-.gh-gate:focus-visible{outline:4px solid #fff36b;outline-offset:2px}
+/* 2026-12-01：ななめに するのは わく（.gh-fr）だけ。文字（.gh-tx）は ななめに しない（ななめに すると 文字が ぼやけて 見える） */
+.gh-gate{position:relative;flex:1;max-height:210px;min-height:0;border:0;background:none;box-shadow:none;padding:0;color:#fff;text-align:left;cursor:pointer}
+.gh-fr{position:absolute;inset:0;border-radius:22px;border:4px solid #fff;outline:3px solid var(--edge);box-shadow:0 7px 0 var(--edge),0 16px 22px rgba(0,0,0,.28);overflow:hidden;transform:skewX(-5deg);background:#333}
+.gh-gate:active .gh-fr{box-shadow:0 3px 0 var(--edge),0 8px 12px rgba(0,0,0,.28)}
+.gh-gate:focus-visible{outline:none}.gh-gate:focus-visible .gh-fr{outline:4px solid #fff36b;outline-offset:2px}
+.gh-tx{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding:0 8%}
 .gh-gates[data-n="3"] .gh-gate:nth-child(1){margin-left:9%}.gh-gates[data-n="3"] .gh-gate:nth-child(2){margin-left:4.5%;margin-right:4.5%}.gh-gates[data-n="3"] .gh-gate:nth-child(3){margin-right:9%}
 .gh-gates[data-n="2"] .gh-gate:nth-child(1){margin-left:7%}.gh-gates[data-n="2"] .gh-gate:nth-child(2){margin-right:7%}
-.gh-in{position:absolute;inset:0;transform:skewX(5deg) scale(1.08);display:flex;align-items:center;padding:0 7%}
+.gh-in{position:absolute;inset:0;transform:skewX(5deg) scale(1.08)}
 .gh-bg{position:absolute;inset:-2px -8%;background:center/cover}
 .gh-tint,.gh-shine{position:absolute;inset:0}
 .g-dojo .gh-bg{background-image:url(vendor/img/battle/stage1.webp);background-position:center 35%;filter:hue-rotate(150deg) saturate(1.1) brightness(1.1)}
@@ -2610,7 +2613,7 @@ body[data-v="home"]{background:radial-gradient(120% 70% at 50% 0%,#c4f4ff 0%,#63
 .gh-txt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;max-width:72%}
 .gh-ttl{font-size:clamp(28px,3.5vw,48px);line-height:1.15;letter-spacing:.02em;-webkit-text-stroke:7px #4a2806;paint-order:stroke fill;text-shadow:0 5px 0 rgba(0,0,0,.25);display:flex;align-items:center;white-space:nowrap}
 .gh-num{-webkit-text-stroke:0;text-shadow:none;display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--edge);font-size:17px;margin-right:8px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
-.gh-sub{font-size:clamp(12px,1.2vw,15.5px);margin-top:6px;-webkit-text-stroke:4px #4a2806;paint-order:stroke fill;line-height:1.4}
+.gh-sub{font-size:clamp(12px,1.2vw,15.5px);margin-top:6px;-webkit-text-stroke:3px #4a2806;paint-order:stroke fill;line-height:1.4}
 .gh-chip{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:rgba(40,20,0,.78);border:2px solid #ffd76a;border-radius:99px;padding:2px 12px 2px 5px;font-size:13px;color:#fff3c4;line-height:1.5}
 .gh-chip img{width:20px;height:20px}
 .gh-art{position:absolute;right:5%;bottom:-4%;height:104%;width:auto;z-index:1;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
@@ -2772,7 +2775,10 @@ body[data-v="home"] #hRec{display:none}
 .ks-pic img{width:68px;height:68px;max-width:none}
 .ks-nm{font-size:12.5px;line-height:1.35;text-align:center;overflow-wrap:anywhere}
 .ks-f{margin-top:auto;display:inline-flex;align-items:center;gap:3px;border-radius:99px;padding:0 9px;font-size:12px;line-height:1.7;white-space:nowrap}
-.ks-f.on{background:#1b7a4b;color:#fff}.ks-f.have{background:#e9f4e4;color:#1b5a3a}.ks-f.pr{background:rgba(48,28,4,.85);color:#ffe9a8}.ks-f.pr .art{width:15px;height:15px}.ks-f.lk img{width:22px;height:22px}
+.ks-f.on{background:#1b7a4b;color:#fff}.ks-f.have{background:#e9f4e4;color:#1b5a3a}.ks-f.pr{background:rgba(48,28,4,.85);color:#ffe9a8}.ks-f.pr .art{width:15px;height:15px}.ks-f.lk img{width:22px;height:22px}.ks-f.lk.tg{background:#efe6ff;color:#4a2a8a;font-weight:700}
+.ks-pgw{display:flex;align-items:center;gap:8px;margin-top:4px}.ks-pg{flex:1;max-width:180px;height:10px;border-radius:99px;background:#eadfc8;overflow:hidden}.ks-pg i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd34d,#ff9f1a)}.ks-pgw em{font-style:normal;font-size:12px;font-weight:700;color:#5a3306;white-space:nowrap}
+.btn.ks-go{background:linear-gradient(180deg,#4bb7ff,#1f7fd6);border-color:#0f4f94;color:#fff;box-shadow:0 4px 0 #0f4f94}
+.sg-kz{display:flex;flex-direction:column;align-items:center;gap:6px}.sg-kz .kzi{display:inline-flex;vertical-align:middle}
 .ks-it.on{border-color:#1b7a4b;box-shadow:0 5px 0 #145a37;background:linear-gradient(#f4fff2,#d5f2d0)}
 .ks-it.on::after{content:"✓";position:absolute;right:-6px;top:-8px;width:26px;height:26px;border-radius:50%;background:#1b7a4b;color:#fff;border:2px solid #fff;display:grid;place-items:center;font-size:15px}
 .ks-it.no .ks-pic{filter:grayscale(.75);opacity:.6}
@@ -2797,9 +2803,30 @@ body[data-v="home"] #hRec{display:none}
   .ksw>.topbar>.ks-ttl{padding:1px 14px;font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){.ks-me{animation:none}}
+/* きせかえの レア度：1 ノーマル（茶）／2 レア（青）／3 スーパーレア（むらさき）／4 でんせつ（金・にじ） */
+.ks-r{display:inline-block;border-radius:99px;padding:0 8px;font-size:11px;line-height:1.65;color:#fff;white-space:nowrap;vertical-align:middle;border:1.5px solid rgba(255,255,255,.85)}
+.ks-r.r1{background:#7d6a4c}.ks-r.r2{background:linear-gradient(#4f97f5,#2462c9)}.ks-r.r3{background:linear-gradient(#b47cf5,#7a35c9)}
+.ks-r.r4{background:linear-gradient(90deg,#e8443a,#f08a1c,#d9a900,#2f9e55,#2f7fd8,#8a4cd0);text-shadow:0 1px 0 rgba(60,30,0,.55)}
+.ks-it>.ks-r{position:absolute;left:-5px;top:-9px;z-index:2;transform:rotate(-4deg);box-shadow:0 2px 0 rgba(90,51,6,.45)}
+.ks-it{margin-top:6px}
+.ks-it.r2:not(.on):not(.sel){border-color:#2462c9;box-shadow:0 5px 0 #17468f}
+.ks-it.r3:not(.on):not(.sel){border-color:#7a35c9;box-shadow:0 5px 0 #54218f;background:linear-gradient(#fff,#f1e6ff)}
+.ks-it.r4:not(.on):not(.sel){border-color:#d99a00;box-shadow:0 5px 0 #9c6a00;background:linear-gradient(120deg,#fff3f0,#fff8dc 35%,#eaffea 60%,#e8f1ff 80%,#f5eaff)}
+.ks-it.r3.no:not(.sel){background:linear-gradient(#f4f0f8,#e6dcef)}.ks-it.r4.no:not(.sel){background:linear-gradient(120deg,#f5eeee,#f5f1de 35%,#e8f1e8 60%,#e6ebf3 80%,#eee8f3)}
+.ks-it.r2:active,.ks-it.r3:active,.ks-it.r4:active{box-shadow:0 1px 0 var(--edge)}
+.ks-it.r4:not(.no) .ks-pic{animation:kspika 2.4s ease-in-out infinite}
+@keyframes kspika{50%{filter:drop-shadow(0 0 7px #ffd54a) brightness(1.08)}}
+.ks-leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 2px 12px;align-items:center}
+.ks-lg{display:inline-flex;align-items:center;gap:5px;font-size:12.5px}.ks-lg b{font-weight:400;color:var(--edge)}
+.ks-worn{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:3px 0 2px}
+.ks-w{display:inline-flex;align-items:center;gap:3px;background:#fff;border-radius:99px;padding:1px 3px 1px 6px;border:2px solid #7d6a4c}.ks-w i{font-style:normal;font-size:15px;line-height:1}
+.ks-w.r2{border-color:#2462c9}.ks-w.r3{border-color:#7a35c9}.ks-w.r4{border-color:#d99a00}
+.ks-ab b .ks-r{font-size:12px;margin-left:4px}
+@media (max-width:760px){.ks-stage{height:236px}.ks-me{height:128px}.ks-worn{margin:1px 0}.ks-w .ks-r{font-size:10px;padding:0 6px}.ks-leg{gap:4px 8px;margin-bottom:10px}.ks-lg{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){.ks-it.r4 .ks-pic{animation:none}}
 /* ---------- 押した 手ごたえ（2026-12-01 ユーザー「クリック感が 前みたいに ほしい」）：どの ふだも おすと しずむ・かげが へる ---------- */
 .gh-gate,.gh-dk,.gh-sj,.gh-prof,.gh-x,.ucard,.umbtn,.udm{transition:transform .07s ease-out,box-shadow .07s ease-out,filter .07s ease-out;-webkit-tap-highlight-color:transparent}
-.gh-gate:active{transform:skewX(-5deg) translateY(6px) scale(.985);box-shadow:0 1px 0 var(--edge),0 4px 8px rgba(0,0,0,.25);filter:brightness(.93)}
+.gh-gate:active{transform:translateY(6px);filter:brightness(.93)}.gh-gate:active .gh-fr{box-shadow:0 1px 0 var(--edge),0 4px 8px rgba(0,0,0,.25)}
 .gh-dk:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--edge);filter:brightness(.95)}
 .gh-sj:active{transform:translateY(5px);box-shadow:0 1px 0 var(--edge);filter:brightness(.93)}
 .gh-prof:active,.gh-x:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
@@ -2809,7 +2836,7 @@ body[data-v="home"] #hRec{display:none}
 .hbtn:active:not(:disabled),.back:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--edge)}
 .pad button:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--edge);filter:brightness(.94)}
 @media (hover:hover){
-  .gh-gate:hover:not(:active){transform:skewX(-5deg) translateY(-3px);filter:brightness(1.06)}
+  .gh-gate:hover:not(:active){transform:translateY(-3px);filter:brightness(1.06)}
   .gh-dk:hover:not(:active):not(:disabled),.gh-sj:hover:not(:active){transform:translateY(-3px)}
   .sroom .tile:hover:not(:active),.si .ucard:hover:not(:active),.umbtn:hover:not(:active){transform:translateY(-2px)}
 }
@@ -2845,7 +2872,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/tools-viz.js?v=0582ba52"></script>
 <script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
-<script src="data/collection.js?v=ceb195b2"></script>
+<script src="data/collection.js?v=17d06480"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -3162,6 +3189,21 @@ const TX={
  "gh.say0":["まずは どうじょうで とっくん しよう！"],"gh.say1":["★が ふえたね！ うでだめしに いってみよう"],"gh.say2":["きょうも とっくん しよう！"],"gh.say3":["たんけんで ボスに ちょうせん しよう！"],
  "gh.sheet":["どうじょうを えらぼう"],"gh.sheet.d":["とっくんで ★3を とると、その 単元《たんげん》で うでだめしが できるよ"],"gh.close":["とじる"],"gh.menu":["メニュー"],
  "ks.t":["きせかえの へや"],"ks.tab.sb":["すがた"],"ks.on":["つけてるよ"],"ks.try":["ためしに つけてるよ"],"ks.buy":[n=>`${n}こで かう`],"ks.canbuy":["どんぐりで かえるよ"],"ks.short":[n=>`どんぐりが あと ${n}こ たりないよ`],
+ "ks.r.1":["ノーマル"],"ks.r.2":["レア"],"ks.r.3":["スーパーレア"],"ks.r.4":["でんせつ"],"ks.rs.1":["ノーマル"],"ks.rs.2":["レア"],"ks.rs.3":["Sレア"],"ks.rs.4":["でんせつ"],"ks.leg":["レアど"],"ks.worn":["いま つけている もの"],
+ "ks.how.st":[n=>`どうじょうで ★を ぜんぶで ${n}こ あつめると もらえるよ`],
+ "ks.how.boss":[(nm,st)=>`たんけんの ステージ${st}で ボス「${nm}」を たおすと もらえるよ`],
+ "ks.how.rare":[(nm,st,d)=>`たんけんの ステージ${st}の レアボス「${nm}」を たおすと もらえるよ。レアボスには どんぐり ${d}こで ちょうせん できるよ`],
+ "ks.how.nk":[n=>`ひろばの なかまと なかよく なると もらえるよ。なかまの きょうかを れんしゅうして、なかよしを ${n}に しよう`],
+ "ks.how.a.c":[n=>`もんだいに ぜんぶで ${n}もん せいかいすると もらえるよ`],
+ "ks.how.a.nm":[n=>`1もんも まちがえないで おわる れんしゅうを ${n}かい すると もらえるよ`],
+ "ks.how.a.r4_":[n=>`いつもの・タイムアタック・サドンデスの ★を 9こ ぜんぶ あつめた たんげんを ${n}こ つくると もらえるよ`],
+ "ks.how.a.m100t":["100マスけいさんを 1ぷんより はやく おわらせると もらえるよ"],
+ "ks.how.a.mt":["めもりめいじんの ★を ぜんぶ あつめると もらえるよ"],
+ "ks.how.a.kira":[(c,k)=>`ひろばの なかまが きらきらに なると もらえるよ。なかまの きょうかで ${c}もん せいかいして、いつもの ★3つの たんげんを ${k}こ つくろう`],
+ "ks.now":[(v,n)=>`いま ${v} / ${n}`],"ks.go.dojo":["どうじょうへ いく"],"ks.go.tan":["たんけんへ いく"],"ks.go.hiroba":["ひろばへ いく"],"ks.go.sansu":["さんすうの へやへ いく"],"ks.go.meter":["めもりめいじんへ いく"],
+ "ks.tag.boss":["ボス"],"ks.tag.rare":["レアボス"],"ks.tag.nk":["なかま"],"ks.tag.ach":["きろく"],"sg.kzgot":[n=>`きせかえ「${n}」を もらったよ！`],
+ "col.kz.i.h-bz1":["きのこの ぼうし"],"col.kz.i.p-bz2":["キャンディの つえ"],"col.kz.i.p-bz3":["ささの は"],"col.kz.i.p-bz4":["おまつり だいこ"],"col.kz.i.b-bz5":["くもの うえ"],"col.kz.i.h-bz6":["ほうせきの かんむり"],
+ "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],
  "ks.hint":["もっている ものは おすと つけられるよ。まだの ものは おすと ためしに つけられるよ。"],"ks.cancel":["やめる"],"ks.bought":[n=>`「${n}」を ゲット！`],
  "gh.home":["ホーム"],"gh.hiroba":[`<span class="gh-l">じぶんの </span>ひろば`],"gh.kise":["きせかえ"],"gh.rec":["きろく"],"gh.code":[`コード<span class="gh-l">で はいる</span>`],
  "ud.t":["うでだめし"],"ud.which":["どの バトルに する？"],"ud.note":["どうじょうの とっくんで ★3つ とった 単元《たんげん》を、バトルで つかえるよ","どうじょうの とっくんで ★3つ とった たんげんを、バトルで つかえるよ"],
@@ -4044,7 +4086,7 @@ function renderHome(){
   const udAny=okU.some(u=>udStars(u.id,b).some(v=>v>0));
   const me=on&&S.sb&&S.sb.c?sbDress(S.sb.c,256,COL.kzOf(S,"sb")):"", meS=on&&S.sb&&S.sb.c?sbDress(S.sb.c,128,COL.kzOf(S,"sb")):"";
   const say=!stars?T("gh.say0"):nUd&&!udAny?T("gh.say1"):tan&&nTan?T("gh.say3"):T("gh.say2");
-  const gate=(cls,id,n,ttl,sub,chip,art,lk)=>`<button type="button" class="gh-gate ${cls}${lk?" lk":""}" id="${id}"><span class="gh-in"><span class="gh-bg"></span><span class="gh-tint"></span><span class="gh-shine"></span><span class="gh-txt"><span class="gh-ttl"><span class="gh-num" aria-hidden="true">${n}</span>${ttl}</span><span class="gh-sub">${sub}</span><span class="gh-chip">${chip}</span></span><img class="gh-art" src="${art}" alt="" decoding="async">${lk?fl("lock","gh-lock"):`<span class="gh-go" aria-hidden="true">GO ▶</span>`}</span></button>`;
+  const gate=(cls,id,n,ttl,sub,chip,art,lk)=>`<button type="button" class="gh-gate ${cls}${lk?" lk":""}" id="${id}"><span class="gh-fr"><span class="gh-in"><span class="gh-bg"></span><span class="gh-tint"></span><span class="gh-shine"></span><img class="gh-art" src="${art}" alt="" decoding="async"></span></span><span class="gh-tx"><span class="gh-txt"><span class="gh-ttl"><span class="gh-num" aria-hidden="true">${n}</span>${ttl}</span><span class="gh-sub">${sub}</span><span class="gh-chip">${chip}</span></span>${lk?fl("lock","gh-lock"):`<span class="gh-go" aria-hidden="true">GO ▶</span>`}</span></button>`;
   const gates=[gate("g-dojo","hDojo",1,T("gh.dojo"),T("gh.dojo.d"),fl("star")+T("gh.star",stars),"vendor/img/fluent/castle.webp",false),
     gate("g-ude","hUde",2,T("gh.ude"),T("hd.ude.d"),nUd?fl("swords")+T("gh.ude.n",nUd):T("gh.ude.lock"),tan?"vendor/img/battle/chest-closed.webp":"vendor/img/battle/boss1-normal.webp",!nUd)];
   if(tan) gates.push(gate("g-tan","hTan",3,T("gh.tan"),T("hd.tan.d"),nTan?fl("compass")+T("gh.tan.n",nTan):T("gh.tan.lock"),"vendor/img/battle/boss3-normal.webp",!nTan));
@@ -4079,7 +4121,7 @@ function renderHome(){
       <a class="gdlink" href="#feedback">こまったこと・こうしてほしいこと</a>
     </div></div>`;     // 先生・ICT向けのリンクは、1〜2年には出さない
   const $i=id=>document.getElementById(id), onc=(id,f)=>{ const e=$i(id); if(e) e.onclick=f; };
-  onc("hDojo",openDojoSheet); onc("hUde",()=>go("#ude")); onc("hTan",()=>go(colTanken()?"#tanken":"#hiroba"));
+  onc("hDojo",openDojoSheet); if(window.GH_AUTO){ window.GH_AUTO=0; setTimeout(()=>{ if(params().path==="home"||!params().path) openDojoSheet(); },0); } onc("hUde",()=>go("#ude")); onc("hTan",()=>go(colTanken()?"#tanken":"#hiroba"));
   onc("ghProf",openGradeSheet); onc("ghHome",()=>window.scrollTo({top:0,behavior:"smooth"}));
   onc("colDoor",()=>go("#hiroba")); onc("ghKise",()=>go("#kisekae"));
   onc("ghRec",()=>go("#record")); onc("ghCode",()=>go("#join"));
@@ -4090,12 +4132,36 @@ function renderHome(){
    もっている物は おすと すぐ つく（もう一度で はずす）。まだの 物は「ためしに つける」→ どんぐりで かう／もらえる 条件を 見る。
    きまり（ねだん・もらえる 条件・つける）は data/collection.js の まま（kzBuy・kzWear・sbBuy・sbSet）。ここは 見た目だけ。 */
 const KS={tab:"h",sel:null,msg:""}, KS_TABS=["sb","h","p","b","t"], KS_ICO={sb:"🐾",h:"🎩",p:"🎒",b:"🌈",t:"🏷️"};
+/* レア度（2026-12-01 ユーザー「きせかえには レア度を」）：1 ノーマル／2 レア／3 スーパーレア／4 でんせつ。きまりは ねだんと もらえる 条件から きめる（data は かえない）。
+   どんぐりの 物：5こ まで＝1、6〜9こ＝2、10こ から＝3。すがた＝2。まなびで もらう 物：はじめの いっぽ＝1／できた1・3、なかよし＝2／できた10、マスター1・3、いっしょに まなぶ なかま＝3／マスター5、やりこみの じっせき＝4（でんせつは まなびでしか 手に 入らない） */
+function ksRare(x){
+  if(x.sb) return 2;
+  if(x.price) return x.price>=10?3:x.price>=6?2:1;
+  const [c,n]=x.un||[];
+  if(c==="ach") return 4;
+  if(c==="bz") return n[0]==="r"?4:3;
+  if(c==="st") return n>=100?4:n>=30?3:n>=10?2:1;
+  if(c==="nk") return n>=2?3:2;
+  return 1;
+}
+const ksRb=(r,full)=>`<span class="ks-r r${r}">${T(full?"ks.r."+r:"ks.rs."+r)}</span>`;
 function renderKisekae(){
   if(!COLOK||colMode()!=="on") return go("#home");
   setLG(ui.grade);
   const S=colTouch();
   if(!S.sb.c){ HS.pane=null; return go("#hiroba"); }      // はじめの 1たいは ひろばで きまる
   KS.sel=null; KS.msg=""; ksDraw();
+}
+/* もらう きせかえの 手に入れかた：{ tag カードの 札, txt せつめい, v/need いまの 数, gl/go すぐ 行く ボタン }。ことばは 子どもに 見える しるし（★・ボス・なかま）だけ */
+function ksHow(S,k){
+  const [c,n]=k.un, G={dojo:()=>{ window.GH_AUTO=1; go("#home"); },tan:()=>go(colTanken()?"#tanken":"#hiroba"),hiroba:()=>go("#hiroba"),sansu:()=>go("#subj?s=sansu"),meter:()=>go("#meter")};
+  const mk=(to,tag,txt,v,need)=>({tag,txt,v:need>1?Math.min(need,v|0):0,need:need>1?need:0,gl:T("ks.go."+to),go:G[to]});
+  if(c==="st") return mk("dojo","★"+n,T("ks.how.st",n),COL.stSum(S),n);
+  if(c==="bz") return mk("tan",T(n[0]==="r"?"ks.tag.rare":"ks.tag.boss"),T(n[0]==="r"?"ks.how.rare":"ks.how.boss",rbp(sgName(n)),+n.slice(1),COL.BZ_RARE),0,0);
+  if(c==="nk"){ const need=COL.MK_STAGE[n]; return mk("hiroba",T("ks.tag.nk"),T("ks.how.nk",need),Math.max(0,...Object.values(S.mk.own).map(o=>o.p|0)),need); }
+  if(c==="ach"){ const a=COL.yaList(S,yaExt()).find(x=>x.id===n)||{g:"",v:0,need:1}, to={c:"dojo",nm:"dojo",r4_:"dojo",m100t:"sansu",mt:"meter",kira:"hiroba"}[a.g]||"dojo";
+    return mk(to,T("ks.tag.ach"),a.g==="kira"?T("ks.how.a.kira",COL.YA_KIRA_C,COL.YA_KIRA_K):T("ks.how.a."+a.g,a.need),a.v,a.need); }
+  return {tag:"",txt:T("col.kz.un.can0"),v:0,need:0};
 }
 function ksDraw(keep){
   const S=colGet(), bal=COL.balance(S), eq=COL.kzOf(S,"sb"), tab=KS.tab;
@@ -4105,25 +4171,29 @@ function ksDraw(keep){
   const items=list(tab), cur=items.find(x=>x.id===KS.sel&&!has(x))||null; if(!cur) KS.sel=null;
   const pid=cur&&cur.sb?cur.id:S.sb.c, peq={...eq}; if(cur&&!cur.sb) peq[tab]=cur.id;
   const bg=peq.b&&kzC(peq.b), ttl=peq.t&&kzC(peq.t);
+  const worn=COL.KZ_SLOT.map(sl=>peq[sl]&&kzC(peq[sl])).filter(Boolean), rsum=r=>{ const l=items.filter(x=>ksRare(x)===r); return [l.filter(has).length,l.length]; };
   const stage=`<div class="ks-stage${bg?" hasbg":""}"${bg?` style="${kzBgCss(bg)}"`:""}>
       ${bg?`<span class="ks-deco" aria-hidden="true"><i>${bg.ch}</i><i>${bg.ch}</i><i>${bg.ch}</i></span>`:""}
       ${cur?`<span class="ks-try">${T("ks.try")}</span>`:""}
       <div class="ks-me">${sbDress(pid,256,{h:peq.h,p:peq.p})}</div><span class="ks-floor" aria-hidden="true"></span>
-      <div class="ks-plate"><b>${sbNm(pid)}</b>${ttl?`<span class="kzt">${ttl.ch} ${kzNm(ttl.id)}</span>`:""}</div></div>`;
+      <div class="ks-plate"><b>${sbNm(pid)}</b>${ttl?`<span class="kzt">${ttl.ch} ${kzNm(ttl.id)}</span>`:""}
+        ${worn.length?`<span class="ks-worn" role="group" aria-label="${esc(rbp(T("ks.worn")))}">${worn.map(k=>`<span class="ks-w r${ksRare(k)}"><i aria-hidden="true">${k.ch}</i>${ksRb(ksRare(k))}</span>`).join("")}</span>`:""}</div></div>`;
   const tabs=KS_TABS.map(t=>{ const l=list(t), n=l.filter(has).length; return `<button type="button" class="ks-tab${t===tab?" on":""}" role="tab" aria-selected="${t===tab}" data-kstab="${t}"><span class="ks-ti" aria-hidden="true">${KS_ICO[t]}</span><b>${t==="sb"?T("ks.tab.sb"):T("col.kz.s."+t)}</b><small${n>=l.length?' class="all"':""}>${n} / ${l.length}</small></button>`; }).join("");
   const card=x=>{ const h=has(x), o=on(x), s=cur&&cur.id===x.id;
     const pic=x.sb?`<img src="vendor/img/soutai/${x.id}-128.webp" alt="" width="128" height="128" decoding="async">`:kzIcon(x);
-    const foot=o?`<span class="ks-f on">${T("ks.on")}</span>`:h?`<span class="ks-f have">${T("col.kz.have")}</span>`:price(x)?`<span class="ks-f pr">${acornSvg("ac")}${price(x)}</span>`:`<span class="ks-f lk">${fl("lock")}</span>`;
-    return `<button type="button" class="ks-it${o?" on":""}${h?"":" no"}${s?" sel":""}${x.sb?" sb":""}" data-ks="${x.id}" aria-pressed="${o||!!s}"><span class="ks-pic">${pic}</span><span class="ks-nm">${nm(x)}</span>${foot}</button>`; };
+    const foot=o?`<span class="ks-f on">${T("ks.on")}</span>`:h?`<span class="ks-f have">${T("col.kz.have")}</span>`:price(x)?`<span class="ks-f pr">${acornSvg("ac")}${price(x)}</span>`:(hw=>hw.tag?`<span class="ks-f lk tg">${hw.tag}</span>`:`<span class="ks-f lk">${fl("lock")}</span>`)(ksHow(S,x));
+    return `<button type="button" class="ks-it r${ksRare(x)}${o?" on":""}${h?"":" no"}${s?" sel":""}${x.sb?" sb":""}" data-ks="${x.id}" aria-pressed="${o||!!s}">${ksRb(ksRare(x))}<span class="ks-pic">${pic}</span><span class="ks-nm">${nm(x)}</span>${foot}</button>`; };
   let act;
+  const how=cur&&!price(cur)?ksHow(S,cur):null;
   if(cur){ const p=price(cur), short=p?p-bal:0;
-    act=`<div class="ks-act sel"><span class="ks-ap">${cur.sb?`<img src="vendor/img/soutai/${cur.id}-128.webp" alt="" width="64" height="64">`:kzIcon(cur)}</span><span class="ks-ab"><b>${nm(cur)}</b><small>${p?(short>0?T("ks.short",short):T("ks.canbuy")):kzUnTxt(cur)}</small></span>
-      <span class="ks-abtn">${p?`<button type="button" class="btn ks-buy" id="ksBuy"${short>0?" disabled":""}>${acornSvg("ac")}${T("ks.buy",p)}</button>`:""}<button type="button" class="btn sub s" id="ksNo">${T("ks.cancel")}</button></span></div>`;
+    act=`<div class="ks-act sel"><span class="ks-ap">${cur.sb?`<img src="vendor/img/soutai/${cur.id}-128.webp" alt="" width="64" height="64">`:kzIcon(cur)}</span><span class="ks-ab"><b>${nm(cur)} ${ksRb(ksRare(cur),true)}</b><small>${p?(short>0?T("ks.short",short):T("ks.canbuy")):how.txt}</small>${how&&how.need?`<span class="ks-pgw"><span class="ks-pg" aria-hidden="true"><i style="width:${Math.round(how.v/how.need*100)}%"></i></span><em>${T("ks.now",how.v,how.need)}</em></span>`:""}</span>
+      <span class="ks-abtn">${p?`<button type="button" class="btn ks-buy" id="ksBuy"${short>0?" disabled":""}>${acornSvg("ac")}${T("ks.buy",p)}</button>`:how&&how.go?`<button type="button" class="btn ks-buy ks-go" id="ksGo">${how.gl} ▶</button>`:""}<button type="button" class="btn sub s" id="ksNo">${T("ks.cancel")}</button></span></div>`;
   } else act=`<div class="ks-act">${KS.msg?`<span class="ks-msg" role="status">${fl("sparkles")}${KS.msg}</span>`:`<span class="ks-hint">${T("ks.hint")}</span>`}</div>`;
   app.innerHTML=`<div class="ksw">
     <div class="topbar"><button type="button" class="back" id="ksBk">${BK()}</button><h2 class="th2 ks-ttl">${T("ks.t")}</h2><span class="gh-cur ks-bal" role="img" aria-label="${esc(rbp(T("col.door.d",bal)))}">${fl("chestnut")}${bal}</span></div>
     <div class="ks">${stage}
       <div class="ks-shelf"><div class="ks-tabs" role="tablist" aria-label="${esc(rbp(T("ks.t")))}">${tabs}</div>
+        <div class="ks-leg" role="group" aria-label="${esc(rbp(T("ks.leg")))}">${[1,2,3,4].map(r=>{ const [a,n]=rsum(r); return n?`<span class="ks-lg">${ksRb(r,true)}<b>${a} / ${n}</b></span>`:""; }).join("")}</div>
         <div class="ks-grid${tab==="t"?" tt":""}" role="group">${items.map(card).join("")}</div>${act}</div></div></div>`;
   $("#ksBk").onclick=()=>go("#home");
   app.querySelectorAll("[data-kstab]").forEach(b=>b.onclick=()=>{ KS.tab=b.dataset.kstab; KS.sel=null; KS.msg=""; ksDraw({tab:KS.tab}); });
@@ -4135,6 +4205,7 @@ function ksDraw(keep){
     if(!cur.sb) COL.kzWear(S,"sb",tab,cur.id);      // かったら すぐ つける
     colSave(); sfx("coin"); if(typeof confetti==="function"&&!matchMedia("(prefers-reduced-motion:reduce)").matches) confetti({particleCount:60,spread:70,origin:{y:.6},disableForReducedMotion:true});
     KS.msg=T("ks.bought",rbp(nm(cur))); KS.sel=null; ksDraw({id:cur.id}); };
+  const gb=$("#ksGo"); if(gb&&how) gb.onclick=()=>{ KS.sel=null; how.go(); };
   const no=$("#ksNo"); if(no) no.onclick=()=>{ const id=KS.sel; KS.sel=null; ksDraw({id}); };
   if(keep){ const f=keep.id?app.querySelector(`[data-ks="${keep.id}"]`):app.querySelector(`[data-kstab="${keep.tab}"]`); if(f) f.focus({preventScroll:true}); }
 }
@@ -4883,7 +4954,7 @@ function howUStar(u,choice,mode,k){
 const spFmtMS=sec=>sec>=60?T("ust.ms",Math.floor(sec/60),sec%60):T("ust.s",sec);
 /* じっせき（きろくの 上）：★の ごうけい・金／にじの 単元・教科ごとの すすみぐあい。数えるのは どうじょうの ★だけ（うでだめしの ★は 入れない）。
    金＝いつものの ★3、にじ＝★9こ（算数だけ）。まとまりの 色は 中の 単元が ぜんぶ 金／ぜんぶ にじ の とき（算数の へやの タイルと 同じ きまり） */
-const REC_GOALS=[10,30,60,100,150];      // ★の ごうけいで もらえる きせかえ（ひろば公開の あとだけ 出す）
+const recGoals=()=>typeof COL!=="undefined"?[...new Set(COL.KZ.filter(k=>k.un&&k.un[0]==="st"&&k.un[1]>=10).map(k=>k.un[1]))].sort((a,b)=>a-b):[10,30,60,100,150];      // collection.js の KZ の ["st",n] から 作る（★の きせかえを 足すと ここも ふえる）      // ★の ごうけいで もらえる きせかえ（ひろば公開の あとだけ 出す）
 /* 金・にじの 数えかたは、子どもが どうじょうで 見る 色と そろえる（じぶんで きまりを 作らない）：
    ・単元の 金／にじ ＝ 単元カードの ふちの 色（uGlow）。2026-11-26 から 金は「どれかの あそびかたで ★3」
    ・まとまりの 金 ＝ 中の 単元が ぜんぶ 金（上と 同じ uGlow）。算数の どうじょうの タイル（renderSubjRoom の srgold）と 同じ きまり（2026-12-01 に どちらも uGlow に そろった） */
@@ -4894,7 +4965,7 @@ const recCls=st=>st.n&&st.got>=st.max&&st.max===st.n*9?" niji":st.n&&st.gold>=st
 function recHero(b){
   const all=recStat(UREADY,b);
   let goal="";
-  if(typeof colMode==="function"&&colMode()==="on"){ const nx=REC_GOALS.find(v=>all.got<v), top=REC_GOALS[REC_GOALS.length-1];
+  if(typeof colMode==="function"&&colMode()==="on"){ const REC_GOALS=recGoals(), nx=REC_GOALS.find(v=>all.got<v), top=REC_GOALS[REC_GOALS.length-1];
     goal=`<div class="rhgoal"><div class="gt">${nx?T("rec2.goal",nx-all.got):T("rec2.goal.done")}</div><div class="rhtrack" aria-hidden="true"><i style="width:${Math.min(100,all.got/top*100)}%"></i>${REC_GOALS.map(v=>`<span class="${all.got>=v?"on":""}" style="left:${v/top*100}%">${all.got>=v?"✓":""}<em>★${v}</em></span>`).join("")}</div></div>`; }
   const chip=(c,n,k)=>`<div class="rhchip ${c}"><b>${n}</b><span>${T(k)}</span></div>`;
   return `<div class="rechero"><img class="rhprop p1" src="vendor/img/island/telescope-256.webp" alt="" aria-hidden="true"><img class="rhprop p2" src="vendor/img/island/rainbow-256.webp" alt="" aria-hidden="true">
@@ -5201,7 +5272,7 @@ function yaHtml(S){
     return `<li class="yar${a.done?" on":""}"><span class="yac" aria-hidden="true">${a.done?ic("check"):""}</span><span class="yan">${nm}</span>${a.done?`<b class="yad">${T("col.ya.done")}</b>`:a.need>1&&!a.hide?`<span class="yap"><i style="width:${pct}%"></i></span><small>${a.v} / ${a.need}</small>`:""}</li>`; };
   return `<section class="yaw" id="yaBox"><h3>🏆 ${T("col.ya.t")} <span class="yat">${T("col.ya.n",done,L.length)}</span></h3><p class="note">${T("col.ya.d")}</p><ul class="yal">${L.map(row).join("")}</ul><p class="note">${T("col.ya.local")}</p></section>`;
 }
-function kzUnTxt(k){ const [c,n]=k.un; if(c==="ach") return T("col.kz.un.ach",yaName(n)); return c==="can"?(n?T("col.kz.un.can",n):T("col.kz.un.can0")):c==="mst"?T("col.kz.un.mst",n):T("col.kz.un.nk."+n); }
+function kzUnTxt(k){ return ksHow(colGet(),k).txt; }
 function kzShopHtml(S,bal){        // おみせの「きせかえ」：ぜんぶの 品と 値段・もらえる 条件を 見せる（抽選・期間限定は ない）
   const has=Object.keys(S.mk.own).length>0||!!S.sb.c;
   const card=k=>{ const own=COL.kzHas(S,k.id);
@@ -6792,6 +6863,7 @@ function sbResult(){      // クリア（ボスを おいはらった）か、�
     <div class="num">${r.clear?T("sg.win.t",sgName(boss)):T("sg.lose.t",r.left)}</div>
     ${r.clear?"":`<div class="sg-hp mini"><i class="cur low" style="width:${Math.max(4,Math.round(100*r.left/r.H))}%"></i></div>`}
     ${got.fresh.length?`<div class="sg-new"><b>${T("sg.newzk")}</b><div class="sg-zk">${got.fresh.map(id=>`<div class="sg-zc${id[0]==="r"?" rr":""}">${sgImg(id,2)}<span>${esc(sgName(id))}</span></div>`).join("")}</div></div>`:""}
+    ${(g=>g.length?`<div class="sg-open sg-kz">${g.map(k=>`<span>${kzIcon(k)} ${T("sg.kzgot",rbp(kzNm(k.id)))}</span>`).join("")}<button type="button" class="btn sub s" onclick="go('#kisekae')">${T("gh.kise")}</button></div>`:"")(COLOK?COL.KZ.filter(k=>k.un&&k.un[0]==="bz"&&got.fresh.includes(k.un[1])):[])}
     ${r.clear&&uAll?`<div class="sg-open">${T("sg.uall",p.sgUN)}</div>`:""}
     ${r.clear?`<div class="sg-crh">${p.sgKey?T("sg.ucr",p.sgUN):T("sg.umix")}</div><ul class="sg-crl">${[0,1,2].map(crRow).join("")}</ul>`:`<ul class="sg-crl tip"><li><span>💡 ${T("sg.tip1")}</span></li><li><span>💡 ${T(p.missObjs.length?"sg.tip2":"sg.tip3",p.missObjs.length)}</span></li></ul>`}
     ${got.opened>=0?`<div class="sg-open">${T("sg.opened",got.opened+1,sgStName(got.opened))}</div>`:""}

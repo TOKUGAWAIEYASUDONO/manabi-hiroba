@@ -34,7 +34,7 @@ const STRICT = [
   ['シール きん', /if \(!\(u\[1\] >= 1\)\) return 2;/g, 'if (!(u[1] >= 9)) return 2;'],
   ['シール にじ', /u\[0\] >= 100 && u\[1\] >= 3/g, 'u[0] >= 1000 && u[1] >= 30'],
   ['遊具の need', /need: (\d+) \}/g, (m, n) => `need: ${n * 10 + 5} }`],
-  ['きせかえ can/mst', /un: \["(can|mst)", (\d+)\]/g, (m, c, n) => `un: ["${c}", ${n * 10 + 5}]`],
+  ['きせかえ can/st', /un: \["(can|st)", (\d+)\]/g, (m, c, n) => `un: ["${c}", ${n * 10 + 5}]`],
   ['きせかえ nk', /un: \["nk", \d+\]/g, 'un: ["nk", 9]'],
   ['じっせきの 数', /\["(\w+)", (\d+)\]/g, (m, id, n) => `["${id}", ${n * 10}]`],
   ['きらきら', /YA_KIRA_C = 500, YA_KIRA_K = 5/g, 'YA_KIRA_C = 5000, YA_KIRA_K = 50'],
@@ -44,7 +44,7 @@ const STRICT = [
 ];
 const LOOSE = [
   ['遊具の need', /need: (\d+) \}/g, 'need: 1 }'],
-  ['きせかえ can/mst', /un: \["(can|mst)", (\d+)\]/g, (m, c) => `un: ["${c}", 1]`],
+  ['きせかえ can/st', /un: \["(can|st)", (\d+)\]/g, (m, c) => `un: ["${c}", 0]`],
 ];
 const cur = load(colSrc, 'data/collection.js'), strict = variant(STRICT, 'strict'), loose = variant(LOOSE, 'loose');
 const D = cur.dayNum(new Date(2026, 10, 19));
