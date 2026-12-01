@@ -14,7 +14,8 @@ const { DatabaseSync } = require('node:sqlite');
 assert.equal(CL.PUBLIC,false,'まだ じゅんびちゅう');
 /* こまかい 部品 */
 assert.equal(CL.normCode(' ab-c 23x '),'ABC23X');
-assert.equal(CL.okCode('ABC23X'),true); assert.equal(CL.okCode('ABC10X'),false,'0 と 1 は 使わない'); assert.equal(CL.okCode('ABC'),false);
+assert.equal(CL.okCode('ABC23X'),true); assert.equal(CL.okCode('012345'),true,'数字 6けた');
+assert.equal(CL.normCode('ａｂｃ２３ｘ'),'ABC23X','全角・小文字でも'); assert.equal(CL.normCode('１２３－４５６'),'123456'); assert.equal(CL.okCode('ABC10X'),false,'0 と 1 は 使わない'); assert.equal(CL.okCode('ABC'),false);
 assert.equal(CL.keyOf({x:{id:'calc'},g:3}),'calc:3');
 assert.equal(CL.keyOf({x:{id:'calc'},g:3,u:{ids:['m3-amari']}}),'u:m3-amari');
 assert.equal(CL.keyOf({x:{id:'calc'},g:3,u:{ids:['m3-amari','m3-kake']}}),null,'単元 2つは 入れない');
@@ -65,7 +66,7 @@ assert.equal((await call({a:'mine'})).s,401,'ログインなし');
 const L1=await call({a:'login',cred:await jwt(good)}); assert.equal(L1.s,200); const T1=L1.j.tok;
 const L2=await call({a:'login',cred:await jwt({...good,sub:'2222',email:'b@example.test'})}); const T2=L2.j.tok;
 assert.equal((await call({a:'make',title:''},T1)).s,400);
-const C=(await call({a:'make',title:'3年2組'},T1)).j; assert.ok(CL.okCode(C.code)); assert.equal(C.exp,J(2027,4,1));
+const C=(await call({a:'make',title:'3年2組'},T1)).j; assert.ok(CL.okCode(C.code)); assert.match(C.code,/^[0-9]{6}$/,'新しい コードは 数字 6けた'); assert.equal(C.exp,J(2027,4,1));
 assert.equal((await call({a:'mine'},T1)).j.classes.length,1);
 assert.equal((await call({a:'mine'},T2)).j.classes.length,0,'ほかの 先生の クラスは 見えない');
 assert.equal((await call({a:'members',code:C.code},T2)).s,404,'ほかの 先生は さわれない');
@@ -134,6 +135,31 @@ assert.equal((await call({a:'logout'},L3)).s,200); assert.equal((await call({a:'
 { const t=(await call({a:'login',cred:await jwt(good)})).j.tok, c=(await call({a:'make',title:'大'},t)).j;
   for(let i=0;i<CL.MAX_MEM;i++) assert.equal((await call({a:'join',code:c.code})).s,200);
   assert.equal((await call({a:'join',code:c.code})).s,409,'60人まで'); }
+/* 2026-12-01：クラスの きまり・2つの アカウントを つなぐ */
+{ assert.equal(CL.cleanRule(null),null);
+  const r0=CL.cleanRule({units:['m3-kake','<x>','m3-kake'],modes:['ta','zz'],days:[1,9,1],from:'8:15',to:'99:00',rest:1,when:'always',strict:1});
+  assert.deepEqual(r0,{units:['m3-kake'],modes:['ta'],days:[1],from:'8:15',to:'15:30',rest:true,when:'always',strict:true});
+  assert.deepEqual(CL.cleanRule({}).modes,['n','ta','sd','ud']); assert.equal(CL.cleanRule({}).units,null); assert.equal(CL.cleanRule({}).when,'school');
+  const sc={days:[1,2,3,4,5],from:'8:15',to:'15:30'};
+  assert.equal(CL.inSchool(sc,new Date(2026,11,1,10,0)),true,'火曜 10時'); assert.equal(CL.inSchool(sc,new Date(2026,11,1,15,30)),false,'おわりの 時こくは 学校の 外');
+  assert.equal(CL.inSchool(sc,new Date(2026,11,6,10,0)),false,'日曜'); assert.equal(CL.inSchool(sc,new Date(2026,11,1,7,59)),false);
+  const T1=(await call({a:'login',cred:await jwt(good)})).j.tok, T2=(await call({a:'login',cred:await jwt({...good,sub:'2222'})})).j.tok;
+  const cc=(await call({a:'make',title:'きまり'},T1)).j;
+  assert.equal((await call({a:'rule',code:cc.code,rule:{units:['m3-kake'],modes:['n','ta'],rest:true,strict:true}},T2)).s,404,'ほかの 先生は きめられない');
+  const rr=await call({a:'rule',code:cc.code,rule:{units:['m3-kake'],modes:['n','ta'],rest:true,strict:true}},T1); assert.equal(rr.s,200); assert.deepEqual(rr.j.rule.units,['m3-kake']);
+  assert.deepEqual((await call({a:'members',code:cc.code},T1)).j.rule.modes,['n','ta']);
+  const kk=(await call({a:'join',code:cc.code})).j; const me=(await call({a:'me',code:kk.code,mid:kk.mid,mk:kk.mk})).j;
+  assert.equal(me.rule.strict,true,'子どもにも きまりが とどく'); assert.equal(me.rule.rest,true);
+  assert.equal((await call({a:'rule',code:cc.code,rule:null},T1)).j.rule,null); assert.equal((await call({a:'me',code:kk.code,mid:kk.mid,mk:kk.mk})).j.rule,null);
+  /* つなぐ：アカウント3で クラスを 作って から アカウント1に つなぐ → 3で 入っても 1の クラスが 見える。3を 消しても（もう 使わなくても）1から 見える */
+  const T3=(await call({a:'login',cred:await jwt({...good,sub:'3333'})})).j.tok; const c3=(await call({a:'make',title:'がっこうで つくった'},T3)).j;
+  assert.equal((await call({a:'link',cred:await jwt(good)},T1)).s,409,'じぶんと おなじ');
+  const lk=await call({a:'link',cred:await jwt({...good,sub:'3333'})},T1); assert.equal(lk.s,200); assert.equal(lk.j.moved,1);
+  assert.ok((await call({a:'mine'},T1)).j.classes.some(x=>x.code===c3.code),'つないだ アカウントの クラスが うつる'); assert.equal((await call({a:'mine'},T1)).j.links,1);
+  assert.ok((await call({a:'mine'},T3)).j.classes.some(x=>x.code===cc.code),'いままでの ログインも 同じ 先生に なる');
+  const T3b=(await call({a:'login',cred:await jwt({...good,sub:'3333'})})).j.tok; assert.ok((await call({a:'mine'},T3b)).j.classes.some(x=>x.code===cc.code),'つないだ あとの ログイン');
+  assert.equal((await call({a:'link',cred:'dev:x'},T1)).s,401);
+  for(const x of [cc,c3]) await call({a:'del',code:x.code},T1); }
 /* GET */
 const g=await (await CL.handleGet(new Request('https://x/api/cls'),env)).json(); assert.deepEqual(g,{on:true,cid:CID,dev:false});
 /* ためしの ログイン（手もとの 見本だけ） */
