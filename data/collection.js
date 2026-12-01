@@ -165,10 +165,13 @@
      rd レアボスに ちょうせんした 日（1日 1回）。レアボスの ちょうせんは どんぐり BZ_RARE こ（ac.s に たす＝お店の 買い物と 同じ あつかい） */
   const BZ_N = 6, BZ_RARE = 3;
   const BZ_IDS = ["z"].concat(Array.from({ length: BZ_N }, (_, i) => "b" + (i + 1)), Array.from({ length: BZ_N }, (_, i) => "r" + (i + 1)));
-  function bzFresh() { return { o: 0, s: [], rd: 0, rp: 0 }; }      // rp：どんぐりを はらって まだ おわっていない レアボス（ステージ番号+1。0＝なし）
+  const BZ_UMAX = 1000, BZ_UKEY = /^[ug]:[A-Za-z0-9_.-]{1,48}$/;      // u（2026-11-30）：単元ごとの おうかん。キー＝"u:<単元ID>"（単元 1つで たたかった とき）か "g:<ゲームID>"。値＝ステージ 6つ × 3ビット（ステージ st の おうかんは (v >> st*3) & 7）
+  function bzFresh() { return { o: 0, s: [], rd: 0, rp: 0, c: [0, 0, 0, 0, 0, 0], u: {} }; }      // rp：どんぐりを はらって まだ おわっていない レアボス（ステージ番号+1。0＝なし）
   function bzClean(raw) {
     const B = bzFresh(); if (!raw || typeof raw !== "object") return B;
     B.o = int(raw.o, 0, BZ_N - 1, 0); B.s = uniq(raw.s, id => BZ_IDS.includes(id)); B.rd = int(raw.rd, 0, 9e6, 0); B.rp = int(raw.rp, 0, BZ_N, 0); if (B.rp > B.o + 1) B.rp = 0;
+    if (Array.isArray(raw.c)) B.c = B.c.map((_, i) => int(raw.c[i], 0, 7, 0));      // c（2026-11-30）：ステージごとの おうかん（ビット 1＝クリア・2＝ハートを のこす・4＝ひっさつで とどめ）
+    if (raw.u && typeof raw.u === "object" && !Array.isArray(raw.u)) { let n = 0; for (const k of Object.keys(raw.u)) { if (n >= BZ_UMAX) break; const v = int(raw.u[k], 0, 262143, 0); if (BZ_UKEY.test(k) && v) { B.u[k] = v; n++; } } }
     return B;
   }
   /* おいはらった：ids を ずかんに のせ、ボス（stage 番号の ならび cl）の つぎの ステージを ひらく。かえす値＝{ fresh: はじめて のった id, opened: 新しく ひらいた ステージ（なければ -1） } */
@@ -178,6 +181,20 @@
     for (const st of cl || []) if (st >= 0 && st < BZ_N - 1 && st + 1 > B.o) { B.o = st + 1; opened = B.o; }
     return { fresh, opened };
   }
+  /* おうかん：その ステージで とれた じょうけん cr（[クリア, ハート, ひっさつ]）を 足す。key（単元の キー）が あれば 単元ごとの 記録（u）にも 足す。
+     かえす値＝新しく とれた 番号（0〜2）の ならび（key が あれば その 単元で はじめて、なければ ステージで はじめて） */
+  function bzCrown(S, st, cr, key) {
+    const B = S.bz, got = [], gu = []; if (!(st >= 0 && st < BZ_N) || !Array.isArray(cr)) return got;
+    for (let i = 0; i < 3; i++) if (cr[i] && !(B.c[st] & (1 << i))) { B.c[st] |= 1 << i; got.push(i); }
+    if (typeof key !== "string" || !BZ_UKEY.test(key)) return got;
+    if (!B.u) B.u = {};
+    let v = B.u[key] | 0; if (!v && Object.keys(B.u).length >= BZ_UMAX) return gu;
+    for (let i = 0; i < 3; i++) if (cr[i] && !(v & (1 << (st * 3 + i)))) { v |= 1 << (st * 3 + i); gu.push(i); }
+    if (v) B.u[key] = v;
+    return gu;
+  }
+  /* その 単元の おうかん：ステージごとの ビット（長さ 6）。記録が なければ ぜんぶ 0 */
+  function bzUnit(S, key) { const v = (S.bz.u && S.bz.u[key]) | 0; return Array.from({ length: BZ_N }, (_, st) => (v >> (st * 3)) & 7); }
   const bzRareOk = (S, today) => S.bz.rd !== today && balance(S) >= BZ_RARE;
   function bzRarePay(S, today, st) { if (!bzRareOk(S, today) || !(st >= 0 && st <= S.bz.o)) return false; S.ac.s += BZ_RARE; S.bz.rd = today; S.bz.rp = st + 1; return true; }
   function bzRareDone(S) { S.bz.rp = 0; }      // レアボスの バトルが おわった（結果の 画面まで 行った）
@@ -1084,7 +1101,7 @@
     for (const id of x.sh) if (M.sh.length < MK_SHOW && !M.sh.includes(id)) M.sh.push(id);
   }
 
-  return { BZ_N, BZ_RARE, BZ_IDS, bzKo, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
+  return { BZ_N, BZ_RARE, BZ_IDS, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
     MK, MK_IDS, MK_SOON, MK_STAGE, MK_CAND, MK_SHOW, MK_ART, mkFresh,
     SB, SB_IDS, SB_PRICE, sbFresh, sbStart, sbBuy, sbSet,
     KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzWear, kzOf, kzHatOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
