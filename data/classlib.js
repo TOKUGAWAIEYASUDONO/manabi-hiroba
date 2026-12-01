@@ -1,0 +1,241 @@
+/* ひらめっと クラスの とっくんランキング（クラスコード・自動ニックネーム・先生は Google で ログイン）
+   - 先生：Google で ログイン → クラスを つくる → 6文字の クラスコードが 出る。クラスは つぎの 4月1日（日本時間）に 自動で きえる
+   - 子ども：アカウントなし。クラスコードを 一度 入れると、自動の ニックネーム（「はやいパンダ」など）で クラスに 入る
+   - とっくんの タイムアタック・サドンデスの じぶんの ベストだけを 送る（算数の 単元 1つ、または 計算の 学年）
+   - サーバーに のこす もの：クラスコード・クラスの なまえ（先生が つける）・ニックネーム・ベストの 数字。
+     子どもの 名前・先生の メールアドレス・接続元（IPアドレス）は のこさない。先生は Google の 番号（sub）を ハッシュに して のこすだけ
+   - 先生が ニックネームの 横に 書く 名前の メモは、先生の 端末の 中だけ（mh_clsmemo）。サーバーには 送らない
+   PUBLIC が false の あいだは、子どもの 画面にも 先生の 画面にも 出さない（localhost では 出る）。検査は node tools/test-classlib.js */
+(function (root) {
+  "use strict";
+  const PUBLIC = false;                     // 公開の スイッチ（じゅんびちゅう）
+  const ENDPOINT = "/api/cls";
+  const KEEP = "mh_cls";                    // 子どもの 端末：{code, mid, mk, nick, emoji, title}
+  const MEMO = "mh_clsmemo";                // 先生の 端末：{code:{mid:"なまえ"}}
+  const TOK = "mh_clstok";                  // 先生の 端末：ログインの しるし {tok, exp, email}
+  const CODE_CH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // まぎらわしい 0/O・1/I は 使わない
+  const CODE_LEN = 6;
+  const MAX_CLASS = 10, MAX_MEM = 60, MAX_TITLE = 20, TOP = 10;
+  const SESS_MS = 30 * 864e5;
+  const NICK_ADJ = ["はやい", "かしこい", "げんきな", "つよい", "やさしい", "ひかる", "ふしぎな", "まじめな", "すごい", "のんびり"];
+  const NICK_ANI = [["パンダ", "🐼"], ["ウサギ", "🐰"], ["カエル", "🐸"], ["ネコ", "🐱"], ["イヌ", "🐶"], ["キツネ", "🦊"], ["コアラ", "🐨"], ["ペンギン", "🐧"], ["トラ", "🐯"], ["ライオン", "🦁"], ["タコ", "🐙"], ["ヒヨコ", "🐤"]];
+  const UNIT = "[a-z][0-9]-[a-z0-9-]{1,40}";
+  const KEY_RE = new RegExp("^(?:u:" + UNIT + "|calc:[1-6])$");
+  const MODES = ["ta", "sd"];               // タイムアタック（秒・小さいほど よい）・サドンデス（れんぞく正解の 数・大きいほど よい）
+
+  const int = v => typeof v === "number" && Number.isInteger(v);
+  const normCode = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, CODE_LEN);
+  const okCode = s => typeof s === "string" && s.length === CODE_LEN && [...s].every(c => CODE_CH.includes(c));
+  /* 1回の とっくん（index.html の P）から ランキングの 種類。とれなければ null */
+  function keyOf(p) {
+    if (!p || !p.x) return null;
+    if (p.u) { if (p.u.box || !Array.isArray(p.u.ids) || p.u.ids.length !== 1) return null; const k = "u:" + p.u.ids[0]; return KEY_RE.test(k) ? k : null; }
+    if (p.x.id === "calc" && int(p.g) && p.g >= 1 && p.g <= 6) return "calc:" + p.g;
+    return null;
+  }
+  /* 送る 数字の 検査。だめなら null */
+  function cleanScore(k, m, v) {
+    if (typeof k !== "string" || !KEY_RE.test(k) || !MODES.includes(m) || typeof v !== "number" || !isFinite(v)) return null;
+    if (m === "sd") return int(v) && v >= 1 && v <= 1000 ? v : null;
+    const t = Math.round(v * 10) / 10; return t >= 1 && t <= 3600 ? t : null;
+  }
+  const better = (m, a, b) => b == null || (m === "ta" ? a < b : a > b);
+  const cleanTitle = s => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, MAX_TITLE);
+  /* つぎの 4月1日 0時（日本時間）。この 時に クラスは きえる */
+  function expOf(now) {
+    const j = new Date(now + 9 * 3600e3), y = j.getUTCFullYear() + (j.getUTCMonth() >= 3 ? 1 : 0);
+    return Date.UTC(y, 3, 1) - 9 * 3600e3;
+  }
+  /* ニックネーム：クラスの 中で かぶらない ように えらぶ */
+  function pickNick(used, rnd) {
+    rnd = rnd || Math.random; const all = [];
+    for (const a of NICK_ADJ) for (const [n, e] of NICK_ANI) if (!used.has(a + n)) all.push([a + n, e]);
+    if (!all.length) return null;
+    return all[Math.floor(rnd() * all.length) % all.length];
+  }
+  /* ランキング：よい 順。同じ 数なら さきに とった 子が 上。同じ 数の 子は 同じ 順位 */
+  function ranked(rows, m) {
+    const s = rows.slice().sort((a, b) => (m === "ta" ? a.v - b.v : b.v - a.v) || a.at - b.at);
+    let last = null, r = 0; s.forEach((x, i) => { if (x.v !== last) { r = i + 1; last = x.v; } x.rank = r; }); return s;
+  }
+
+  /* ---- 文字と ハッシュ ---- */
+  const enc = new TextEncoder();
+  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  const sha = async s => hex(await crypto.subtle.digest("SHA-256", enc.encode(s)));
+  const randHex = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return hex(a); };
+  function randCode() { const a = new Uint8Array(CODE_LEN); crypto.getRandomValues(a); return [...a].map(x => CODE_CH[x % CODE_CH.length]).join(""); }
+  const b64u = s => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; const b = atob(s); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+  const jparse = u8 => { try { return JSON.parse(new TextDecoder().decode(u8)); } catch (e) { return null; } };
+
+  /* ---- Google の ログインの しるし（ID トークン）を たしかめる ---- */
+  let keyCache = null;
+  async function googleKeys(now) {
+    if (keyCache && keyCache.until > now) return keyCache.keys;
+    const r = await fetch("https://www.googleapis.com/oauth2/v3/certs"); if (!r.ok) throw new Error("certs");
+    const j = await r.json(); keyCache = { keys: j.keys || [], until: now + 3600e3 }; return keyCache.keys;
+  }
+  /* もどり：{sub, email} か null。getKeys は 検査の ときに 入れかえる */
+  async function verifyGoogle(cred, cid, now, getKeys) {
+    if (typeof cred !== "string" || cred.length > 4096 || !cid) return null;
+    const parts = cred.split("."); if (parts.length !== 3) return null;
+    let head, body, sig;
+    try { head = jparse(b64u(parts[0])); body = jparse(b64u(parts[1])); sig = b64u(parts[2]); } catch (e) { return null; }
+    if (!head || !body || head.alg !== "RS256" || typeof head.kid !== "string") return null;
+    const keys = await (getKeys || googleKeys)(now), jwk = keys.find(k => k.kid === head.kid); if (!jwk) return null;
+    const key = await crypto.subtle.importKey("jwk", { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: "RS256", ext: true }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sig, enc.encode(parts[0] + "." + parts[1]));
+    if (!ok) return null;
+    if (!["accounts.google.com", "https://accounts.google.com"].includes(body.iss) || body.aud !== cid) return null;
+    if (!(body.exp * 1000 > now) || typeof body.sub !== "string" || !body.sub) return null;
+    return { sub: body.sub, email: typeof body.email === "string" ? body.email : "" };
+  }
+
+  /* ---- サーバー（D1）---- */
+  const SCHEMA = [
+    "CREATE TABLE IF NOT EXISTS cl_sess (tok TEXT PRIMARY KEY, who TEXT NOT NULL, exp INTEGER NOT NULL)",
+    "CREATE TABLE IF NOT EXISTS cl_class (code TEXT PRIMARY KEY, who TEXT NOT NULL, title TEXT NOT NULL, made INTEGER NOT NULL, exp INTEGER NOT NULL)",
+    "CREATE TABLE IF NOT EXISTS cl_mem (code TEXT NOT NULL, mid TEXT NOT NULL, mk TEXT NOT NULL, nick TEXT NOT NULL, emoji TEXT NOT NULL, joined INTEGER NOT NULL, PRIMARY KEY (code, mid))",
+    "CREATE TABLE IF NOT EXISTS cl_score (code TEXT NOT NULL, mid TEXT NOT NULL, k TEXT NOT NULL, m TEXT NOT NULL, v REAL NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (code, mid, k, m))"];
+  let made = false;
+  async function ensure(db) { if (!made) { for (const s of SCHEMA) await db.prepare(s).run(); made = true; } }
+  const q = (db, sql, ...a) => db.prepare(sql).bind(...a);
+  const all = async (db, sql, ...a) => (await q(db, sql, ...a).all()).results || [];
+  const one = async (db, sql, ...a) => (await all(db, sql, ...a))[0] || null;
+  const res = (status, body) => new Response(body === undefined ? null : JSON.stringify(body),
+    { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+  const E = (status, error) => res(status, { error });
+
+  /* 古い クラス（4月1日を すぎた）・ログインの しるしを けす */
+  async function sweep(db, now) {
+    const old = "SELECT code FROM cl_class WHERE exp <= ?1";
+    await q(db, "DELETE FROM cl_score WHERE code IN (" + old + ")", now).run();
+    await q(db, "DELETE FROM cl_mem WHERE code IN (" + old + ")", now).run();
+    await q(db, "DELETE FROM cl_class WHERE exp <= ?1", now).run();
+    await q(db, "DELETE FROM cl_sess WHERE exp <= ?1", now).run();
+  }
+  async function teacher(request, env, now) {
+    const m = /^Bearer ([0-9a-f]{64})$/.exec(request.headers.get("authorization") || ""); if (!m) return null;
+    const s = await one(env.DB, "SELECT who, exp FROM cl_sess WHERE tok = ?1", await sha(m[1]));
+    return s && s.exp > now ? s.who : null;
+  }
+  async function ownClass(env, who, code, now) {
+    if (!okCode(code)) return null;
+    const c = await one(env.DB, "SELECT code, title, made, exp FROM cl_class WHERE code = ?1 AND who = ?2", code, who);
+    return c && c.exp > now ? c : null;
+  }
+  async function member(env, b, now) {
+    const code = b.code; if (!okCode(code) || typeof b.mid !== "string" || !/^[0-9a-f]{16}$/.test(b.mid) || typeof b.mk !== "string" || !/^[0-9a-f]{32}$/.test(b.mk)) return null;
+    const r = await one(env.DB, "SELECT m.mid, m.nick, m.emoji, m.mk, c.title, c.exp FROM cl_mem m JOIN cl_class c ON c.code = m.code WHERE m.code = ?1 AND m.mid = ?2", code, b.mid);
+    if (!r || r.exp <= now || r.mk !== await sha(b.mk)) return null;
+    return { code, mid: r.mid, nick: r.nick, emoji: r.emoji, title: r.title, exp: r.exp };
+  }
+  /* 種類（単元・計算）ごとの 人数 */
+  const kinds = (env, code) => all(env.DB, "SELECT k, m, COUNT(*) AS n FROM cl_score WHERE code = ?1 GROUP BY k, m ORDER BY k, m", code);
+  async function board(env, code, k, m) {
+    return ranked(await all(env.DB, "SELECT s.mid, s.v, s.at, m.nick, m.emoji FROM cl_score s JOIN cl_mem m ON m.code = s.code AND m.mid = s.mid WHERE s.code = ?1 AND s.k = ?2 AND s.m = ?3", code, k, m), m);
+  }
+  const strip = r => ({ rank: r.rank, nick: r.nick, emoji: r.emoji, v: r.v });
+
+  /* GET /api/cls：ログインに つかう 番号（Google の クライアント ID）だけ */
+  function handleGet(request, env) {
+    return res(200, { on: !!(env && env.DB), cid: (env && env.GOOGLE_CLIENT_ID) || "", dev: !!(env && env.CLS_DEV === "1") });
+  }
+  /* POST /api/cls {a:"…"} */
+  async function handlePost(request, env, now, getKeys) {
+    now = now || Date.now();
+    if (!env || !env.DB) return E(503, "db");
+    let b; try { const t = await request.text(); if (t.length > 4096 + 512) return E(413, "big"); b = JSON.parse(t); } catch (e) { return E(400, "json"); }
+    if (!b || typeof b !== "object" || typeof b.a !== "string") return E(400, "a");
+    await ensure(env.DB);
+    const db = env.DB, a = b.a;
+    if (a === "login") {
+      let u = null;
+      if (env.CLS_DEV === "1" && typeof b.cred === "string" && /^dev:[a-z0-9]{1,20}$/.test(b.cred)) u = { sub: b.cred, email: b.cred.slice(4) + "@example.test" };
+      else u = await verifyGoogle(b.cred, env.GOOGLE_CLIENT_ID, now, getKeys);
+      if (!u) return E(401, "login");
+      await sweep(db, now);
+      const tok = randHex(32), exp = now + SESS_MS;
+      await q(db, "INSERT INTO cl_sess (tok, who, exp) VALUES (?1, ?2, ?3)", await sha(tok), await sha("cls:" + u.sub), exp).run();
+      return res(200, { tok, exp, email: u.email });          // メールアドレスは 先生の 画面に 出すだけ（サーバーには のこさない）
+    }
+    if (a === "join") {
+      const code = normCode(b.code); if (!okCode(code)) return E(400, "code");
+      await sweep(db, now);
+      const c = await one(db, "SELECT title, exp FROM cl_class WHERE code = ?1", code); if (!c) return E(404, "code");
+      const mem = await all(db, "SELECT nick FROM cl_mem WHERE code = ?1", code);
+      if (mem.length >= MAX_MEM) return E(409, "full");
+      const n = pickNick(new Set(mem.map(x => x.nick))); if (!n) return E(409, "full");
+      const mid = randHex(8), mk = randHex(16);
+      await q(db, "INSERT INTO cl_mem (code, mid, mk, nick, emoji, joined) VALUES (?1, ?2, ?3, ?4, ?5, ?6)", code, mid, await sha(mk), n[0], n[1], now).run();
+      return res(200, { code, mid, mk, nick: n[0], emoji: n[1], title: c.title, exp: c.exp });
+    }
+    if (a === "me" || a === "put" || a === "rank" || a === "leave") {
+      const me = await member(env, b, now); if (!me) return E(404, "member");
+      if (a === "me") return res(200, { nick: me.nick, emoji: me.emoji, title: me.title, exp: me.exp });
+      if (a === "leave") {
+        await q(db, "DELETE FROM cl_score WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
+        await q(db, "DELETE FROM cl_mem WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
+        return res(200, {});
+      }
+      if (a === "put") {
+        const v = cleanScore(b.k, b.m, b.v); if (v == null) return E(400, "score");
+        const old = await one(db, "SELECT v FROM cl_score WHERE code = ?1 AND mid = ?2 AND k = ?3 AND m = ?4", me.code, me.mid, b.k, b.m);
+        const up = better(b.m, v, old ? old.v : null);
+        if (up) await q(db, "INSERT INTO cl_score (code, mid, k, m, v, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT (code, mid, k, m) DO UPDATE SET v = excluded.v, at = excluded.at",
+          me.code, me.mid, b.k, b.m, v, now).run();
+        const bd = await board(env, me.code, b.k, b.m), mine = bd.find(x => x.mid === me.mid);
+        return res(200, { up, best: mine ? mine.v : v, rank: mine ? mine.rank : 0, n: bd.length });
+      }
+      /* rank：k・m が なければ 種類の 一覧 */
+      if (b.k == null) return res(200, { title: me.title, nick: me.nick, emoji: me.emoji, kinds: await kinds(env, me.code) });
+      if (typeof b.k !== "string" || !KEY_RE.test(b.k) || !MODES.includes(b.m)) return E(400, "k");
+      const bd = await board(env, me.code, b.k, b.m), mine = bd.find(x => x.mid === me.mid);
+      return res(200, { title: me.title, n: bd.length, top: bd.slice(0, TOP).map(x => ({ ...strip(x), me: x.mid === me.mid })), me: mine ? strip(mine) : null });
+    }
+    /* ここから 先生（ログインが いる） */
+    const who = await teacher(request, env, now); if (!who) return E(401, "login");
+    if (a === "logout") { const m = /^Bearer ([0-9a-f]{64})$/.exec(request.headers.get("authorization") || ""); await q(db, "DELETE FROM cl_sess WHERE tok = ?1", await sha(m[1])).run(); return res(200, {}); }
+    if (a === "mine") {
+      await sweep(db, now);
+      const cs = await all(db, "SELECT c.code, c.title, c.made, c.exp, (SELECT COUNT(*) FROM cl_mem m WHERE m.code = c.code) AS n FROM cl_class c WHERE c.who = ?1 ORDER BY c.made DESC", who);
+      return res(200, { classes: cs });
+    }
+    if (a === "make") {
+      const title = cleanTitle(b.title); if (!title) return E(400, "title");
+      const n = await one(db, "SELECT COUNT(*) AS n FROM cl_class WHERE who = ?1 AND exp > ?2", who, now);
+      if (n && n.n >= MAX_CLASS) return E(409, "many");
+      for (let i = 0; i < 8; i++) {
+        const code = randCode();
+        if (await one(db, "SELECT code FROM cl_class WHERE code = ?1", code)) continue;
+        await q(db, "INSERT INTO cl_class (code, who, title, made, exp) VALUES (?1, ?2, ?3, ?4, ?5)", code, who, title, now, expOf(now)).run();
+        return res(200, { code, title, made: now, exp: expOf(now), n: 0 });
+      }
+      return E(503, "code");
+    }
+    const c = await ownClass(env, who, b.code, now); if (!c) return E(404, "class");
+    if (a === "del") {
+      for (const t of ["cl_score", "cl_mem", "cl_class"]) await q(db, "DELETE FROM " + t + " WHERE code = ?1", c.code).run();
+      return res(200, {});
+    }
+    if (a === "title") { const t = cleanTitle(b.title); if (!t) return E(400, "title"); await q(db, "UPDATE cl_class SET title = ?1 WHERE code = ?2", t, c.code).run(); return res(200, { title: t }); }
+    if (a === "members") return res(200, { ...c, members: await all(db, "SELECT mid, nick, emoji, joined FROM cl_mem WHERE code = ?1 ORDER BY joined", c.code), kinds: await kinds(env, c.code) });
+    if (a === "kick") {
+      if (typeof b.mid !== "string") return E(400, "mid");
+      await q(db, "DELETE FROM cl_score WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
+      await q(db, "DELETE FROM cl_mem WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
+      return res(200, {});
+    }
+    if (a === "board") {
+      if (typeof b.k !== "string" || !KEY_RE.test(b.k) || !MODES.includes(b.m)) return E(400, "k");
+      return res(200, { rows: (await board(env, c.code, b.k, b.m)).map(x => ({ mid: x.mid, ...strip(x), at: x.at })) });
+    }
+    return E(400, "a");
+  }
+
+  const API = { PUBLIC, ENDPOINT, KEEP, MEMO, TOK, CODE_CH, CODE_LEN, MAX_CLASS, MAX_MEM, TOP, MODES, KEY_RE,
+    normCode, okCode, keyOf, cleanScore, better, cleanTitle, expOf, pickNick, ranked, verifyGoogle, handleGet, handlePost,
+    _reset() { made = false; keyCache = null; } };
+  if (typeof module === "object" && module.exports) module.exports = API;
+  if (root) root.MH_CLS = API;
+})(typeof window !== "undefined" ? window : null);
