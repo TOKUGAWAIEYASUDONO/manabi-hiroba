@@ -1952,7 +1952,7 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 .sdoor .dst{font-size:14px;font-weight:700;opacity:1;letter-spacing:0}
 .udarr{text-align:center;color:var(--btl);font-size:18px;line-height:1;margin:8px 0 -4px}
 .udebtn{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;margin:8px auto 0;text-align:left;font:inherit;cursor:pointer;background:var(--btl);color:#fff;border:3px solid var(--edge);border-radius:18px;box-shadow:0 5px 0 var(--edge);padding:10px 14px;min-height:84px}
-.udebtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--edge)}.udebtn:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.udebtn.tanbtn{background:#2f7f86;margin-top:12px}.udebtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--edge)}.udebtn:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 .udebtn .dico{flex:none;width:60px;height:60px;border-radius:14px;background:#fff;display:grid;place-items:center;border:3px solid var(--edge)}.udebtn .dico .art{width:48px;height:48px}
 .udebtn .dbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.udebtn .dt{font-size:24px;font-weight:900;letter-spacing:.06em;line-height:1.3}.udebtn .dd{font-size:14px;line-height:1.4;color:#fff3d6}.udebtn .udego{font-size:20px}
 .home.easy .udebtn{margin-top:12px}
@@ -2705,7 +2705,7 @@ const TX={
  "ust.lock":[n=>`あと ★${n}つで ひらくよ`],
  "ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくんの どれかで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
  "hd.dj":["どうじょう"],"hd.dojo":["① どうじょうで とっくん","どうじょうで とっくん"],"hd.dojo.s":["★を あつめよう"],
- "hd.ude":["② うでだめし","うでだめし"],"hd.ude.d":["とっくんの ちからを バトルで ためそう"],
+ "hd.ude":["② うでだめし","うでだめし"],"hd.ude.d":["とっくんの ちからを バトルで ためそう"],"hd.tan":["③ たんけん","たんけん"],"hd.tan.d":["ちずを すすんで ボスを おいはらおう"],
  "hd.st":[(a,k)=>k?`★ ${a}　ひらいた ${k}こ`:`★ ${a}`],
  "ud.t":["うでだめし"],"ud.which":["どの バトルに する？"],"ud.note":["どうじょうの とっくんで ★3つ とった 単元《たんげん》を、バトルで つかえるよ","どうじょうの とっくんで ★3つ とった たんげんを、バトルで つかえるよ"],
  "ud.unit":["単元《たんげん》","たんげん"],"ud.chg":["かえる"],"ud.go":["はじめる"],
@@ -2713,7 +2713,7 @@ const TX={
  "ud.lv.d":[n=>`1ばんに なると ★${n}つ`],"ud.lv.ok":["✓ クリア"],"ud.lv.go":["ちょうせん！"],"ud.lv.lock":[t=>`「${t}」で 1ばんに なると ひらく`],
  "ud.lv.free":["★が もらえるのは、単元《たんげん》を 1つだけ えらんだ とき","★が もらえるのは、たんげんを 1つだけ えらんだ とき"],
  "ud.boss":["ボスを 1ぴき おいはらうと ★1つ、2ひきで ★2つ、3びきで ★3つ"],"ud.boss.sg":["ボスを おいはらうと ★1つ。おうかんを 2つ とると ★2つ、3つで ★3つ"],
- "ud.sum":[n=>`うでだめしの ★ ${n} / 9`],
+ "ud.sum":[(n,m)=>`うでだめしの ★ ${n} / ${m}`],
  "ud.row.d":["バトルで ちからを ためそう"],"ud.row.lock":["とっくんの どれかで ★3つ とると ひらくよ"],
  "ud.badge":["うでだめしOK"],"ud.near":[n=>`あと ★${n}つで うでだめし`],
  "ud.ls.t":[t=>`「${t}」は まだ ひらいて いないよ`],"ud.ls.d":["どうじょうの とっくんの どれかで ★3つ とると ひらくよ"],"ud.ls.left":[n=>`あと ★${n}つ`],"ud.ls.near":[n=>`あと ★${n}つ！ いちばん ちかい`],"ud.ls.f":["おすと その とっくんが はじまるよ"],
@@ -3519,12 +3519,15 @@ function doorTile(k,l,b){      // 2026-11-26：とびらは「どうじょう」
   return `<button type="button" class="sdoor s-${k}" data-door="${k}"><span class="dsign">${T("hd.dj")}</span><span class="dico">${svgU(DOOR_ART[k])}</span><span class="dbody"><span class="dt">${subjN(k)}</span>${us.length?`<span class="dd dst">${T("hd.st",st,op)}</span>`:""}</span></button>`;
 }
 /* ホームの「うでだめし」：バトルの 中身は 出さず、ボタン 1つ（2026-11-26 ユーザー指示）。おすと #ude で バトルを えらぶ */
-const udeBtn=()=>`<button type="button" class="udebtn" id="hUde"><span class="dico">${svgU("a-boss")}</span><span class="dbody"><span class="dt">${T("hd.ude")}</span><span class="dd">${T("hd.ude.d")}</span></span><span class="udego" aria-hidden="true">▶</span></button>`;
+/* ひろばを 公開したら（2026-12-01 ユーザー決定）：ボスバトルは たんけんだけ。うでだめしは たからばこ・すごろくの 2つに なる */
+const udBossOff=()=>SGOPEN&&HBOPEN, udModes=()=>SOLOMODES.filter(m=>!(m.solo&&udBossOff()));
+const tanBtn=()=>udBossOff()&&COLOK?`<button type="button" class="udebtn tanbtn" id="hTan"><span class="dico">${svgU("a-boss")}</span><span class="dbody"><span class="dt">${T("hd.tan")}</span><span class="dd">${T("hd.tan.d")}</span></span><span class="udego" aria-hidden="true">▶</span></button>`:"";
+const udeBtn=()=>`<button type="button" class="udebtn" id="hUde"><span class="dico">${svgU(udBossOff()?udModes()[0].art:"a-boss")}</span><span class="dbody"><span class="dt">${T("hd.ude")}</span><span class="dd">${T("hd.ude.d")}</span></span><span class="udego" aria-hidden="true">▶</span></button>`;
 function renderHome(){
   setLG(ui.grade);
   if(COLOK) m1HomeCheck();      // 100マス計算から もどったとき：どんぐり（オフでは 何もしない。授業モードは 記録だけ）
   const b=bests(), easy=easyG(LG), zones=homeZones();
-  const btl=udeBtn();
+  const btl=udeBtn()+tanBtn();
   app.innerHTML=`<div class="home${easy?" easy":""}">
     ${easy?`<div class="guide">${mbs("n")}<span class="say">${T("home.guide")}</span></div>`:""}
     ${COLOK?colDoor():""}
@@ -3554,7 +3557,7 @@ function renderHome(){
     if(k==="math") withGrade(g0=>go(g0>=3&&SI?"#subj?s=sansu":"#units?kid=1&subj=sansu"));      // 3〜6年は 算数の へや（段階③）
     else go(`#subj?s=${SJR[k]}`);
   });
-  const hu=$("#hUde"); if(hu) hu.onclick=()=>go("#ude");
+  const hu=$("#hUde"); if(hu) hu.onclick=()=>go("#ude"); const ht=$("#hTan"); if(ht) ht.onclick=()=>go(colTanken()?"#tanken":"#hiroba");
   app.querySelectorAll("[data-un]").forEach(e=>e.onclick=()=>go("#units?kid=1"));      // 1・2年の ホームだけ
 }
 /* 右上の学年：押すと選び直し */
@@ -5380,21 +5383,21 @@ function renderUde(q){
   if(u&&!uBattleOk(u.id,b)){ uLockSheet(u); return go("#ude"); }      // まだ ひらいて いない 単元：とっくんへ さそう
   if(!u){
     app.innerHTML=`<div class="play ude"><div class="topbar"><button class="back" onclick="go('#home')">${BK()}</button><b>${ic("swords")} ${T("ud.t")}</b><span></span></div>
-      <h2>${T("ud.which")}</h2><div class="tiles udtiles">${SOLOMODES.map(m=>modeTile(m,b)).join("")}</div><p class="note udnote">${T("ud.note")}</p></div>`;
+      <h2>${T("ud.which")}</h2><div class="tiles udtiles">${udModes().map(m=>modeTile(m,b)).join("")}</div><p class="note udnote">${T("ud.note")}</p></div>`;
     app.querySelectorAll("[data-m]").forEach(e=>e.onclick=()=>go(`#modesetup?m=${e.dataset.m}`));
     return;
   }
   const back=RUNBACK||"#ude", g=ui.grade||u.g;
-  let mid=UD_MODES.includes(q.get("m"))?q.get("m"):"chest", lv=0;
+  const ums=udModes(); let mid=ums.some(m=>m.id===q.get("m"))?q.get("m"):"chest", lv=0;
   const root=h("div",{class:"play ude"});
   const start=()=>go(`#mode?m=${mid}&game=unit&g=${g}&t=120&r=${defaultRule(g)}&units=${u.id}${mid==="sboss"?"":"&lv="+lv}`);
   function draw(){
     const st=udStars(u.id), got=st[UD_MODES.indexOf(mid)], max=Math.min(3,got+1); if(!lv||lv>max) lv=max;
     root.replaceChildren(
       h("div",{class:"topbar"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go(back)}),h("b",{innerHTML:ic("swords")+" "+T("ud.t")}),h("span")),
-      h("div",{class:"udunit"},h("small",{text:T("ud.unit")}),h("b",{text:u.title}),h("span",{class:"udn9",text:T("ud.sum",st[0]+st[1]+st[2])})),
+      h("div",{class:"udunit"},h("small",{text:T("ud.unit")}),h("b",{text:u.title}),h("span",{class:"udn9",text:T("ud.sum",ums.reduce((n,m)=>n+st[UD_MODES.indexOf(m.id)],0),ums.length*3)})),
       h("h2",{text:T("ud.which")}),
-      h("div",{class:"udlist",role:"radiogroup","aria-label":T("ud.which")},...SOLOMODES.map(m=>h("button",{type:"button",class:"udm"+(m.id===mid?" on":""),role:"radio","aria-checked":m.id===mid?"true":"false","data-udm":m.id,onclick:()=>{ mid=m.id; lv=0; draw(); }},
+      h("div",{class:"udlist",role:"radiogroup","aria-label":T("ud.which")},...ums.map(m=>h("button",{type:"button",class:"udm"+(m.id===mid?" on":""),role:"radio","aria-checked":m.id===mid?"true":"false","data-udm":m.id,onclick:()=>{ mid=m.id; lv=0; draw(); }},
         h("span",{class:"tico",innerHTML:svgU(m.art)}),h("b",{text:m.t}),h("span",{class:"udmst",innerHTML:uStarH(st[UD_MODES.indexOf(m.id)])})))),
       mid==="sboss"?h("p",{class:"note udboss",text:T(SGOPEN?"ud.boss.sg":"ud.boss")}):h("div",{class:"udlvw"},h("h2",{text:T("ud.lv")}),udLvPills(lv,max,got,true,n=>{ lv=n; draw(); })),
       h("div",{class:"udstart"},h("button",{type:"button",class:"btn again",id:"udStart",innerHTML:ic("play")+T("ud.go"),onclick:start})));
@@ -5427,12 +5430,13 @@ function udResHtml(p,ud,win){      // たからばこ・すごろくの 結果�
   return `<div class="udres${ud.up?" up":""}">${uStarH(now,"udrst")}<b>${msg}</b>${next}</div>`;
 }
 function udBossHtml(p,r){          // ボスの 結果に 出す うでだめしの ★（おいはらった 数）
-  if(!p.ud) return "";
+  if(!p.ud||udBossOff()) return "";
   const ud=udRecord(p.ud,"sboss",Array.isArray(r.cr)?r.cr.filter(Boolean).length:Math.min(3,r.dn|0)), now=udStars(p.ud)[2];
   return `<div class="udres${ud.up?" up":""}">${uStarH(now,"udrst")}<b>${ud.up?T("ud.r.get",ud.stars):now>=3?T("ud.r.top"):T(Array.isArray(r.cr)?"ud.boss.sg":"ud.boss")}</b></div>`;
 }
 function renderModeSetup(q){
   const m=SOLOMODES.find(x=>x.id===q.get("m")); if(!m) return go("#home");
+  if(m.solo&&udBossOff()&&COLOK&&!LESSON&&!(q.has("st")&&colTanken())) return go(colTanken()?"#tanken":"#hiroba");      // ひろばを 公開したら ボスバトルの 入り口は たんけんだけ
   setLG(ui.grade);
   const G=ui.grade, gOk=x=>G===0||x.g.includes(G), sg=m.solo&&SGOPEN;      // sg（2026-12-01）：ステージ版の ボスバトルは 単元を 1つだけ えらぶ（ゲームの タイル・単元の まぜあわせ・時間は 出さない。記録が 単元ごと だから）
   const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>(!sg&&GAMES.some(x=>x.s===k&&gOk(x)))||UREADY.some(u=>u.subj===SJR[k]&&(G===0||u.g===G)));      // その学年で できる 教科だけ（理科は 単元だけでも 出す）
@@ -5448,7 +5452,7 @@ function renderModeSetup(q){
     <h2>${T("ms.subj")}</h2>
     <div class="bsjs" style="--n:${subjs.length}">${subjs.map(k=>`<button type="button" class="bsj s-${k}" data-sj="${k}" aria-pressed="false"><span class="dico">${svgU(DOOR_ART[k])}</span><span>${subjN(k)}</span></button>`).join("")}</div>
     <div id="modePick"></div>
-    <div id="modeUgo" class="ugobar hidden">${m.solo?`<p class="note udboss">${T(sg?"ud.boss.sg":"ud.boss")}（${T("ud.lv.free")}）</p>`:`<div id="udLvBox"></div>`}<button class="btn" id="ugo">${ic("play")}${T("ms.ustart")}</button></div>
+    <div id="modeUgo" class="ugobar hidden">${m.solo?(udBossOff()?"":`<p class="note udboss">${T(sg?"ud.boss.sg":"ud.boss")}（${T("ud.lv.free")}）</p>`):`<div id="udLvBox"></div>`}<button class="btn" id="ugo">${ic("play")}${T("ms.ustart")}</button></div>
     ${sg?"":`<h2>${T("ms.time")}</h2>
     <div class="pills" style="justify-content:center"><button class="pill on" data-t="120">${T("ms.2")}</button><button class="pill" data-t="180">${T("ms.3")}</button></div>`}
     <h2>${T("ms.rule")}</h2>
@@ -5471,7 +5475,7 @@ function renderModeSetup(q){
       ${list.length?`<div class="tiles">${list.map(x=>`<button class="tile" data-id="${x.id}"><span class="tico">${svgU(x.art)}</span><span class="tbody"><span class="tt">${x.t}</span>
       <span class="tstat">${tagHtml(x.s)}${m.solo&&SGOPEN&&sgUBoss("g:"+x.id)?`<span class="ubz">👑 ${T("sg.ubz",sgUBoss("g:"+x.id))}</span>`:""}</span></span></button>`).join("")}</div>`:""}<div id="modeUnits"></div>`;
     selected=()=>[];
-    selected=UREADY.some(u=>u.subj===SJR[k])?unitPicker($("#modeUnits"),G,ugo,{subj:SJR[k],lock:!LESSON,udm:m.id,single:sg,badge:m.solo&&SGOPEN&&tst<0?id=>{ const n=sgUBoss("u:"+id); return n?"👑 "+T0("sg.ubz",n):""; }:null,badgeH:tst>=0?id=>sgCrH(sgURec("u:"+id)[tst]):null}):()=>[];
+    selected=UREADY.some(u=>u.subj===SJR[k])?unitPicker($("#modeUnits"),G,ugo,{subj:SJR[k],lock:!LESSON,udm:m.solo&&udBossOff()?null:m.id,single:sg,badge:m.solo&&SGOPEN&&tst<0?id=>{ const n=sgUBoss("u:"+id); return n?"👑 "+T0("sg.ubz",n):""; }:null,badgeH:tst>=0?id=>sgCrH(sgURec("u:"+id)[tst]):null}):()=>[];
     drawLv();
     box.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{
       const x=GAMES.find(y=>y.id===b.dataset.id);
