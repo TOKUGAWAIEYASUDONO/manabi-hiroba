@@ -20,6 +20,9 @@
   const SESS_MS = 30 * 864e5;
   const NICK_ADJ = ["はやい", "かしこい", "げんきな", "つよい", "やさしい", "ひかる", "ふしぎな", "まじめな", "すごい", "のんびり"];
   const NICK_ANI = [["パンダ", "🐼"], ["ウサギ", "🐰"], ["カエル", "🐸"], ["ネコ", "🐱"], ["イヌ", "🐶"], ["キツネ", "🦊"], ["コアラ", "🐨"], ["ペンギン", "🐧"], ["トラ", "🐯"], ["ライオン", "🦁"], ["タコ", "🐙"], ["ヒヨコ", "🐤"]];
+  /* 2026-12-02 ユーザー：ニックネームを「ことば＋じぶんの まなびっこ（素体）の 名前」に かえられる。素体の ID と 名前（index.html の col.sb.c.* と おなじ） */
+  const SB_NAME = { neko: "ねこ", kuma: "くま", hiyoko: "ひよこ", obake: "おばけ", kyoryu: "きょうりゅう", robo: "ロボ", usagi: "うさぎ", pengin: "ペンギン", kaeru: "かえる",
+    panda: "パンダ", kitsune: "きつね", hamster: "ハムスター", hitsuji: "ひつじ", tako: "たこ", uchujin: "うちゅうじん", slime: "スライム" };
   const UNIT = "[a-z][0-9]-[a-z0-9-]{1,40}";
   /* m100:add|sub|mul＝100マス計算（2026-12-02 ユーザー）。おわるまでの 時間（秒）を ta で くらべる */
   const KEY_RE = new RegExp("^(?:u:" + UNIT + "|calc:[1-6]|m100:(?:add|sub|mul))$");
@@ -127,7 +130,9 @@
     "CREATE TABLE IF NOT EXISTS cl_rule (code TEXT PRIMARY KEY, rule TEXT NOT NULL)",
     "CREATE TABLE IF NOT EXISTS cl_link (alt TEXT PRIMARY KEY, who TEXT NOT NULL)",
     /* 2026-12-01：ニックネームに つける しょうごう（きせかえの s:"t" の 品の ID だけ。文字は 画面の 表から 出す） */
-    "CREATE TABLE IF NOT EXISTS cl_mt (code TEXT NOT NULL, mid TEXT NOT NULL, mt TEXT NOT NULL, PRIMARY KEY (code, mid))"];
+    "CREATE TABLE IF NOT EXISTS cl_mt (code TEXT NOT NULL, mid TEXT NOT NULL, mt TEXT NOT NULL, PRIMARY KEY (code, mid))",
+    /* 2026-12-02：アイコンに する きせかえた まなびっこ（素体の ID と ぼうしの ID だけ。絵は 画面の 表から 出す） */
+    "CREATE TABLE IF NOT EXISTS cl_av (code TEXT NOT NULL, mid TEXT NOT NULL, mk TEXT NOT NULL, mh TEXT, PRIMARY KEY (code, mid))"];
   let made = false;
   async function ensure(db) { if (!made) { for (const s of SCHEMA) await db.prepare(s).run(); made = true; } }
   const q = (db, sql, ...a) => db.prepare(sql).bind(...a);
@@ -144,6 +149,7 @@
     await q(db, "DELETE FROM cl_mem WHERE code IN (" + old + ")", now).run();
     await q(db, "DELETE FROM cl_rule WHERE code IN (" + old + ")", now).run();
     await q(db, "DELETE FROM cl_mt WHERE code IN (" + old + ")", now).run();
+    await q(db, "DELETE FROM cl_av WHERE code IN (" + old + ")", now).run();
     await q(db, "DELETE FROM cl_class WHERE exp <= ?1", now).run();
     await q(db, "DELETE FROM cl_sess WHERE exp <= ?1", now).run();
   }
@@ -166,11 +172,11 @@
   /* 種類（単元・計算）ごとの 人数 */
   const kinds = (env, code) => all(env.DB, "SELECT k, m, COUNT(*) AS n FROM cl_score WHERE code = ?1 GROUP BY k, m ORDER BY k, m", code);
   async function board(env, code, k, m) {
-    return ranked(await all(env.DB, "SELECT s.mid, s.v, s.at, m.nick, m.emoji, t.mt FROM cl_score s JOIN cl_mem m ON m.code = s.code AND m.mid = s.mid LEFT JOIN cl_mt t ON t.code = s.code AND t.mid = s.mid WHERE s.code = ?1 AND s.k = ?2 AND s.m = ?3", code, k, m), m);
+    return ranked(await all(env.DB, "SELECT s.mid, s.v, s.at, m.nick, m.emoji, t.mt, v.mk, v.mh FROM cl_score s JOIN cl_mem m ON m.code = s.code AND m.mid = s.mid LEFT JOIN cl_mt t ON t.code = s.code AND t.mid = s.mid LEFT JOIN cl_av v ON v.code = s.code AND v.mid = s.mid WHERE s.code = ?1 AND s.k = ?2 AND s.m = ?3", code, k, m), m);
   }
   async function ruleOf(db, code) { const r = await one(db, "SELECT rule FROM cl_rule WHERE code = ?1", code); try { return r ? cleanRule(JSON.parse(r.rule)) : null; } catch (e) { return null; } }
-  const strip = r => { const o = { rank: r.rank, nick: r.nick, emoji: r.emoji, v: r.v }; if (r.mt) o.mt = r.mt; return o; };
-  const MT_RE = /^t-[a-z0-9-]{1,24}$/;
+  const strip = r => { const o = { rank: r.rank, nick: r.nick, emoji: r.emoji, v: r.v }; if (r.mt) o.mt = r.mt; if (r.mk) { o.mk = r.mk; if (r.mh) o.mh = r.mh; } return o; };
+  const MT_RE = /^t-[a-z0-9-]{1,24}$/, MH_RE = /^h-[a-z0-9-]{1,24}$/;
   /* じぶんの まわり：1位・じぶんの 1つ上・じぶん・1つ下（3人に みたなければ 下を 足す）。2026-12-01 単元カード・モードえらび・リザルト用 */
   function near(bd, mid) {
     const i = bd.findIndex(x => x.mid === mid); if (i < 0) return bd.slice(0, 3).map(x => ({ ...strip(x), me: false }));
@@ -218,16 +224,31 @@
       await q(db, "INSERT INTO cl_mem (code, mid, mk, nick, emoji, joined) VALUES (?1, ?2, ?3, ?4, ?5, ?6)", code, mid, await sha(mk), n[0], n[1], now).run();
       return res(200, { code, mid, mk, nick: n[0], emoji: n[1], title: c.title, exp: c.exp });
     }
-    if (a === "me" || a === "put" || a === "rank" || a === "leave" || a === "ranks") {
+    if (a === "me" || a === "put" || a === "rank" || a === "leave" || a === "ranks" || a === "nick") {
       const me = await member(env, b, now); if (!me) return E(404, "member");
       if ("mt" in b && a !== "leave") {      // しょうごう：ID の 形だけ たしかめる（ない・ちがう 形なら はずす）
         if (typeof b.mt === "string" && MT_RE.test(b.mt)) await q(db, "INSERT INTO cl_mt (code, mid, mt) VALUES (?1, ?2, ?3) ON CONFLICT (code, mid) DO UPDATE SET mt = excluded.mt", me.code, me.mid, b.mt).run();
         else await q(db, "DELETE FROM cl_mt WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
       }
+      if ("av" in b && a !== "leave") {      // アイコン：素体の ID（表に ある 物）と ぼうしの ID の 形だけ たしかめる（ない・ちがう 形なら はずす）
+        const v = b.av && typeof b.av === "object" ? b.av : null;
+        if (v && typeof v.mk === "string" && Object.prototype.hasOwnProperty.call(SB_NAME, v.mk)) await q(db, "INSERT INTO cl_av (code, mid, mk, mh) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (code, mid) DO UPDATE SET mk = excluded.mk, mh = excluded.mh", me.code, me.mid, v.mk, typeof v.mh === "string" && MH_RE.test(v.mh) ? v.mh : null).run();
+        else await q(db, "DELETE FROM cl_av WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
+      }
+      /* nick：ことば（NICK_ADJ の 番号）＋ 素体の 名前。クラスの 中で おなじ 名前は だめ（409 used） */
+      if (a === "nick") {
+        const w = NICK_ADJ[b.w], sb = Object.prototype.hasOwnProperty.call(SB_NAME, b.sb) ? SB_NAME[b.sb] : null;
+        if (!int(b.w) || !w || !sb) return E(400, "nick");
+        const nick = w + sb; if (nick === me.nick) return res(200, { nick });
+        const u = await one(db, "SELECT mid FROM cl_mem WHERE code = ?1 AND nick = ?2", me.code, nick); if (u) return E(409, "used");
+        await q(db, "UPDATE cl_mem SET nick = ?1 WHERE code = ?2 AND mid = ?3", nick, me.code, me.mid).run();
+        return res(200, { nick });
+      }
       if (a === "me") return res(200, { nick: me.nick, emoji: me.emoji, title: me.title, exp: me.exp, rule: await ruleOf(db, me.code) });
       if (a === "leave") {
         await q(db, "DELETE FROM cl_score WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
         await q(db, "DELETE FROM cl_mt WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
+        await q(db, "DELETE FROM cl_av WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
         await q(db, "DELETE FROM cl_mem WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
         return res(200, {});
       }
@@ -290,7 +311,7 @@
     }
     const c = await ownClass(env, who, b.code, now); if (!c) return E(404, "class");
     if (a === "del") {
-      for (const t of ["cl_score", "cl_mem", "cl_rule", "cl_mt", "cl_class"]) await q(db, "DELETE FROM " + t + " WHERE code = ?1", c.code).run();
+      for (const t of ["cl_score", "cl_mem", "cl_rule", "cl_mt", "cl_av", "cl_class"]) await q(db, "DELETE FROM " + t + " WHERE code = ?1", c.code).run();
       return res(200, {});
     }
     if (a === "title") { const t = cleanTitle(b.title); if (!t) return E(400, "title"); await q(db, "UPDATE cl_class SET title = ?1 WHERE code = ?2", t, c.code).run(); return res(200, { title: t }); }
@@ -305,6 +326,7 @@
       if (typeof b.mid !== "string") return E(400, "mid");
       await q(db, "DELETE FROM cl_score WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
       await q(db, "DELETE FROM cl_mt WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
+      await q(db, "DELETE FROM cl_av WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
       await q(db, "DELETE FROM cl_mem WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
       return res(200, {});
     }
@@ -315,7 +337,7 @@
     return E(400, "a");
   }
 
-  const API = { PUBLIC, ENDPOINT, KEEP, MEMO, TOK, CODE_CH, CODE_LEN, cleanRule, inSchool, RMODES, MAX_CLASS, MAX_MEM, TOP, MODES, KEY_RE,
+  const API = { SB_NAME, NICK_ADJ, PUBLIC, ENDPOINT, KEEP, MEMO, TOK, CODE_CH, CODE_LEN, cleanRule, inSchool, RMODES, MAX_CLASS, MAX_MEM, TOP, MODES, KEY_RE,
     normCode, okCode, keyOf, cleanScore, better, cleanTitle, expOf, pickNick, ranked, verifyGoogle, handleGet, handlePost,
     _reset() { made = false; keyCache = null; } };
   if (typeof module === "object" && module.exports) module.exports = API;

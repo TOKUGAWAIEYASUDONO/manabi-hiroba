@@ -49,6 +49,9 @@
     document.head.appendChild(s);
   }
 
+  /* アイコン：きせかえた まなびっこ（素体の 絵。ぼうしは ひらめっとの 画面だけ）。なければ どうぶつ */
+  var SBS = ['neko', 'kuma', 'hiyoko', 'obake', 'kyoryu', 'robo', 'usagi', 'pengin', 'kaeru', 'panda', 'kitsune', 'hamster', 'hitsuji', 'tako', 'uchujin', 'slime'];
+  function ic(x) { return x.mk && SBS.indexOf(x.mk) >= 0 ? '<img src="' + home.href + 'vendor/img/soutai/' + x.mk + '-128.webp" alt="" width="24" height="24" style="width:1.6em;height:1.6em;vertical-align:middle">' : esc(x.emoji || ''); }
   function gap(rows) {
     var me = null, i; for (i = 0; i < rows.length; i++) if (rows[i].me) me = rows[i];
     if (!me) return '';
@@ -62,7 +65,7 @@
     var head = rk ? 'クラスで ' + (was && was !== rk ? '<i class="arr">' + was + 'い →</i> ' : '') + '<b class="big">' + rk + 'い</b>'
       : (counted ? 'クラスの ランキングに のるよ！' : '100もん ぜんぶ・9わり せいかいで クラスの ランキングに のるよ！');
     var near = (j.near || []).map(function (x) {
-      return '<li class="' + (x.me ? 'me' : '') + '"><span class="rk">' + x.rank + 'い</span><span aria-hidden="true">' + esc(x.emoji || '') + '</span><span class="nk">' + esc(x.nick || '') + (x.me ? '（じぶん）' : '') + '</span><b>' + fmt(x.v) + '</b></li>';
+      return '<li class="' + (x.me ? 'me' : '') + '"><span class="rk">' + x.rank + 'い</span><span aria-hidden="true">' + ic(x) + '</span><span class="nk">' + esc(x.nick || '') + (x.me ? '（じぶん）' : '') + '</span><b>' + fmt(x.v) + '</b></li>';
     }).join('');
     return '<div class="k">🏫 クラスの 100マス（' + OPN[op] + '）</div>'
       + '<div class="top"><span class="tr" aria-hidden="true">🏆</span><span>' + head + '</span>' + (badge ? '<span class="up">' + badge + '</span>' : '') + '</div>'
