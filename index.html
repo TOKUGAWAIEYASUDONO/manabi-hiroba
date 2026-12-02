@@ -2935,6 +2935,7 @@ body[data-v="home"] #hRec{display:none}
 /* ===== ひろば：ホームと 同じ 部品の 見た目に そろえる（2026-12-01。島が 画面いっぱい・上に うく 部品・下の タブ という 配置は そのまま） ===== */
 .hb .acn,.tnk .acn{background:rgba(48,28,4,.82);color:#fff;border:2px solid #ffd76a;box-shadow:0 4px 10px rgba(0,0,0,.25);font-family:var(--gf);font-size:19px;min-height:40px}
 .hud.nav{background:none;box-shadow:none;padding:0;gap:10px;align-items:flex-end}
+.hb-dock{position:absolute;z-index:6}.hrb{position:relative}.hrb>.dot{position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;background:#ff5a4d;border:2px solid #fff}
 .hnb{min-height:62px;border-radius:18px 18px 14px 14px;background:linear-gradient(var(--cream1),#ffe2a0);border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);color:var(--ink);font-family:var(--gf);font-weight:400;font-size:13px}
 .hnb.on{background:linear-gradient(var(--gold1),var(--gold2));color:var(--edge)}
 .hnb:active{box-shadow:0 1px 0 var(--edge)}
@@ -3415,7 +3416,7 @@ const TX={
  "col.soon":["もうすぐ くるよ！ たのしみに まっててね"],"col.soon.b":["じゅんびちゅう"],
  "col.name":["じぶんの ひろば"],
  "col.door.d":[n=>`どんぐり ${n}こ`],"col.door.new":["あたらしい！"],
- "col.shop":["おみせ"],"col.hud.home":["ひろば"],"col.hud.mate":["なかま"],"col.hud.me":["きせかえ"],"col.hud.me.d":["ぼうし・もちもの"],"col.hud.deco":["もようがえ"],"col.hud.deco.d":["かう・おく"],"col.hud.close":["とじる"],"col.hud.can":[n=>`できた ${n}こ`],"col.hud.help":["ひろばの きまり"],"tn.t":["たんけんの ちず"],"tn.hint":["いきたい 島《しま》を えらんでね","いきたい しまを えらんでね"],"tn.go":["ここへ いく"],"tn.new":["どんな ボスが いるかな？"],"tn.rare.go":["レアボスが まっているよ"],
+ "col.shop":["おみせ"],"col.hud.home":["ひろば"],"col.hud.mate":["なかま"],"col.hud.mate.d":["ずかん・そだてる"],"col.hud.me":["きせかえ"],"col.hud.me.d":["ぼうし・もちもの"],"col.hud.deco":["もようがえ"],"col.hud.deco.d":["かう・おく"],"col.hud.close":["とじる"],"col.hud.can":[n=>`できた ${n}こ`],"col.hud.help":["ひろばの きまり"],"tn.t":["たんけんの ちず"],"tn.hint":["いきたい 島《しま》を えらんでね","いきたい しまを えらんでね"],"tn.go":["ここへ いく"],"tn.new":["どんな ボスが いるかな？"],"tn.rare.go":["レアボスが まっているよ"],
  "tn.set.d":["どの 単元《たんげん》で たたかう？ 単元《たんげん》を 1つ えらぶと、その 単元《たんげん》の おうかんが のこるよ","どの たんげんで たたかう？ たんげんを 1つ えらぶと、その たんげんの おうかんが のこるよ"],"tn.rule":[n=>`ざこ ${n}ひきの あとに ボス。まちがえると ハートが へって、なくなると まけだよ`],"col.hud.tan":["たんけんに いく"],"col.hud.tan.d":["ボスバトル"],
  "col.hud.h.tan":["たんけん"],"col.hud.h.tan.d":["ひろばから ボスバトルの たんけんに 出《で》かけられるよ。問題《もんだい》に 正解《せいかい》して ステージの ボスを おいはらうと、つぎの ステージが ひらいて、ボスずかんが ふえるよ。まちがえると ハートが へって、なくなると まけ。じょうずに かつと おうかんが もらえるよ。","ひろばから ボスバトルの たんけんに でかけられるよ。もんだいに せいかいして ステージの ボスを おいはらうと、つぎの ステージが ひらいて、ボスずかんが ふえるよ。まちがえると ハートが へって、なくなると まけ。じょうずに かつと おうかんが もらえるよ。"],
  "col.hud.tk.ok":[n=>`めいろの ミニゲーム・チケット ${n}まい`],"col.hud.tk.left":[n=>`「できた」 あと ${n}こで チケット 1まい`],
@@ -4240,6 +4241,19 @@ function openDojoSheet(){
   document.addEventListener("keydown",onKey); window.addEventListener("hashchange",close); document.body.appendChild(el);
   const f=el.querySelector("[data-door],[data-id],[data-un]")||el.querySelector("#ghX"); f.focus();
 }
+/* 下の メニュー（ホーム・じぶんの ひろば・きせかえ・きろく・コードで はいる）。ホームと ひろばで 同じ 物を 使う（2026-12-02 ユーザー「下の 選択肢を ホームと 同じに」）。
+   act＝いまの 画面の ボタンの id（金色に なる）。S＝ひろばの 記録（ひろばが つかえない ときは null） */
+function ghDock(act,S){
+  const dk=(id,ico,lab,extra,dis)=>`<button type="button" class="gh-dk${id===act?" on":""}" id="${id}"${dis?" disabled":""}>${fl(ico)}<span>${lab}</span>${extra||""}</button>`;
+  const nw=S&&act!=="colDoor"&&(colHave(S)>S.vp||colStageSum(S)>S.vz||COL.mkAvail(S)>0);
+  return dk("ghHome","house",T("gh.home"))
+    +(S?dk("colDoor","island",T("gh.hiroba"),nw?`<i class="gh-dot" aria-hidden="true">!</i>`:"")+dk("ghKise","gi",T("gh.kise")):(!HBOPEN&&COLOK&&!LESSON?dk("ghSoon","island",T("gh.hiroba"),`<i class="gh-soon">${T("col.soon.b")}</i>`,true):""))
+    +dk("ghRec","trophy",T("gh.rec"))+dk("ghCode","key",T("gh.code"));
+}
+function ghDockWire(root,own){
+  const f={ghHome:()=>go("#home"),colDoor:()=>go("#hiroba"),ghKise:()=>{ KS.back=location.hash||"#home"; go("#kisekae"); },ghRec:()=>go("#record"),ghCode:()=>go("#join"),...(own||{})};
+  for(const id in f){ const e=root.querySelector("#"+id); if(e) e.onclick=f[id]; }
+}
 function renderHome(){
   setLG(ui.grade);
   if(COLOK) m1HomeCheck();      // 100マス計算から もどったとき：どんぐり（オフでは 何もしない。授業モードは 記録だけ）
@@ -4254,11 +4268,7 @@ function renderHome(){
   const gates=[gate("g-dojo","hDojo",1,T("gh.dojo"),T("gh.dojo.d"),fl("star")+T("gh.star",stars),"vendor/img/fluent/castle.webp",false),
     gate("g-ude","hUde",2,T("gh.ude"),T("hd.ude.d"),nUd?fl("swords")+T("gh.ude.n",nUd):T("gh.ude.lock"),tan?"vendor/img/battle/chest-closed.webp":"vendor/img/battle/boss1-normal.webp",!nUd)];
   if(tan) gates.push(gate("g-tan","hTan",3,T("gh.tan"),T("hd.tan.d"),nTan?fl("compass")+T("gh.tan.n",nTan):T("gh.tan.lock"),"vendor/img/battle/boss3-normal.webp",!nTan));
-  const dk=(id,ico,lab,extra,dis)=>`<button type="button" class="gh-dk${id==="ghHome"?" on":""}" id="${id}"${dis?" disabled":""}>${fl(ico)}<span>${lab}</span>${extra||""}</button>`;
-  const nw=on&&(colHave(S)>S.vp||colStageSum(S)>S.vz||COL.mkAvail(S)>0);
-  const dock=dk("ghHome","house",T("gh.home"))
-    +(on?dk("colDoor","island",T("gh.hiroba"),nw?`<i class="gh-dot" aria-hidden="true">!</i>`:"")+dk("ghKise","gi",T("gh.kise")):(!HBOPEN&&COLOK&&!LESSON?dk("ghSoon","island",T("gh.hiroba"),`<i class="gh-soon">${T("col.soon.b")}</i>`,true):""))
-    +dk("ghRec","trophy",T("gh.rec"))+dk("ghCode","key",T("gh.code"));
+  const dock=ghDock("ghHome",on?S:null);
   app.innerHTML=`<div class="home gh${easy?" easy":""}">
     <div class="gh-lobby">
       <div class="gh-isl" aria-hidden="true"></div>
@@ -4286,9 +4296,7 @@ function renderHome(){
     </div></div>`;     // 先生・ICT向けのリンクは、1〜2年には出さない
   const $i=id=>document.getElementById(id), onc=(id,f)=>{ const e=$i(id); if(e) e.onclick=f; };
   onc("hDojo",openDojoSheet); if(window.GH_AUTO){ window.GH_AUTO=0; setTimeout(()=>{ if(params().path==="home"||!params().path) openDojoSheet(); },0); } onc("hUde",()=>go("#ude")); onc("hTan",()=>go(colTanken()?"#tanken":"#hiroba"));
-  onc("ghProf",openGradeSheet); onc("ghHome",()=>window.scrollTo({top:0,behavior:"smooth"}));
-  onc("colDoor",()=>go("#hiroba")); onc("ghKise",()=>{ KS.back="#home"; go("#kisekae"); });
-  onc("ghRec",()=>go("#record")); onc("ghCode",()=>go("#join"));
+  onc("ghProf",openGradeSheet); ghDockWire(app,{ghHome:()=>window.scrollTo({top:0,behavior:"smooth"})});
   $("#hJoin2").onclick=()=>go("#join"); $("#hTeach2").onclick=()=>go("#teacher");
 }
 /* ===== きせかえの へや（#kisekae）：2026-12-01 ユーザー「着せ替えの画面を ちゃんと 作ってほしい」 =====
@@ -5322,12 +5330,12 @@ function hbDraw(first){
       ${tk?`<button type="button" class="hrb go" id="hbTk"${tk.ok?"":" disabled"}>${svgU("h-door")}<span><b>${T("col.tk.go")}</b><small>${tk.ok?T("col.hud.tk.ok",tk.n):tk.why==="none"?T("col.hud.tk.left",Math.max(1,COL.TK_STARS-S.tk.star)):T("col.tk.day")}</small></span></button>`:""}
       ${colTanken()?`<button type="button" class="hrb go" id="hbBoss">${svgU("a-boss")}<span><b>${T("col.hud.tan")}</b><small>${T("col.hud.tan.d")}</small></span></button>`:""}
       <button type="button" class="hrb" data-pane="shop"><i aria-hidden="true">${ic("pencil")}</i><span><b>${T("col.hud.deco")}</b><small>${T("col.hud.deco.d")}</small></span></button>
-      ${S.sb.c?`<button type="button" class="hrb" data-pane="me"><i aria-hidden="true">👕</i><span><b>${T("col.hud.me")}</b><small>${T("col.hud.me.d")}</small></span></button>`:""}
+      <button type="button" class="hrb${pane==="mate"?" on":""}" data-pane="mate"><i aria-hidden="true">${ic("users")}</i><span><b>${T("col.hud.mate")}</b><small>${T("col.hud.mate.d")}</small></span>${pick?`<i class="dot" aria-hidden="true"></i>`:""}</button>
       <button type="button" class="hrb" onclick="go('#record')"><i aria-hidden="true">${ic("trophy")}</i><span><b>${T("col.ya.t")}</b><small>${T("col.hud.ya.d")}</small></span></button>
       ${nx.length?`<div class="nx"><b>${T("col.next")}</b><span class="nxs">${nx.map(id=>`<img class="art sil" src="vendor/img/island/${id}-256.webp?v=1" alt="" width="44" height="44" decoding="async">`).join("")}</span><small>${T("col.next.how")}</small></div>`:""}
     </div>
     <div class="hud zm"><button type="button" class="btn sub s" data-iz="1.4" aria-label="${esc(T("col.isle.in"))}">＋</button><button type="button" class="btn sub s" data-iz="0.7" aria-label="${esc(T("col.isle.out"))}">－</button><button type="button" class="btn sub s" data-iz="0">${T("col.isle.home")}</button></div>
-    <nav class="hud nav" aria-label="${esc(T("col.name"))}">${nb("home",ic("flag"),T("col.hud.home"))}${nb("mate",ic("users"),T("col.hud.mate"),!!pick)}<button type="button" class="hnb" id="hbZk">${ic("book-open")}<span>${T("col.zukan")}</span></button>${nb("shop",acornSvg("ac"),T("col.shop"))}</nav>
+    <nav class="gh-dock hb-dock" aria-label="${esc(rbp(T("gh.menu")))}">${ghDock("colDoor",S)}</nav>
     ${pane?`<aside class="hsheet" id="hbSheet"><button type="button" class="btn sub s hx" id="hbX">${T("col.hud.close")}</button>${paneHtml}</aside>`:""}`;
   hbIsle(root,S,pm,D);
   root.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{ if(COL.buy(S,b.dataset.buy)){ HS.sel=b.dataset.buy; HS.shop=false; sfx("coin"); colSave(); hbDraw(false); hbIsleShow(); } });
@@ -5343,7 +5351,7 @@ function hbDraw(first){
     HS.shop=k==="shop"&&!same; HS.pane=(k==="home"||k==="shop"||same)?null:k; if(k!=="home"&&!same) HS.sel=null; hbDraw(false); const f=app.querySelector("#hbX")||app.querySelector(`.hnb[data-pane="${k}"]`); if(f) f.focus({preventScroll:true}); });
   root.querySelectorAll(".hud.ms .hmsg").forEach(e=>e.onclick=()=>{ HS.gift=0; HS.cap=0; HS.mkGrow=[]; hbDraw(false); });      // お知らせは おすと 消える
   if(q("#hbX")) q("#hbX").onclick=()=>{ HS.shop=false; HS.pane=null; hbDraw(false); const f=app.querySelector('.hnb[data-pane="home"]'); if(f) f.focus({preventScroll:true}); };
-  q("#hbZk").onclick=()=>go("#zukan");
+  ghDockWire(root,{colDoor:()=>{ HS.shop=false; HS.pane=null; hbDraw(false); }});
   if(q("#hbTk")) q("#hbTk").onclick=()=>go("#tanken");
   if(q("#hbBoss")) q("#hbBoss").onclick=()=>go("#tanken");
   if(q("#hbStore")) q("#hbStore").onclick=()=>{ COL.unplace(S,HS.sel); HS.sel=null; colSave(); hbDraw(false); };
