@@ -7559,7 +7559,7 @@ function renderJoin(q){
       <div class="digits" id="dg"></div><div class="err" id="jerr"></div><div class="msg hidden" id="jauto" role="status">${T("j.auto")}</div></div>
     <div class="pad" id="jpad">${["1","2","3","4","5","6","7","8","9","⌫","0","→"].map(k=>`<button data-k="${k}" class="${k==="→"?"ok":""}">${k==="→"?T("j.go"):k}</button>`).join("")}</div>
   </div>`;
-  const MAXN=clsOn()?6:4;      // 2026-12-01：6けたは クラスコード（#cls?c=）。4けたは 先生の 部屋
+  const MAXN=CL?6:4;      // 2026-12-01：6けたは クラスコード（#cls?c=）。4けたは 先生の 部屋。2026-12-02：ためしの 入り口を ひらいて いない 端末でも 6けたを 打てるように（ユーザー「4けたまでしか 打てない」）
   const draw=()=>{$("#dg").innerHTML=[...Array(Math.min(MAXN,Math.max(4,code.length+(code.length>=4&&code.length<MAXN?1:0)))).keys()].map(i=>`<div class="digit ${i===code.length?"on":""}">${code[i]||""}</div>`).join("")};
   const busy=on=>{ $("#jpad").classList.toggle("hidden",on); $("#jauto").classList.toggle("hidden",!on); };
   let STEP="code";
@@ -10910,10 +10910,11 @@ function clsSheetRule(el){
 async function renderClsJoin(q){
   setLG(ui.grade);
   const code=CL?CL.normCode(q.get("c")):"";
-  if(!clsOn()||!CL.okCode(code)) return go("#home");
+  if(!CL||!CL.okCode(code)) return go("#home");      // 2026-12-02：クラスの URL・コードを もらった 端末は、ためしの 入り口を ひらいて いなくても 入れる（ユーザー「URLを ふんでも 出てこない」）
   const wrap=(e,inner)=>{ app.innerHTML=`<div class="rec"><div class="clsjoin" role="group"><div class="e" aria-hidden="true">${e}</div>${inner}</div></div>`; };
   const mine=clsMine();
-  if(mine&&mine.code===code){ wrap(esc(mine.emoji||"🏫"),`<h2>${T("cl.url.in")}</h2><p>${T("cl.in",esc(mine.title||""))}・${esc(mine.nick||"")}</p><button class="btn" id="cjOk">${T("cl.see")}</button>`); $("#cjOk").onclick=()=>go("#crank"); return; }
+  const tryOn=()=>{ if(!clsOn()) store.set("mh_clstry",1); };      // 入ったら この 端末で クラスの 順位を 出す（PUBLIC が false の あいだ）
+  if(mine&&mine.code===code){ tryOn(); wrap(esc(mine.emoji||"🏫"),`<h2>${T("cl.url.in")}</h2><p>${T("cl.in",esc(mine.title||""))}・${esc(mine.nick||"")}</p><button class="btn" id="cjOk">${T("cl.see")}</button>`); $("#cjOk").onclick=()=>go("#crank"); return; }
   wrap("🏫",`<p>${T("cl.wait")}</p>`);
   let pk; try{ pk=await clsApi({a:"peek",code}); }catch(e){ wrap("🤔",`<p>${clsErrTxt(e)}</p><button class="btn sub" onclick="go('#home')">${T("back")}</button>`); return; }
   wrap("🏫",`<h2>${T("cl.url.q",esc(pk.title))}</h2><p>${T("cl.url.d")}</p>${mine?`<p class="note">${T("cl.url.move",esc(mine.title||""))}</p>`:""}
@@ -10923,7 +10924,7 @@ async function renderClsJoin(q){
     const b=$("#cjGo"); b.disabled=true;
     try{
       if(mine){ try{ await clsApi({a:"leave",...clsId(mine)}); }catch(e){ if(!(e&&e.status===404)) throw e; } store.set(CL.KEEP,null); }
-      const j=await clsApi({a:"join",code}); store.set(CL.KEEP,{code:j.code,mid:j.mid,mk:j.mk,nick:j.nick,emoji:j.emoji,title:j.title}); CLS_RK=null;
+      const j=await clsApi({a:"join",code}); store.set(CL.KEEP,{code:j.code,mid:j.mid,mk:j.mk,nick:j.nick,emoji:j.emoji,title:j.title}); CLS_RK=null; tryOn();
       try{ history.replaceState(null,"","#record"); }catch(e){}
       wrap(esc(j.emoji),`<h2>${T("cl.url.ok")}</h2><p>${T("cl.in",esc(j.title))}</p><p>${T("cl.you")}：<b>${esc(j.nick)}</b></p><button class="btn" id="cjDojo">${T("cl.url.dojo")}</button><button class="btn sub" id="cjRk">${T("cl.see")}</button>`);
       $("#cjDojo").onclick=()=>go("#home"); $("#cjRk").onclick=()=>go("#crank");
