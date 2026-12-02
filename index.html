@@ -1659,6 +1659,8 @@ body[data-tan="1"]{background:#1d3b3a}
 .ac{width:1.3em;height:1.3em;vertical-align:-.3em;display:inline-block}
 /* どんぐりの もらいかた（2026-12-02） */
 .dgb{cursor:pointer;font:inherit;position:relative}
+.acl-ic{background:none;border:0;padding:0;margin:0;cursor:pointer;flex:none;line-height:0}.acl-ic .art{width:40px;height:40px}.rs-got .acl>.acl-ic{grid-row:1/span 2}.rs-got .acl-ic .art{width:44px;height:44px}
+button.rs-pill{font-family:inherit;cursor:pointer}
 .dgq{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#ffd76a;color:#5a3a00;border:2px solid #fff;font:800 13px/16px var(--gf);text-align:center;font-style:normal;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 button.gh-cur{color:#fff}
 .dg-sheet{width:min(640px,100%)}
@@ -4715,7 +4717,7 @@ function finish(){
     <div class="num">${numHtml}</div>
     <div class="stats"><span>${T("r.answered")} <b>${T("r.n",total)}</b></span><span>${T("r.acc")} <b>${acc}%</b></span>${bestHtml}</div>
     ${p.task||!nextMsg?"":`<div class="nextm">${medalize(esc(nextMsg))}</div>`}${spNote?`<div class="note">${esc(spNote)}</div>`:""}${spr&&clsOn()&&CL.keyOf(p)&&!p.task&&!LESSON?(clsMine()?`<div id="clsres" role="status"></div>`:clsAskHtml()):""}
-    ${paid>0?`<div class="rs-pill">${acornSvg()}${T("col.r.get",paid)}</div>`:""}
+    ${paid>0?`<button type="button" class="rs-pill dgb" data-dg="1" aria-label="${esc(rbp(T("col.r.get",paid)+"・"+T("dg.t")))}">${acornSvg()}${T("col.r.get",paid)}</button>`:""}
     </div>
     <div class="rs-act">
     ${spPick?`<div class="rs-np"><span class="rs-npl">${T("rs.np")}</span><div id="spres"></div></div>`:""}
@@ -5312,7 +5314,7 @@ function colRun(info){
     COL.yaCheck(S,yaExt()).slice(0,2).forEach(id=>L.push(T("col.ya.r.ach",yaName(id)))); colSave(); }
   if(r.capFirst){ L.push(T("col.cap")); S.day.shown=1; colSave(); }
   const nx=r.capFirst||S.day.got>=COL.CAP?"":dgNext(S,today);      // つぎの どんぐり（2026-12-02：もらえなかった 回も「つぎは」が わかるように）
-  return `<div class="acl" role="status">${acornSvg()}<div class="acb">${r.paid>0?`<b>${T("col.r.get",r.paid)}</b>`:""}${L.map(l=>`<div>${esc(l)}</div>`).join("")}${nx?`<div class="acnx"><span>${T("dg.r.next")}</span>${esc(nx)}</div>`:""}</div><span class="acbt"><button type="button" class="btn sub s" data-dg="1">${acornSvg("ac")}${T("dg.r.how")}</button><button type="button" class="btn sub s" onclick="go('#hiroba')">${T("col.r.go")}</button></span></div>`;
+  return `<div class="acl" role="status"><button type="button" class="acl-ic dgb" data-dg="1" aria-label="${esc(rbp(T("dg.t")))}">${acornSvg()}</button><div class="acb">${r.paid>0?`<b>${T("col.r.get",r.paid)}</b>`:""}${L.map(l=>`<div>${esc(l)}</div>`).join("")}${nx?`<div class="acnx"><span>${T("dg.r.next")}</span>${esc(nx)}</div>`:""}</div><span class="acbt"><button type="button" class="btn sub s" data-dg="1">${acornSvg("ac")}${T("dg.r.how")}</button><button type="button" class="btn sub s" onclick="go('#hiroba')">${T("col.r.go")}</button></span></div>`;
 }
 function colRunPlay(p){      // finish() から：単元ごとの正解数と、ゲーム全体の正解数（サドンデス・にがて ボックスの回は 単元の「できた」に 入れない）
   const units=p.u&&p.uSt&&p.sm!=="sd"&&!p.u.box?Object.keys(p.uSt).map(id=>({id,n:p.uSt[id].n,o:p.uSt[id].o})):[];
