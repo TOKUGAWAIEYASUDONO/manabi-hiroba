@@ -23,6 +23,10 @@ assert.equal(CL.keyOf({x:{id:'calc'},g:3,u:{ids:['m3-amari'],box:{}}}),null,'に
 assert.equal(CL.keyOf({x:{id:'kanji'},g:3}),null);
 assert.equal(CL.cleanScore('calc:3','sd',12),12); assert.equal(CL.cleanScore('calc:3','sd',0),null); assert.equal(CL.cleanScore('calc:3','sd',1.5),null);
 assert.equal(CL.cleanScore('calc:3','ta',42.34),42.3); assert.equal(CL.cleanScore('calc:3','ta',0.2),null); assert.equal(CL.cleanScore('calc:3','n',5),null);
+/* 100マス（2026-12-02）：時間だけ・40秒より はやいのは だめ */
+assert.equal(CL.cleanScore('m100:add','ta',51.74),51.7); assert.equal(CL.cleanScore('m100:mul','ta',39.9),null); assert.equal(CL.cleanScore('m100:sub','sd',30),null);
+assert.equal(CL.cleanScore('m100:div','ta',60),null); assert.ok(CL.KEY_RE.test('m100:add')&&!CL.KEY_RE.test('m100:'));
+{ const m1=fs.readFileSync(path.join(root,'apps/100masu/index.html'),'utf8'); assert.match(m1,/data\/classlib\.js/); assert.match(m1,/data\/masu100\.js/); assert.match(m1,/hiroba-cls\.js/); }
 assert.equal(CL.cleanScore('<b>','sd',5),null); assert.equal(CL.cleanScore('u:たろう','sd',5),null);
 assert.equal(CL.cleanTitle(' 3年2組<script> '),'3年2組script');
 assert.equal(CL.cleanTitle('あ'.repeat(30)).length,20);
