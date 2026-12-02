@@ -5324,6 +5324,7 @@ function hbDraw(first){
     <div class="hud ms">
       ${HS.gift?`<div class="hmsg">${acornSvg("ac")} ${T("col.gift")}</div>`:""}
       ${HS.cap?`<div class="hmsg">${T("col.cap")}</div>`:""}
+      ${HS.mkGot&&mkC(HS.mkGot)?`<div class="hmsg">${T("col.mk.got",mkNm(HS.mkGot))}</div>`:""}
       ${HS.mkGrow.map(id=>`<div class="hmsg">${T("col.mk.grow",mkNm(id))}</div>`).join("")}
       ${bar}
     </div>
@@ -5331,7 +5332,6 @@ function hbDraw(first){
       ${tk?`<button type="button" class="hrb go" id="hbTk"${tk.ok?"":" disabled"}>${svgU("h-door")}<span><b>${T("col.tk.go")}</b><small>${tk.ok?T("col.hud.tk.ok",tk.n):tk.why==="none"?T("col.hud.tk.left",Math.max(1,COL.TK_STARS-S.tk.star)):T("col.tk.day")}</small></span></button>`:""}
       ${colTanken()?`<button type="button" class="hrb go" id="hbBoss">${svgU("a-boss")}<span><b>${T("col.hud.tan")}</b><small>${T("col.hud.tan.d")}</small></span></button>`:""}
       <button type="button" class="hrb" data-pane="shop"><i aria-hidden="true">${ic("pencil")}</i><span><b>${T("col.hud.deco")}</b><small>${T("col.hud.deco.d")}</small></span></button>
-      <button type="button" class="hrb${pane==="mate"?" on":""}" data-pane="mate"><i aria-hidden="true">${ic("users")}</i><span><b>${T("col.hud.mate")}</b><small>${T("col.hud.mate.d")}</small></span>${pick?`<i class="dot" aria-hidden="true"></i>`:""}</button>
       <button type="button" class="hrb" onclick="go('#record')"><i aria-hidden="true">${ic("trophy")}</i><span><b>${T("col.ya.t")}</b><small>${T("col.hud.ya.d")}</small></span></button>
       ${nx.length?`<div class="nx"><b>${T("col.next")}</b><span class="nxs">${nx.map(id=>`<img class="art sil" src="vendor/img/island/${id}-256.webp?v=1" alt="" width="44" height="44" decoding="async">`).join("")}</span><small>${T("col.next.how")}</small></div>`:""}
     </div>
@@ -5548,7 +5548,7 @@ function mkAvBind(){
 const mkHearts=st=>`<span class="mkh" role="img" aria-label="${esc(rbp(T("col.mk.st."+st)))}">${[0,1,2].map(i=>i<=st?"♥":"<i>♥</i>").join("")}</span>`;
 /* なかまは えらばない：来た 子が そのまま なかまに なる（2026-12-02 ユーザー「まなびっこ えらびの 画面は いらない」）。
    候補の 1ばんめ（れんしゅうした 教科の 子が 先）を 自動で むかえて、なかまの タブに「○○が なかまに なったよ」を 出す */
-function mkAuto(S){
+function mkAuto(S){      // 2026-12-02：なかまの がめん（ボタン）も なくした。来た ときは ひろばの お知らせ（hud ms）で しらせる
   const today=colToday(); let got=null;
   while(COL.mkAvail(S)){ const c=COL.mkCands(S)[0]; if(!c||!COL.mkPick(S,c.id,today)) break; got=c.id; }
   if(got){ colSave(); HS.mkGot=got; }
