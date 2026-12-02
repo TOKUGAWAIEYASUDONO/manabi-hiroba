@@ -6352,7 +6352,7 @@ function renderModeSetup(q){
     root.replaceChildren(
       h("div",{class:"bus-hero"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go(tst>=0?"#tanken":"#ude")}),
         h("div",{class:"bus-sign"},h("span",{class:"bus-sico",innerHTML:svgU(m.art)}),h("span",null,h("b",{text:tst>=0?T("tn.t"):m.t}),h("small",{text:sg?T("m.sboss.sgd"):m.d})))),
-      tst>=0?h("div",{class:"tn-ban",style:`background-image:url(${SG_IMG}stage${tst+1}.webp)`,innerHTML:`${sgImg((trare?"r":"b")+(tst+1),0,sgBz().s.includes((trare?"r":"b")+(tst+1))?"":"sil")}<span class="tn-bt"><small>${T("sg.stn",tst+1)}</small><b>${sgStName(tst)}</b></span><p>${T("tn.set.d")}</p>`}):null,
+      tst>=0?h("div",{class:"tn-ban",style:`background-image:url(${SG_IMG}stage${tst+1}.webp)`,innerHTML:`${sgImg((trare?"r":"b")+(tst+1),0,sgBz().s.includes((trare?"r":"b")+(tst+1))?"":"sil")}<span class="tn-bt"><small>${T("sg.stn",tst+1)}</small><b>${sgStName(tst)}</b></span><p>${T("tn.set.d")}</p>`}):"",      // null だと replaceChildren が「null」と 字で 出す（2026-12-02）
       h("div",{class:"bus-cols"},
         h("div",{class:"bus-side"},
           m.solo?h("div",{class:"bus-riv"},h("div",{class:"bus-rtx"},h("b",{text:T("bus.boss.h")}),h("span",{text:bossOnly?T("tn.rule",COOP.SG.ZAKO):T(sg?"ud.boss.sg":"ud.boss")})))
