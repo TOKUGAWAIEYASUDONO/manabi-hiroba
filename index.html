@@ -1501,6 +1501,7 @@ body[data-sg="s"] .sgsel h2{color:#fff;text-shadow:0 2px 0 #1b1530}body[data-sg=
 .memo{background:#fff;border:3px solid var(--edge);border-radius:14px;box-shadow:0 4px 0 var(--edge);padding:10px 14px;margin:12px auto;max-width:480px;text-align:left}
 .memo b{font-size:18px}.memo p{margin:6px 0 0;white-space:pre-line;line-height:1.6}
 .zk-memo h2{background:var(--go)}
+.zkin{margin:14px 0;scroll-margin-top:72px}.zkin>.zkh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-size:20px}.zkin>.zkh .note{margin-left:auto;font-size:14px}
 .mmc{padding:8px 0;border-bottom:2px dotted var(--line)}.mmc:last-child{border-bottom:0}
 .mmc p{margin:4px 0 0;white-space:pre-line;font-size:15px;line-height:1.6}
 .zk-memo .mmb{padding:0 12px 8px}
@@ -5165,7 +5166,7 @@ function renderRecord(msg){      // やりこみの じっせき（yaHtml）は 
     ${recProg(b)}
     ${COLOK&&HBOPEN&&colMode()==="on"?yaHtml(colGet()):""}
     ${clsOn()&&clsMine()?clsRecHtml():""}
-    <details class="recmore"><summary>${T("rec2.more")}</summary>${unitBook(b)}</details>
+    ${zukanOn()?zukanHtml():`<details class="recmore"><summary>${T("rec2.more")}</summary>${unitBook(b)}</details>`}
     <p class="note">${T("rec.safe")}</p>
     <div class="bak"><h3>${ic("save")} ${T("rec.bk")}</h3>
       <p class="note" style="margin:0">${T("rec.bk.safari")}</p>
@@ -5178,7 +5179,7 @@ function renderRecord(msg){      // やりこみの じっせき（yaHtml）は 
     ${COLOK?colBackupHtml():""}
     ${moveAgainHtml()}
   </div>`;
-  recBind();
+  recBind(); if(zukanOn()) zukanBind();
   colBackupBind(); if(clsOn()&&clsMine()) clsRecBind();      // クラスに 入って いない 子には 出さない（2026-12-01 ユーザー）
   $("#bkMake").onclick=()=>{ $("#bkCode").textContent=bkMake(); $("#bkOut").classList.remove("hidden"); };
   $("#bkCopy").onclick=()=>navigator.clipboard?.writeText($("#bkCode").textContent).then(()=>$("#bkCopy").textContent=T("r.copied"),()=>{});
@@ -5795,9 +5796,10 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ----- たんげん ずかん ----- */
-function renderZukan(){
-  if(colMode()!=="on"||!UNITS_OK) return go("#home");
-  setLG(ui.grade);
+/* たんげん ずかん：2026-12-02 ユーザー「ひろばの ずかんと きろくの 画面が かぶっている」→ きろく帳の 中の「たんげん ずかん」に まとめた
+   （前の きろく帳の「とった ★を 単元ごとに 見る」の かわり）。#zukan は きろく帳の その 場所へ とぶ */
+function zukanOn(){ return COLOK&&HBOPEN&&colMode()==="on"&&UNITS_OK; }
+function zukanHtml(){
   const S=colTouch(), g=ui.grade|0, sum=COL.summary(S), bb=bests();
   S.vz=colStageSum(S); colSave();
   const stk=u=>{ const st=COL.stage(S,u.id), pend=COL.pending(S,u.id), k=SJ[u.subj];
@@ -5813,10 +5815,12 @@ function renderZukan(){
     const body=has?page(g,true)+(rest.length?`<details class="zko"><summary>${T("col.zk.other")}</summary>${rest.map(x=>page(x,false)).join("")}</details>`:""):gs.map((x,i)=>page(x,i===0)).join("");
     return `<section class="zks zk-${k}"><h2>${subjN(k)}</h2>${body}</section>`;
   }).join("");
-  app.innerHTML=`<div class="zk"><div class="topbar"><button class="back" onclick="go('#hiroba')">${BK()}</button><b>${T("col.zukan.t")}</b><span class="note">${T("col.zk.all",sum.can,sum.total)}</span></div>
+  return `<section class="zk zkin" id="recZk"><h2 class="zkh">${ic("book-open")} ${T("col.zukan.t")}<span class="note">${T("col.zk.all",sum.can,sum.total)}</span></h2>
     <p class="note">${T("col.zk.note")}</p>${sec}${colMemoHtml(S)}
-    <div class="zkmsg" id="zkmsg" role="status" aria-live="polite"></div>
-    <p class="note">${T("col.local")}</p></div>`;
+    <div class="zkmsg" id="zkmsg" role="status" aria-live="polite"></div></section>`;
+}
+function zukanBind(){
+  const S=colGet(), bb=bests();
   app.querySelectorAll(".sk").forEach(b=>b.onclick=()=>{
     const u=UBY[b.dataset.id], st=COL.stage(S,u.id), pend=COL.pending(S,u.id);
     const t=st===0?T("col.zk.hint0",u.title):st===1?T(pend?"col.zk.hint1":"col.zk.hint1b"):st===2?T("col.zk.hint2"):T("col.zk.hint3");
@@ -10853,7 +10857,7 @@ function clsRuleSync(){
 /* ひろば など：学校の 時間は おやすみ。うでだめし・バトル：モードで とめて いる とき */
 function clsGuard(path){
   const r=clsRule(); if(!r) return false;
-  const rest=r.rest&&clsSchool(r)&&["hiroba","zukan","tanken","kisekae"].includes(path);
+  const rest=r.rest&&clsSchool(r)&&["hiroba","tanken","kisekae"].includes(path);
   const ud=!rest&&["ude","modesetup"].includes(path)&&!clsModeOk("ud");
   if(!rest&&!ud) return false;
   setLG(ui.grade);
@@ -11063,7 +11067,7 @@ function route(){
   setLG(path==="home"||path==="modesetup"||path==="join"||path==="record"||path==="ude"?ui.grade:0);
   document.body.dataset.gr=path==="subj"||path==="ude"||path==="modesetup"||(path==="units"&&q.get("kid")==="1")?"1":"0";      // 単元・バトルを えらぶ 画面では 右上の 学年を ずっと 出す（問題が はじまったら 出さない。2026-11-26 ユーザー指示）
   document.body.dataset.tan="";
-  document.body.dataset.v=["check","play","setup","modesetup","mode","join","lobby","host","teacher","record","make","qlink","units","subj","ude","ulink","hiroba","zukan","tanken","kisekae","feedback","meter"].includes(path)?path:path==="crank"||path==="cls"?"record":"home";
+  document.body.dataset.v=["check","play","setup","modesetup","mode","join","lobby","host","teacher","record","make","qlink","units","subj","ude","ulink","hiroba","tanken","kisekae","feedback","meter"].includes(path)?path:path==="crank"||path==="cls"||path==="zukan"?"record":"home";
   // 課題リンク（task=1）で開いたゲームでは、ほかの画面への入口を隠す（授業モード）
   const lesson=!!lockedHash||((path==="play"||path==="mode"||path==="meter")&&q.get("task")==="1")||((path==="qlink"||path==="ulink")&&/[&?]task=1(?![0-9])/.test(location.hash));
   LESSON=lesson; document.body.classList.toggle("lesson",lesson); const lic=document.getElementById("licLink"); if(lic) lic.hidden=lesson;
@@ -11096,7 +11100,7 @@ function route(){
   else if(path==="crank") renderClsRank(q);
   else if(path==="cls") renderClsJoin(q);
   else if(path==="hiroba"&&COLOK) renderHiroba();
-  else if(path==="zukan"&&COLOK) renderZukan();
+  else if(path==="zukan"&&COLOK){ renderRecord(); const z=document.getElementById("recZk"); if(z) z.scrollIntoView({block:"start"}); }
   else if(path==="tanken"&&COLOK) renderTanken();
   else if(path==="kisekae"&&COLOK) renderKisekae();
   else renderHome();
