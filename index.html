@@ -2387,6 +2387,17 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 .spbadge{display:inline-block;margin:0 4px;padding:0 8px;vertical-align:middle;line-height:1.6;border-radius:999px;background:var(--board);color:#fff;font-size:13px;font-weight:700}
 .tbar.up>i{transition:width .3s ease-out}
 .tbar.spsd{display:none}
+.sdc{width:fit-content;min-width:min(300px,100%);display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 8px;margin:0 auto 10px;padding:4px 16px;max-width:100%;background:#fff7e0;border:3px solid var(--edge);border-radius:18px;box-shadow:0 3px 0 rgba(90,51,6,.35);color:var(--edge);line-height:1.2}
+.sdc .sdl{font-size:16px;font-weight:800;white-space:nowrap}
+.sdc .sdn{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;color:#d9480f;min-width:1.2ch;text-align:center;line-height:1}
+.sdc .sdu{font-size:18px;font-weight:800}
+.sdc .sdsub{flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:0 14px;font-size:14px;font-weight:700;color:var(--ink)}
+.sdc .sdsub:empty{display:none}
+.sdc.hot{background:#ffe3c2}
+.sdc .sdn.sdbump{animation:sdpop .35s ease-out}
+@keyframes sdpop{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.sdc .sdn.sdbump{animation:none}}
+@media (max-width:420px),(max-height:700px){.sdc{margin-bottom:6px;padding:2px 12px}.sdc .sdn{font-size:34px}.sdc .sdl{font-size:14px}.sdc .sdu{font-size:15px}.sdc .sdsub{font-size:12.5px}}
 .timer.sp{font-variant-numeric:tabular-nums;min-width:3.6ch}
 .res .num .spsub{display:block;font-size:16px;font-weight:700;color:var(--muted)}
 .boxdoor{display:flex;align-items:center;gap:10px;width:100%;max-width:640px;margin:2px 0 8px;padding:6px 12px;min-height:52px;background:#fff3d6;border:3px solid var(--edge);border-radius:12px;box-shadow:0 3px 0 var(--edge);text-align:left;color:var(--ink);cursor:pointer;font:inherit}
@@ -3362,6 +3373,8 @@ const TX={
  "sp.sec":[s=>`${s} 秒《びょう》`,s=>`${s} びょう`],
  "sp.streak":[n=>`${n} 問《もん》 れんぞく せいかい`,n=>`${n} もん れんぞく せいかい`],
  "sp.best":[v=>`じぶんの ベスト ${v}`],
+ /* サドンデスの れんぞく カウンター（2026-12-02 子どもの 要望「カウントが 見えるように」） */
+ "sd.ren":["れんぞく せいかい"],"sd.unit":["問《もん》","もん"],"sd.next":[(n,s)=>`★${s}まで あと ${n}問《もん》`,(n,s)=>`★${s}まで あと ${n}もん`],"sd.max":["★3 とれた！ どこまで いけるかな？"],"sd.best":[n=>`ベスト ${n}`],"sd.newbest":["ベスト こうしん中《ちゅう》！","ベスト こうしんちゅう！"],
  "sp.newbest":["★ じぶんの ベスト こうしん！"],
  "sp.tamin":[n=>`${n}問《もん》 いじょう せいかいすると、タイムが きろくに のこるよ`,n=>`${n}もん いじょう せいかいすると、タイムが きろくに のこるよ`],
  "how.m":["メダルの もらいかた"],"how.s":["★の もらいかた"],
@@ -4507,7 +4520,7 @@ function renderPlay(q){
        <span><b>${tico(x)} ${x.t}</b> ${sm==="n"?"":`<span class="spbadge">${T("sp."+sm)}</span>`}<span class="note">${g<=2?"":g+"年《ねん》"}${info?(g<=2?"":"・")+esc(info):""}</span></span>
       <span class="timer${sm==="n"?"":" sp"}" id="tm" aria-hidden="true">${sm==="n"?t:sm==="ta"?"0.0":""}</span>
     </div>
-    <div class="tbar${sm==="n"?"":" up"}" id="tbar"><i id="tb"${sm==="n"?"":' style="width:0%"'}></i></div>
+    <div class="tbar${sm==="n"?"":" up"}" id="tbar"><i id="tb"${sm==="n"?"":' style="width:0%"'}></i></div>${sm==="sd"?SDC:""}
     <div class="q"><div class="big" id="qq"></div><div class="small" id="qs"></div>${x.id==="calc"?TLP:""}</div>
     <div class="fb" id="fb" aria-live="polite"></div>
     <div id="area"></div>
@@ -4909,7 +4922,25 @@ function spClock(p){
    （4つから えらぶ ときの でたらめ連打を ふせぐため）。サドンデスは 時間なし */
 function spHold(p){ if(p&&!p.pz&&(p.end||p.t0)) p.pz=Date.now(); }
 function spGo(p){ if(!p||!p.pz) return; const d=Date.now()-p.pz; p.pz=0; if(p.end) p.end+=d; if(p.t0) p.t0+=d; }
+/* サドンデス：れんぞく せいかいの 数を 大きく 出す（タイマーの バーの かわり）。つぎの ★まで あと なん問・じぶんの ベストも */
+const SDC=`<div class="sdc" id="sdc" aria-live="polite"><span class="sdl">🔥 <span class="sdlt"></span></span><span class="sdn" id="sdn">0</span><span class="sdu"></span><span class="sdsub" id="sds"></span></div>`;
+function sdTick(p){
+  const w=$("#sdc"); if(!w) return;
+  const n=p.ok, nb=$("#sdn"), lt=w.querySelector(".sdlt"), un=w.querySelector(".sdu");
+  if(lt&&!lt.innerHTML) lt.innerHTML=T("sd.ren"); if(un&&!un.innerHTML) un.innerHTML=T("sd.unit");
+  if(nb&&nb.textContent!==String(n)){ nb.textContent=n; nb.classList.remove("sdbump"); void nb.offsetWidth; if(n) nb.classList.add("sdbump"); }
+  const parts=[];
+  if(p.u&&!p.u.box&&p.u.ids.length===1&&uIsMath(p.u.ids[0])){
+    const u=UBY[p.u.ids[0]], tier=uTier(u,!!p.u.choice), cap=uCap(u,!!p.u.choice,1), th=UST_SD[tier].slice(0,cap), i=th.findIndex(x=>x>n);
+    parts.push(i>=0?T("sd.next",th[i]-n,i+1):T("sd.max"));
+  }
+  const b=spBestOf(spKey(p),"sd");
+  if(b!=null&&b>0) parts.push(n>b?T("sd.newbest"):T("sd.best",b));
+  const sb=$("#sds"); if(sb) sb.innerHTML=parts.map(x=>`<span>${x}</span>`).join("");
+  w.classList.toggle("hot",b!=null&&b>0&&n>b);
+}
 function spTick(p){
+  if(p.sm==="sd") return sdTick(p);
   if(p.sm!=="ta") return;
   const done=p.u?p.marks.length:p.ok+p.ng, l=$("#spl"), b=$("#tb");
   if(l) l.textContent=Math.max(0,p.spN-done); if(b) b.style.width=(Math.min(1,done/p.spN)*100)+"%";
@@ -10253,7 +10284,7 @@ function startUnitRun(c){
   app.innerHTML=`<div class="play pg">
     <div class="topbar">${c.task?`<button class="back" id="bk">${ic("x")}${T("back.end")}</button>`:`<button class="back" onclick="stopTimer();go(runBack())">${BK()}</button>`}
       <span><b>${tico(UNITX)} ${T("g.unit.t")}</b> ${sm==="n"?"":`<span class="spbadge">${T("sp."+sm)}</span>`}<span class="note" id="unm"></span></span><span class="timer${sm==="n"?"":" sp"}" id="tm" aria-hidden="true">${sm==="n"?t:sm==="ta"?"0.0":""}</span></div>
-    <div class="tbar${sm==="n"?"":" up"}" id="tbar"><i id="tb"${sm==="n"?"":' style="width:0%"'}></i></div>
+    <div class="tbar${sm==="n"?"":" up"}" id="tbar"><i id="tb"${sm==="n"?"":' style="width:0%"'}></i></div>${sm==="sd"?SDC:""}
     <div class="q"><div id="qpic"></div><div class="big" id="qq"></div><div class="small" id="qs"></div>${TLP}</div>
     <div class="umarks" id="um" aria-label="${esc(T("u.marks"))}"></div>
     <div class="fb" id="fb" aria-live="polite"></div>
