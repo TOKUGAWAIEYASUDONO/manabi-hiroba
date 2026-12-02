@@ -21,7 +21,9 @@
   const NICK_ADJ = ["はやい", "かしこい", "げんきな", "つよい", "やさしい", "ひかる", "ふしぎな", "まじめな", "すごい", "のんびり"];
   const NICK_ANI = [["パンダ", "🐼"], ["ウサギ", "🐰"], ["カエル", "🐸"], ["ネコ", "🐱"], ["イヌ", "🐶"], ["キツネ", "🦊"], ["コアラ", "🐨"], ["ペンギン", "🐧"], ["トラ", "🐯"], ["ライオン", "🦁"], ["タコ", "🐙"], ["ヒヨコ", "🐤"]];
   const UNIT = "[a-z][0-9]-[a-z0-9-]{1,40}";
-  const KEY_RE = new RegExp("^(?:u:" + UNIT + "|calc:[1-6])$");
+  /* m100:add|sub|mul＝100マス計算（2026-12-02 ユーザー）。おわるまでの 時間（秒）を ta で くらべる */
+  const KEY_RE = new RegExp("^(?:u:" + UNIT + "|calc:[1-6]|m100:(?:add|sub|mul))$");
+  const M100_MIN = 40;                      // 100マスで 40秒より はやいのは ありえない（data/masu100.js の FLOOR_MS と おなじ）
   const MODES = ["ta", "sd"];               // タイムアタック（秒・小さいほど よい）・サドンデス（れんぞく正解の 数・大きいほど よい）
 
   const int = v => typeof v === "number" && Number.isInteger(v);
@@ -37,8 +39,9 @@
   /* 送る 数字の 検査。だめなら null */
   function cleanScore(k, m, v) {
     if (typeof k !== "string" || !KEY_RE.test(k) || !MODES.includes(m) || typeof v !== "number" || !isFinite(v)) return null;
+    if (k.startsWith("m100:") && m !== "ta") return null;             // 100マスは 時間だけ
     if (m === "sd") return int(v) && v >= 1 && v <= 1000 ? v : null;
-    const t = Math.round(v * 10) / 10; return t >= 1 && t <= 3600 ? t : null;
+    const t = Math.round(v * 10) / 10; return t >= (k.startsWith("m100:") ? M100_MIN : 1) && t <= 3600 ? t : null;
   }
   const better = (m, a, b) => b == null || (m === "ta" ? a < b : a > b);
   const cleanTitle = s => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, MAX_TITLE);

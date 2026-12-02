@@ -60,3 +60,4 @@ Qalc のコース一覧（`src/data/problems.js` のコース名・MANUAL.md の
 
 Qalc（https://github.com/GIGAyama/Qalc 、commit 813bbc5、MIT © 2026 GIGAyama）の良い部分を段階1〜5で本体へ移したので、`apps/qalc/` に置いていたビルド済みのアプリと、ホームの「Qalc（カルク）」タイルをはずしました。
 `apps/qalc/` には、前のアドレスを開いた人を算数の単元えらびへ案内するページ（index.html）と、前の Qalc のサービスワーカーを止めるだけの sw.js を残しています。消すのは `qalc-cache-` で始まる Qalc 自身のキャッシュだけで、端末に残る Qalc の記録（`qalc_*`）は消さず、移しもしません。
+- クラスの 100マス ランキング（2026-12-02 ユーザー）：`hiroba-cls.js`（と `../../data/classlib.js`・`../../data/masu100.js`）を index.html の最後で読みこみます。クラスに 入って いる 子だけ、おわった 画面（`data-testid="result-popup"`）の 時間の 下に、計算ごと（たし算・ひき算・かけ算）の クラスでの 順位を 出します。クラスに 送るのは 数える回（100問・だん なし・9割 正解など。data/masu100.js の valid）だけ。iframe（100マス はっぴょう）では 何も しません。記録には さわりません。作り直したあとも、index.html に この読みこみを かならず もどしてください。
