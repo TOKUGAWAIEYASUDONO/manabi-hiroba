@@ -1657,6 +1657,35 @@ body[data-tan="1"]{background:#1d3b3a}
 .acl .acb b{display:block;font-size:20px}
 .hqr{width:min(100%,220px);margin:8px 0}.hqr svg{width:100%;height:auto;display:block}
 .ac{width:1.3em;height:1.3em;vertical-align:-.3em;display:inline-block}
+/* どんぐりの もらいかた（2026-12-02） */
+.dgb{cursor:pointer;font:inherit;position:relative}
+.dgq{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#ffd76a;color:#5a3a00;border:2px solid #fff;font:800 13px/16px var(--gf);text-align:center;font-style:normal;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+button.gh-cur{color:#fff}
+.dg-sheet{width:min(640px,100%)}
+.dg-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff7e0;border:3px solid #ffd76a;border-radius:16px;padding:10px 14px;margin:0 0 10px}
+.dg-bal{display:flex;align-items:center;gap:6px}.dg-bal img{width:40px;height:40px}.dg-bal b{font-size:30px;line-height:1}.dg-bal small{font-size:13px;color:var(--muted)}
+.dg-day{flex:1;min-width:190px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.dg-bar{display:flex;gap:3px}.dg-bar i{flex:1;height:14px;border-radius:7px;background:#eadfc4}.dg-bar i.on{background:linear-gradient(#c98a3a,#8a5520)}
+.dg-full{color:#b4441c;font-weight:800}
+.dg-next{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:8px 12px;border-radius:14px;background:#e8f6ff;border:2px solid #8cc8ef;font-size:15px}.dg-next img{width:30px;height:30px;flex:none}.dg-next b{display:block;font-size:17px}
+.dg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dg-w{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:3px solid var(--edge);border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 var(--edge)}
+.dg-w.ok{background:#f1f9ec;border-color:#6aa84f;box-shadow:0 3px 0 #6aa84f}
+.dg-ic img{width:40px;height:40px}
+.dg-b{display:flex;flex-direction:column;gap:2px;min-width:0}.dg-b b{font-size:17px;line-height:1.35}.dg-b small{font-size:13px;color:var(--muted);line-height:1.45}
+.dg-g{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.dg-gn{display:inline-flex;align-items:center;gap:2px;font:22px/1 var(--gf);color:#8a5520;white-space:nowrap}.dg-gn .art{width:24px;height:24px}
+.dg-st{font-style:normal;font-size:12px;font-weight:800;color:#b4441c;white-space:nowrap}.dg-w.ok .dg-st{color:#3d7a26}
+.dg-dots{display:flex;gap:4px;margin-top:3px}.dg-dots i{width:18px;height:18px;border-radius:50%;border:2px solid #c9b88f;background:#fff}.dg-dots i.on{background:#f2a33a;border-color:#c06d10}
+.dg-us{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px}
+.dg-u{display:inline-block;max-width:100%;text-align:left;line-height:1.9;min-height:40px;padding:4px 10px;border-radius:99px;border:2px solid var(--edge);background:#fff4c2;font:15px var(--gf);color:var(--ink);box-shadow:0 2px 0 var(--edge);cursor:pointer}
+.dg-u em{margin-left:6px;white-space:nowrap;font-style:normal;font-size:12px;background:#f0642a;color:#fff;border-radius:99px;padding:1px 8px}
+.dg-u.tmr{background:#f3f0e8;cursor:default;box-shadow:none}.dg-u.tmr em{background:#9b8f78}
+.dg-note{font-size:12px;color:var(--muted);margin:10px 2px 0;line-height:1.6}
+.dg-ft{display:flex;justify-content:center;margin-top:10px}.dg-ft .btn{display:inline-flex;align-items:center;gap:8px}.dg-ft img{width:28px;height:28px}
+.acnx{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);font-size:14px}.acnx span{display:inline-block;margin-right:6px;padding:0 8px;border-radius:99px;background:#e8f6ff;color:#1d5c86;font-size:12px;font-weight:800}
+.acl .acbt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.acl .acbt .btn{margin:0;display:inline-flex;align-items:center;gap:4px}
+@media (max-width:599px){.dg-w{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:8px}.dg-ic img{width:32px;height:32px}.dg-b b{font-size:15px}.dg-gn{font-size:18px}.dg-us{grid-column:1/-1}.dg-top{padding:8px 10px}.dg-bal b{font-size:26px}}
 @media (min-width:700px){.fz{grid-template-columns:repeat(8,1fr)}.gridh{grid-template-columns:repeat(6,1fr)}.hscene{padding:12px;gap:12px}.fs .cap{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.door,.hc{transition:none}}
 /* まなびっこ（v3.0）：えらぶ・ひろばの なかま・ずかん。絵は vendor/img/manabikko（透明背景の webp） */
@@ -2109,6 +2138,7 @@ body[data-bw="jin"]{--bwc:#8fd04a;--bwi:url(vendor/img/battle/jin-field.webp)}
 .rs-got .acb>div{position:relative;padding:4px 0 4px 16px;border-top:1px dashed var(--line)}
 .rs-got .acb>div::before{content:"";position:absolute;left:3px;top:.85em;width:7px;height:7px;border-radius:50%;background:var(--sun)}
 .rs-got .acl>.btn{grid-column:2;justify-self:start;margin:2px 0 0}
+.rs-got .acl>.acbt{grid-column:2;justify-content:flex-start;margin:2px 0 0}
 .rs-rec{text-align:center}.rs-rec h3{text-align:left}
 .rs-rec .umarks{justify-content:flex-start;gap:4px 6px;margin:0 0 4px}.rs-rec .umarks.big{font-size:23px}.rs-rec .note{text-align:left}
 .rs-rec .tlres{margin-top:4px}.rs-rec .ubk{margin-top:6px;text-align:left}
@@ -3422,7 +3452,7 @@ const TX={
  "col.hud.h.tan":["たんけん"],"col.hud.h.tan.d":["ひろばから ボスバトルの たんけんに 出《で》かけられるよ。問題《もんだい》に 正解《せいかい》して ステージの ボスを おいはらうと、つぎの ステージが ひらいて、ボスずかんが ふえるよ。まちがえると ハートが へって、なくなると まけ。じょうずに かつと おうかんが もらえるよ。","ひろばから ボスバトルの たんけんに でかけられるよ。もんだいに せいかいして ステージの ボスを おいはらうと、つぎの ステージが ひらいて、ボスずかんが ふえるよ。まちがえると ハートが へって、なくなると まけ。じょうずに かつと おうかんが もらえるよ。"],
  "col.hud.tk.ok":[n=>`めいろの ミニゲーム・チケット ${n}まい`],"col.hud.tk.left":[n=>`「できた」 あと ${n}こで チケット 1まい`],
  "col.hud.h.st":["ほし"],"col.hud.h.st.d":["どうじょうの 1回《かい》の とっくんで たくさん 正解《せいかい》すると もらえる、うでまえの しるし。","どうじょうの 1かいの とっくんで たくさん せいかいすると もらえる、うでまえの しるし。"],
- "col.hud.h.ac":["どんぐり"],"col.hud.h.ac.d":["どうじょうで とっくんすると もらえる おこづかい。おみせで かざりや きせかえを 買《か》えるよ。","どうじょうで とっくんすると もらえる おこづかい。おみせで かざりや きせかえを かえるよ。"],
+ "col.hud.h.ac":["どんぐり"],"col.hud.h.ac.d":["どうじょうで とっくんすると もらえる おこづかい。おみせで かざりや きせかえを 買《か》えるよ。どんぐりの 数《かず》を おすと、もらいかたが 見《み》られるよ。","どうじょうで とっくんすると もらえる おこづかい。おみせで かざりや きせかえを かえるよ。どんぐりの かずを おすと、もらいかたが みられるよ。"],
  "col.hud.h.can":["できた"],"col.hud.h.can.d":["同《おな》じ 単元《たんげん》を、べつの 日《ひ》に 2回《かい》、10問《もん》に 7問《もん》 いじょう 正解《せいかい》すると「できた」に なるよ。「できた」が ふえると、島《しま》に かざりを おける ばしょと、なかまが ふえるよ。","おなじ たんげんを、べつの ひに 2かい、10もんに 7もん いじょう せいかいすると「できた」に なるよ。「できた」が ふえると、しまに かざりを おける ばしょと、なかまが ふえるよ。"],
  "col.hud.h.tk":["たんけん"],"col.hud.h.tk.d":["「できた」が 5つ たまると、チケットが 1まい もらえるよ。チケット 1まいで、めいろの ミニゲームを 1回《かい》 あそべるよ。ゴールすると「たんけんメモ」が もらえるよ。","「できた」が 5つ たまると、チケットが 1まい もらえるよ。チケット 1まいで、めいろの ミニゲームを 1かい あそべるよ。ゴールすると「たんけんメモ」が もらえるよ。"],"col.zukan":["ずかん"],"col.zukan.t":["たんげん ずかん"],
  "col.gift":["どんぐりくんから、はじめの どんぐり 5こ！"],
@@ -3452,11 +3482,25 @@ const TX={
  "col.r.get":[n=>`どんぐり +${n}こ`],
  "col.r.can":[t=>`「${t}」が できた！`],"col.r.master":[t=>`「${t}」が マスター！`],
  "col.r.found":["ずかんに シールが はれたよ"],
- "col.r.pend":["あした もういちど やると、シールに いろが つくよ"],
+ "col.r.pend":["あした もういちど 7わり 正解《せいかい》すると、どんぐり +2","あした もういちど 7わり せいかいすると、どんぐり +2"],
   "col.r.first":["きょうの 1かいめ！"],"col.r.review":[t=>`「${t}」を ふくしゅう！`],"col.r.days":[n=>`あそんだ ひが ${n}にちに なった！`],"col.r.quiz":["クイズに さんか！"],"col.r.rocket":["ロケットに さんか！"],
  "col.r.part":["ひろばに あたらしい ものが きたよ！"],
  "col.r.day1":["単元《たんげん》れんしゅうを すると、ずかんに シールが はれるよ","たんげんれんしゅうを すると、ずかんに シールが はれるよ"],
  "col.r.go":["ひろばを みる"],
+ /* どんぐりの もらいかた（2026-12-02） */
+ "dg.t":["どんぐりの もらいかた"],"dg.have":["もっている"],"dg.day":[(n,c)=>`きょう もらった ${n} / ${c}こ`],"dg.full":["きょうは ここまで。また あした！"],"dg.carry":[n=>`あしたに もちこし ${n}こ`],
+ "dg.next":["つぎの どんぐり："],"dg.got":["もらった"],"dg.today":["きょう もらえる"],"dg.tmr":["あしたから"],"dg.tmr.s":["あしたから"],"dg.go":["やる ▶"],"dg.dojo":["どうじょうで とっくん"],
+ "dg.first":["きょうの はじめての とっくん"],"dg.first.d":["5問《もん》 いじょう こたえて、6わり 正解《せいかい》","5もん いじょう こたえて、6わり せいかい"],
+ "dg.days":["とっくんした 日《ひ》が 5日《にち》ごと","とっくんした ひが 5にちごと"],"dg.days.d":["つづけて なくても いいよ"],"dg.days.left":[n=>`あと ${n}日《にち》`,n=>`あと ${n}にち`],"dg.days.now":[(n,m)=>`${n} / ${m}日《にち》`,(n,m)=>`${n} / ${m}にち`],
+ "dg.can":["おなじ 単元《たんげん》を べつの 日《ひ》に もういちど","おなじ たんげんを べつの ひに もういちど"],"dg.can.d":["1回《かい》め 7わり 正解《せいかい》→ べつの 日《ひ》に また 7わり 正解《せいかい》","1かいめ 7わり せいかい → べつの ひに また 7わり せいかい"],
+ "dg.mas":["もっと じょうずに なった！"],"dg.mas.d":["+2を もらった 単元《たんげん》を、べつの 日《ひ》に 9わり 正解《せいかい》","+2を もらった たんげんを、べつの ひに 9わり せいかい"],
+ "dg.rv":["わすれない ための ふくしゅう"],"dg.rv.d":["+3を もらった 単元《たんげん》を、べつの 日《ひ》に 9わり 正解《せいかい》（1日《にち》 2回《かい》まで）","+3を もらった たんげんを、べつの ひに 9わり せいかい（1にち 2かいまで）"],
+ "dg.m100":["100マス 計算《けいさん》","100マス けいさん"],"dg.m100.d":["1日《にち》 3こまで","1にち 3こまで"],
+ "dg.quiz":["先生《せんせい》の クイズや ゲームに さんか","せんせいの クイズや ゲームに さんか"],"dg.quiz.d":["3問《もん》 いじょう こたえると（1日《にち》 1回《かい》）","3もん いじょう こたえると（1にち 1かい）"],
+ "dg.note":[c=>`1日《にち》に もらえるのは ${c}こまで。あふれた ぶんは つぎの 日《ひ》に もらえるよ。単元《たんげん》の どんぐりは「いつもの」と「タイムアタック」で もらえるよ。2学年《がくねん》 いじょう 下《した》の 単元《たんげん》は +1。`,c=>`1にちに もらえるのは ${c}こまで。あふれた ぶんは つぎの ひに もらえるよ。たんげんの どんぐりは「いつもの」と「タイムアタック」で もらえるよ。`],
+ "dg.n.first":["5問《もん》 いじょう こたえると +1","5もん いじょう こたえると +1"],"dg.n.can":[t=>`「${t}」を もういちど 7わり 正解《せいかい》で +2`,t=>`「${t}」を もういちど 7わり せいかいで +2`],"dg.n.mas":[t=>`「${t}」を 9わり 正解《せいかい》で +3`,t=>`「${t}」を 9わり せいかいで +3`],
+ "dg.n.tmr":[t=>`あした「${t}」を もういちど 7わり 正解《せいかい》で +2`,t=>`あした「${t}」を もういちど 7わり せいかいで +2`],"dg.n.rv":[t=>`「${t}」の ふくしゅう 9わりで +1`],"dg.n.new":["ほかの 単元《たんげん》を 7わり 正解《せいかい》すると、べつの 日《ひ》に +2の チャンス","ほかの たんげんを 7わり せいかいすると、べつの ひに +2の チャンス"],
+ "dg.r.how":["もらいかた"],"dg.r.next":["つぎは"],
  "col.s.0":["まだ"],"col.s.1":["みつけた"],"col.s.2":["できた"],"col.s.3":["マスター"],
  "col.zk.hint0":[t=>`「${t}」は、単元《たんげん》れんしゅうで ふえるよ。`,t=>`「${t}」は、たんげんれんしゅうで ふえるよ。`],
  "col.zk.hint1":["あした もういちど、7わり いじょう せいかい だと、いろが つくよ。"],
@@ -4277,7 +4321,7 @@ function renderHome(){
         <button type="button" class="gh-prof" id="ghProf"><span class="gh-av" aria-hidden="true">${meS||mbs("n")}</span><span class="gh-pb"><b>${g?T("gh.grade",g):T("gh.nograde")}</b></span></button>
         <span class="gh-sp"></span>
         <span class="gh-cur" role="img" aria-label="${esc(rbp(T("gh.star",stars)))}">${fl("star")}${stars}</span>
-        ${on?`<span class="gh-cur" role="img" aria-label="${esc(rbp(T("col.door.d",COL.balance(S))))}">${fl("chestnut")}${COL.balance(S)}</span>`:""}
+        ${on?`<button type="button" class="gh-cur dgb" data-dg="1" aria-label="${esc(rbp(T("col.door.d",COL.balance(S))+"・"+T("dg.t")))}">${fl("chestnut")}${COL.balance(S)}<i class="dgq" aria-hidden="true">?</i></button>`:""}
       </div>
       <div class="gh-say" id="ghSay">${say}</div>
       <div class="gh-hero" aria-hidden="true">${me||mbs("h")}</div>
@@ -4360,10 +4404,10 @@ function ksDraw(keep){
   const how=cur&&!price(cur)?ksHow(S,cur):null;
   if(cur){ const p=price(cur), short=p?p-bal:0;
     act=`<div class="ks-act sel"><span class="ks-ap">${cur.sb?`<img src="vendor/img/soutai/${cur.id}-128.webp" alt="" width="64" height="64">`:kzIcon(cur)}</span><span class="ks-ab"><b>${nm(cur)} ${ksRb(ksRare(cur),true)}</b><small>${p?(short>0?T("ks.short",short):T("ks.canbuy")):how.txt}</small>${how&&how.need?`<span class="ks-pgw"><span class="ks-pg" aria-hidden="true"><i style="width:${Math.round(how.v/how.need*100)}%"></i></span><em>${T("ks.now",how.v,how.need)}</em></span>`:""}</span>
-      <span class="ks-abtn">${p?`<button type="button" class="btn ks-buy" id="ksBuy"${short>0?" disabled":""}>${acornSvg("ac")}${T("ks.buy",p)}</button>`:how&&how.go?`<button type="button" class="btn ks-buy ks-go" id="ksGo">${how.gl} ▶</button>`:""}<button type="button" class="btn sub s" id="ksNo">${T("ks.cancel")}</button></span></div>`;
+      <span class="ks-abtn">${p?`<button type="button" class="btn ks-buy" id="ksBuy"${short>0?" disabled":""}>${acornSvg("ac")}${T("ks.buy",p)}</button>${short>0?`<button type="button" class="btn ks-buy ks-go" data-dg="1">${T("dg.r.how")} ▶</button>`:""}`:how&&how.go?`<button type="button" class="btn ks-buy ks-go" id="ksGo">${how.gl} ▶</button>`:""}<button type="button" class="btn sub s" id="ksNo">${T("ks.cancel")}</button></span></div>`;
   } else act=`<div class="ks-act">${KS.msg?`<span class="ks-msg" role="status">${fl("sparkles")}${KS.msg}</span>`:`<span class="ks-hint">${T("ks.hint")}</span>`}</div>`;
   app.innerHTML=`<div class="ksw">
-    <div class="topbar"><button type="button" class="back" id="ksBk">${BK()}</button><h2 class="th2 ks-ttl">${T("ks.t")}</h2><span class="gh-cur ks-bal" role="img" aria-label="${esc(rbp(T("col.door.d",bal)))}">${fl("chestnut")}${bal}</span></div>
+    <div class="topbar"><button type="button" class="back" id="ksBk">${BK()}</button><h2 class="th2 ks-ttl">${T("ks.t")}</h2><button type="button" class="gh-cur ks-bal dgb" data-dg="1" aria-label="${esc(rbp(T("col.door.d",bal)+"・"+T("dg.t")))}">${fl("chestnut")}${bal}<i class="dgq" aria-hidden="true">?</i></button></div>
     <div class="ks">${stage}
       <div class="ks-shelf"><div class="ks-tabs" role="tablist" aria-label="${esc(rbp(T("ks.t")))}">${tabs}</div>
         <div class="ks-leg" role="group" aria-label="${esc(rbp(T("ks.leg")))}">${[1,2,3,4].map(r=>{ const [a,n]=rsum(r); return n?`<span class="ks-lg">${ksRb(r,true)}<b>${a} / ${n}</b></span>`:""; }).join("")}</div>
@@ -5267,14 +5311,75 @@ function colRun(info){
   if(r.ya){ r.ya.kira.slice(0,1).forEach(id=>L.push(T("col.ya.r.kira",mkNm(id))));
     COL.yaCheck(S,yaExt()).slice(0,2).forEach(id=>L.push(T("col.ya.r.ach",yaName(id)))); colSave(); }
   if(r.capFirst){ L.push(T("col.cap")); S.day.shown=1; colSave(); }
-  if(!L.length&&!r.paid&&S.d0===today) L.push(T("col.r.day1"));
-  if(!L.length&&!r.paid) return "";
-  return `<div class="acl" role="status">${acornSvg()}<div class="acb">${r.paid>0?`<b>${T("col.r.get",r.paid)}</b>`:""}${L.map(l=>`<div>${esc(l)}</div>`).join("")}</div><button type="button" class="btn sub s" onclick="go('#hiroba')">${T("col.r.go")}</button></div>`;
+  const nx=r.capFirst||S.day.got>=COL.CAP?"":dgNext(S,today);      // つぎの どんぐり（2026-12-02：もらえなかった 回も「つぎは」が わかるように）
+  return `<div class="acl" role="status">${acornSvg()}<div class="acb">${r.paid>0?`<b>${T("col.r.get",r.paid)}</b>`:""}${L.map(l=>`<div>${esc(l)}</div>`).join("")}${nx?`<div class="acnx"><span>${T("dg.r.next")}</span>${esc(nx)}</div>`:""}</div><span class="acbt"><button type="button" class="btn sub s" data-dg="1">${acornSvg("ac")}${T("dg.r.how")}</button><button type="button" class="btn sub s" onclick="go('#hiroba')">${T("col.r.go")}</button></span></div>`;
 }
 function colRunPlay(p){      // finish() から：単元ごとの正解数と、ゲーム全体の正解数（サドンデス・にがて ボックスの回は 単元の「できた」に 入れない）
   const units=p.u&&p.uSt&&p.sm!=="sd"&&!p.u.box?Object.keys(p.uSt).map(id=>({id,n:p.uSt[id].n,o:p.uSt[id].o})):[];
   return colRun({units,answered:p.ok+p.ng,correct:p.ok,quiet:!!p.task});
 }
+/* ----- どんぐりの もらいかた（2026-12-02 ユーザー「どんぐりの もらい方が 分からない という 声が 多い」）-----
+   どんぐりの 数を おすと、どこからでも この シートが ひらく（[data-dg]）。きょう もらえる ものを 上に、いま ちかい 単元を おすと すぐ とっくんへ。
+   きまり（数）は data/collection.js の recordRun・playDay・m100Run と 同じ。かえるときは 両方 */
+function dgWays(S,today){
+  const d=S.day, u=S.u, ids=Object.keys(u).filter(id=>UBY[id]), rvLeft=Math.max(0,COL.RV_MAX-d.rv.length);
+  const can=ids.filter(id=>u[id][0]===1&&u[id][1]), canT=can.filter(id=>today>u[id][1]), canA=can.filter(id=>!(today>u[id][1]));
+  const mas=ids.filter(id=>u[id][0]===2&&today>u[id][2]), rv=rvLeft?ids.filter(id=>u[id][0]===3&&today>u[id][2]&&!d.rv.includes(id)):[];
+  const pdIn=S.pd%COL.PD_EVERY, pdGot=!!d.pd&&!pdIn&&S.pd>0;      // pdGot：きょう 5日めで もらった
+  return [
+    {k:"first",ic:"sparkles",g:1,ok:!!d.first,st:d.first?T("dg.got"):T("dg.today")},
+    {k:"days",ic:"flag",g:COL.PD_GIVE,ok:pdGot,dots:[COL.PD_EVERY,pdGot?COL.PD_EVERY:pdIn],st:pdGot?T("dg.got"):T("dg.days.left",COL.PD_EVERY-pdIn)},
+    {k:"can",ic:"lv2",g:2,units:canT.map(id=>[id,1]).concat(canA.map(id=>[id,0])),st:canT.length?T("dg.today"):canA.length?T("dg.tmr"):""},
+    {k:"mas",ic:"lv3",g:3,units:mas.map(id=>[id,1]),st:mas.length?T("dg.today"):""},
+    {k:"rv",ic:"memo",g:1,ok:!rvLeft,units:rv.map(id=>[id,1]),st:rvLeft?(rv.length?T("dg.today"):""):T("dg.got")},
+    {k:"m100",ic:"abacus",g:"1〜3",st:""},
+    {k:"quiz",ic:"gradcap",g:2,ok:!!d.quiz,st:d.quiz?T("dg.got"):""}];
+}
+/* いちばん ちかい どんぐり（結果画面の「つぎは」）。ない ときは "" */
+function dgNext(S,today){
+  const w=dgWays(S,today), by=k=>w.find(x=>x.k===k), ttl=id=>UBY[id]?UBY[id].title:"";
+  if(!S.day.first) return T("dg.n.first");
+  const c=by("can").units, m=by("mas").units, r=by("rv").units;
+  if(c.length&&c[0][1]) return T("dg.n.can",ttl(c[0][0]));
+  if(m.length) return T("dg.n.mas",ttl(m[0][0]));
+  if(c.length) return T("dg.n.tmr",ttl(c[0][0]));
+  if(r.length) return T("dg.n.rv",ttl(r[0][0]));
+  return T("dg.n.new");
+}
+function dgPlayUnit(id){
+  const u=UBY[id]; if(!u) return;
+  const run=()=>startUnitRun({ids:[id],n:20,t:20,seed:uSeed(),mix:true,choice:uChoice([id],UPK.choice)});
+  if(spOn(false)) uModeSheet(u,uChoice([id],UPK.choice),m=>{ SPM=m; run(); },v=>{ UPK.choice=v; uSave(); }); else run();
+}
+function openDgSheet(){
+  if(document.getElementById("dgsheet")||!COLOK||colMode()!=="on") return;
+  const S=colTouch(), today=colToday(), d=S.day, bal=COL.balance(S), full=d.got>=COL.CAP, easy=easyG(LG);
+  const ttl=id=>UBY[id]?UBY[id].title:"";
+  const row=w=>`<li class="dg-w${w.ok?" ok":""}"><span class="dg-ic">${fl(w.ic)}</span><span class="dg-b"><b>${T("dg."+w.k)}</b><small>${T("dg."+w.k+".d")}</small>
+      ${w.dots?`<span class="dg-dots" aria-label="${esc(rbp(T("dg.days.now",w.dots[1],w.dots[0])))}">${Array.from({length:w.dots[0]},(_,i)=>`<i class="${i<w.dots[1]?"on":""}"></i>`).join("")}</span>`:""}
+</span>
+      <span class="dg-g"><span class="dg-gn">${acornSvg()}+${w.g}</span>${w.st?`<em class="dg-st">${w.ok?"✓ ":""}${w.st}</em>`:""}</span>
+      ${w.units&&w.units.length?`<span class="dg-us">${w.units.slice(0,4).map(([id,now])=>`<button type="button" class="dg-u${now?"":" tmr"}" data-dgu="${esc(id)}"${now?"":" disabled"}>${esc(ttl(id))}<em>${now?T("dg.go"):T("dg.tmr.s")}</em></button>`).join("")}</span>`:""}</li>`;
+  const el=document.createElement("div"); el.className="sheetbg gh-sbg"; el.id="dgsheet";
+  el.innerHTML=`<div class="sheet gh-sheet dg-sheet${easy?" easy":""}" role="dialog" aria-modal="true" aria-label="${esc(rbp(T("dg.t")))}"><h3>${T("dg.t")}</h3><button type="button" class="gh-x" id="dgX" aria-label="${esc(rbp(T("gh.close")))}">✕</button>
+    <div class="gh-scr">
+      <div class="dg-top"><span class="dg-bal">${fl("chestnut")}<b>${bal}</b><small>${T("dg.have")}</small></span>
+        <span class="dg-day"><small>${T("dg.day",d.got,COL.CAP)}</small><span class="dg-bar" aria-hidden="true">${Array.from({length:COL.CAP},(_,i)=>`<i class="${i<d.got?"on":""}"></i>`).join("")}</span>${full?`<small class="dg-full">${T("dg.full")}</small>`:d.carry?`<small>${T("dg.carry",d.carry)}</small>`:""}</span></div>
+      <p class="dg-next">${fl("bulb")}<span>${T("dg.next")}<b>${esc(dgNext(S,today))}</b></span></p>
+      <ul class="dg-list">${dgWays(S,today).map(row).join("")}</ul>
+      <p class="dg-note">${T("dg.note",COL.CAP)}</p>
+      <div class="dg-ft"><button type="button" class="btn" id="dgDojo">${fl("castle")}${T("dg.dojo")}</button></div>
+    </div></div>`;
+  const onKey=e=>{ if(e.key==="Escape") close(); };
+  const close=()=>{ el.remove(); document.removeEventListener("keydown",onKey); window.removeEventListener("hashchange",close); };
+  el.onclick=e=>{ if(e.target===el) close(); };
+  el.querySelector("#dgX").onclick=close;
+  el.querySelector("#dgDojo").onclick=()=>{ close(); if(params().path==="home"||!params().path) openDojoSheet(); else { window.GH_AUTO=1; go("#home"); } };
+  el.querySelectorAll("[data-dgu]").forEach(b=>b.onclick=()=>{ close(); dgPlayUnit(b.dataset.dgu); });
+  document.addEventListener("keydown",onKey); window.addEventListener("hashchange",close); document.body.appendChild(el);
+  el.querySelector("#dgX").focus();
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-dg]"); if(b){ e.preventDefault(); openDgSheet(); } });
 
 /* ----- じぶんの ひろば ----- */
 function renderHiroba(){
@@ -5320,7 +5425,7 @@ function hbDraw(first){
   root.innerHTML=`<div class="isle" id="hbIsle"></div>
     <div class="hud tl"><button class="back" onclick="go('#home')">${BK()}</button>
       <button type="button" class="hme" data-pane="me"${S.sb.c?"":" disabled"}>${S.sb.c?`<img src="vendor/img/soutai/${S.sb.c}-128.webp" alt="" width="52" height="52" decoding="async">`:""}<span><b>${T("col.name")}</b><small>${T("hb.star",COL.stSum(S))}</small></span></button><button type="button" class="hq" data-pane="help" aria-label="${esc(T("col.hud.help"))}">？</button></div>
-    <div class="hud tr"><span class="acn" aria-label="${esc(T("col.door.d",bal))}">${acornSvg()}<b>${bal}</b></span>${tk?`<span class="acn tk" role="img" aria-label="${esc(T("col.tk.n",tk.n))}">${svgU("h-ticket")}<b>${tk.n}<small> / ${COL.TK_MAX}</small></b></span>`:""}</div>
+    <div class="hud tr"><button type="button" class="acn dgb" data-dg="1" aria-label="${esc(rbp(T("col.door.d",bal)+"・"+T("dg.t")))}">${acornSvg()}<b>${bal}</b><i class="dgq" aria-hidden="true">?</i></button>${tk?`<span class="acn tk" role="img" aria-label="${esc(T("col.tk.n",tk.n))}">${svgU("h-ticket")}<b>${tk.n}<small> / ${COL.TK_MAX}</small></b></span>`:""}</div>
     <div class="hud ms">
       ${HS.gift?`<div class="hmsg">${acornSvg("ac")} ${T("col.gift")}</div>`:""}
       ${HS.cap?`<div class="hmsg">${T("col.cap")}</div>`:""}
@@ -5674,7 +5779,7 @@ function tanDraw(first){
       <svg class="tn-way" viewBox="0 0 1536 1024" aria-hidden="true"><polyline points="${way}"/></svg>
       ${[0,1,2,3,4,5].map(node).join("")}</div></div>
     <div class="hud tl"><button class="back" onclick="go('#hiroba')">${BK()}</button><span class="tn-ttl">${svgU("a-boss")}<b>${T("tn.t")}</b></span></div>
-    <div class="hud tr"><span class="acn" aria-label="${esc(T("col.door.d",bal))}">${acornSvg()}<b>${bal}</b></span><button type="button" class="hq" id="tnZk" aria-label="${esc(T("sg.zukan"))}" aria-expanded="${TN.zk}">${ic("book-open")}</button></div>
+    <div class="hud tr"><button type="button" class="acn dgb" data-dg="1" aria-label="${esc(rbp(T("col.door.d",bal)+"・"+T("dg.t")))}">${acornSvg()}<b>${bal}</b><i class="dgq" aria-hidden="true">?</i></button><button type="button" class="hq" id="tnZk" aria-label="${esc(T("sg.zukan"))}" aria-expanded="${TN.zk}">${ic("book-open")}</button></div>
     ${sel===null&&!TN.zk?`<p class="tn-hint" role="status">${TN.msg||(TN.none?T("tn.gate.map",T("ud.lv"+TAN_NEED)):T("tn.hint"))}</p>${B.rp?`<div class="tn-rare sg-rare"><div><b>${T("sg.rare.t")}</b><span class="note">${T("sg.rare.paid")}</span></div><button type="button" class="btn sub" id="sgRare">${T("sg.rare.go")}</button></div>`:""}`:""}
     ${card}
     ${TN.zk?`<aside class="hsheet"><button type="button" class="btn sub s hx" id="tnZx">${T("col.hud.close")}</button><h3>${T("sg.zukan")} <span class="note">${T("sg.zukan.n",B.s.length,COL.BZ_IDS.length)}</span></h3>
