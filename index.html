@@ -2687,6 +2687,7 @@ body[data-v="home"]{background:radial-gradient(120% 70% at 50% 0%,#c4f4ff 0%,#63
 .gh-bar{display:block;width:150px;height:12px;border-radius:9px;background:var(--edge);position:relative;overflow:hidden}
 .gh-bar i{position:absolute;left:1px;top:1px;bottom:1px;border-radius:9px;background:linear-gradient(var(--gold1),var(--gold2));min-width:6px}
 .gh-pb small{font-size:11px;color:var(--edge);display:block;margin-top:2px}
+.gh-pb small.gh-cg{margin:0;line-height:1.2}.gh-pb b.gh-cn{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
 .gh-sp{flex:1}
 .gh-cur{display:flex;align-items:center;gap:6px;background:rgba(48,28,4,.82);color:#fff;border:2px solid #ffd76a;border-radius:99px;padding:3px 14px 3px 3px;font-size:19px;box-shadow:0 4px 10px rgba(0,0,0,.25);min-height:40px}
 .gh-cur img{width:32px;height:32px}
@@ -3006,7 +3007,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/tools-viz.js?v=0582ba52"></script>
 <script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
-<script src="data/classlib.js?v=bab395c4"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
+<script src="data/classlib.js?v=29b6bd9f"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
 <script src="data/collection.js?v=8e87548d"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
@@ -3088,9 +3089,10 @@ const TX={
  "cl.res":[(r,n)=>`クラスで ${r}位《い》（${n}人《にん》の 中《なか》）`,(r,n)=>`クラスで ${r}い（${n}にんの なか）`],
  "cl.res.up":["クラスの きろく こうしん！"],
  "cl.none":["まだ だれも きろくが ないよ。タイムアタックか サドンデスで あそんでみよう！"],
- "cl.how":["算数《さんすう》の 単元《たんげん》を 1つ（または 計算《けいさん》の 学年《がくねん》を）えらんだ タイムアタック・サドンデスの ベストが のるよ。家《いえ》で あそんでも のるよ。","さんすうの たんげんを 1つ（または けいさんの がくねんを）えらんだ タイムアタック・サドンデスの ベストが のるよ。いえで あそんでも のるよ。"],
+ "cl.how":["算数《さんすう》の 単元《たんげん》を 1つ（または 計算《けいさん》の 学年《がくねん》を）えらんだ タイムアタック・サドンデスの ベストが のるよ。100マスも のるよ（100もん・9わり せいかい）。家《いえ》で あそんでも のるよ。","さんすうの たんげんを 1つ（または けいさんの がくねんを）えらんだ タイムアタック・サドンデスの ベストが のるよ。100マスも のるよ（100もん・9わり せいかい）。いえで あそんでも のるよ。"],
  "cl.pick":["どれを 見《み》る？","どれを みる？"],"cl.n":[n=>`${n}人《にん》`,n=>`${n}にん`],"cl.me":["きみ"],
  "cl.rank":[r=>`${r}位《い》`,r=>`${r}い`],"cl.top":[n=>`上《うえ》から ${n}人《にん》まで 出《で》るよ。`,n=>`うえから ${n}にんまで でるよ。`],
+ "cl.m100":[op=>`100マス ${({add:"たし算《ざん》",sub:"ひき算《ざん》",mul:"かけ算《ざん》"})[op]||""}`,op=>`100マス ${({add:"たしざん",sub:"ひきざん",mul:"かけざん"})[op]||""}`],
  "cl.calc":[g=>`計算《けいさん》 ${g}年《ねん》`,g=>`けいさん ${g}ねん`],
  "cl.off":["この クラスは もう ありません。"],"cl.wait":["よみこみちゅう…"],
  "cl.of":[(r,n)=>`${r}位《い》 / ${n}人《にん》`,(r,n)=>`${r}い / ${n}にん`],"cl.amid":[n=>`${n}人《にん》 ちゅう`,n=>`${n}にん ちゅう`],
@@ -4264,6 +4266,9 @@ function renderHome(){
   const mus=ghMath(), okU=mus.filter(u=>uBattleOk(u.id,b)), nUd=okU.length, tan=udBossOff()&&COLOK, nTan=tan?okU.filter(u=>tanUnitOk(u.id,b)).length:0;
   const udAny=okU.some(u=>udStars(u.id,b).some(v=>v>0));
   const me=on&&S.sb&&S.sb.c?sbDress(S.sb.c,256,COL.kzOf(S,"sb")):"", meS=on&&S.sb&&S.sb.c?sbDress(S.sb.c,128,COL.kzOf(S,"sb")):"";
+  /* 2026-12-02 ユーザー：クラスに 入って いる 子は、学年の ところに クラスの 名前（入って いるか わかるように） */
+  const ghClsName=g=>{ const c=CL&&clsOn()?clsMine():null, gt=g?T("gh.grade",g):T("gh.nograde");
+    return c&&c.title?`<small class="gh-cg">${gt}</small><b class="gh-cn">🏫 ${esc(c.title)}</b>`:`<b>${gt}</b>`; };
   const say=!stars?T("gh.say0"):nUd&&!udAny?T("gh.say1"):tan&&nTan?T("gh.say3"):T("gh.say2");
   const gate=(cls,id,n,ttl,sub,chip,art,lk)=>`<button type="button" class="gh-gate ${cls}${lk?" lk":""}" id="${id}"><span class="gh-fr"><span class="gh-in"><span class="gh-bg"></span><span class="gh-tint"></span><span class="gh-shine"></span><img class="gh-art" src="${art}" alt="" decoding="async"></span></span><span class="gh-tx"><span class="gh-txt"><span class="gh-ttl"><span class="gh-num" aria-hidden="true">${n}</span>${ttl}</span><span class="gh-sub">${sub}</span><span class="gh-chip">${chip}</span></span>${lk?fl("lock","gh-lock"):`<span class="gh-go" aria-hidden="true">GO ▶</span>`}</span></button>`;
   const gates=[gate("g-dojo","hDojo",1,T("gh.dojo"),T("gh.dojo.d"),fl("star")+T("gh.star",stars),"vendor/img/fluent/castle.webp",false),
@@ -4274,7 +4279,7 @@ function renderHome(){
     <div class="gh-lobby">
       <div class="gh-isl" aria-hidden="true"></div>
       <div class="gh-hud">
-        <button type="button" class="gh-prof" id="ghProf"><span class="gh-av" aria-hidden="true">${meS||mbs("n")}</span><span class="gh-pb"><b>${g?T("gh.grade",g):T("gh.nograde")}</b></span></button>
+        <button type="button" class="gh-prof" id="ghProf"><span class="gh-av" aria-hidden="true">${meS||mbs("n")}</span><span class="gh-pb">${ghClsName(g)}</span></button>
         <span class="gh-sp"></span>
         <span class="gh-cur" role="img" aria-label="${esc(rbp(T("gh.star",stars)))}">${fl("star")}${stars}</span>
         ${on?`<span class="gh-cur" role="img" aria-label="${esc(rbp(T("col.door.d",COL.balance(S))))}">${fl("chestnut")}${COL.balance(S)}</span>`:""}
@@ -10720,6 +10725,7 @@ async function clsApi(body,tok){
 /* ランキングの 種類の 名前（単元／計算の 学年）と あそびかた */
 function clsKindName(k){
   if(k.startsWith("u:")){ const u=UBY[k.slice(2)]; return u?`${u.title}（${u.g}年《ねん》）`:k.slice(2); }
+  if(k.startsWith("m100:")) return T("cl.m100",k.slice(5));      // 100マス計算（2026-12-02）
   return T("cl.calc",+k.split(":")[1]);
 }
 const clsVal=(m,v)=>spBestTxt(m,v);
@@ -10843,7 +10849,7 @@ function renderClsRank(q){
     const t=await clsApi({a:"rank",...clsId(c),k,m});
     const row=x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span class="e" aria-hidden="true">${esc(x.emoji)}</span><span class="nk">${clsMtH(x.mt)}${esc(x.nick)}${x.me?`<small>${T("cl.me")}</small>`:""}</span><b>${clsVal(m,x.v)}</b></li>`;
     const meOut=t.me&&!t.top.some(x=>x.me);
-    body.innerHTML=head+`<label class="clsk"><b>${T("cl.pick")}</b><select id="clsK">${ks.map(x=>`<option value="${esc(x.k+"|"+x.m)}"${x.k===k&&x.m===m?" selected":""}>${esc(clsKindName(x.k))}・${T("sp."+x.m)}（${T("cl.n",x.n)}）</option>`).join("")}</select></label>
+    body.innerHTML=head+`<label class="clsk"><b>${T("cl.pick")}</b><select id="clsK">${ks.map(x=>`<option value="${esc(x.k+"|"+x.m)}"${x.k===k&&x.m===m?" selected":""}>${esc(clsKindName(x.k))}${x.k.startsWith("m100:")?"":"・"+T("sp."+x.m)}（${T("cl.n",x.n)}）</option>`).join("")}</select></label>
       <ol class="clslist">${t.top.map(row).join("")}</ol>${meOut?`<ol class="clslist clsmeout">${row({...t.me,me:true})}</ol>`:""}
       <p class="note">${T("cl.top",CL.TOP)}</p><p class="note">${T("cl.how")}</p>`;
     $("#clsK").onchange=e=>{ const [a,b]=e.target.value.split("|"); history.replaceState(null,"","#crank?k="+encodeURIComponent(a)+"&m="+b); renderClsRank(new URLSearchParams("k="+encodeURIComponent(a)+"&m="+b)); };
@@ -11036,7 +11042,7 @@ async function clsDetail(code,t,fail,pick){
     <div class="clsurl"><button type="button" class="qr" id="clsQr" aria-label="QRコードを大きくする"></button><div><code>${esc(url)}</code><div class="clsbtns" style="margin-top:8px"><button class="tc-btn sub" id="clsCopy">URLをコピー</button><button class="tc-btn sub" id="clsZoom">QRを大きく表示</button></div><p class="note">児童が開くと「${esc(d.title)}に入る？」と出ます。クラスコード <b>${code}</b> でも入れます。</p></div></div>
     <h3 class="tc-h3">${esc(d.title)} のきまり</h3><div id="clsRule"></div>
     <h3 class="tc-h3">${esc(d.title)} のランキング</h3>
-    ${d.kinds.length?`<label>種類<select id="clsKind">${d.kinds.map(x=>`<option value="${esc(x.k+"|"+x.m)}"${x.k+"|"+x.m===k0?" selected":""}>${esc(clsKindName(x.k).replace(/《[^》]*》/g,""))}・${x.m==="ta"?"タイムアタック":"サドンデス"}（${x.n}人）</option>`).join("")}</select></label><table class="clstb"><thead><tr><th>順位</th><th>ニックネーム</th><th>名前のメモ</th><th>ベスト</th><th>日にち</th></tr></thead><tbody id="clsBoard"></tbody></table>`:`<p class="note">まだ記録がありません。児童が、算数の単元を1つ、または計算の学年をえらんで、タイムアタックかサドンデスをすると のります。</p>`}
+    ${d.kinds.length?`<label>種類<select id="clsKind">${d.kinds.map(x=>`<option value="${esc(x.k+"|"+x.m)}"${x.k+"|"+x.m===k0?" selected":""}>${esc(clsKindName(x.k).replace(/《[^》]*》/g,""))}${x.k.startsWith("m100:")?"":x.m==="ta"?"・タイムアタック":"・サドンデス"}（${x.n}人）</option>`).join("")}</select></label><table class="clstb"><thead><tr><th>順位</th><th>ニックネーム</th><th>名前のメモ</th><th>ベスト</th><th>日にち</th></tr></thead><tbody id="clsBoard"></tbody></table>`:`<p class="note">まだ記録がありません。児童が、算数の単元を1つ、または計算の学年をえらんで、タイムアタックかサドンデスをすると のります。</p>`}
     <h3 class="tc-h3">メンバー（${d.members.length}人）</h3>
     <table class="clstb"><thead><tr><th>ニックネーム</th><th>名前のメモ</th><th>入った日</th><th></th></tr></thead><tbody>${d.members.map(x=>`<tr><td>${esc(x.emoji)} ${esc(x.nick)}</td><td><input type="text" class="clsmemo" data-mid="${x.mid}" value="${nm(x.mid)}" maxlength="20" aria-label="${esc(x.nick)} の名前のメモ"></td><td>${clsDay(x.joined)}</td><td><button class="tc-btn sub" data-kick="${x.mid}">外す</button></td></tr>`).join("")}</tbody></table></div>`;
   loadScript("vendor/qrcode-generator-2.0.4.js?v=79ec86f8",()=>typeof qrcode==="function").then(()=>{ if(!qrCache[url]){ const q=qrcode(0,"M"); q.addData(url); q.make(); qrCache[url]=q.createSvgTag({cellSize:6,margin:4,scalable:true}); } const b=$("#clsQr"); if(b) b.innerHTML=qrCache[url]; }).catch(()=>{});
