@@ -2210,7 +2210,7 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 <style id="hissan-style">
 .hissan{display:inline-grid;grid-template-columns:1.15em auto;max-width:100%;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;font-size:clamp(24px,7vw,44px);line-height:1.15;text-align:right;vertical-align:middle;white-space:pre;color:inherit}
 .hissan .hs-num{grid-column:2;justify-self:end}.hissan .hs-op{grid-column:1;grid-row:2;text-align:center}.hissan .hs-rule{grid-column:1/-1;border-top:2px solid currentColor;min-height:1.15em}.hissan .hs-divisor{grid-column:1;align-self:end}.hissan .hs-dividend{grid-column:2;border-top:2px solid currentColor;border-left:2px solid currentColor;border-top-left-radius:.45em;padding:0 .12em}.hissan .hs-quotient{grid-column:2;min-height:1.15em}.hissan .hs-rem{font-size:.48em;grid-column:1/-1;text-align:right}.q .big:has(.hissan){white-space:normal!important;overflow:visible}.q .hissan{font-size:clamp(24px,7vw,44px)}@media print{.hissan{color:#000;break-inside:avoid}.hissan .hs-rule,.hissan .hs-dividend{border-color:#000}}
-.play.pg .q .hissan{font-size:clamp(40px,12vw,64px);line-height:1.08}.play.pg .q:has(.hissan){padding:6px;margin-bottom:4px}.play.pg .q:has(.hissan) .small{display:none}
+.play.pg .q .hissan{font-size:clamp(40px,12vw,64px);line-height:1.08}@media (min-width:1024px) and (min-height:1000px){.play.pg .q .hissan{font-size:clamp(64px,8dvh,96px)}}.play.pg .q:has(.hissan){padding:6px;margin-bottom:4px}.play.pg .q:has(.hissan) .small{display:none}
 .proj .pq .hissan,.qzhq .hissan{font-size:clamp(52px,9vw,110px);color:inherit}
 /* ひっ算のマス入力（1マス1数字。小さいマスは くり上がり・くり下がり） */
 .hsc{--cs:44px;--rl:6px;display:inline-flex;flex-direction:row;align-items:flex-start;gap:calc(var(--cs)*.3);max-width:100%;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;color:#fff}
@@ -10345,10 +10345,11 @@ function hsRender(){
 function hsFit(){
   const qq=$("#qq"), g=qq&&[...qq.children].find(x=>x.className==="hsc"), q=g&&g.closest&&g.closest(".q"), area=$("#area"); if(!q||!area||!P||!P.hs) return;
   const L=P.hs.L, wide=innerWidth>=1024;
-  let cs=Math.max(22,Math.min(wide?64:50,Math.floor((q.clientWidth-20)/(L.W+2.4))));
-  const set=()=>g.style.setProperty("--cs",cs+"px"), over=()=>Math.max(...[q,area,$(".uexrow")].filter(Boolean).map(e=>e.getBoundingClientRect().bottom))>innerHeight-4;
+  // PCは 黒板が 広いので、マスも 大きく（2026-12-02「PCで ひっ算が とても小さい」）。はみ出すときは 下で ちぢめる
+  let cs=Math.max(22,Math.min(wide?120:50,Math.floor((q.clientWidth-20)/(L.W+2.4))));
+  const set=()=>g.style.setProperty("--cs",cs+"px"), over=()=>g.getBoundingClientRect().width>q.clientWidth-16||Math.max(g.getBoundingClientRect().bottom+12,...[area,$(".uexrow")].filter(Boolean).map(e=>e.getBoundingClientRect().bottom))+scrollY>innerHeight-4;   // マスと 答えのボタンの 下はし（スクロールしていても ページの上から はかる）
   const pg=g.closest(".play"); if(pg) pg.classList.add("hsfit");      // 自然な高さで はかる
-  set(); for(let i=0;i<30&&cs>22&&over();i++){ cs-=2; set(); }
+  set(); for(let i=0;i<60&&cs>22&&over();i++){ cs-=2; set(); }
   if(pg) pg.classList.remove("hsfit");
 }
 const hsFilled=G=>Object.values(G.L.cells).every(c=>!c.req||G.v[c.id]);
