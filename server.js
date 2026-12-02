@@ -102,8 +102,8 @@ const joinBlock = room => room.status === "ended" ? [409, { error: "この対戦
 const NAME_ERR = { empty: "名前を入れてね", long: "名前は8文字までです", chars: "使えない文字が入っています", ng: "その名前は使えません", pii: "数字が長くならぶ名前や、メール・URLの名前は使えません" };
 const allNames = (room, except) => [...room.players.values()].filter(q => q !== except).map(q => q.name);
 // まなびっこ（v3.1-a）：児童から 来た 値は ID の表に ある子と 段階 0〜2 だけ（ほかは 何も 出さない）。v3.3：ぼうしは 表の ぼうしの ID だけ（mh）
-const mkIn = b => { const w = COL.mkWire(b.mk, b.ms, b.mh); return w ? { mk: w.mk, ms: w.ms, mh: w.mh || "" } : { mk: "", ms: 0, mh: "" }; };
-const mkPub = p => p.mk ? { mk: p.mk, ms: p.ms | 0, ...(p.mh ? { mh: p.mh } : {}) } : {};
+const mkIn = b => { const w = COL.mkWire(b.mk, b.ms, b.mh, b.mt); return w ? { mk: w.mk, ms: w.ms, mh: w.mh || "", mt: w.mt || "" } : { mk: "", ms: 0, mh: "", mt: "" }; };      // mt（2026-12-01）：つけている しょうごうの ID（表の しょうごうだけ）
+const mkPub = p => p.mk ? { mk: p.mk, ms: p.ms | 0, ...(p.mh ? { mh: p.mh } : {}), ...(p.mt ? { mt: p.mt } : {}) } : {};
 function newCode() {
   for (;;) { const c = String(1000 + rnd(9000)); if (!rooms.has(c)) return c; }
 }
@@ -363,7 +363,7 @@ const API = {
     if (room.status === "playing") return [409, { error: "あそんでいる とちゅうは かえられません。「ここで終わる」を おしてから えらんでください" }];
     const gm = buildGame(b); if (gm[0] !== 200) return gm;
     Object.assign(room, gm[1], { status: "lobby", endAt: 0, rd: (room.rd | 0) + 1, last: Date.now(), m1n: 0 });
-    const keep = ["pid", "token", "name", "emoji", "mk", "ms", "mh"];      // 名前・アイコンだけ引きつぐ。点数・記録は 0 から
+    const keep = ["pid", "token", "name", "emoji", "mk", "ms", "mh", "mt"];      // 名前・アイコンだけ引きつぐ。点数・記録は 0 から
     for (const [pid, p] of room.players) {
       const q = { v: 0, ok: 0, ng: 0 }; for (const k of keep) if (k in p) q[k] = p[k];
       room.players.set(pid, q); if (room.qz) room.qz.add(pid); if (room.co) room.co.add(pid);
@@ -481,6 +481,8 @@ http.createServer(async (req, res) => {
   try {
     if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/manabi-hiroba.html" || url.pathname === "/index.html")) {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      /* テスト用：DEV_OPEN=1 で 起動した ときだけ、ページに しるしを 足す（じぶんの PC で ぜんぶ ひらいて ためす。index.html の DEVOPEN。本番の サイトは この server.js を 通らない） */
+      if (process.env.DEV_OPEN === "1") return res.end(fs.readFileSync(PAGE, "utf8").replace("<head>", "<head><script>window.DEV_OPEN=true</script>"));
       return fs.createReadStream(PAGE).pipe(res);
     }
     const dm = url.pathname.match(/^\/data\/((?:gen\/)?[\w-]+\.js)$/);   // data/gen/*.js は単元ごとの問題の型
@@ -505,7 +507,7 @@ http.createServer(async (req, res) => {
       return fs.createReadStream(f).pipe(res);
     }
     if (req.method === "GET" && url.pathname === "/favicon.ico") { res.writeHead(204, { "Cache-Control": "public, max-age=86400" }); return res.end(); }
-    const am = url.pathname.match(/^\/vendor\/(audio\/[\w-]+\.mp3|img\/[\w-]+\.(?:png|svg)|img\/(?:space|battle|island|soutai|teacher)\/[\w-]+\.webp)$/);   // 効果音・BGM・絵（CC0 の素材。vendor/THIRD-PARTY-LICENSES.txt）
+    const am = url.pathname.match(/^\/vendor\/(audio\/[\w-]+\.mp3|img\/[\w-]+\.(?:png|svg)|img\/(?:space|battle|island|soutai|teacher|fluent|tanken|manabikko)\/[\w-]+\.webp|img\/fluent-emoji\/[\w-]+\.svg|img\/fx\/[\w-]+\.png)$/);   // 効果音・BGM・絵（CC0 の素材。vendor/THIRD-PARTY-LICENSES.txt）
     if (req.method === "GET" && am) {
       const f = path.join(__dirname, "vendor", am[1]);
       if (!fs.existsSync(f)) return json(res, 404, { error: "not found" });
