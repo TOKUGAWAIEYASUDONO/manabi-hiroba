@@ -6917,23 +6917,23 @@ const SGFX={ok:false,px:false,p:null,app:null,sc:null,layer:null,TX:null,
     gsap.timeline({onComplete:()=>e.remove()}).fromTo(e,{scale:.2,opacity:0},{scale:1,opacity:1,duration:.28,ease:"back.out(4)"}).to(e,{y:-60,opacity:0,duration:.55,ease:"power1.in"},"+=.5"); },
   shake(p){ const sc=$("#sgsc"), bg=$("#sgbg"); if(sc) gsap.fromTo(sc,{x:-p},{x:0,duration:.45,ease:"elastic.out(1.2,.18)",clearProps:"x"}); if(bg) gsap.fromTo(bg,{y:p*.6},{y:0,duration:.4,ease:"elastic.out(1,.25)"}); },
   hit(pw){      // ボスに 当たった：ぷるん・白く ひかる・火花と 星・画面の ゆれ
-    const bo=$("#sbart"); if(!bo) return; const b=SGFX.R(bo), T=SGFX.TX, x=b.x-b.w*.08, y=b.y;
+    const bo=$("#sbart"); if(!bo) return; const b=SGFX.R(bo), X=SGFX.TX, x=b.x-b.w*.08, y=b.y;
     gsap.timeline().to(bo,{scaleX:1+.16*pw,scaleY:1-.2*pw,rotation:6*pw,duration:.07}).to(bo,{scaleX:1,scaleY:1,rotation:0,duration:.6,ease:"elastic.out(1.1,.3)"});
     gsap.fromTo(bo,{filter:"brightness(2.1)"},{filter:"brightness(1)",duration:.35,clearProps:"filter"});
-    if(SGFX.stage()&&T){
-      SGFX.em({x,y,tex:T.Sparks,life:[.25,.45],wave:Math.round(22*pw),dur:.05,speed:[620*pw,80],scale:[2.6,.6],color:["fff7c2","ffb400"],add:1});
-      SGFX.em({x,y,tex:T.star,life:[.5,.9],wave:Math.round(7*pw),dur:.05,speed:[420,0],grav:900,scale:[.9,.25],color:["fff59d","ffd43b"],spin:400});
-      SGFX.em({x,y,tex:T.particle,life:[.2,.3],wave:1,dur:.03,speed:[1,0],scale:[1,7*pw],alpha:[.9,0],color:["ffffff","ffe9a8"],add:1}); }
+    if(SGFX.stage()&&X){
+      SGFX.em({x,y,tex:X.Sparks,life:[.25,.45],wave:Math.round(22*pw),dur:.05,speed:[620*pw,80],scale:[2.6,.6],color:["fff7c2","ffb400"],add:1});
+      SGFX.em({x,y,tex:X.star,life:[.5,.9],wave:Math.round(7*pw),dur:.05,speed:[420,0],grav:900,scale:[.9,.25],color:["fff59d","ffd43b"],spin:400});
+      SGFX.em({x,y,tex:X.particle,life:[.2,.3],wave:1,dur:.03,speed:[1,0],scale:[1,7*pw],alpha:[.9,0],color:["ffffff","ffe9a8"],add:1}); }
     SGFX.shake(8*pw*SGFX.k());
   },
   /* 正解：じぶんの キャラが はねて、はねを とばす → ボスに 当たる。done＝当たった ときに よぶ（げんきの 棒を うごかす） */
   attack(r,combo,done){
     const me=$("#sgme"), bo=$("#sbart"), sc=$("#sgsc");
     if(!SGFX.ok||!me||!bo||!sc){ sgPop("−"+r.dm); done(); return; }
-    const m=SGFX.R(me), b=SGFX.R(bo), T=SGFX.TX, pw=combo>=3?1.3:1;
+    const m=SGFX.R(me), b=SGFX.R(bo), X=SGFX.TX, pw=combo>=3?1.3:1;
     gsap.timeline().to(me,{y:-22,scaleY:1.1,scaleX:.94,duration:.14,ease:"power2.out"}).to(me,{y:0,scaleY:1,scaleX:1,duration:.3,ease:"bounce.out"});
     const f=document.createElement("i"); f.className="sg-fth"; f.innerHTML=`<svg viewBox="-4 -34 88 52" aria-hidden="true"><path d="M0 0C20-28 58-30 78-6 56 10 24 14 0 0Z" fill="#fff" stroke="#5b3a22" stroke-width="3"/><path d="M0 0L70-6" stroke="#5b3a22" stroke-width="2" fill="none"/></svg>`; sc.appendChild(f);
-    const x0=m.x+m.w*.2, y0=m.y-m.h*.15, x1=b.x-b.w*.12, y1=b.y, tr=SGFX.stage()&&T?SGFX.em({x:x0,y:y0,tex:[T.particle,T.star],life:[.25,.5],freq:.012,dur:-1,speed:[40,0],scale:[.5,.05],color:["ffffff","ffe066"],add:1,spin:200}):null;
+    const x0=m.x+m.w*.2, y0=m.y-m.h*.15, x1=b.x-b.w*.12, y1=b.y, tr=SGFX.stage()&&X?SGFX.em({x:x0,y:y0,tex:[X.particle,X.star],life:[.25,.5],freq:.012,dur:-1,speed:[40,0],scale:[.5,.05],color:["ffffff","ffe066"],add:1,spin:200}):null;
     gsap.set(f,{x:x0,y:y0,xPercent:-50,yPercent:-50});
     gsap.to(f,{duration:.4,ease:"power1.in",rotation:720,motionPath:{path:[{x:(x0+x1)/2,y:Math.min(y0,y1)-sc.clientHeight*.38},{x:x1,y:y1}],curviness:1.4},
       onUpdate(){ if(tr) tr.updateSpawnPos(+gsap.getProperty(f,"x"),+gsap.getProperty(f,"y")); },
@@ -6945,12 +6945,12 @@ const SGFX={ok:false,px:false,p:null,app:null,sc:null,layer:null,TX:null,
   special(r,done){
     const me=$("#sgme"), bo=$("#sbart"), sc=$("#sgsc");
     if(!SGFX.ok||!me||!bo||!sc){ sgPop(T("sg.sp")+" −"+r.dm,"sp"); done(); return; }
-    const b=SGFX.R(bo), T=SGFX.TX, tl=gsap.timeline();
+    const b=SGFX.R(bo), X=SGFX.TX, tl=gsap.timeline();      // 2026-12-02：ここで T（文の 関数）と 同じ 名前を 使って いたので、エフェクトなしの 端末で ひっさつが 落ちて 固まった。つぶの 絵は X に
     gsap.set("#sgcut",{rotation:-4,xPercent:-130,display:"flex"});
     tl.to("#sgdim",{opacity:.72,duration:.2}).to("#sgcut",{xPercent:0,duration:.28,ease:"power3.out"},"<").to("#sgcut",{xPercent:6,duration:.6,ease:"none"}).to("#sgcut",{xPercent:130,duration:.2,ease:"power3.in"}).set("#sgcut",{display:"none"})
       .add(()=>{ gsap.to(me,{y:-34,duration:.2,yoyo:true,repeat:1});
-        if(SGFX.stage()&&T){ SGFX.em({x:b.x,y:b.y+b.h*.08,tex:[T.star,T.particle,T.Sparks],life:[.5,.9],freq:.006,dur:.9,max:420,speed:[520,260],scale:[.55,.15],color:["ffffff","ffe066"],spin:700,shape:{type:"torus",data:{x:0,y:0,radius:b.w*.62,innerRadius:b.w*.48,affectRotation:true}},ang:[0,0]});
-          SGFX.em({x:b.x,y:b.y+b.h*.45,tex:T.smokeparticle,life:[.6,1],freq:.02,dur:.9,speed:[260,60],scale:[.5,1.6],alpha:[.5,0],color:["ffffff","ffe9a8"],ang:[250,290]}); } })
+        if(SGFX.stage()&&X){ SGFX.em({x:b.x,y:b.y+b.h*.08,tex:[X.star,X.particle,X.Sparks],life:[.5,.9],freq:.006,dur:.9,max:420,speed:[520,260],scale:[.55,.15],color:["ffffff","ffe066"],spin:700,shape:{type:"torus",data:{x:0,y:0,radius:b.w*.62,innerRadius:b.w*.48,affectRotation:true}},ang:[0,0]});
+          SGFX.em({x:b.x,y:b.y+b.h*.45,tex:X.smokeparticle,life:[.6,1],freq:.02,dur:.9,speed:[260,60],scale:[.5,1.6],alpha:[.5,0],color:["ffffff","ffe9a8"],ang:[250,290]}); } })
       .to(bo,{rotation:"+=720",duration:.9,ease:"power2.inOut"})
       .add(()=>{ [0,1,2].forEach(i=>setTimeout(()=>{ if($("#sgsc")===sc) SGFX.hit(.7); },i*170)); },"-=.75")
       .add(()=>{ gsap.set(bo,{rotation:0}); gsap.fromTo("#sgfl",{opacity:.9},{opacity:0,duration:.5}); SGFX.hit(1.8); SGFX.num("−"+r.dm,b.x,b.y-b.h*.2,"sp"); done();
@@ -6961,40 +6961,42 @@ const SGFX={ok:false,px:false,p:null,app:null,sc:null,layer:null,TX:null,
   trick(r,k,done){
     const me=$("#sgme"), bo=$("#sbart"), sc=$("#sgsc");
     if(!SGFX.ok||!me||!bo||!sc){ done(); if(r.heal) sgPop("＋"+r.heal,"heal"); return; }
-    const b=SGFX.R(bo), m=SGFX.R(me), T=SGFX.TX, d=Math.hypot(m.x-b.x,m.y-b.y)/SGFX.k(), ang=Math.atan2(m.y-b.y,m.x-b.x)*180/Math.PI, tl=gsap.timeline();
+    const b=SGFX.R(bo), m=SGFX.R(me), X=SGFX.TX, d=Math.hypot(m.x-b.x,m.y-b.y)/SGFX.k(), ang=Math.atan2(m.y-b.y,m.x-b.x)*180/Math.PI, tl=gsap.timeline();
     const P=[{tex:"Bubbles99",scale:[.45,1.1],color:["dff4ff","bfe6ff"],spin:0},{tex:"star",scale:[.8,1.1],color:["e0b3ff","b06be0"],spin:500},{tex:"CartoonSmoke",scale:[.4,.9],color:["ffffff","d9c7f5"],spin:120}][k%3];
     tl.to(bo,{scaleX:1.2,scaleY:.8,duration:.22}).to(bo,{scaleX:.9,scaleY:1.15,x:-24,duration:.12}).to(bo,{scaleX:1,scaleY:1,x:0,duration:.5,ease:"elastic.out(1,.3)"})
-      .add(()=>{ if(SGFX.stage()&&T) SGFX.em({x:b.x-b.w*.3,y:b.y,tex:T[P.tex],life:[.75,.95],freq:.022,dur:.6,speed:[d/.9,d/.95],scale:P.scale,alpha:[1,1],ang:[ang-6,ang+6],minMult:.6,color:P.color,spin:P.spin}); },"-=.55")
+      .add(()=>{ if(SGFX.stage()&&X) SGFX.em({x:b.x-b.w*.3,y:b.y,tex:X[P.tex],life:[.75,.95],freq:.022,dur:.6,speed:[d/.9,d/.95],scale:P.scale,alpha:[1,1],ang:[ang-6,ang+6],minMult:.6,color:P.color,spin:P.spin}); },"-=.55")
       .add(()=>{ gsap.fromTo(me,{rotation:-14,x:-12},{rotation:0,x:0,duration:.8,ease:"elastic.out(1.2,.2)"}); gsap.fromTo(me,{filter:"brightness(.6) saturate(.5)"},{filter:"brightness(1) saturate(1)",duration:.9,clearProps:"filter"});
-        if(SGFX.stage()&&T){ SGFX.em({x:m.x,y:m.y,tex:T[P.tex],life:[.3,.6],wave:14,dur:.05,speed:[330,40],scale:[.5,.1],alpha:[1,0],color:P.color}); SGFX.em({x:m.x,y:m.y,tex:T.particle,life:[.2,.3],wave:1,dur:.03,speed:[1,0],scale:[1,6],alpha:[.8,0],color:["bfe6ff","ffffff"],add:1}); }
+        if(SGFX.stage()&&X){ SGFX.em({x:m.x,y:m.y,tex:X[P.tex],life:[.3,.6],wave:14,dur:.05,speed:[330,40],scale:[.5,.1],alpha:[1,0],color:P.color}); SGFX.em({x:m.x,y:m.y,tex:X.particle,life:[.2,.3],wave:1,dur:.03,speed:[1,0],scale:[1,6],alpha:[.8,0],color:["bfe6ff","ffffff"],add:1}); }
         SGFX.shake(7*SGFX.k());
         const hs=[...document.querySelectorAll("#sghe .h.on")], h=hs[hs.length-1];      // さいごの ハートが はじけて おちる
-        if(h){ const hr=SGFX.R(h); if(SGFX.stage()&&T) SGFX.em({x:hr.x,y:hr.y,tex:T.particle,life:[.3,.5],wave:12,dur:.05,speed:[220,20],scale:[.35,.05],color:["ff6b6b","ffd0d0"]});
+        if(h){ const hr=SGFX.R(h); if(SGFX.stage()&&X) SGFX.em({x:hr.x,y:hr.y,tex:X.particle,life:[.3,.5],wave:12,dur:.05,speed:[220,20],scale:[.35,.05],color:["ff6b6b","ffd0d0"]});
           const g=h.cloneNode(true); g.className="h on sg-hfall"; sc.appendChild(g); gsap.set(g,{left:hr.x,top:hr.y,xPercent:-50,yPercent:-50}); gsap.timeline({onComplete:()=>g.remove()}).to(g,{scale:1.7,duration:.12}).to(g,{y:70,rotation:140,opacity:0,duration:.6,ease:"power2.in"}); }
         SGFX.num(T0("sg.hurt"),m.x+m.w*.5,m.y-m.h*.6,"heart"); done(); },"+=.3")
-      .add(()=>{ if(!r.heal) return; const b2=SGFX.R(bo); if(SGFX.stage()&&T) SGFX.em({x:b2.x,y:b2.y+b2.h*.2,tex:[T.particle,T.star],life:[.6,1],freq:.02,dur:.6,speed:[160,60],scale:[.5,.1],color:["aaffdd","4de0a0"],ang:[255,285],add:1,shape:{type:"rect",data:{x:-b2.w*.3,y:-10,w:b2.w*.6,h:40}}}); SGFX.num("＋"+r.heal,b2.x-b2.w*.3,b2.y-b2.h*.1,"heal"); },"+=.35");
+      .add(()=>{ if(!r.heal) return; const b2=SGFX.R(bo); if(SGFX.stage()&&X) SGFX.em({x:b2.x,y:b2.y+b2.h*.2,tex:[X.particle,X.star],life:[.6,1],freq:.02,dur:.6,speed:[160,60],scale:[.5,.1],color:["aaffdd","4de0a0"],ang:[255,285],add:1,shape:{type:"rect",data:{x:-b2.w*.3,y:-10,w:b2.w*.6,h:40}}}); SGFX.num("＋"+r.heal,b2.x-b2.w*.3,b2.y-b2.h*.1,"heal"); },"+=.35");
   },
-  rage(r){ const bo=$("#sbart"), T=SGFX.TX; if(!bo) return; if(!SGFX.ok){ if(r.rage) sgPop("＋"+r.rage,"heal"); return; } const b=SGFX.R(bo);      // レアボスが おこる：赤い ひばな・ゆれ・げんきの 回復
+  rage(r){ const bo=$("#sbart"), X=SGFX.TX; if(!bo) return; if(!SGFX.ok){ if(r.rage) sgPop("＋"+r.rage,"heal"); return; } const b=SGFX.R(bo);      // レアボスが おこる：赤い ひばな・ゆれ・げんきの 回復
     gsap.fromTo(bo,{scale:1},{scale:1.18,duration:.18,yoyo:true,repeat:3,ease:"power1.inOut"}); SGFX.shake(10*SGFX.k());
-    if(SGFX.stage()&&T){ SGFX.em({x:b.x,y:b.y,tex:[T.Sparks,T.particle],life:[.4,.8],freq:.008,dur:.7,max:300,speed:[420,60],scale:[1.6,.3],color:["ffd0a0","ff3b1f"],add:1});
-      SGFX.em({x:b.x,y:b.y+b.h*.3,tex:T.smokeparticle,life:[.6,1],freq:.03,dur:.6,speed:[200,40],scale:[.4,1.4],alpha:[.5,0],color:["ff8a5c","ff3b1f"],ang:[240,300]}); }
+    if(SGFX.stage()&&X){ SGFX.em({x:b.x,y:b.y,tex:[X.Sparks,X.particle],life:[.4,.8],freq:.008,dur:.7,max:300,speed:[420,60],scale:[1.6,.3],color:["ffd0a0","ff3b1f"],add:1});
+      SGFX.em({x:b.x,y:b.y+b.h*.3,tex:X.smokeparticle,life:[.6,1],freq:.03,dur:.6,speed:[200,40],scale:[.4,1.4],alpha:[.5,0],color:["ff8a5c","ff3b1f"],ang:[240,300]}); }
     if(r.rage) setTimeout(()=>{ if($("#sbart")===bo){ const b2=SGFX.R(bo); SGFX.num("＋"+r.rage,b2.x-b2.w*.3,b2.y-b2.h*.1,"heal"); } },450); },
-  puff(){ const bo=$("#sbart"), T=SGFX.TX; if(!SGFX.ok||!bo||!SGFX.stage()||!T) return; const b=SGFX.R(bo); SGFX.em({x:b.x,y:b.y+b.h*.35,tex:T.CartoonSmoke,life:[.5,.9],wave:12,dur:.1,speed:[240,20],scale:[.5,1.4],alpha:[.9,0],spin:90}); },
-  gauge(i){ const g=$("#sgsp")&&$("#sgsp").children[i], T=SGFX.TX; if(!SGFX.ok||!g) return; gsap.fromTo(g,{scale:1.8},{scale:1,duration:.4,ease:"back.out(3)"}); if(SGFX.stage()&&T){ const r=SGFX.R(g); SGFX.em({x:r.x,y:r.y,tex:T.star,life:[.3,.5],wave:6,dur:.05,speed:[160,0],scale:[.4,.1],color:["ffe066","ff9f1a"],spin:300}); } }
+  puff(){ const bo=$("#sbart"), X=SGFX.TX; if(!SGFX.ok||!bo||!SGFX.stage()||!X) return; const b=SGFX.R(bo); SGFX.em({x:b.x,y:b.y+b.h*.35,tex:X.CartoonSmoke,life:[.5,.9],wave:12,dur:.1,speed:[240,20],scale:[.5,1.4],alpha:[.9,0],spin:90}); },
+  gauge(i){ const g=$("#sgsp")&&$("#sgsp").children[i], X=SGFX.TX; if(!SGFX.ok||!g) return; gsap.fromTo(g,{scale:1.8},{scale:1,duration:.4,ease:"back.out(3)"}); if(SGFX.stage()&&X){ const r=SGFX.R(g); SGFX.em({x:r.x,y:r.y,tex:X.star,life:[.3,.5],wave:6,dur:.05,speed:[160,0],scale:[.4,.1],color:["ffe066","ff9f1a"],spin:300}); } }
 };
 const sgTrickMs=()=>SGFX.ok?1900:300;
 function sbAns(right){
   if(!M.sg) return sbAns0(right);
   const B=M.sb, sp0=B.sp, r=B.ans(right,Date.now()), fb=$("#fb"), mm=M; if(r.late) return;
   const alive=()=>M===mm&&!M.over, k=B.st%3;
-  M.sgLock=true; const unlock=()=>{ if(M!==mm) return; M.sgLock=false; drawSide(); if(!r.sp&&!r.wrong&&B.sp>sp0) SGFX.gauge(B.sp-1); };
-  const trick=cb=>{ M.sgMood=Date.now()+1700; M.sgTrk=T("bs.tr"+k); M.sgTrkT=Date.now()+2200; M.sgLock=false; drawSide(); M.sgLock=true; sfx("ng"); SGFX.trick(r,k,cb); };
+  M.sgLock=true; const unlock=()=>{ if(M!==mm) return; M.sgLock=false; drawSide(); if(!r.sp&&!r.wrong&&B.sp>sp0){ try{ SGFX.gauge(B.sp-1); }catch(e){} } };
+  /* エフェクトが とちゅうで 落ちても あそびは 止めない（2026-12-02）：おわりの 合図（cb）は 1回だけ。落ちたら その場で、合図が 来なければ 時間で 出す */
+  const fx=(run,cb,ms)=>{ let did=false; const once=()=>{ if(did) return; did=true; try{ cb(); }catch(e){} }; try{ run(once); }catch(e){ once(); } setTimeout(()=>{ if(M===mm) once(); },ms); };
+  const trick=cb=>{ M.sgMood=Date.now()+1700; M.sgTrk=T("bs.tr"+k); M.sgTrkT=Date.now()+2200; M.sgLock=false; drawSide(); M.sgLock=true; sfx("ng"); fx(d=>SGFX.trick(r,k,d),cb,sgTrickMs()+1500); };
   let wait;      // つぎの 問題まで（ミリ秒）
   if(right){
     fb.textContent=r.ko?T(r.kind==="z"?"sg.zko":"sb.ko"):r.sp?T("sg.sphit",r.dm):T("bs.hit",r.dm);
     const hitMs=r.sp?(SGFX.ok?2200:0):(SGFX.ok?420:0);
-    const after=()=>{ if(r.raged&&M===mm){ M.sgTrk=T("sg.rage"); M.sgTrkT=Date.now()+2600; sfx("ng"); } unlock(); if(r.raged&&alive()) SGFX.rage(r); if(r.ko){ SGFX.puff(); if(r.kind==="b"){ sfx("star"); setTimeout(()=>{ if(alive()&&M.sb.res&&M.sb.res.clear) sbRun(); },500); } } };
-    if(r.sp){ sfx("star"); SGFX.special(r,after); } else SGFX.attack(r,B.cb,after);
+    const after=()=>{ if(r.raged&&M===mm){ M.sgTrk=T("sg.rage"); M.sgTrkT=Date.now()+2600; sfx("ng"); } unlock(); if(r.raged&&alive()){ try{ SGFX.rage(r); }catch(e){} } if(r.ko){ try{ SGFX.puff(); }catch(e){} if(r.kind==="b"){ sfx("star"); setTimeout(()=>{ if(alive()&&M.sb.res&&M.sb.res.clear) sbRun(); },500); } } };
+    if(r.sp){ sfx("star"); fx(d=>SGFX.special(r,d),after,hitMs+1500); } else fx(d=>SGFX.attack(r,B.cb,d),after,hitMs+1500);
     wait=hitMs+(r.sp?700:480)+(r.raged?(SGFX.ok?1300:600):0);
     if(r.trick){ setTimeout(()=>{ if(M===mm&&!M.over) trick(unlock); },wait); wait+=sgTrickMs(); }
     M.sgBusy=Date.now()+wait;
