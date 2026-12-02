@@ -153,6 +153,13 @@ function play(E, N, acc, sec, seed, f) {
     const N = CO.soloStage({ g: 3, stage: 0, rand: rng(6) }); N.begin(0); let n2 = sgZako(N); N.hp = 20; assert.ok(!N.ans(true, n2 + 3000).raged); assert.ok(!N.rage);
     const Z = CO.soloStage({ g: 3, stage: 0, rare: true }); Z.begin(0); assert.strictEqual(Z.tLeft(), -1, "ざこは いたずらを しない");
   });
+  await t("ステージの 画面：エフェクト（SGFX）の 中で 文の 関数 T を かくす 名前を 使わない（2026-12-02 ひっさつで 固まった 不具合）・エフェクトは fx() ごしに よぶ", () => {
+    const html = require("fs").readFileSync(require("path").join(__dirname, "..", "index.html"), "utf8");
+    const a = html.indexOf("const SGFX={"), b = html.indexOf("const sgTrickMs="); assert.ok(a > 0 && b > a);
+    const blk = html.slice(a, b); assert.ok(!/[ ,(]T\s*=/.test(blk), "SGFX の 中で T に 代入しない"); assert.ok(!/\bT\s*=\s*SGFX\.TX/.test(html));
+    const ans = html.slice(html.indexOf("function sbAns(right){")); const body = ans.slice(0, ans.indexOf("\n}\n"));
+    assert.ok(/fx\(d=>SGFX\.special\(r,d\)/.test(body) && /fx\(d=>SGFX\.attack\(/.test(body) && /fx\(d=>SGFX\.trick\(/.test(body));
+  });
   /* ---------- 1b) ひとりで ボスバトル（1人用・soloBoss） ---------- */
   await t("ひとりで ボス：げんきは 学年・やさしいで きまり、つぎのボスほど 1.15ばい（10ぴきめまで）", () => {
     assert.strictEqual(CO.soloHp(1, false, 0), 40); assert.strictEqual(CO.soloHp(3, false, 0), 50); assert.strictEqual(CO.soloHp(5, false, 0), 60);
