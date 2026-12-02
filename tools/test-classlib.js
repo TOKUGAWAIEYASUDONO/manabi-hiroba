@@ -171,6 +171,18 @@ assert.equal((await call({a:'logout'},L3)).s,200); assert.equal((await call({a:'
   let r=(await call({a:'rank',...id(k1),k:'calc:3',m:'sd'})).j; assert.equal(r.top[0].mt,'t-ippo'); assert.ok(!('mt' in r.top[1]),'ちがう 形は のこさない');
   await call({a:'rank',...id(k1),k:'calc:3',m:'sd',mt:null}); r=(await call({a:'rank',...id(k1),k:'calc:3',m:'sd'})).j; assert.ok(!('mt' in r.top[0]),'はずせる');
   await call({a:'del',code:cm.code},T1); }
+/* 2026-12-02：アイコン（av：素体＋ぼうしの ID）と ニックネーム（ことば＋素体の 名前） */
+{ const T1=(await call({a:'login',cred:await jwt(good)})).j.tok; const cm=(await call({a:'make',title:'アイコン'},T1)).j;
+  const k1=(await call({a:'join',code:cm.code})).j, k2=(await call({a:'join',code:cm.code})).j, id=k=>({code:k.code,mid:k.mid,mk:k.mk});
+  await call({a:'put',...id(k1),k:'calc:3',m:'sd',v:9,av:{mk:'neko',mh:'h-ribbon'}}); await call({a:'put',...id(k2),k:'calc:3',m:'sd',v:5,av:{mk:'<img>',mh:'h-ribbon'}});
+  let r=(await call({a:'rank',...id(k1),k:'calc:3',m:'sd'})).j; assert.equal(r.top[0].mk,'neko'); assert.equal(r.top[0].mh,'h-ribbon'); assert.ok(!('mk' in r.top[1]),'表に ない 素体は のこさない');
+  await call({a:'rank',...id(k1),k:'calc:3',m:'sd',av:{mk:'panda',mh:'<x>'}}); r=(await call({a:'rank',...id(k1),k:'calc:3',m:'sd'})).j; assert.equal(r.top[0].mk,'panda'); assert.ok(!('mh' in r.top[0]),'ちがう ぼうしは のこさない');
+  await call({a:'rank',...id(k1),k:'calc:3',m:'sd'}); r=(await call({a:'rank',...id(k1),k:'calc:3',m:'sd'})).j; assert.equal(r.top[0].mk,'panda','av が なければ そのまま');
+  let n=await call({a:'nick',...id(k1),w:0,sb:'neko'}); assert.equal(n.s,200); assert.equal(n.j.nick,CL.NICK_ADJ[0]+'ねこ');
+  assert.equal((await call({a:'nick',...id(k2),w:0,sb:'neko'})).s,409,'おなじ 名前は だめ');
+  assert.equal((await call({a:'nick',...id(k2),w:99,sb:'neko'})).s,400); assert.equal((await call({a:'nick',...id(k2),w:1,sb:'toString'})).s,400); assert.equal((await call({a:'nick',...id(k2),w:'1',sb:'neko'})).s,400);
+  r=(await call({a:'rank',...id(k1),k:'calc:3',m:'sd'})).j; assert.equal(r.top[0].nick,CL.NICK_ADJ[0]+'ねこ');
+  await call({a:'leave',...id(k1)}); await call({a:'del',code:cm.code},T1); }
 /* GET */
 const g=await (await CL.handleGet(new Request('https://x/api/cls'),env)).json(); assert.deepEqual(g,{on:true,cid:CID,dev:false});
 /* ためしの ログイン（手もとの 見本だけ） */

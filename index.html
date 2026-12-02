@@ -654,7 +654,11 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .ptable td{padding:4px 10px;border-bottom:1px solid var(--line)}
 .ptable td:last-child{text-align:right;font-weight:700}
 /* クラスの とっくんランキング */
-.clsme{display:flex;align-items:center;gap:10px}.clsme .e{font-size:40px;line-height:1}.clsme small{display:block;font-size:13px;color:var(--muted)}.clsme b{font-size:20px}
+.clsme{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.clsic .mkav,.clsic .mkavw{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0}.clsic .mkavw>.mkav{width:100%;height:100%}.clsme .e .clsic .mkav,.clsme .e .clsic .mkavw{width:56px;height:56px}
+.clsnkb{margin-left:auto;padding:6px 12px;border:2px solid var(--edge);border-radius:99px;background:#fffdf6;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.clsnkp{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px}.clsnkp b{font-size:22px}.clsnkp .clsic .mkav,.clsnkp .clsic .mkavw{width:64px;height:64px}
+.clsnkw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.clsnkw .gbtn{font-size:16px;padding:10px 6px}.clsme .e{font-size:40px;line-height:1}.clsme small{display:block;font-size:13px;color:var(--muted)}.clsme b{font-size:20px}
 .clsrec input{font-size:22px;letter-spacing:.15em;text-transform:uppercase;max-width:12em}
 .clsbody{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:#fff;border:2px solid var(--line);border-radius:4px;padding:12px 14px}
 .clsk{display:grid;gap:4px}.clsk select{font-size:16px;min-height:44px;width:100%;max-width:100%;box-sizing:border-box}
@@ -3050,7 +3054,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/tools-viz.js?v=0582ba52"></script>
 <script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
-<script src="data/classlib.js?v=29b6bd9f"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
+<script src="data/classlib.js?v=6d868460"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
 <script src="data/collection.js?v=8e87548d"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
@@ -3136,6 +3140,8 @@ const TX={
  "cl.pick":["どれを 見《み》る？","どれを みる？"],"cl.n":[n=>`${n}人《にん》`,n=>`${n}にん`],"cl.me":["きみ"],
  "cl.rank":[r=>`${r}位《い》`,r=>`${r}い`],"cl.top":[n=>`上《うえ》から ${n}人《にん》まで 出《で》るよ。`,n=>`うえから ${n}にんまで でるよ。`],
  "cl.m100":[op=>`100マス ${({add:"たし算《ざん》",sub:"ひき算《ざん》",mul:"かけ算《ざん》"})[op]||""}`,op=>`100マス ${({add:"たしざん",sub:"ひきざん",mul:"かけざん"})[op]||""}`],
+ "cl.nk.btn":["ニックネームを かえる"],"cl.nk.t":["ニックネームを えらぶ"],"cl.nk.d":[n=>`ことばを えらぶと、きみの まなびっこ「${n}」と くみあわせた 名前《なまえ》に なるよ。しょうごうは きせかえで かえられるよ`,n=>`ことばを えらぶと、きみの まなびっこ「${n}」と くみあわせた なまえに なるよ。しょうごうは きせかえで かえられるよ`],
+ "cl.nk.used":["その 名前《なまえ》は クラスの だれかが つかって いるよ。ほかの ことばに してね","その なまえは クラスの だれかが つかって いるよ。ほかの ことばに してね"],
  "cl.calc":[g=>`計算《けいさん》 ${g}年《ねん》`,g=>`けいさん ${g}ねん`],
  "cl.off":["この クラスは もう ありません。"],"cl.wait":["よみこみちゅう…"],
  "cl.of":[(r,n)=>`${r}位《い》 / ${n}人《にん》`,(r,n)=>`${r}い / ${n}にん`],"cl.amid":[n=>`${n}人《にん》 ちゅう`,n=>`${n}にん ちゅう`],
@@ -10847,7 +10853,11 @@ function clsOn(){ return !!CL&&(CL.PUBLIC||/^(localhost|127\.0\.0\.1)$/.test(loc
 const clsMine=()=>{ const c=store.get(CL?CL.KEEP:"mh_cls",null); return c&&CL&&CL.okCode(c.code)&&c.mid&&c.mk?c:null; };
 /* しょうごう（きせかえの s:"t"）：ID だけ 送る。2026-12-01 ユーザー「称号は ニックネームで 表示」 */
 function clsMt(){ try{ if(!COLOK) return null; const t=COL.kzOf(colGet(),"sb").t; return t&&COL.KZ.some(k=>k.id===t&&k.s==="t")?t:null; }catch(e){ return null; } }
-const clsId=c=>({code:c.code,mid:c.mid,mk:c.mk,mt:clsMt()});
+const clsId=c=>({code:c.code,mid:c.mid,mk:c.mk,mt:clsMt(),av:clsAv()});
+/* 2026-12-02 ユーザー：アイコンは きせかえた じぶんの まなびっこ（素体＋ぼうし。ID だけ 送る）。いなければ これまでの どうぶつ */
+function clsAv(){ try{ if(!COLOK) return null; const S=colGet(); if(!S.sb||!S.sb.c) return null; const e=COL.kzOf(S,"sb"); return {mk:S.sb.c,...(e.h?{mh:e.h}:{})}; }catch(e){ return null; } }
+const clsIc=x=>{ const a=x&&x.mk?mkAv(x.mk,0,x.mh):""; return a?`<span class="clsic">${a}</span>`:esc(x&&x.emoji||""); };
+const clsIcMe=c=>{ const a=clsAv(); return clsIc(a?{...a,emoji:c&&c.emoji}:c); };
 /* ランキングの 行の しょうごう：表に ある ID だけ（ほかの 子の 画面には きまった ことばだけ） */
 function clsMtH(id){
   if(typeof nmT==="function") return nmT({mt:id});
@@ -10874,7 +10884,7 @@ function clsRecHtml(){
     <label for="clsIn"><b>${T("cl.code")}</b></label><input id="clsIn" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="clsMsg" placeholder="123456">
     <div><button class="btn" id="clsGo">${T("cl.join.go")}</button></div><div id="clsMsg" role="status"></div></div>`;
   return `<div class="bak clsrec"><h3>${ic("trophy")} ${T("cl.in",esc(c.title||""))}</h3>
-    <div class="clsme"><span class="e" aria-hidden="true">${esc(c.emoji||"")}</span><span><small>${T("cl.you")}</small><b>${esc(c.nick||"")}</b></span></div>
+    <div class="clsme"><span class="e" aria-hidden="true">${clsIcMe(c)}</span><span><small>${T("cl.you")}</small><b>${esc(c.nick||"")}</b></span></div>
     <div><button class="btn" id="clsSee">${T("cl.see")}</button></div>
     <div><button class="btn sub" id="clsLeave">${T("cl.leave")}</button></div><div id="clsMsg" role="status"></div></div>`;
 }
@@ -10919,7 +10929,7 @@ function clsResHtml(j,k,m){
     ${j.near&&j.near.length?clsNearHtml(j.near,m):""}${rk?clsGapHtml(j.near,m):""}
     <div class="ft"><span>${j.n?T("cl.amid",j.n):""}</span><a href="#crank?k=${encodeURIComponent(k)}&m=${m}">${T("cl.all")} ▶</a></div></div>`;
 }
-const clsNearHtml=(rows,m)=>`<ol class="clsnear">${rows.map(x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span aria-hidden="true">${esc(x.emoji)}</span><span class="nk">${clsMtH(x.mt)}${esc(x.nick)}${x.me?`（${T("cl.me")}）`:""}</span><b>${clsVal(m,x.v)}</b></li>`).join("")}</ol>`;
+const clsNearHtml=(rows,m)=>`<ol class="clsnear">${rows.map(x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span aria-hidden="true">${clsIc(x)}</span><span class="nk">${clsMtH(x.mt)}${esc(x.nick)}${x.me?`（${T("cl.me")}）`:""}</span><b>${clsVal(m,x.v)}</b></li>`).join("")}</ol>`;
 /* 「○位まで あと …」：じぶんより 上の いちばん 近い 子と くらべる（同じ 数は 同じ 順位） */
 function clsGapHtml(rows,m){
   const me=(rows||[]).find(x=>x.me); if(!me) return "";
@@ -10971,6 +10981,30 @@ function clsSheet(u,el){
     },e=>{ if(e&&e.status===404) store.set(CL.KEEP,null); box.remove(); });
   });
 }
+/* ニックネームを かえる（2026-12-02 ユーザー）：ことば（きまった 中から）＋ じぶんの まなびっこ（素体）の 名前。しょうごうは その 上に 出る。
+   文字を 打たない（ほかの 子に 見える ので、きまった ことばだけ）。素体が いない 子には 出さない */
+const clsNickBtn=()=>clsAv()?`<button type="button" class="clsnkb" id="clsNick">✏️ ${T("cl.nk.btn")}</button>`:"";
+function clsNickSheet(done){
+  const c=clsMine(), a=clsAv(); if(!c||!a||document.getElementById("nksheet")) return;
+  const sbn=CL.SB_NAME[a.mk]; if(!sbn) return;
+  const el=document.createElement("div"); el.className="sheetbg"; el.id="nksheet";
+  el.innerHTML=`<div class="sheet clsnk" role="dialog" aria-modal="true" aria-label="${esc(rbp(T("cl.nk.t")))}"><h3>${T("cl.nk.t")}</h3>
+    <div class="clsnkp"><span class="e" aria-hidden="true">${clsIcMe(c)}</span><span>${clsMtH(clsMt())}<b id="nkPv">${esc(c.nick||"")}</b></span></div>
+    <p class="note">${T("cl.nk.d",esc(sbn))}</p>
+    <div class="clsnkw">${CL.NICK_ADJ.map((w,i)=>`<button type="button" class="gbtn" data-w="${i}">${esc(w)}${esc(sbn)}</button>`).join("")}</div>
+    <div id="nkMsg" role="status"></div><button type="button" class="btn sub" id="nkNo">${T("back")}</button></div>`;
+  const onKey=e=>{ if(e.key==="Escape") close(); };
+  const close=()=>{ el.remove(); document.removeEventListener("keydown",onKey); };
+  el.onclick=e=>{ if(e.target===el) close(); };
+  el.querySelector("#nkNo").onclick=close;
+  el.querySelectorAll("[data-w]").forEach(b=>b.onclick=async()=>{
+    const msg=el.querySelector("#nkMsg"); msg.className=""; msg.textContent=T("cl.wait");
+    try{ const j=await clsApi({a:"nick",...clsId(c),w:+b.dataset.w,sb:a.mk}); store.set(CL.KEEP,{...clsMine(),nick:j.nick}); CLS_RK=null; close(); if(done) done(); }
+    catch(e){ msg.className="err"; msg.textContent=e&&e.code==="used"?T("cl.nk.used"):clsErrTxt(e); }
+  });
+  document.addEventListener("keydown",onKey); document.body.appendChild(el);
+  el.querySelector("[data-w]").focus();
+}
 /* #crank?k=…&m=… ：クラスの ランキング */
 function renderClsRank(q){
   setLG(ui.grade);
@@ -10978,14 +11012,15 @@ function renderClsRank(q){
   app.innerHTML=`<div class="rec clsrank"><div class="topbar"><button class="back" onclick="go('#record')">${BK()}</button><b>${T("cl.t")}</b><span></span></div><div id="clsBody" class="clsbody">${c?T("cl.wait"):T("cl.join.d")}</div></div>`;
   if(!c) return;
   const body=$("#clsBody");
+  body.onclick=e=>{ if(e.target.closest("#clsNick")) clsNickSheet(()=>renderClsRank(q)); };
   clsApi({a:"rank",...clsId(c)}).then(async r=>{
     store.set(CL.KEEP,{...c,title:r.title,nick:r.nick,emoji:r.emoji});
     const ks=r.kinds||[];
-    const head=`<div class="clsme"><span class="e" aria-hidden="true">${esc(r.emoji)}</span><span><small>${esc(r.title)}</small><b>${esc(r.nick)}</b></span></div>`;
+    const head=`<div class="clsme"><span class="e" aria-hidden="true">${clsIcMe(r)}</span><span><small>${esc(r.title)}</small>${clsMtH(clsMt())}<b>${esc(r.nick)}</b></span>${clsNickBtn()}</div>`;
     if(!ks.length){ body.innerHTML=head+`<p class="note">${T("cl.none")}</p><p class="note">${T("cl.how")}</p>`; return; }
     let k=q.get("k"), m=q.get("m"); if(!ks.some(x=>x.k===k&&x.m===m)){ k=ks[0].k; m=ks[0].m; }
     const t=await clsApi({a:"rank",...clsId(c),k,m});
-    const row=x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span class="e" aria-hidden="true">${esc(x.emoji)}</span><span class="nk">${clsMtH(x.mt)}${esc(x.nick)}${x.me?`<small>${T("cl.me")}</small>`:""}</span><b>${clsVal(m,x.v)}</b></li>`;
+    const row=x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span class="e" aria-hidden="true">${clsIc(x)}</span><span class="nk">${clsMtH(x.mt)}${esc(x.nick)}${x.me?`<small>${T("cl.me")}</small>`:""}</span><b>${clsVal(m,x.v)}</b></li>`;
     const meOut=t.me&&!t.top.some(x=>x.me);
     body.innerHTML=head+`<label class="clsk"><b>${T("cl.pick")}</b><select id="clsK">${ks.map(x=>`<option value="${esc(x.k+"|"+x.m)}"${x.k===k&&x.m===m?" selected":""}>${esc(clsKindName(x.k))}${x.k.startsWith("m100:")?"":"・"+T("sp."+x.m)}（${T("cl.n",x.n)}）</option>`).join("")}</select></label>
       <ol class="clslist">${t.top.map(row).join("")}</ol>${meOut?`<ol class="clslist clsmeout">${row({...t.me,me:true})}</ol>`:""}
@@ -11193,7 +11228,7 @@ async function clsDetail(code,t,fail,pick){
     try{ await clsApi({a:"kick",code,mid:x.mid},t.tok); const all=clsMemo(); if(all[code]) delete all[code][x.mid]; store.set(CL.MEMO,all); clsTeacherBind(); }catch(e){ fail(e); } });
   const draw=async()=>{ const s=$("#clsKind"); if(!s) return; const [k,m]=s.value.split("|");
     try{ const r=await clsApi({a:"board",code,k,m},t.tok); const mm2=(clsMemo()[code])||{};
-      $("#clsBoard").innerHTML=r.rows.map(x=>`<tr><td>${x.rank}位</td><td>${esc(x.emoji)} ${esc(x.nick)}</td><td>${mm2[x.mid]?esc(mm2[x.mid]):""}</td><td>${m==="ta"?spFmt(x.v)+" 秒":x.v+" 問"}</td><td>${clsDay(x.at)}</td></tr>`).join(""); }catch(e){ fail(e); } };
+      $("#clsBoard").innerHTML=r.rows.map(x=>`<tr><td>${x.rank}位</td><td>${clsIc(x)} ${esc(x.nick)}</td><td>${mm2[x.mid]?esc(mm2[x.mid]):""}</td><td>${m==="ta"?spFmt(x.v)+" 秒":x.v+" 問"}</td><td>${clsDay(x.at)}</td></tr>`).join(""); }catch(e){ fail(e); } };
   const s=$("#clsKind"); if(s) s.onchange=draw; draw();
 }
 /*T-END*/
