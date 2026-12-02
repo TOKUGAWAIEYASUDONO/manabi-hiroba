@@ -3468,16 +3468,9 @@ const TX={
  /* v3.0：まなびっこ（教科の なかま。名前・せいかく・すきな ばしょ・ひとことは plan/manabikko-art.md） */
  "col.mk.name":["まなびっこ"],"col.mk.zk":["まなびっこ ずかん"],"col.mk.n":[(a,b)=>`なかま ${a} / ${b}`],
  "col.mk.s.m":["算数《さんすう》","さんすう"],"col.mk.s.j":["国語《こくご》","こくご"],"col.mk.s.s":["社会《しゃかい》","しゃかい"],"col.mk.s.e":["英語《えいご》","えいご"],"col.mk.s.r":["理科《りか》","りか"],
- "col.mk.pick.t":["なかまが あいに 来《き》たよ！","なかまが あいに きたよ！"],
- "col.mk.pick.d":["いっしょに 学《まな》ぶ 1たいを えらんでね。","いっしょに まなぶ 1たいを えらんでね。"],
- "col.mk.pick.can":[s=>`「できた」の おいわいに、${s}の なかまを 先《さき》に つれて 来《き》たよ。`,s=>`「できた」の おいわいだよ。${s}の なかまが さきに きたよ。`],
- "col.mk.pick.mg":["これまでの 学《まな》びを 見《み》て、なかまが 来《き》てくれたよ！","これまでの がんばりを みて、なかまが きてくれたよ！"],
- "col.mk.pick.more":[n=>`この あとも ${n}たい えらべるよ。`],
  "mk.av.t":["いっしょに あそぶ まなびっこ"],"mk.av.d":["えらんだ子《こ》が 名前《なまえ》の よこに でるよ","えらんだ こが なまえの よこに でるよ"],"mk.av.none":["なし"],
- "col.mk.pick.ok":["この子《こ》に きめた！","この こに きめた！"],"col.mk.pick.later":["あとで えらぶ"],
- "col.mk.pick.sel":["1たい タップして えらんでね。"],
  "col.mk.got":[n=>`${n}が なかまに なったよ！`],"col.mk.close":["とじる"],
- "col.mk.open":[n=>`なかまを えらぶ（あと ${n}たい）`],
+ 
  "col.mk.next0":["れんしゅうを 1かい（5問《もん》）すると、さいしょの なかまが 来《き》てくれるよ。","れんしゅうを 1かい（5もん）すると、さいしょの なかまが きてくれるよ。"],
  "col.mk.next":["単元《たんげん》を 1つ「できた」に すると、つぎの なかまを えらべるよ。","たんげんを 1つ「できた」に すると、つぎの なかまを えらべるよ。"],
  "col.mk.next.all":["いまは みんな なかま！ あたらしい なかまも じゅんびちゅうだよ。"],
@@ -3512,7 +3505,7 @@ const TX={
  "col.kz.un.ach":[s=>`じっせき「${s}」で もらえるよ`],
  "col.kz.i.t-yac1000":["せいかい マイスター"],"col.kz.i.t-yanm30":["ノーミス 名人《めいじん》","ノーミス めいじん"],"col.kz.i.t-yaniji":["にじの コレクター"],
  "col.kz.i.t-yam100":["100マス はやわざ"],"col.kz.i.t-yameter":["めもりの たつじん"],"col.kz.i.t-yakira":["きらきら なかま"],
- "col.ya.t":["じっせき"],"col.ya.n":[(a,b)=>`たっせい ${a} / ${b}`],
+ "col.ya.t":["じっせき"],"col.hud.ya.d":["きろく帳《ちょう》で 見《み》る","きろくちょうで みる"],"col.ya.n":[(a,b)=>`たっせい ${a} / ${b}`],
  "col.ya.d":["その日《ひ》の うちに、やれば やるほど すすむよ。★を あつめると たっせいできる ものも あるよ","そのひの うちに、やれば やるほど すすむよ。★を あつめると たっせいできる ものも あるよ"],
  "col.ya.hide":["？？？ かくし じっせき"],"col.ya.done":["たっせい！"],
  "col.ya.local":["やりこみの きろくは この 端末《たんまつ》だけに あるよ（「きろく」の ひろばの 文字《もじ》にも 入《はい》るよ）","やりこみの きろくは この たんまつだけに あるよ（「きろく」の ひろばの もじにも はいるよ）"],
@@ -5163,13 +5156,14 @@ function recBind(){
   app.querySelectorAll(".rsj").forEach(e=>e.onclick=()=>go("#units?kid=1&subj="+e.dataset.sj));
   app.querySelectorAll(".recg").forEach(e=>e.onclick=()=>{ REC_G=+e.dataset.g; const box=app.querySelector(".recprog"); if(!box) return; box.outerHTML=recProg(bests()); recBind(); const on=app.querySelector(".recg.on"); if(on) on.focus(); });
 }
-function renderRecord(msg){
+function renderRecord(msg){      // やりこみの じっせき（yaHtml）は 2026-12-02 に ひろばから ここへ うつした（ユーザー「きろくの がめんじゃ ダメ？」）
   setLG(ui.grade);
   const b=bests();      // 2026-11-30：ゲームの メダル（前の「ゲームごとの スタンプ」）は この 画面に 出さない。記録（mh_best）は そのまま のこす
   app.innerHTML=`<div class="rec rec2">
     <div class="topbar"><button class="back" onclick="go('#home')">${BK()}</button><b>${T("rec.t")}</b><span></span></div>
     ${recHero(b)}
     ${recProg(b)}
+    ${COLOK&&HBOPEN&&colMode()==="on"?yaHtml(colGet()):""}
     ${clsOn()&&clsMine()?clsRecHtml():""}
     <details class="recmore"><summary>${T("rec2.more")}</summary>${unitBook(b)}</details>
     <p class="note">${T("rec.safe")}</p>
@@ -5275,7 +5269,7 @@ function colRunPlay(p){      // finish() から：単元ごとの正解数と、
 /* ----- じぶんの ひろば ----- */
 function renderHiroba(){
   if(colMode()!=="on") return go("#home");
-  setLG(ui.grade); HS={sel:null,shop:false,gift:0,cap:0,done:0,mkSel:null,mkGot:null,mkLater:false,mkInfo:null,mkGrow:[],tab:"d",kzMsg:null,ya:false,pane:null,isle:null,iv:null,sbNew:null,sbTab:null,sbMsg:null};
+  setLG(ui.grade); HS={sel:null,shop:false,gift:0,cap:0,done:0,mkGot:null,mkInfo:null,mkGrow:[],tab:"d",kzMsg:null,ya:false,pane:null,isle:null,iv:null,sbNew:null,sbTab:null,sbMsg:null};
   { const S0=colGet(); colStSync(S0); if(COL.yaCheck(S0,yaExt()).length) colSave(); }
   app.innerHTML=`<div class="hb"></div>`;
   Promise.all([loadScript("data/hiroba-art.js?v=eddf43ff",()=>!!document.getElementById("hiroba-art")),loadScript("data/hiroba-island.js?v=2",()=>!!window.MH_ISLE)]).then(()=>{ if(params().path==="hiroba") hbDraw(true); },()=>{ app.innerHTML=`<div class="q">${T("col.err")}</div>`; });
@@ -5306,10 +5300,10 @@ function hbDraw(first){
     const msg=st.ok?"":T(st.why==="none"?"col.tk.none":"col.tk.day");
     return `<section class="tkbox" aria-label="${esc(T("col.tk.name"))}"><div class="tkh"><b>${T("col.tk.name")}</b><span class="tkcs" role="img" aria-label="${esc(T("col.tk.n",st.n))}">${icons}</span></div>${msg?`<p class="note">${msg}</p>`:""}<button type="button" class="btn" id="hbTk"${st.ok?"":" disabled"}>${svgU("h-door")}${T("col.tk.go")}</button></section>`; };
   const root=app.querySelector(".hb"); if(!root) return;
-  if(first){ if(HS.sbNew) HS.pane="me"; else if(mkPickHtml(S)) HS.pane="mate"; window.scrollTo(0,0); }
+  if(first){ mkAuto(S); if(HS.sbNew) HS.pane="me"; window.scrollTo(0,0); }
   const pane=HS.shop?"shop":HS.pane, tk=colTkOn()?COL.tkState(S,today,colTkLimit()):null, pick=pane==="mate"?"":mkPickHtml(S);
-  const paneHtml=pane==="shop"?`<section class="shop" id="shopBox"><h3>${T("col.shop")}</h3>${S.sb.c?`<button type="button" class="hb-kgo" data-pane="me">${fl("gi")}<span><b>${T("hb.kise")}</b><small>${T("hb.kise.d")}</small></span><i aria-hidden="true">▶</i></button>`:""}${shop}</section>`
-    :pane==="mate"?`${mkPickHtml(S)}${mkRowHtml(S)}${mkZkHtml(S)}`:pane==="me"?hbMeHtml(S):pane==="ya"?`${done}${yaHtml(S)}<p class="note">${T("col.local")}</p>`
+  const paneHtml=pane==="shop"?`${done}<section class="shop" id="shopBox"><h3>${T("col.shop")}</h3>${S.sb.c?`<button type="button" class="hb-kgo" data-pane="me">${fl("gi")}<span><b>${T("hb.kise")}</b><small>${T("hb.kise.d")}</small></span><i aria-hidden="true">▶</i></button>`:""}${shop}</section>`
+    :pane==="mate"?`${mkPickHtml(S)}${mkRowHtml(S)}${mkZkHtml(S)}`:pane==="me"?hbMeHtml(S):pane==="ya"?""
     :pane==="help"?`<h3>${T("col.hud.help")}</h3><dl class="hhelp">${[["st","★"],["ac",acornSvg("ac")],["can","✅"]].concat(colTanken()?[["tan",svgU("a-boss")]]:[],tk?[["tk",svgU("h-ticket")]]:[]).map(([k,i])=>`<dt><i aria-hidden="true">${i}</i>${T("col.hud.h."+k)}</dt><dd>${T("col.hud.h."+k+".d")}</dd>`).join("")}</dl>`:"";
   const nb=(k,icon,label,dot)=>`<button type="button" class="hnb${(pane||"home")===k?" on":""}" data-pane="${k}" aria-pressed="${(pane||"home")===k}">${icon}<span>${label}</span>${dot?`<i class="dot" aria-hidden="true"></i>`:""}</button>`;
   root.className="hb hbg t"+S.theme+(pane?" open":"")+(sel?" placing":""); root.style.top=(document.querySelector("header")||{offsetHeight:0}).offsetHeight+"px";
@@ -5328,7 +5322,7 @@ function hbDraw(first){
       ${colTanken()?`<button type="button" class="hrb go" id="hbBoss">${svgU("a-boss")}<span><b>${T("col.hud.tan")}</b><small>${T("col.hud.tan.d")}</small></span></button>`:""}
       <button type="button" class="hrb" data-pane="shop"><i aria-hidden="true">${ic("pencil")}</i><span><b>${T("col.hud.deco")}</b><small>${T("col.hud.deco.d")}</small></span></button>
       ${S.sb.c?`<button type="button" class="hrb" data-pane="me"><i aria-hidden="true">👕</i><span><b>${T("col.hud.me")}</b><small>${T("col.hud.me.d")}</small></span></button>`:""}
-      <button type="button" class="hrb" data-pane="ya"><i aria-hidden="true">${ic("trophy")}</i><span><b>${T("col.ya.t")}</b></span></button>
+      <button type="button" class="hrb" onclick="go('#record')"><i aria-hidden="true">${ic("trophy")}</i><span><b>${T("col.ya.t")}</b><small>${T("col.hud.ya.d")}</small></span></button>
       ${nx.length?`<div class="nx"><b>${T("col.next")}</b><span class="nxs">${nx.map(id=>`<img class="art sil" src="vendor/img/island/${id}-256.webp?v=1" alt="" width="44" height="44" decoding="async">`).join("")}</span><small>${T("col.next.how")}</small></div>`:""}
     </div>
     <div class="hud zm"><button type="button" class="btn sub s" data-iz="1.4" aria-label="${esc(T("col.isle.in"))}">＋</button><button type="button" class="btn sub s" data-iz="0.7" aria-label="${esc(T("col.isle.out"))}">－</button><button type="button" class="btn sub s" data-iz="0">${T("col.isle.home")}</button></div>
@@ -5542,18 +5536,17 @@ function mkAvBind(){
   });
 }
 const mkHearts=st=>`<span class="mkh" role="img" aria-label="${esc(rbp(T("col.mk.st."+st)))}">${[0,1,2].map(i=>i<=st?"♥":"<i>♥</i>").join("")}</span>`;
+/* なかまは えらばない：来た 子が そのまま なかまに なる（2026-12-02 ユーザー「まなびっこ えらびの 画面は いらない」）。
+   候補の 1ばんめ（れんしゅうした 教科の 子が 先）を 自動で むかえて、なかまの タブに「○○が なかまに なったよ」を 出す */
+function mkAuto(S){
+  const today=colToday(); let got=null;
+  while(COL.mkAvail(S)){ const c=COL.mkCands(S)[0]; if(!c||!COL.mkPick(S,c.id,today)) break; got=c.id; }
+  if(got){ colSave(); HS.mkGot=got; }
+}
 function mkPickHtml(S){
-  if(HS.mkGot){ const c=mkC(HS.mkGot);
-    return `<section class="mkp" id="mkPanel" role="status" aria-live="polite"><div class="mkgot">${mkImg(c,2,256,"mkpop")}</div><h3>${T("col.mk.got",mkNm(c.id))}</h3><p>${T("col.mk.c."+c.id+".say")}</p>
-      ${COL.mkAvail(colGet())?`<p class="note">${T("col.mk.pick.more",COL.mkAvail(colGet()))}</p>`:""}<div class="mkbtns"><button type="button" class="btn" id="mkClose">${COL.mkAvail(colGet())?T("col.mk.open",COL.mkAvail(colGet())):T("col.mk.close")}</button></div></section>`; }
-  const n=COL.mkAvail(S); if(!n||HS.mkLater) return "";
-  const cs=COL.mkCands(S), h=S.mk.q[0], sel=cs.some(c=>c.id===HS.mkSel)?HS.mkSel:null;
-  const lead=S.mk.mg?T("col.mk.pick.mg"):h&&h!=="*"&&cs.some(c=>c.subj===h)?T("col.mk.pick.can",T("col.mk.s."+h)):"";
-  const cards=cs.map(c=>`<button type="button" class="mkc${sel===c.id?" on":""}" data-mkc="${c.id}" aria-pressed="${sel===c.id}">${mkImg(c,0,256)}<b>${mkNm(c.id)}</b><span class="mks ${c.subj}">${T("col.mk.s."+c.subj)}</span><span class="mkk">${T("col.mk.c."+c.id+".kind")}</span></button>`).join("");
-  return `<section class="mkp" id="mkPanel" aria-labelledby="mkPt"><h3 id="mkPt">${T("col.mk.pick.t")}</h3>${lead?`<p>${lead}</p>`:""}<p>${T("col.mk.pick.d")}</p>
-    <div class="mkcs" role="group" aria-label="${esc(rbp(T("col.mk.pick.d")))}">${cards}</div>
-    ${n>1?`<p class="note">${T("col.mk.pick.more",n-1)}</p>`:""}
-    <div class="mkbtns"><button type="button" class="btn" id="mkOk"${sel?"":" disabled"}>${T(sel?"col.mk.pick.ok":"col.mk.pick.sel")}</button><button type="button" class="btn sub" id="mkLater">${T("col.mk.pick.later")}</button></div></section>`;
+  if(!HS.mkGot) return ""; const c=mkC(HS.mkGot); if(!c) return "";
+  return `<section class="mkp" id="mkPanel" role="status" aria-live="polite"><div class="mkgot">${mkImg(c,2,256,"mkpop")}</div><h3>${T("col.mk.got",mkNm(c.id))}</h3><p>${T("col.mk.c."+c.id+".say")}</p>
+    <div class="mkbtns"><button type="button" class="btn" id="mkClose">${T("col.mk.close")}</button></div></section>`;
 }
 function mkRowHtml(S){
   if(!Object.keys(S.mk.own).length) return "";
@@ -5564,7 +5557,7 @@ function mkRowHtml(S){
 }
 function mkZkHtml(S){
   const have=COL.MK.filter(c=>S.mk.own[c.id]).length, n=COL.mkAvail(S);
-  const nx=n?`<button type="button" class="btn" id="mkOpen">${T("col.mk.open",n)}</button>`:!S.mk.w?T("col.mk.next0"):COL.mkFree(S).length?T("col.mk.next"):T("col.mk.next.all");
+  const nx=!S.mk.w?T("col.mk.next0"):COL.mkFree(S).length?T("col.mk.next"):T("col.mk.next.all");
   const cards=COL.MK.map(c=>{ const o=S.mk.own[c.id];
     if(o){ const st=COL.mkStage(S,c.id), eq=COL.kzOf(S,c.id); return `<button type="button" class="mkz on${HS.mkInfo===c.id?" sel":""}" data-mki="${c.id}" aria-expanded="${HS.mkInfo===c.id}" aria-controls="mkInfo">${mkDress(c,st,256,eq,"",!!o.k)}<b>${mkNm(c.id)}</b>${kzTitle(eq)}${mkHearts(st)}</button>`; }
     return `<div class="mkz off">${mkImg(c,0,128)}<b>${mkNm(c.id)}</b><small>${T("col.mk.where",T("col.mk.s."+c.subj))}</small></div>`; }).join("")
@@ -5586,11 +5579,7 @@ function mkZkHtml(S){
 function mkBind(root,S){
   const q=id=>root.querySelector(id), today=colToday();
   const redraw=f=>{ hbDraw(false); const e=f&&app.querySelector(f); if(e){ e.scrollIntoView({block:"nearest"}); } };
-  root.querySelectorAll("[data-mkc]").forEach(b=>b.onclick=()=>{ HS.mkSel=b.dataset.mkc; redraw(); const o=app.querySelector("#mkOk"); if(o) o.focus(); });
-  if(q("#mkOk")) q("#mkOk").onclick=()=>{ const id=HS.mkSel; if(!id||!COL.mkPick(S,id,today)) return; colSave(); HS.mkGot=id; HS.mkSel=null; sfx("medal"); party(); redraw("#mkPanel"); };
-  if(q("#mkLater")) q("#mkLater").onclick=()=>{ HS.mkLater=true; redraw(); };
-  if(q("#mkClose")) q("#mkClose").onclick=()=>{ HS.mkGot=null; redraw(COL.mkAvail(S)?"#mkPanel":""); };
-  if(q("#mkOpen")) q("#mkOpen").onclick=()=>{ HS.mkLater=false; HS.mkGot=null; redraw("#mkPanel"); };
+  if(q("#mkClose")) q("#mkClose").onclick=()=>{ HS.mkGot=null; redraw(); };
   root.querySelectorAll("[data-mki]").forEach(b=>b.onclick=()=>{ HS.mkInfo=HS.mkInfo===b.dataset.mki?null:b.dataset.mki; redraw(HS.mkInfo?"#mkInfo":""); });
   if(q("#mkShow")) q("#mkShow").onclick=()=>{ if(COL.mkShow(S,HS.mkInfo)){ colSave(); redraw("#mkInfo"); } };
   root.querySelectorAll("[data-kzw]").forEach(b=>b.onclick=()=>{          // きせかえを つける／はずす（同じ物を もう一度 おすと はずす）
