@@ -183,6 +183,30 @@ assert.equal((await call({a:'logout'},L3)).s,200); assert.equal((await call({a:'
   assert.equal((await call({a:'nick',...id(k2),w:99,sb:'neko'})).s,400); assert.equal((await call({a:'nick',...id(k2),w:1,sb:'toString'})).s,400); assert.equal((await call({a:'nick',...id(k2),w:'1',sb:'neko'})).s,400);
   r=(await call({a:'rank',...id(k1),k:'calc:3',m:'sd'})).j; assert.equal(r.top[0].nick,CL.NICK_ADJ[0]+'ねこ');
   await call({a:'leave',...id(k1)}); await call({a:'del',code:cm.code},T1); }
+/* 2026-12-03：週ごとの のびた・がんばり・👑（月曜 0時 日本の 時間で 区切る） */
+{ assert.equal(CL.dowOf(Date.UTC(2026,10,29,15,0)),0,'日本の 月曜 0時は 月曜'); assert.equal(CL.dowOf(Date.UTC(2026,10,29,14,59)),6,'その 1分 前は 日曜');
+  assert.equal(CL.weekOf(Date.UTC(2026,10,29,15,0)),CL.weekOf(Date.UTC(2026,11,6,14,59))); assert.equal(CL.weekOf(Date.UTC(2026,11,6,15,0)),CL.weekOf(Date.UTC(2026,10,29,15,0))+1);
+  const T1=(await call({a:'login',cred:await jwt(good)})).j.tok; const cm=(await call({a:'make',title:'のびた'},T1)).j;
+  const ks=[]; for(let i=0;i<5;i++) ks.push((await call({a:'join',code:cm.code})).j); const id=k=>({code:k.code,mid:k.mid,mk:k.mk});
+  const W0=Date.UTC(2026,10,23,1), W1=Date.UTC(2026,10,30,1), W2=Date.UTC(2026,11,7,1);      // 先週（月）・こんしゅう（月）・らいしゅう（月）
+  /* 先週：はじめての 記録（のびたには 入らない） */
+  for(const [i,v] of [[0,40],[1,60],[2,80],[3,50]].map(([i,v])=>[i,v])) await call({a:'put',...id(ks[i]),k:'calc:3',m:'ta',v},undefined,W0);
+  let w=(await call({a:'week',...id(ks[0]),prev:1},undefined,W1)).j; assert.equal(w.aw.pb.n,0,'はじめての 記録は こえたに 入らない'); assert.equal(w.aw.plays.n,4);
+  /* こんしゅう：1は 60→45（15のびた）、2は 80→70→55（25）、0は 40→39（1）、3は おなじ（あそんだだけ） */
+  let p=(await call({a:'put',...id(ks[1]),k:'calc:3',m:'ta',v:45},undefined,W1)).j; assert.deepEqual({...p.nobi},{rank:1,n:1,d:15,v0:60,v1:45,pb:true});
+  await call({a:'put',...id(ks[2]),k:'calc:3',m:'ta',v:70},undefined,W1); p=(await call({a:'put',...id(ks[2]),k:'calc:3',m:'ta',v:55},undefined,W1+864e5)).j; assert.equal(p.nobi.d,25); assert.equal(p.nobi.v0,80,'週の はじめの ベストは かわらない'); assert.equal(p.nobi.rank,1);
+  p=(await call({a:'put',...id(ks[0]),k:'calc:3',m:'ta',v:39},undefined,W1)).j; assert.equal(p.nobi.rank,3); assert.equal(p.rank,1,'はやさは 1位のまま');
+  p=(await call({a:'put',...id(ks[3]),k:'calc:3',m:'ta',v:52},undefined,W1)).j; assert.ok(!p.nobi,'こえて いない 子は のびたに のらない');
+  let nb=(await call({a:'nobi',...id(ks[0]),k:'calc:3',m:'ta'},undefined,W1)).j; assert.deepEqual(nb.top.map(x=>[x.rank,x.v,x.v0,x.v1]),[[1,25,80,55],[2,15,60,45],[3,1,40,39]]); assert.equal(nb.me.rank,3);
+  w=(await call({a:'week',...id(ks[2])},undefined,W1+864e5)).j; assert.equal(w.aw.pb.top[0].v,2); assert.ok(w.aw.pb.top[0].me); assert.equal(w.aw.days.me.v,2,'2日 あそんだ'); assert.equal(w.aw.plays.n,4); assert.equal(w.left,6);
+  assert.equal((await call({a:'nobi',...id(ks[0]),k:'calc:9',m:'ta'},undefined,W1)).s,400);
+  /* らいしゅう：せんしゅうの けっかと 👑 */
+  let me=(await call({a:'me',...id(ks[2])},undefined,W2)).j; assert.equal(me.last.pb,2); assert.equal(me.last.top.pb,1);
+  me=(await call({a:'me',...id(ks[4])},undefined,W2)).j; assert.deepEqual(me.last.top,{}); assert.equal(me.last.pb,0,'あそんで いない 子は なし');
+  nb=(await call({a:'nobi',...id(ks[0]),k:'calc:3',m:'ta'},undefined,W2)).j; assert.equal(nb.n,0,'月曜に 0から');
+  const r=(await call({a:'rank',...id(ks[0]),k:'calc:3',m:'ta'},undefined,W2)).j; assert.ok(r.top.find(x=>x.v===55).cw,'先週の 上位に 👑'); assert.ok(r.top.every(x=>x.cw),'4人とも どれかの 賞で 3位まで');
+  await call({a:'leave',...id(ks[1])},undefined,W1); nb=(await call({a:'nobi',...id(ks[0]),k:'calc:3',m:'ta'},undefined,W1)).j; assert.equal(nb.n,2,'ぬけた 子は のこさない');
+  await call({a:'del',code:cm.code},T1); }
 /* GET */
 const g=await (await CL.handleGet(new Request('https://x/api/cls'),env)).json(); assert.deepEqual(g,{on:true,cid:CID,dev:false});
 /* ためしの ログイン（手もとの 見本だけ） */
