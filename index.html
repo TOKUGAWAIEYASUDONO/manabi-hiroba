@@ -1680,6 +1680,23 @@ body[data-tan="1"]{background:#1d3b3a}
 .ac{width:1.3em;height:1.3em;vertical-align:-.3em;display:inline-block}
 /* どんぐりの もらいかた（2026-12-02） */
 .dgb{cursor:pointer;font:inherit;position:relative}
+.gh-ms{position:absolute;left:14px;top:132px;z-index:3;display:flex;align-items:center;gap:8px;background:linear-gradient(#fff,#fff3cf);border:3px solid var(--edge);border-radius:18px;padding:6px 14px 6px 6px;box-shadow:0 4px 0 var(--edge),0 8px 14px rgba(0,0,0,.18);color:var(--ink);font-family:var(--gf);text-align:left;cursor:pointer}
+.gh-ms:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.gh-msi img{width:42px;height:42px;display:block}.gh-mst{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 8px}.gh-mst b{grid-column:1/-1;font-size:17px;line-height:1.2}.gh-mst small{font-size:13px}
+.gh-msb{display:flex;gap:3px}.gh-msb i{width:18px;height:10px;border-radius:5px;background:#eadfc4}.gh-msb i.on{background:#f0642a}
+.gh-msdot{position:absolute;right:-8px;top:-8px;width:24px;height:24px;border-radius:50%;background:#e8402a;color:#fff;border:2px solid #fff;font:800 14px/20px var(--gf);text-align:center;animation:ghbob 1.6s ease-in-out infinite}
+@media (max-width:599px){.gh-ms{top:118px;left:10px;padding:4px 10px 4px 4px;border-radius:14px}.gh-msi img{width:32px;height:32px}.gh-mst b{font-size:14px}}
+.ms-box{background:#fff;border:3px solid #f0642a;border-radius:16px;padding:10px 12px;margin:0 0 12px;box-shadow:0 3px 0 #c34a1c}
+.ms-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ms-hd b{font-size:18px}.ms-ct{font:20px var(--gf);color:#b4441c}
+.ms-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ms-i{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 4px;border-top:1px dashed var(--line)}.ms-i:first-child{border-top:0}
+.ms-ck{width:28px;height:28px;flex:none;border-radius:8px;border:3px solid var(--edge);display:grid;place-items:center;font:800 18px/1 var(--gf);color:#fff;background:#fff}
+.ms-i.ok .ms-ck{background:#4caf50;border-color:#2f7a33}.ms-i.ok .ms-tx{color:var(--muted);text-decoration:line-through}
+.ms-tx{flex:1;min-width:150px;font-size:16px;line-height:1.5}.ms-tx small{display:block;font-size:12px;color:var(--muted)}
+.ms-i .dg-gn{font-size:18px}.ms-i .dg-gn .art{width:20px;height:20px}
+.ms-tp{display:inline-block;font-style:normal;font-size:12px;background:#2b7bd6;color:#fff;border-radius:99px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+.ms-all{text-align:center;font:18px var(--gf);color:#2f7a33;margin:8px 0 0}
+.ms-h4{margin:14px 0 8px;font-size:16px;text-align:center;color:var(--edge)}
 .dg-short{display:flex;align-items:center;gap:8px;justify-content:center;margin:0 0 10px;padding:8px 12px;border-radius:14px;background:#fff0e8;border:3px solid #f0642a;color:#b4441c;font-size:18px}.dg-short img{width:30px;height:30px}
 .btn.dg-need,.bus-opt.dg-need{opacity:.65;filter:saturate(.4)}
 .acl-ic{background:none;border:0;padding:0;margin:0;cursor:pointer;flex:none;line-height:0}.acl-ic .art{width:40px;height:40px}.rs-got .acl>.acl-ic{grid-row:1/span 2}.rs-got .acl-ic .art{width:44px;height:44px}
@@ -3614,6 +3631,8 @@ const TX={
  "dg.note":[c=>`1日《にち》に もらえるのは ${c}こまで。あふれた ぶんは つぎの 日《ひ》に もらえるよ。単元《たんげん》の どんぐりは「いつもの」と「タイムアタック」で もらえるよ。2学年《がくねん》 いじょう 下《した》の 単元《たんげん》は +1。`,c=>`1にちに もらえるのは ${c}こまで。あふれた ぶんは つぎの ひに もらえるよ。たんげんの どんぐりは「いつもの」と「タイムアタック」で もらえるよ。`],
  "dg.n.first":["5問《もん》 いじょう こたえると +1","5もん いじょう こたえると +1"],"dg.n.can":[t=>`「${t}」を もういちど 7わり 正解《せいかい》で +2`,t=>`「${t}」を もういちど 7わり せいかいで +2`],"dg.n.mas":[t=>`「${t}」を 9わり 正解《せいかい》で +3`,t=>`「${t}」を 9わり せいかいで +3`],
  "dg.n.tmr":[t=>`あした「${t}」を もういちど 7わり 正解《せいかい》で +2`,t=>`あした「${t}」を もういちど 7わり せいかいで +2`],"dg.n.rv":[t=>`「${t}」の ふくしゅう 9わりで +1`],"dg.n.new":["ほかの 単元《たんげん》を 7わり 正解《せいかい》すると、べつの 日《ひ》に +2の チャンス","ほかの たんげんを 7わり せいかいすると、べつの ひに +2の チャンス"],
+ "ms.t":["きょうの ミッション"],"ms.first":["とっくんを 1回《かい》 する（5問《もん》 いじょう）","とっくんを 1かい する（5もん いじょう）"],"ms.can":[t=>`「${t}」を もういちど 7わり 正解《せいかい》`,t=>`「${t}」を もういちど 7わり せいかい`],"ms.mas":[t=>`「${t}」を 9わり 正解《せいかい》`,t=>`「${t}」を 9わり せいかい`],"ms.rv":[t=>`「${t}」を ふくしゅう（9わり）`],
+ "ms.new":["あたらしい 単元《たんげん》を 7わり 正解《せいかい》","あたらしい たんげんを 7わり せいかい"],"ms.new.s":["どんぐりは べつの 日《ひ》に もういちどで もらえるよ","どんぐりは べつの ひに もういちどで もらえるよ"],"ms.days":[(n,m)=>`とっくんした 日《ひ》 ${n} / ${m}`,(n,m)=>`とっくんした ひ ${n} / ${m}`],"ms.days.s":["きょう とっくんすると 1つ ふえるよ"],"ms.all":["きょうの ミッション ぜんぶ クリア！"],"ms.tp":[t=>`「${t}」を 7わり 正解《せいかい》`,t=>`「${t}」を 7わり せいかい`],"ms.tp.b":["先生《せんせい》の おすすめ","せんせいの おすすめ"],
  "dg.r.how":["もらいかた"],"dg.short":[n=>`どんぐりが あと ${n}こ たりないよ`],"dg.r.next":["つぎは"],
  "col.s.0":["まだ"],"col.s.1":["みつけた"],"col.s.2":["できた"],"col.s.3":["マスター"],
  "col.zk.hint0":[t=>`「${t}」は、単元《たんげん》れんしゅうで ふえるよ。`,t=>`「${t}」は、たんげんれんしゅうで ふえるよ。`],
@@ -4440,6 +4459,7 @@ function renderHome(){
         <span class="gh-cur" role="img" aria-label="${esc(rbp(T("gh.star",stars)))}">${fl("star")}${stars}</span>
         ${on?`<button type="button" class="gh-cur dgb" data-dg="1" aria-label="${esc(rbp(T("col.door.d",COL.balance(S))+"・"+T("dg.t")))}">${fl("chestnut")}${COL.balance(S)}<i class="dgq" aria-hidden="true">?</i></button>`:""}
       </div>
+      ${on?(()=>{ const M=dgMissions(S,colToday()), n=M.filter(x=>x.ok).length; return `<button type="button" class="gh-ms${n<M.length?" left":""}" data-dg="ms"><span class="gh-msi">${fl("memo")}</span><span class="gh-mst"><b>${T("ms.t")}</b><span class="gh-msb" aria-hidden="true">${M.map(x=>`<i class="${x.ok?"on":""}"></i>`).join("")}</span><small>${n} / ${M.length}</small></span>${n<M.length?`<span class="gh-msdot" aria-hidden="true">!</span>`:""}</button>`; })():""}
       <div class="gh-say" id="ghSay">${say}</div>
       <div class="gh-hero" aria-hidden="true">${me||mbs("h")}</div>
       <div class="gh-gates" data-n="${gates.length}">${gates.join("")}</div>
@@ -5511,7 +5531,27 @@ function dgPlayUnit(id){
   if(spOn(false)) uModeSheet(u,uChoice([id],UPK.choice),m=>{ SPM=m; run(); },v=>{ UPK.choice=v; uSave(); }); else run();
 }
 const dgShort=(n,lbl)=>`<button type="button" class="btn s dg-need" data-dg="1" data-dgs="${n}" aria-label="${esc(rbp(T("dg.short",n)+"・"+T("dg.t")))}">${acornSvg("ac")}${lbl}</button>`;      // たりない：おすと もらいかた（2026-12-03）
-function openDgSheet(need){      // need：かおうとして たりない 数（2026-12-03 ユーザー：たりない時は もらいかたを 出す）
+/* きょうの ミッション（2026-12-03 見本）：どんぐりの もらいかたから 3つ。ホームの 入り口と シートの 上に 出す */
+const msPickRaw=()=>{ try{ return typeof clsPickUnits==="function"?(clsPickUnits()||[]).filter(x=>x&&UBY[x.id]):[]; }catch(e){ return []; } };
+const msPick=()=>msPickRaw().map(x=>x.id);
+const msAim=()=>{ const L=msPickRaw(), a=L.find(x=>x.aim); return a?a.id:null; };      // きょうの ねらいめ（★が すくない 順の 先頭。まんべんなく）
+function dgMissions(S,today){
+  const d=S.day, u=S.u, ttl=id=>UBY[id]?UBY[id].title:"", w=dgWays(S,today), by=k=>w.find(x=>x.k===k);
+  /* 先生が えらんだ 単元（clsPickUnits：先生の おすすめ [{id,kind,days}]。スレッド「先生がえらんだ単元にボーナス」で 作る。無い あいだは []）を 先に（2026-12-03 ユーザー） */
+  const tp=msPick(), pr=L=>L.slice().sort((x,y)=>(tp.includes(y[0])?1:0)-(tp.includes(x[0])?1:0));
+  const c=pr(by("can").units.filter(x=>x[1])), m=pr(by("mas").units), r=pr(by("rv").units);
+  const tpNew=msAim()||tp.find(id=>!u[id]||(u[id][0]===1&&!u[id][1]));      // ねらいめ（aim）を 先に      // まだ 7わりに なっていない おすすめ単元
+  const doneU=Object.keys(u).some(id=>UBY[id]&&u[id][2]===today&&u[id][0]>=2);
+  const tpFirst=L=>L.length&&tp.includes(L[0][0]);
+  const um=tpNew&&!tpFirst(c)&&!tpFirst(m)?{t:T("ms.tp",ttl(tpNew)),g:2,id:tpNew,tmr:1,tp:1}:c.length?{t:T("ms.can",ttl(c[0][0])),g:2,id:c[0][0]}:m.length?{t:T("ms.mas",ttl(m[0][0])),g:3,id:m[0][0]}:r.length?{t:T("ms.rv",ttl(r[0][0])),g:1,id:r[0][0]}:{t:T("ms.new"),g:2,tmr:1};
+  const pdIn=S.pd%COL.PD_EVERY;
+  return [{t:T("ms.first"),g:1,ok:!!d.first},{...um,ok:doneU||(um.tmr&&Object.keys(u).some(id=>u[id][1]===today))},{t:T("ms.days",d.pd&&!pdIn&&S.pd?COL.PD_EVERY:pdIn,COL.PD_EVERY),g:COL.PD_GIVE,ok:!!d.pd,sub:d.pd?"":T("ms.days.s")}];
+}
+function msHtml(S,today){
+  const M=dgMissions(S,today), n=M.filter(x=>x.ok).length, tp0=msPick();
+  return `<div class="ms-box"><div class="ms-hd"><b>${T("ms.t")}</b><span class="ms-ct">${n} / ${M.length}</span></div><ol class="ms-l">${M.map(x=>`<li class="ms-i${x.ok?" ok":""}"><span class="ms-ck" aria-hidden="true">${x.ok?"✓":""}</span><span class="ms-tx">${x.tp||(x.id&&tp0.includes(x.id))?`<em class="ms-tp">${T("ms.tp.b")}</em>`:""}${esc(x.t)}${x.tmr?`<small>${T("ms.new.s")}</small>`:""}</span><span class="dg-gn">${acornSvg()}+${x.g}</span>${!x.ok&&x.id?`<button type="button" class="dg-u" data-dgu="${esc(x.id)}">${T("dg.go")}</button>`:""}</li>`).join("")}</ol>${n===M.length?`<p class="ms-all">${T("ms.all")}</p>`:""}</div>`;
+}
+function openDgSheet(need,ms){      // need：かおうとして たりない 数（2026-12-03 ユーザー：たりない時は もらいかたを 出す）
   if(document.getElementById("dgsheet")||!COLOK||colMode()!=="on") return;
   const S=colTouch(), today=colToday(), d=S.day, bal=COL.balance(S), full=d.got>=COL.CAP, easy=easyG(LG);
   const ttl=id=>UBY[id]?UBY[id].title:"";
@@ -5521,12 +5561,13 @@ function openDgSheet(need){      // need：かおうとして たりない 数�
       <span class="dg-g"><span class="dg-gn">${acornSvg()}+${w.g}</span>${w.st?`<em class="dg-st">${w.ok?"✓ ":""}${w.st}</em>`:""}</span>
       ${w.units&&w.units.length?`<span class="dg-us">${w.units.slice(0,4).map(([id,now])=>`<button type="button" class="dg-u${now?"":" tmr"}" data-dgu="${esc(id)}"${now?"":" disabled"}>${esc(ttl(id))}<em>${now?T("dg.go"):T("dg.tmr.s")}</em></button>`).join("")}</span>`:""}</li>`;
   const el=document.createElement("div"); el.className="sheetbg gh-sbg"; el.id="dgsheet";
-  el.innerHTML=`<div class="sheet gh-sheet dg-sheet${easy?" easy":""}" role="dialog" aria-modal="true" aria-label="${esc(rbp(T("dg.t")))}"><h3>${T("dg.t")}</h3><button type="button" class="gh-x" id="dgX" aria-label="${esc(rbp(T("gh.close")))}">✕</button>
+  el.innerHTML=`<div class="sheet gh-sheet dg-sheet${easy?" easy":""}" role="dialog" aria-modal="true" aria-label="${esc(rbp(T(ms?"ms.t":"dg.t")))}"><h3>${T(ms?"ms.t":"dg.t")}</h3><button type="button" class="gh-x" id="dgX" aria-label="${esc(rbp(T("gh.close")))}">✕</button>
     <div class="gh-scr">
       ${need>0?`<p class="dg-short" role="alert">${fl("chestnut")}<b>${T("dg.short",need)}</b></p>`:""}
+      ${ms?msHtml(S,today):""}
       <div class="dg-top"><span class="dg-bal">${fl("chestnut")}<b>${bal}</b><small>${T("dg.have")}</small></span>
         <span class="dg-day"><small>${T("dg.day",d.got,COL.CAP)}</small><span class="dg-bar" aria-hidden="true">${Array.from({length:COL.CAP},(_,i)=>`<i class="${i<d.got?"on":""}"></i>`).join("")}</span>${full?`<small class="dg-full">${T("dg.full")}</small>`:d.carry?`<small>${T("dg.carry",d.carry)}</small>`:""}</span></div>
-      <p class="dg-next">${fl("bulb")}<span>${T("dg.next")}<b>${esc(dgNext(S,today))}</b></span></p>
+      ${ms?`<h4 class="ms-h4">${T("dg.t")}</h4>`:`<p class="dg-next">${fl("bulb")}<span>${T("dg.next")}<b>${esc(dgNext(S,today))}</b></span></p>`}
       <ul class="dg-list">${dgWays(S,today).map(row).join("")}</ul>
       <p class="dg-note">${T("dg.note",COL.CAP)}</p>
       <div class="dg-ft"><button type="button" class="btn" id="dgDojo">${fl("castle")}${T("dg.dojo")}</button></div>
@@ -5540,7 +5581,7 @@ function openDgSheet(need){      // need：かおうとして たりない 数�
   document.addEventListener("keydown",onKey); window.addEventListener("hashchange",close); document.body.appendChild(el);
   el.querySelector("#dgX").focus();
 }
-document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-dg]"); if(b){ e.preventDefault(); openDgSheet(+b.dataset.dgs||0); } });
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-dg]"); if(b){ e.preventDefault(); openDgSheet(+b.dataset.dgs||0,b.dataset.dg==="ms"); } });
 
 /* ----- じぶんの ひろば ----- */
 function renderHiroba(){
