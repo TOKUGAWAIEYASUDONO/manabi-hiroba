@@ -79,14 +79,22 @@
       b.onclick = () => { opt.onSpot && opt.onSpot(s.cell); };
       st.appendChild(b);
     }
-    // まなびっこ：道と 広場を 歩く（動きを へらす 設定では 広場に 立つ だけ）
-    (opt.mates || []).slice(0, 4).forEach((src, k) => {
-      const m = document.createElement("div"); m.className = "isle-mk"; m.setAttribute("aria-hidden", "true");
+    // まなびっこ：道と 広場を 歩く。動きを へらす 設定（学校の PC に 多い）でも 止まって 見えないよう、ゆっくり 歩く（はねる 動きだけ なくす。2026-12-03「動かない」の声）
+    (opt.mates || []).slice(0, 8).forEach((src, k) => {
+      const m = document.createElement("button"); m.type = "button"; m.className = "isle-mk" + (calm ? " calm" : ""); m.tabIndex = -1; m.setAttribute("aria-hidden", "true");
       const i = document.createElement("img"); i.src = src; i.alt = ""; i.draggable = false; i.style.animationDelay = (k * .15) + "s"; m.appendChild(i); st.appendChild(m);
-      let n = k * 3;
-      const go = () => { const p = calm ? [470 + k * 60, 330] : WAY[n % WAY.length]; n += 1 + ((k + n) % 3); m.style.left = px(p[0]); m.style.top = py(p[1]); m.style.zIndex = Math.round(p[1]); };
+      let n = (k * 4 + 1) % WAY.length, last = -1, cur = null, tgt = null;
+      const go = () => { if (n % WAY.length === last) n++; last = n % WAY.length; const p = WAY[last]; n += 1 + ((k + n) % 3);
+        const x = p[0] + (k % 3 - 1) * 26, y = p[1] + (k % 2) * 14;      // 同じ 場所で かさならない ように 少し ずらす
+        i.style.scale = (cur ? cur[0] : x) > x ? "-1 1" : "";
+        if (calm && cur) { tgt = [x, y]; return; }      // 動きを へらす 設定：CSS の 動きは 切られて いるので、下の タイマーで 少しずつ 歩く
+        cur = [x, y]; tgt = [x, y]; m.style.left = px(x); m.style.top = py(y); m.style.zIndex = Math.round(y); };
       go();
-      if (!calm) timers.push(setTimeout(() => { go(); timers.push(setInterval(go, 2600 + k * 300)); }, 400 + k * 500));
+      const step = calm ? 5200 : 2600;
+      if (calm) timers.push(setInterval(() => { const dx = tgt[0] - cur[0], dy = tgt[1] - cur[1], d = Math.hypot(dx, dy); if (d < 1) return;
+        const v = Math.min(d, 7); cur = [cur[0] + dx / d * v, cur[1] + dy / d * v]; m.style.left = px(cur[0]); m.style.top = py(cur[1]); m.style.zIndex = Math.round(cur[1]); }, 100));
+      timers.push(setTimeout(() => { go(); timers.push(setInterval(go, step + k * 300)); }, 400 + k * 500));
+      m.onclick = () => { m.classList.remove("isle-jump"); void m.offsetWidth; m.classList.add("isle-jump"); opt.onMate && opt.onMate(k); };      // おすと ぴょんと はねる
     });
     // 大きさ：＋ － で 1〜3ばい（はみ出したら ゆびで うごかす＝ふつうの スクロール）
     const zc = opt.cover ? Math.max(1, Math.min(3, vp.clientHeight * 1.5 / (vp.clientWidth || 1))) : 1;      // cover：島で 画面を うめる 大きさ
