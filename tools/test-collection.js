@@ -861,3 +861,18 @@ t("アバター：じぶんの まなびっこ（素体）が いれば その�
   assert.strictEqual(C.mkWire("nekoX", 0), null);
 });
 console.log(`\n${n} 件のテストを実行${process.exitCode ? "（失敗あり）" : "：すべて成功"}`);
+
+/* まとまり（大単元）の ごほうび（2026-12-03）：金 +3・虹 +10、1回ずつ、1日の 上限の 外、のこる */
+t("まとまりの ごほうび：金で +GB_GOLD・虹で +GB_NIJI・1回ずつ・上限の外", () => {
+  const S = C.fresh(D); S.day.got = C.CAP;                          // きょうの 上限 いっぱいでも もらえる
+  assert.strictEqual(C.grpBonus(S, "3kake", 1), C.GB_GOLD);
+  assert.strictEqual(C.grpBonus(S, "3kake", 1), 0);                 // 2回目は なし
+  assert.strictEqual(C.grpBonus(S, "3kake", 2), C.GB_NIJI);
+  assert.strictEqual(C.grpBonus(S, "3kake", 2), 0);
+  assert.strictEqual(C.grpBonus(S, "4wari", 2), C.GB_GOLD + C.GB_NIJI);   // 金を とばして 虹：両方
+  assert.strictEqual(C.grpBonus(S, "bad key", 2), 0);
+  assert.strictEqual(C.balance(S), C.GB_GOLD * 2 + C.GB_NIJI * 2);
+  const S2 = C.clean(JSON.parse(JSON.stringify(S)), D);
+  assert.deepStrictEqual(S2.gb, { "3kake": 2, "4wari": 2 });
+  assert.strictEqual(C.grpBonus(S2, "3kake", 2), 0);
+});

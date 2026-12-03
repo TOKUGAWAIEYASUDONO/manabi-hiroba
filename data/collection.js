@@ -162,7 +162,7 @@
 
   function fresh(today) {
     return { v: 1, d0: today, last: today, u: {}, ac: { e: 0, s: 0 }, day: { n: today, got: 0, carry: 0, first: 0, quiz: 0, cap: 0, shown: 0, rv: [], pd: 0 }, pd: 0,
-      own: [], pl: {}, gift: 0, done: 0, theme: 0, vp: 0, vz: 0, tk: { n: 0, star: 0, d: today, got: 0, used: 0 }, mo: [], mu: [], mk: mkFresh(), kz: kzFresh(), sb: sbFresh(), y: yaFresh(), st: {}, kp: kpFresh(), bz: bzFresh() };
+      own: [], pl: {}, gift: 0, done: 0, theme: 0, vp: 0, vz: 0, tk: { n: 0, star: 0, d: today, got: 0, used: 0 }, mo: [], mu: [], mk: mkFresh(), kz: kzFresh(), sb: sbFresh(), y: yaFresh(), st: {}, kp: kpFresh(), bz: bzFresh(), gb: {} };
   }
   /* mk：w はじめの1たいを もらった／q えらべる分（QCODE の字）／own { id: { d もらった日, p なかよし, ld なかよしが ふえた日, k きらきら(のちの段階), v 見せた段階 } }
      sh ひろばに だしている子／mg 古い記録から 計算した（はじめの 案内を出す） */
@@ -278,6 +278,7 @@
     S.y = yaClean(raw.y);                                                  // v3.4：古い記録には無い（そのときは 0 から）
     S.bz = bzClean(raw.bz);                                                // 2026-11-25：古い記録には無い（そのときは 0 から）
     S.kp = kpClean(raw.kp);                                                // もらった物（2026-11-19）：古い記録には無い（そのときは 下の keepUp で いまの 分を のこす）
+    S.gb = gbClean(raw.gb);                                                // まとまりの ごほうび（2026-12-03）：古い記録には無い（そのときは 空）
     S.st = stClean(raw.st);                                                // 単元の ★（2026-11-26）：古い記録には無い
     if (!raw.st) for (const id of Object.keys(S.y.u)) { const r = yaRankOld(S, id); if (r > (S.kp.r[id] || 0)) S.kp.r[id] = r; }      // ★に まとめる 前の 記録：その時の シールの ランクは のこす（1回だけ）
     for (const id of S.kz.o) if (!KZ_BY.get(id).price && !S.kp.z.includes(id)) S.kp.z.push(id);
@@ -304,6 +305,26 @@
     S.day.got += pay; S.ac.e += pay; S.day.carry += rest;
     ctx.paid += pay; ctx.deferred += rest;
     if (rest > 0 && !S.day.cap) { S.day.cap = 1; ctx.capFirst = true; }
+  }
+  /* まとまり（大単元）の ごほうび（2026-12-03 ユーザー「大単元の単元を すべて虹にすると どんぐりが もらえるように」）
+     gb = { "<学年><まとまりid>": 1 金（中の 単元が ぜんぶ 金か 虹）| 2 虹（ぜんぶ ★9） }。1つの まとまりで 金・虹 1回ずつ。
+     1日の 上限（CAP）とは べつに その場で わたす（持ちこしに しない）。金を とばして 虹に なったら 両方 わたす */
+  const GB_GOLD = 3, GB_NIJI = 10, GB_KEY = /^[1-6][a-z]{2,16}$/;
+  function gbClean(raw) {
+    const o = {}; if (!raw || typeof raw !== "object") return o;
+    for (const k of Object.keys(raw)) { const v = int(raw[k], 0, 2, 0); if (GB_KEY.test(k) && v) o[k] = v; }
+    return o;
+  }
+  /* lv＝いまの ようす（1 金・2 虹）。ふえた 分の どんぐりを 返す（0＝もう もらった） */
+  function grpBonus(S, key, lv) {
+    if (!GB_KEY.test(key) || !(lv >= 1)) return 0;
+    const G = S.gb || (S.gb = {}), was = G[key] || 0; lv = Math.min(2, lv | 0);
+    if (lv <= was) return 0;
+    G[key] = lv;
+    const n = (was < 1 ? GB_GOLD : 0) + (lv >= 2 ? GB_NIJI : 0);
+    if (S.done && !kzLeft(S)) return 0;          // 完成後は give と 同じ
+    S.ac.e += n;
+    return n;
   }
   const gapFull = (grade, ug) => !grade || grade - ug <= 1;      // 自分の学年と1つ下までは満額
   /* あそんだ日（案C）：その日 はじめての ときだけ pd を 1 ふやし、5日に なるたび +3（上限の 中。あふれた分は 持ちこし） */
@@ -1113,7 +1134,7 @@
     for (const id of x.sh) if (M.sh.length < MK_SHOW && !M.sh.includes(id)) M.sh.push(id);
   }
 
-  return { BZ_N, BZ_RARE, BZ_IDS, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
+  return { GB_GOLD, GB_NIJI, grpBonus, BZ_N, BZ_RARE, BZ_IDS, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
     MK, MK_IDS, MK_SOON, MK_STAGE, MK_CAND, MK_SHOW, MK_ART, mkFresh,
     SB, SB_IDS, SB_PRICE, sbFresh, sbStart, sbBuy, sbSet,
     KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzWear, kzOf, kzHatOk, kzTtlOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
