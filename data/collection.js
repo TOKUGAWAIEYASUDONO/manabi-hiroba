@@ -119,7 +119,7 @@
     { id: "h-flower", s: "h", ch: "🌸", price: 5 }, { id: "h-straw", s: "h", ch: "👒", price: 6 }, { id: "h-clover", s: "h", ch: "🍀", price: 6 },
     { id: "h-star", s: "h", ch: "🌟", price: 8 }, { id: "h-sunflower", s: "h", ch: "🌻", price: 8 }, { id: "h-tophat", s: "h", ch: "🎩", price: 10 },
     { id: "h-crown", s: "h", ch: "👑", price: 15 }, { id: "h-sprout", s: "h", ch: "🌱", un: ["st", 3] }, { id: "h-grad", s: "h", ch: "🎓", un: ["st", 100] },
-    { id: "p-pencil", s: "p", ch: "✏️", price: 3 }, { id: "p-book", s: "p", ch: "📖", price: 4 }, { id: "p-ball", s: "p", ch: "⚽", price: 4 },
+    { id: "p-pencil", s: "p", ch: "✏️", price: 3 }, { id: "p-book", s: "p", ch: "📖", price: 4 }, { id: "p-ball", s: "p", ch: "⚽️", price: 4 },
     { id: "p-palette", s: "p", ch: "🎨", price: 6 }, { id: "p-ruler", s: "p", ch: "📐", price: 6 }, { id: "p-telescope", s: "p", ch: "🔭", price: 10 },
     { id: "p-bag", s: "p", ch: "🎒", un: ["nk", 1] }, { id: "p-abacus", s: "p", ch: "🧮", un: ["st", 30] },
     { id: "b-forest", s: "b", ch: "🌳", price: 6, bg: ["#e6f5d9", "#a9d98f"] }, { id: "b-sakura", s: "b", ch: "🌸", price: 8, bg: ["#fff0f5", "#f6bfd3"] },
