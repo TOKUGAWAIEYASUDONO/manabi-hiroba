@@ -550,9 +550,9 @@ t("アバター：自分の 子は もっている子だけ。きめていなけ
 });
 /* ---------- v3.3：きせかえ（Qalc 合体 段階4。どんぐりで 買う・学びで もらう） ---------- */
 const kzState = () => { const S = mkState(); S.ac.e = 200; S.ac.s = 0; return S; };
-t("きせかえ：品の表（ぼうし16・もちもの14・はいけい11・しょうごう18：うち6つは やりこみの じっせきで、12こは たんけんの ボスから、1つは クラスの 1位で もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
+t("きせかえ：品の表（ぼうし16・もちもの15・はいけい11・しょうごう18：うち6つは やりこみの じっせきで、12こは たんけんの ボスから、1つは クラスの 1位で もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
   const by = sl => C.KZ.filter(k => k.s === sl).length;
-  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [16, 14, 11, 18]);
+  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [16, 15, 11, 18]);
   assert.strictEqual(new Set(C.KZ_IDS).size, C.KZ_IDS.length);
   assert(C.KZ_IDS.length <= 1294, "番号＋1 が 2字に 入る");
   for (const k of C.KZ) {
@@ -651,12 +651,12 @@ t("きせかえ：HR3 の こわれた文字は 断る（1字かえる・表に 
   const mk = b => "HR3" + b + sum3("HR3" + b);
   assert(C.hrParse(mk(body)));
   assert.strictEqual(C.hrParse(s.slice(0, 10) + (s[10] === "A" ? "B" : "A") + s.slice(11)), null);
-  const kzLen = 1 + 4 * 2 + 1 + 10, rest = body.slice(kzLen);
-  assert.strictEqual(body.slice(0, kzLen), "2" + "0001" + "0000" + "1" + "00" + "01" + "00" + "00" + "00");
-  assert.strictEqual(C.hrParse(mk("2" + "0001" + "0000" + "1" + "00" + "0D" + "00" + "00" + "00" + rest)), null);   // ぼうしの場所に もちもの（p-pencil＝13番）
-  assert.strictEqual(C.hrParse(mk("2" + "0001" + "0000" + "1" + "00" + "ZZ" + "00" + "00" + "00" + rest)), null);   // 表に ない番号
-  assert.strictEqual(C.hrParse(mk("2" + "0001" + "0000" + "1" + "03" + "01" + "00" + "00" + "00" + rest)), null);   // もっていない子（えいまる）
-  assert.strictEqual(C.hrParse(mk("2" + "00SG" + "0000" + "0" + rest)), null);                                       // もらう物（h-sprout）は 買った物に 入らない
+  const NC = body[0], ZZ = "0000".repeat(parseInt(NC, 36) - 2), kzLen = 1 + 4 * parseInt(NC, 36) + 1 + 10, rest = body.slice(kzLen);      // 買える物が ふえると かたまりが ふえる（2026-12-03 ねこじゃらし）
+  assert.strictEqual(body.slice(0, kzLen), NC + "0001" + "0000" + ZZ + "1" + "00" + "01" + "00" + "00" + "00");
+  assert.strictEqual(C.hrParse(mk(NC + "0001" + "0000" + ZZ + "1" + "00" + "0D" + "00" + "00" + "00" + rest)), null);   // ぼうしの場所に もちもの（p-pencil＝13番）
+  assert.strictEqual(C.hrParse(mk(NC + "0001" + "0000" + ZZ + "1" + "00" + "ZZ" + "00" + "00" + "00" + rest)), null);   // 表に ない番号
+  assert.strictEqual(C.hrParse(mk(NC + "0001" + "0000" + ZZ + "1" + "03" + "01" + "00" + "00" + "00" + rest)), null);   // もっていない子（えいまる）
+  assert.strictEqual(C.hrParse(mk(NC + "00SG" + "0000" + ZZ + "0" + rest)), null);                                       // もらう物（h-sprout）は 買った物に 入らない
   assert.strictEqual(C.hrParse(mk("9" + "0001" + rest)), null);                                                      // かたまりの数が おかしい
   assert.strictEqual(C.hrParse(mk("2" + "0001")), null);                                                             // 短すぎる
   assert(C.hrParse(OLD_HR1)); assert(/^HR2/.test(C.hrMake(mkState())) && C.hrParse(C.hrMake(mkState())).kz === null);

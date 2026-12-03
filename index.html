@@ -886,7 +886,6 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .up.si.sroom .sritem.srrainbow .srmark{background:linear-gradient(135deg,#ff6b6b,#ffb13d 30%,#5fd068 60%,#4aa8ff 80%,#a56bff);color:#fff;border-color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .up.si.sroom .sritem.srrainbow .td,.up.si.sroom .sritem.srgold .td{color:#5b4a3a}
 @media (prefers-reduced-motion:reduce){.up.si.sroom .sritem.srrainbow{animation:none}}
-.up.si.sroom .sritem .srgb{display:inline-block;margin-top:3px;font-size:12px;font-weight:800;color:#8a5a12;background:#fff4d6;border:2px solid #e8c36a;border-radius:999px;padding:0 8px;white-space:nowrap}.up.si.sroom .sritem .srgb.niji{color:#6a3fb0;background:#f5efff;border-color:#c3a8f0}.up.si.sroom .sritem .srgb.got{color:#3d7a26;background:#eef8e8;border-color:#9fcf86}
 .ucard.ulock{opacity:.6;background:#f1f1ee;cursor:default;box-shadow:0 4px 0 var(--line);border-color:var(--line)}
 .ucard.ulock:active{transform:none;box-shadow:0 4px 0 var(--line)}
 .ulockn{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.4}
@@ -1808,6 +1807,9 @@ button.gh-cur{color:#fff}
 .mkw.kzbg{box-shadow:inset 0 0 0 2px rgba(22,55,42,.12)}
 .kzo,.kzb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .kzb{z-index:0}.kzo{z-index:2}
+/* きせかえの 絵文字は 色つきの 絵文字の 字体を さきに（日本語の 字体に ある ⚽ などが 線だけで 出て すけて 見えた。2026-12-03 子どもの声） */
+.kzo text,.kzb text,.kzi,.ks-w i,.ks-deco i,.kze{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif;font-style:normal}
+.kzim{width:1em;height:1em;object-fit:contain;vertical-align:-.1em}
 .mkr .mkw{width:min(100%,104px)}.mkr .mkw>.mki{filter:drop-shadow(0 3px 0 rgba(22,55,42,.2))}
 .mkr.hop .mkw{animation:mkhop .45s ease-out 2}.mkr.hop .mkw>.mki{animation:none}
 .mkz.on .mkw{width:min(100%,128px)}
@@ -2300,15 +2302,6 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 .udlv.off{background:#eef0ec;box-shadow:0 4px 0 var(--line);border-color:var(--line);cursor:default;color:var(--muted)}
 .ugobar #udLvBox{margin:0 auto 8px;max-width:560px}.ugobar .udlvh{display:block;font-size:14px;margin-bottom:4px}.ugobar .udlv{min-height:52px;padding:4px 2px}.ugobar .udlv b{font-size:15px}.ugobar .udlv small{font-size:11px}.ugobar .udlvst{display:none}.ugobar .note{margin:4px 0 6px;font-size:12px}
 .udstart{margin-top:16px}.udstart .btn{min-width:min(100%,280px)}
-.udleft{margin:8px 0 0;font-weight:800;color:#7a5a20}
-.udtired{margin:16px auto 0;max-width:460px;background:#f3f0ff;border:3px solid #b9a8ef;border-radius:18px;padding:14px;display:grid;gap:10px;text-align:center}
-.udtired p{margin:0;font-size:14px;line-height:1.6}.udtt{font-size:17px;font-weight:900;margin:0}
-.udnuw{margin:12px auto;max-width:420px;display:grid;gap:8px}
-.udnu{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:#fffaf0;border:3px solid #e8b04a;border-radius:16px;padding:10px 12px;box-shadow:0 4px 0 #c98f2a;cursor:pointer;font:inherit;color:inherit}
-.udnu:active{transform:translateY(3px);box-shadow:0 1px 0 #c98f2a}.udnu-i img{width:40px;height:40px}
-.udnu-b{display:grid;gap:1px;min-width:0}.udnu-b small{font-size:12px;color:#8a6a30;font-weight:800}.udnu-b b{font-size:16px;overflow-wrap:anywhere}.udnu-b em{font-style:normal;font-size:13px;font-weight:800;color:#b4441c}
-.udnu-go{background:#ff9f1c;color:#fff;font-weight:900;border-radius:999px;padding:6px 12px;white-space:nowrap}
-.bus-card.tired{opacity:.75;filter:grayscale(.4)}
 .udboss{margin:12px auto;max-width:520px}
 .udsteps{display:flex;align-items:center;gap:4px;background:#fff3d6;border:2px solid var(--wood);border-radius:12px;padding:6px 8px;margin:0 0 10px}
 .udsteps em{font-style:normal;color:var(--wood);font-size:11px;flex:none}
@@ -3172,7 +3165,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/nekko.js?v=626823b1"></script><!-- ねっこの たんげん（もとに なる 単元へ あんない。表と えらびかた） --><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
 <script src="data/classlib.js?v=5892a318"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=28818653"></script>
+<script src="data/collection.js?v=87cb36f7"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -3576,7 +3569,7 @@ const TX={
  "ks.now":[(v,n)=>`いま ${v} / ${n}`],"ks.go.dojo":["どうじょうへ いく"],"ks.go.tan":["たんけんへ いく"],"ks.go.hiroba":["ひろばへ いく"],"ks.go.sansu":["さんすうの へやへ いく"],"ks.go.meter":["めもりめいじんへ いく"],
  "ks.tag.boss":["ボス"],"ks.tag.cls":["クラス"],"ks.how.cls":[n=>`クラスの はやさの ランキング（${n}人《にん》いじょう）で はじめて 1位《い》に なると もらえるよ`,n=>`クラスの はやさの ランキング（${n}にんいじょう）で はじめて 1いに なると もらえるよ`],"ks.tag.rare":["レアボス"],"ks.tag.nk":["なかま"],"ks.tag.ach":["きろく"],"sg.kzgot":[n=>`きせかえ「${n}」を もらったよ！`],
  "col.kz.i.h-bz1":["きのこの ぼうし"],"col.kz.i.p-bz2":["キャンディの つえ"],"col.kz.i.p-bz3":["ささの は"],"col.kz.i.p-bz4":["おまつり だいこ"],"col.kz.i.b-bz5":["くもの うえ"],"col.kz.i.h-bz6":["ほうせきの かんむり"],
- "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],"col.kz.i.p-cls1":["きんの トロフィー"],
+ "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],"col.kz.i.p-cls1":["きんの トロフィー"],"col.kz.i.p-neko":["ねこじゃらし"],
  "hb.kise":["きせかえの へやへ いく"],"hb.kise.d":["ぼうし・もちもの・すがたを えらべるよ"],"hb.star":[n=>`あつめた ★ ${n}`],
  "ks.hint":["もっている ものは おすと つけられるよ。まだの ものは おすと ためしに つけられるよ。"],"ks.cancel":["やめる"],"ks.bought":[n=>`「${n}」を ゲット！`],
  "gh.home":["ホーム"],"gh.hiroba":[`<span class="gh-l">じぶんの </span>ひろば`],"gh.kise":["きせかえ"],"gh.rec":["きろく"],"gh.code":[`コード<span class="gh-l">で はいる</span>`],
@@ -3591,11 +3584,6 @@ const TX={
  "ud.badge":["うでだめしOK"],"ud.near":[n=>`あと ★${n}つで うでだめし`],
  "ud.ls.t":[t=>`「${t}」は まだ ひらいて いないよ`],"ud.ls.d":["どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ"],"ud.ls.left":[n=>`あと ★${n}つ`],"ud.ls.near":[n=>`あと ★${n}つ！ いちばん ちかい`],"ud.ls.ok":["★3つ とれた！"],"ud.ls.f":["おすと その とっくんが はじまるよ"],
  "ud.to":["とっくんへ"],
- "ud.day.left":[n=>`きょう この 単元《たんげん》で あと ${n}回《かい》`,n=>`きょう この たんげんで あと ${n}かい`],
- "ud.tired.t":[t=>`「${t}」は きょうは つかれちゃった`],
- "ud.tired.d":[n=>`おなじ 単元《たんげん》の うでだめしは 1日《にち》 ${n}回《かい》まで。あしたに なると また あそべるよ。ほかの 単元《たんげん》を ひらくと もっと あそべるよ！`,n=>`おなじ たんげんの うでだめしは 1にち ${n}かい まで。あしたに なると また あそべるよ。ほかの たんげんを ひらくと もっと あそべるよ！`],
- "ud.tired.other":["ほかの 単元《たんげん》で あそぶ","ほかの たんげんで あそぶ"],"ud.tired.s":["💤 きょうは おしまい"],
- "ud.nu.h":["つぎに ひらける 単元《たんげん》","つぎに ひらける たんげん"],"ud.nu.go":["とっくん"],
  "ud.r.get":[n=>`うでだめしの ★${n}つ ゲット！`],"ud.r.keep":[n=>`うでだめしの ★${n}つ`],"ud.r.need":[(t,n)=>`「${t}」で 1ばんに なると ★${n}つ`],"ud.r.next":[t=>`つぎは「${t}」に ちょうせん`],"ud.r.top":["★3つ！ さいこう！"],
  "ud.r.boss":[n=>`あと ${n}ひき おいはらうと ★が ふえるよ`],
  "ud.open.go":["この 単元《たんげん》で うでだめし","この たんげんで うでだめし"],
@@ -3660,9 +3648,7 @@ const TX={
  "col.r.can":[t=>`「${t}」が できた！`],"col.r.master":[t=>`「${t}」が マスター！`],
  "col.r.found":["ずかんに シールが はれたよ"],
  "col.r.pend":["あした もういちど 7わり 正解《せいかい》すると、どんぐり +2","あした もういちど 7わり せいかいすると、どんぐり +2"],
-  "col.r.first":["きょうの 1かいめ！"],"col.r.grp":[(t,lv,n)=>`「${t}」が ぜんぶ ${lv>=2?"にじいろ":"きんいろ"}！ どんぐり +${n}`],"col.r.review":[t=>`「${t}」を ふくしゅう！`],"col.r.nekko":[t=>`「${t}」に もどって 7わり！ ねっこボーナス`],"col.r.days":[n=>`あそんだ ひが ${n}にちに なった！`],"col.r.quiz":["クイズに さんか！"],"col.r.rocket":["ロケットに さんか！"],
- "sr.gb.niji":[(n,g)=>`にじ あと${n}こ 🌰+${g}`],"sr.gb.gold":[(n,g)=>`きん あと${n}こ 🌰+${g}`],"sr.gb.got":["🌰 もらった"],
- "dg.grp":["まとまりを ぜんぶ にじいろに","まとまりを ぜんぶ にじいろに"],"dg.grp.d":[(a,b)=>`さんすうの まとまりの 単元《たんげん》が ぜんぶ 金《きん》で +${a}、ぜんぶ にじで +${b}（1日《にち》の 上限《じょうげん》と べつ）`,(a,b)=>`さんすうの まとまりの たんげんが ぜんぶ きんで +${a}、ぜんぶ にじで +${b}（1にちの じょうげんと べつ）`],"col.r.review":[t=>`「${t}」を ふくしゅう！`],"col.r.days":[n=>`あそんだ ひが ${n}にちに なった！`],"col.r.quiz":["クイズに さんか！"],"col.r.rocket":["ロケットに さんか！"],
+  "col.r.first":["きょうの 1かいめ！"],"col.r.review":[t=>`「${t}」を ふくしゅう！`],"col.r.nekko":[t=>`「${t}」に もどって 7わり！ ねっこボーナス`],"col.r.days":[n=>`あそんだ ひが ${n}にちに なった！`],"col.r.quiz":["クイズに さんか！"],"col.r.rocket":["ロケットに さんか！"],
  "col.r.part":["ひろばに あたらしい ものが きたよ！"],
  "col.r.day1":["単元《たんげん》れんしゅうを すると、ずかんに シールが はれるよ","たんげんれんしゅうを すると、ずかんに シールが はれるよ"],
  "col.r.go":["ひろばを みる"],
@@ -4569,7 +4555,7 @@ function ksHow(S,k){
 }
 function ksDraw(keep){
   const S=colGet(), bal=COL.balance(S), eq=COL.kzOf(S,"sb"), tab=KS.tab;
-  const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t&&kzVis(S,k));
+  const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t&&kzVis(S,k)).sort((a,b)=>ksRare(a)-ksRare(b)||(a.price?0:1)-(b.price?0:1)||(a.price||0)-(b.price||0));      // レア度の じゅん（同じ レア度は 買う物を さきに・やすい じゅん。2026-12-03 ユーザー「ねこじゃらし レアなのに 場所が おかしい」）
   const has=x=>x.sb?S.sb.o.includes(x.id):COL.kzHas(S,x.id), on=x=>x.sb?S.sb.c===x.id:eq[x.s]===x.id;
   const nm=x=>x.sb?sbNm(x.id):kzNm(x.id), price=x=>x.sb?COL.SB_PRICE:x.price;
   const items=list(tab), cur=items.find(x=>x.id===KS.sel&&!has(x))||null; if(!cur) KS.sel=null;
@@ -4580,8 +4566,8 @@ function ksDraw(keep){
       ${bg?`<span class="ks-deco" aria-hidden="true"><i>${bg.ch}</i><i>${bg.ch}</i><i>${bg.ch}</i></span>`:""}
       ${cur?`<span class="ks-try">${T("ks.try")}</span>`:""}
       <div class="ks-me">${sbDress(pid,256,{h:peq.h,p:peq.p})}</div><span class="ks-floor" aria-hidden="true"></span>
-      <div class="ks-plate"><b>${sbNm(pid)}</b>${ttl?`<span class="kzt">${ttl.ch} ${kzNm(ttl.id)}</span>`:""}
-        ${worn.length?`<span class="ks-worn" role="group" aria-label="${esc(rbp(T("ks.worn")))}">${worn.map(k=>`<span class="ks-w r${ksRare(k)}"><i aria-hidden="true">${k.ch}</i>${ksRb(ksRare(k))}</span>`).join("")}</span>`:""}</div></div>`;
+      <div class="ks-plate"><b>${sbNm(pid)}</b>${ttl?`<span class="kzt"><i class="kze">${ttl.ch}</i> ${kzNm(ttl.id)}</span>`:""}
+        ${worn.length?`<span class="ks-worn" role="group" aria-label="${esc(rbp(T("ks.worn")))}">${worn.map(k=>`<span class="ks-w r${ksRare(k)}"><i aria-hidden="true">${kzCh(k)}</i>${ksRb(ksRare(k))}</span>`).join("")}</span>`:""}</div></div>`;
   const tabs=KS_TABS.map(t=>{ const l=list(t), n=l.filter(has).length; return `<button type="button" class="ks-tab${t===tab?" on":""}" role="tab" aria-selected="${t===tab}" data-kstab="${t}"><span class="ks-ti" aria-hidden="true">${KS_ICO[t]}</span><b>${t==="sb"?T("ks.tab.sb"):T("col.kz.s."+t)}</b><small${n>=l.length?' class="all"':""}>${n} / ${l.length}</small></button>`; }).join("");
   const card=x=>{ const h=has(x), o=on(x), s=cur&&cur.id===x.id;
     const pic=x.sb?`<img src="vendor/img/soutai/${x.id}-128.webp" alt="" width="128" height="128" decoding="async">`:kzIcon(x);
@@ -5406,30 +5392,6 @@ function udRecord(id,mid,stars){
   if(stars>was){ ud[i]=stars; all[key]={...prev,ud}; store.set("mh_best",all); }
   return {stars,up:stars>was,was};
 }
-/* うでだめし（たからばこ・すごろく）は おなじ 単元で 1日 UD_DAY 回まで（2026-12-03 ユーザー。1つの 単元だけ 虹に して ずっと あそぶ 子への 対策）。
-   ひらいた 単元が ふえるほど たくさん あそべる。数えるのは 算数の 単元・ひとりで あそぶ ときだけ（授業モード・課題リンクは 数えない）。
-   きろくは localStorage の mh_udday = { d: YYYYMMDD, c: { 単元ID: 回数 } }（日が かわると 0 から） */
-const UD_DAY=3;
-const udDayKey=()=>{ const d=new Date(); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(); };
-function udDay(){ const o=store.get("mh_udday",null), k=udDayKey(); return o&&o.d===k&&o.c&&typeof o.c==="object"?o:{d:k,c:{}}; }
-const udLeft=id=>LESSON||!uIsMath(id)?99:Math.max(0,UD_DAY-(udDay().c[id]|0));
-function udCount(ids){ const o=udDay(); ids.forEach(id=>{ if(uIsMath(id)) o.c[id]=Math.min(99,(o.c[id]|0)+1); }); store.set("mh_udday",o); }
-/* つぎに ひらける 単元（2026-12-03）：おなじ 学年・おなじ まとまりで まだ ひらいて いない 単元の うち いちばん ★が 多い もの（なければ おなじ 学年から）。
-   { u, left:あと いくつの ★ } か null */
-function udNextUnit(id){
-  const u=UBY[id]; if(!u||!SI||!uIsMath(id)) return null;
-  const b=bests(), gid=SI.groupOf(u), pool=UREADY.filter(v=>v.subj==="sansu"&&v.g===u.g&&v.id!==id&&!uBattleOk(v.id,b));
-  /* 2026-12-03 ユーザー「なるべく 履修中の ものを 優先」：先生が えらんだ 授業中・テストの 単元（clsPickUnits。べつの スレッドで 作る。ない ときは 今までどおり）
-     その 単元 → その 単元と おなじ まとまり → おなじ まとまり → おなじ 学年 の じゅん */
-  let pk=[]; try{ pk=typeof clsPickUnits==="function"?(clsPickUnits()||[]).map(x=>x&&x.id).filter(id=>UBY[id]):[]; }catch(e){ pk=[]; }
-  const pkG=new Set(pk.map(id=>SI.groupOf(UBY[id])).filter(Boolean));
-  const tiers=[pool.filter(v=>pk.includes(v.id)),pool.filter(v=>pkG.has(SI.groupOf(v))),pool.filter(v=>SI.groupOf(v)===gid),pool];
-  const list=tiers.find(t=>t.length); if(!list) return null;
-  const best=list.reduce((a,v)=>uStarSum(v.id,b)>uStarSum(a.id,b)?v:a);
-  return {u:best,left:9-uStarSum(best.id,b)};
-}
-const udNextHtml=nx=>nx?`<button type="button" class="udnu" id="udnu"><span class="udnu-i">${fl("key")}</span><span class="udnu-b"><small>${T("ud.nu.h")}</small><b>${esc(nx.u.title)}</b><em>${T("ud.ls.left",nx.left)}</em></span><span class="udnu-go">${T("ud.nu.go")} ▶</span></button>`:"";
-function udNextWire(root,nx){ const e=nx&&root.querySelector("#udnu"); if(e) e.onclick=()=>uLockSheet(nx.u); }
 /* UD-END */
 const uStarH=(n,cls)=>`<span class="mtst${cls?" "+cls:""}" role="img" aria-label="ほし ${n}">${[0,1,2].map(i=>`<i class="${i<n?"on":""}" aria-hidden="true">★</i>`).join("")}</span>`;
 /* 単元カードの ★の ようす（いつもの・タイム・サドンデス）。9こ ぜんぶで 👑 */
@@ -5599,28 +5561,17 @@ function colDoor(){
   const S=colTouch(), nw=colHave(S)>S.vp||colStageSum(S)>S.vz||COL.mkAvail(S)>0;
   return `<button class="door" id="colDoor">${acornSvg()}<span class="dt">${T("col.name")}<small>${T("col.door.d",COL.balance(S))}</small></span>${nw?`<span class="new">${T("col.door.new")}</span>`:""}</button>`;
 }
-/* まとまり（大単元）の ごほうび（2026-12-03）：どの 学年の まとまりも 見て、中の 単元が ぜんぶ 金（uGlow）→ 1・ぜんぶ ★9 → 2。
-   1つの まとまりで 金・虹 1回ずつ どんぐり（COL.grpBonus。1日の 上限の 外）。返り値 [{t:まとまりの名前, lv, n}] */
-function grpLv(x,b){ const max=x.units.length*9; if(!max) return 0; const got=x.units.reduce((n,u)=>n+uStarSum(u.id,b),0); return got>=max?2:x.units.every(u=>uGlow(u.id,b))?1:0; }
-function grpCheck(S){
-  if(!SI||!UNITS_OK) return [];
-  const b=bests(), out=[];
-  for(let g=1;g<=6;g++) for(const x of siGroups(g)){ const lv=grpLv(x,b); if(!lv) continue; const n=COL.grpBonus(S,g+x.id,lv); if(n>0) out.push({t:siName(x.t),lv,n}); }
-  return out;
-}
 /* 結果画面のどんぐりの1行。学習の流れを止めない。初日は何も増えなくても出す */
 function colRun(info){
   colRun.paid=0;                                 // この回で ふえた どんぐり（結果の 上の ふだ .rs-pill 用。出さない回は 0）
   if(colMode()==="off") return "";
   const S=colGet(), today=colToday(); colStSync(S);
   const r=COL.recordRun(S,{today,grade:ui.grade|0,units:info.units||[],answered:info.answered|0,correct:info.correct|0,quiz:!!info.quiz,nekko:info.nekko||null});
-  const gp=r.blocked?[]:grpCheck(S); gp.forEach(x=>{ r.paid+=x.n; });      // まとまりを ぜんぶ 金・虹に した ごほうび（上限の 外）
   colSave();
   if(r.paid>0&&!info.quiet&&!r.blocked) setTimeout(()=>sfx("coin"),700);      // どんぐりがふえたとき（メダルの音のあと）
   if(info.quiet||r.blocked) return "";           // 授業モードは記録だけ。日付がもどっているときは何も出さない
   colRun.paid=r.paid|0;
   const ttl=id=>UBY[id]?UBY[id].title:"", L=[], ev=t=>r.events.filter(e=>e.t===t);
-  gp.forEach(x=>L.push(T("col.r.grp",x.t,x.lv,x.n)));
   ev("can").slice(0,2).forEach(e=>L.push(T("col.r.can",ttl(e.id))));
   ev("master").slice(0,2).forEach(e=>L.push(T("col.r.master",ttl(e.id))));
   ev("review").slice(0,2).forEach(e=>L.push(T("col.r.review",ttl(e.id))));
@@ -5659,8 +5610,7 @@ function dgWays(S,today){
     {k:"mas",ic:"lv3",g:3,units:mas.map(id=>[id,1]),st:mas.length?T("dg.today"):""},
     {k:"rv",ic:"memo",g:1,ok:!rvLeft,units:rv.map(id=>[id,1]),st:rvLeft?(rv.length?T("dg.today"):""):T("dg.got")},
     {k:"m100",ic:"abacus",g:"1〜3",st:""},
-    {k:"quiz",ic:"gradcap",g:2,ok:!!d.quiz,st:d.quiz?T("dg.got"):""},
-    {k:"grp",ic:"crown",g:COL.GB_NIJI,st:""}];
+    {k:"quiz",ic:"gradcap",g:2,ok:!!d.quiz,st:d.quiz?T("dg.got"):""}];
 }
 /* いちばん ちかい どんぐり（結果画面の「つぎは」）。ない ときは "" */
 function dgNext(S,today){
@@ -5703,7 +5653,7 @@ function openDgSheet(need,ms){      // need：かおうとして たりない �
   if(document.getElementById("dgsheet")||!COLOK||colMode()!=="on") return;
   const S=colTouch(), today=colToday(), d=S.day, bal=COL.balance(S), full=d.got>=COL.CAP, easy=easyG(LG);
   const ttl=id=>UBY[id]?UBY[id].title:"";
-  const row=w=>`<li class="dg-w${w.ok?" ok":""}"><span class="dg-ic">${fl(w.ic)}</span><span class="dg-b"><b>${T("dg."+w.k)}</b><small>${w.k==="grp"?T("dg.grp.d",COL.GB_GOLD,COL.GB_NIJI):T("dg."+w.k+".d")}</small>
+  const row=w=>`<li class="dg-w${w.ok?" ok":""}"><span class="dg-ic">${fl(w.ic)}</span><span class="dg-b"><b>${T("dg."+w.k)}</b><small>${T("dg."+w.k+".d")}</small>
       ${w.dots?`<span class="dg-dots" aria-label="${esc(rbp(T("dg.days.now",w.dots[1],w.dots[0])))}">${Array.from({length:w.dots[0]},(_,i)=>`<i class="${i<w.dots[1]?"on":""}"></i>`).join("")}</span>`:""}
 </span>
       <span class="dg-g"><span class="dg-gn">${acornSvg()}+${w.g}</span>${w.st?`<em class="dg-st">${w.ok?"✓ ":""}${w.st}</em>`:""}</span>
@@ -5830,13 +5780,21 @@ const kzC=id=>COL.KZ.find(k=>k.id===id);
 const kzVis=(S,k)=>!k.un||k.un[0]!=="cls"||COL.kzHas(S,k.id)||(typeof clsMine==="function"&&!!clsMine());      // クラスの きせかえは クラスに 入って いる 子（か もって いる 子）だけに 見せる
 const kzNm=id=>T("col.kz.i."+id);
 const kzBgCss=k=>k&&k.bg?`background:linear-gradient(180deg,${k.bg.join(",")})`:"";
-const kzIcon=k=>k.s==="b"?`<span class="kzi bg" style="${kzBgCss(k)}" aria-hidden="true">${k.ch}</span>`:`<span class="kzi" aria-hidden="true">${k.ch}</span>`;
+const kzImg=(k,c)=>`<img${c?` class="${c}"`:""} src="vendor/img/kz/${k.im}-128.webp" alt="" width="128" height="128" decoding="async">`;      // 絵文字の ない きせかえ（im）の 絵
+const kzCh=k=>k.im?kzImg(k,"kzim"):k.ch;
+const kzIcon=k=>k.s==="b"?`<span class="kzi bg" style="${kzBgCss(k)}" aria-hidden="true">${k.ch}</span>`:`<span class="kzi" aria-hidden="true">${kzCh(k)}</span>`;
+/* もちもの（手）の SVG：(x,y)＝手の 位置、fs＝大きさ。im は 絵（くきの 下が 手に くる）、fx は 左右 はんてん（ぼうの はしが 手に くる） */
+function kzHand(k,x,y,fs){
+  if(k.im){ const w=fs*2.2; return `<image href="vendor/img/kz/${k.im}-256.webp" x="${x-w*.3}" y="${y+fs*.3-w}" width="${w}" height="${w}" transform="rotate(10 ${x} ${y})"/>`; }      // 絵の くきの 下（よこ 3わり・いちばん下）が 手
+  if(k.fx) return `<text x="${x}" y="${y+fs*.4}" font-size="${fs}" text-anchor="middle" transform="translate(${2*x+fs*.42} ${-fs*.22}) scale(-1 1)">${k.ch}</text>`;
+  return `<text x="${x}" y="${y+fs*.4}" font-size="${fs}" text-anchor="middle">${k.ch}</text>`;
+}
 const kzHatSvg=(k,y,fs)=>`<text x="50" y="${y}" font-size="${fs}" text-anchor="middle" transform="rotate(-8 50 ${y-10})">${k.ch}</text>`;
 function mkDress(c,st,px,eq,cls,kira){          // まなびっこの絵＋きせかえ。eq＝COL.kzOf の { h, p, b, t }。kira＝きらきらの すがた（やりこみ）
   if(kira&&c&&c.art) return mkDress(c,2,px,eq,cls).replace('<span class="mkw','<span class="mkw kira');
   const img=mkImg(c,st,px,cls); if(!c||!c.art) return img;
   const e=eq||{}, b=e.b&&kzC(e.b), h=e.h&&kzC(e.h), p=e.p&&kzC(e.p);
-  const ov=h||p?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${h?kzHatSvg(h,26,30):""}${p?`<text x="83" y="94" font-size="26" text-anchor="middle">${p.ch}</text>`:""}</svg>`:"";
+  const ov=h||p?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${h?kzHatSvg(h,26,30):""}${p?kzHand(p,83,84,26):""}</svg>`:"";
   const bm=b?`<svg class="kzb" viewBox="0 0 100 100" aria-hidden="true"><text x="15" y="24" font-size="18" text-anchor="middle" opacity=".6">${b.ch}</text><text x="88" y="44" font-size="12" text-anchor="middle" opacity=".45">${b.ch}</text></svg>`:"";
   return `<span class="mkw${b?" kzbg":""}"${b?` style="${kzBgCss(b)}"`:""}>${bm}${img}${ov}</span>`;
 }
@@ -5846,7 +5804,7 @@ function sbDress(id,px,eq){
   const b0=COL.SB.find(x=>x.id===id); if(!b0) return "";
   const img=`<img class="mki" src="vendor/img/soutai/${id}-${px}.webp" alt="" width="${px}" height="${px}" decoding="async" onerror="this.style.visibility='hidden'">`;
   const e=eq||{}, b=e.b&&kzC(e.b), h=e.h&&kzC(e.h), p=e.p&&kzC(e.p), [hx,hy]=b0.h, [px2,py]=b0.p;
-  const ov=h||p?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${h?`<text x="${hx}" y="${hy+9}" font-size="24" text-anchor="middle" transform="rotate(-8 ${hx} ${hy})">${h.ch}</text>`:""}${p?`<text x="${px2}" y="${py+8}" font-size="20" text-anchor="middle">${p.ch}</text>`:""}</svg>`:"";
+  const ov=h||p?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${h?`<text x="${hx}" y="${hy+9}" font-size="24" text-anchor="middle" transform="rotate(-8 ${hx} ${hy})">${h.ch}</text>`:""}${p?kzHand(p,px2,py,20):""}</svg>`:"";
   const bm=b?`<svg class="kzb" viewBox="0 0 100 100" aria-hidden="true"><text x="15" y="24" font-size="18" text-anchor="middle" opacity=".6">${b.ch}</text><text x="88" y="44" font-size="12" text-anchor="middle" opacity=".45">${b.ch}</text></svg>`:"";
   return `<span class="mkw${b?" kzbg":""}"${b?` style="${kzBgCss(b)}"`:""}>${bm}${img}${ov}</span>`;
 }
@@ -5882,7 +5840,7 @@ function sbBind(root,S){
     const sl=b.dataset.sbw, id=b.dataset.kzi; if(!COL.kzWear(S,"sb",sl,id)) return; colSave(); redraw();
     const f=app.querySelector(`[data-sbw="${sl}"][data-kzi="${id}"]`); if(f) f.focus({preventScroll:true}); });
 }
-const kzTitle=eq=>{ const k=eq&&eq.t&&kzC(eq.t); return k?`<span class="kzt">${k.ch} ${kzNm(k.id)}</span>`:""; };
+const kzTitle=eq=>{ const k=eq&&eq.t&&kzC(eq.t); return k?`<span class="kzt"><i class="kze">${k.ch}</i> ${kzNm(k.id)}</span>`:""; };
 const YA_SJN={m:"さんすう",j:"こくご",s:"しゃかい",r:"りか",e:"えいご"};
 function yaName(id){
   let m;
@@ -5986,7 +5944,7 @@ function lbFit(box){
 function lbHat(p){ const b=COL.SB.find(x=>x.id===p.mk), h=p.mh&&kzC(p.mh); return b&&h?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true"><text x="${b.h[0]}" y="${b.h[1]+9}" font-size="24" text-anchor="middle" transform="rotate(-8 ${b.h[0]} ${b.h[1]})">${h.ch}</text></svg>`:""; }      // 待合室の じぶんの まなびっこの ぼうし
 const mkPubOf=p=>p&&p.mk?{mk:p.mk,ms:p.ms|0,...(p.mh?{mh:p.mh,mt:p.mt}:{}),...(p.mt?{mt:p.mt}:{})}:{};
 /* しょうごう（2026-12-01）：なまえの 前に 出す 札。表に ある しょうごうの ID の ときだけ（文字は 表から 出すので、ほかの 子の 画面に 出るのは きまった ことばだけ） */
-const nmT=p=>{ const k=p&&typeof p.mt==="string"&&kzC(p.mt); return k&&k.s==="t"?`<span class="nmt">${k.ch} ${kzNm(k.id)}</span>`:""; };     // 部屋の表から 送るとき（先生の端末で 調べた 値だけが 入っている）
+const nmT=p=>{ const k=p&&typeof p.mt==="string"&&kzC(p.mt); return k&&k.s==="t"?`<span class="nmt"><i class="kze">${k.ch}</i> ${kzNm(k.id)}</span>`:""; };     // 部屋の表から 送るとき（先生の端末で 調べた 値だけが 入っている）
 function mkAvPicker(){          // 待合室：もっている子から えらぶ（もっていなければ 出さない）
   if(!mkAvOn()) return "";
   const S=colGet(), have=COL.MK.filter(c=>c.art&&S.mk.own[c.id]); if(!have.length&&!S.sb.c) return "";
@@ -6736,12 +6694,7 @@ function renderUde(q){
       h("div",{class:"udlist",role:"radiogroup","aria-label":T("ud.which")},...ums.map(m=>h("button",{type:"button",class:"udm"+(m.id===mid?" on":""),role:"radio","aria-checked":m.id===mid?"true":"false","data-udm":m.id,onclick:()=>{ mid=m.id; lv=0; draw(); }},
         h("span",{class:"tico",innerHTML:svgU(m.art)}),h("b",{text:m.t}),h("span",{class:"udmst",innerHTML:uStarH(st[UD_MODES.indexOf(m.id)])})))),
       mid==="sboss"?h("p",{class:"note udboss",text:T(SGOPEN?"ud.boss.sg":"ud.boss")}):h("div",{class:"udlvw"},h("h2",{text:T("ud.lv")}),udLvPills(lv,max,got,true,n=>{ lv=n; draw(); })),
-      ...(()=>{ const left=mid==="sboss"?99:udLeft(u.id);
-        if(left>0) return [h("div",{class:"udstart"},h("button",{type:"button",class:"btn again",id:"udStart",innerHTML:ic("play")+T("ud.go"),onclick:start}),left<=UD_DAY?h("p",{class:"note udleft",text:T("ud.day.left",left)}):null)];
-        const box=h("div",{class:"udtired",role:"note"},h("b",{class:"udtt",text:"💤 "+T("ud.tired.t",u.title)}),h("p",{text:T("ud.tired.d",UD_DAY)}));
-        const nx=udNextUnit(u.id); if(nx){ const w=h("div",{class:"udnuw"}); w.innerHTML=udNextHtml(nx); udNextWire(w,nx); box.append(w); }
-        box.append(h("button",{type:"button",class:"btn sub s",text:T("ud.tired.other"),onclick:()=>go(`#modesetup?m=${mid}&s=math`)}));
-        return [box]; })());
+      h("div",{class:"udstart"},h("button",{type:"button",class:"btn again",id:"udStart",innerHTML:ic("play")+T("ud.go"),onclick:start})));
   }
   app.replaceChildren(root); draw();
 }
@@ -6804,10 +6757,7 @@ function renderModeSetup(q){
   /* カード：うでだめしの ★と やさしい・ふつう・つよい の しるし */
   const lvMarks=u=>{ const st=lock?udStars(u.id,b)[mi]:0;
     return h("span",{class:"bus-lvs","aria-label":T("ud.r.keep",st)},...[1,2,3].map(n=>h("span",{class:"bus-lvm"+(n<=st?" done":n===st+1?" next":" off")},fluImg("lv"+n),h("small",{text:n<=st?"✓":n===st+1?T("bus.next"):"🔒"})))); };
-  const tiredCard=u=>h("button",{type:"button",class:"bus-card lk tired","data-uid":u.id,onclick:()=>{ RUNBACK=location.hash; go("#ude?u="+u.id+"&m="+m.id); }},      // きょうは おしまい（1日 UD_DAY 回。2026-12-03）
-    h("span",{class:"bus-ck","aria-hidden":"true",text:"💤"}),h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),h("small",{class:"bus-lkn",text:T("ud.tired.s")})));
   const card=u=>{ const on=sel.includes(u.id);
-    if(lock&&!m.solo&&udLeft(u.id)<=0) return tiredCard(u);
     return h("button",{type:"button",class:"bus-card"+(on?" on":"")+(tst>=0&&wr?(sgURec("u:"+u.id)[tst]===7?" rq":" rqn"):""),role:"checkbox","aria-checked":on?"true":"false","data-uid":u.id,onclick:()=>{ const k=sel.indexOf(u.id); if(sg) sel=k>=0?[]:[u.id]; else if(k>=0) sel.splice(k,1); else if(sel.length<UMAX) sel.push(u.id); lvTouched=false; draw(); }},
       h("span",{class:"bus-ck","aria-hidden":"true",text:on?"✓":""}),
       h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),
@@ -6895,13 +6845,10 @@ function renderMode(q){
   const rule=q.has("r")?ruleOf(q.get("r")):defaultRule(g);
   const udId=!task&&!LESSON&&x===UNITX&&unitIds.length===1?unitIds[0]:null;      // うでだめしの ★が つく 回（単元 1つ・授業モードで ない）
   let lv=+q.get("lv"); lv=lv===1||lv===3?lv:2; if(udId&&!m.solo) lv=Math.min(lv,udLvMax(udId,m.id));      // あいての つよさ（1 やさしい・2 ふつう・3 つよい）。なければ 今までと 同じ ふつう
-  const udLim=!task&&!LESSON&&x===UNITX&&(m.id==="chest"||m.id==="race");      // うでだめしの 1日の 回数（2026-12-03）
-  if(udLim&&unitIds.some(id=>udLeft(id)<=0)) return go(unitIds.length===1?`#ude?u=${unitIds[0]}`:`#modesetup?m=${m.id}&s=math`);
-  if(udLim) udCount(unitIds);
   if(m.solo&&(task||LESSON)) return go("#home");      // ひとりで ボスバトルは 授業モード（課題リンク）では 遊べない
   setLG(g);
   if(m.solo&&SGOPEN&&!q.has("st")) return sgSelect(q,m,x,g);      // ひとりで ボスバトル（ステージ版）：さきに ステージを えらぶ
-  M={m,x,g,t,task,rule,lv,ud:udId,uids:udLim?unitIds:null,unitQs,unitIndex:0,ev:evOf(rule),ok:0,ng:0,chg:0,clean:true,misses:[],missObjs:[],phase:"q",end:Date.now()+t*1000,
+  M={m,x,g,t,task,rule,lv,ud:udId,unitQs,unitIndex:0,ev:evOf(rule),ok:0,ng:0,chg:0,clean:true,misses:[],missObjs:[],phase:"q",end:Date.now()+t*1000,
      me:{n:T("b.me"),e:(l=>l[rnd(l.length)][1])(NICK_ANI.filter(a=>!BOTS.some(b=>b.e===a[1]))),v:0,me:true,...(mkAvMine()||{})},
      bots:m.solo?[]:mkBots(g,rule,lv),
      over:false,t0:Date.now(),rw:0};
@@ -7603,7 +7550,6 @@ function modeResult(){
   all[key]={score:Math.max(prev.score,p.ok),medal:Math.max(prev.medal,medal)}; store.set("mh_best",all); refreshMedals();
   const ud=p.ud?udRecord(p.ud,p.m.id,place===1?p.lv:0):null;      // うでだめしの ★：1ばんに なると、えらんだ つよさの 数
   const unit=p.m.id==="chest"?"コイン":"マス";
-  const nx=p.uids&&p.uids.length?udNextUnit(p.uids[0]):null, tired=p.uids?p.uids.find(id=>udLeft(id)<=0):null;      // つぎに ひらける 単元・きょうは おしまいの 単元（2026-12-03）
   const easy=p.rule==="easy";      // やさしいルール：順位の数字と最下位は出さない
   if(easy||place<=3) sfx("medal");
   if(easy||place===1) party();       // 1位（やさしいルールでは全員）
@@ -7614,7 +7560,6 @@ function modeResult(){
     <div class="num">${easy?T("b.done"):T("b.place",place)}</div>
     <div style="margin:10px auto;max-width:320px">${rankRows(easy?easyList(ps):ps.map((q,i)=>[q,i+1]),q=>q.v+" "+unit)}</div>
     ${ud?udResHtml(p,ud,place===1):""}
-    ${nx||tired?`<div class="udnuw">${tired?`<p class="udtt">💤 ${T("ud.tired.t",UBY[tired].title)}</p>`:""}${udNextHtml(nx)}</div>`:""}
     <div class="actions"><button class="btn again" id="again">${ic("rotate-ccw")}${T("r.again")}</button>
       <div class="subs">${p.missObjs.length?`<button class="btn sub" id="redo">${T("r.redo")}</button>`:""}${p.task?"":`<button class="btn sub" onclick="go('#home')">${T("r.other")}</button>`}</div></div>
     <div class="stats"><span>${T("r.ok")} <b>${T("r.n",p.ok)}</b></span><span>${T("r.acc")} <b>${acc}%</b></span></div>
@@ -7624,7 +7569,6 @@ function modeResult(){
   mathIn(app);
   $("#again").onclick=()=>route();
   const un=$("#udnext"); if(un) un.onclick=()=>go(location.hash.replace(/&lv=\d+/,"")+"&lv="+(p.lv+1));
-  udNextWire(app,nx);
   const rd=$("#redo"); if(rd) rd.onclick=()=>startReview(p.missObjs,p.x,p.g,p.task);
   const cp=$("#cp"); if(cp) cp.onclick=()=>navigator.clipboard?.writeText(repFull).then(()=>cp.textContent=T("r.copied"),()=>{});
   if(p.task) lessonEndButton();
@@ -10602,11 +10546,6 @@ function renderSubjRoom(q){
   const items=gs.map(x=>{ const el=tile("sritem",mark(x.id),siName(x.t),T("sr.n",x.units.length)+(x.tools.length?"＋"+x.tools.map(t=>siName(t.t)).join("・"):""),()=>go(`#subj?s=sansu&item=${x.id}`)); el.dataset.item=x.id;
     const got=x.units.reduce((n,u)=>n+uStarSum(u.id,bb),0), max=x.units.length*9, td=el.querySelector(".td");      // まとまりの ★の ようす（ぜんぶで 👑）
     if(td&&max) td.append(h("br"),h("span",{class:"ustsum",text:T("ust.sum",got,max)+(got>=max?" 👑":"")}));
-    if(td&&max&&COLOK&&colMode()==="on"){      // まとまりの ごほうび（2026-12-03）：あと いくつで どんぐり
-      const gv=(colGet().gb||{})[(g||x.units[0].g)+x.id]||0, lv=grpLv(x,bb);
-      const nG=x.units.filter(u=>!uGlow(u.id,bb)).length, nN=x.units.filter(u=>uStarSum(u.id,bb)<9).length;
-      const tx=gv>=2||lv>=2?T("sr.gb.got"):lv<1?T("sr.gb.gold",nG,COL.GB_GOLD):T("sr.gb.niji",nN,COL.GB_NIJI);
-      td.append(h("br"),h("span",{class:"srgb"+(gv>=2||lv>=2?" got":lv>=1?" niji":""),text:tx})); }
     /* まとまりの 色がわり：中の 単元が ぜんぶ 虹色（★9こ）＝ 虹色の タイル、中の カードが ぜんぶ 金の ふち（いつもの・タイム・サドンの どれかで ★3）＝ 金の タイル（単元カードの uGlow と 同じ きまり） */
     if(max){ if(got>=max) el.classList.add("srrainbow"); else if(x.units.every(u=>uGlow(u.id,bb))) el.classList.add("srgold"); }      // 金は 単元カードの ふち（uGlow）と 同じ きまり：中の カードが ぜんぶ 金か 虹色
     return el; });
@@ -11222,7 +11161,7 @@ const clsIcMe=c=>{ const a=clsAv(); return clsIc(a?{...a,emoji:c&&c.emoji}:c); }
 function clsMtH(id){
   if(typeof nmT==="function") return nmT({mt:id});
   if(!id||!COLOK||!TX["col.kz.i."+id]) return ""; const k=COL.KZ.find(x=>x.id===id&&x.s==="t"); if(!k) return "";
-  return `<span class="nmt">${esc(k.ch||"")} ${T("col.kz.i."+id)}</span>`;
+  return `<span class="nmt"><i class="kze">${esc(k.ch||"")}</i> ${T("col.kz.i."+id)}</span>`;
 }
 async function clsApi(body,tok){
   const r=await fetch(CL.ENDPOINT,{method:"POST",headers:{"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{})},body:JSON.stringify(body)});
