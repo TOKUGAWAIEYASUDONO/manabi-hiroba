@@ -697,6 +697,33 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 @keyframes clsup{to{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.clsresc .clsup{animation:none}}
 .up.kid .ucard .ustrow.clsw{flex-wrap:wrap}
+/* 先生の おすすめ（2026-12-03）：ホームの おしらせ・タイル・単元カードの しるし */
+.gh-pk{position:absolute;z-index:5;left:24px;bottom:118px;width:min(560px,44%);display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,#fffdf4,#fff3c9);border:3px solid var(--edge,#8a5a2b);border-radius:18px;box-shadow:0 5px 0 var(--edge,#8a5a2b),0 8px 18px rgba(0,0,0,.18);padding:8px 12px;font-family:inherit;color:#4a2a10;cursor:pointer;text-align:left}
+.gh-pk:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge,#8a5a2b)}
+.gh-pk>img{width:44px;height:44px;flex:none}
+.pk-b{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.pk-t{font-size:12px;color:#b5361f;display:flex;align-items:center;gap:3px}.pk-t img{width:18px;height:18px}
+.pk-u{font-size:17px;line-height:1.3}
+.pk-cd{display:inline-block;background:#e8452c;color:#fff;border-radius:99px;padding:0 8px;font-size:12px;margin-right:5px;vertical-align:2px}.pk-cd.now{background:#2f8f5b}
+.pk-pr{display:flex;align-items:center;gap:6px;font-size:11px}
+.pk-bar{display:inline-flex;gap:3px}.pk-bar i{width:14px;height:8px;border-radius:4px;background:#e6dccb}.pk-bar i.on{background:#e8a317}
+.pk-g{display:flex;flex-direction:column;align-items:center;background:#6b3f1d;color:#fff;border-radius:12px;padding:4px 8px;font-size:16px;white-space:nowrap;line-height:1.2}.pk-g small{font-size:10px;opacity:.9}.pk-g b{display:inline-flex;align-items:center;gap:2px}.pk-g svg{width:16px;height:16px;flex:none}
+.pk-go{background:#ffb800;border:2px solid #8a5a2b;border-radius:10px;padding:2px 8px;font-size:13px;white-space:nowrap;box-shadow:0 2px 0 #8a5a2b}
+.pkband{display:flex;align-items:center;gap:10px;margin:4px auto 12px;padding:8px 14px;border-radius:16px;background:#fffbea;border:3px solid #8a5a2b;box-shadow:0 3px 0 #8a5a2b;font-weight:800;color:#4a2a10;max-width:calc(100% - 24px);width:max-content;box-sizing:border-box;font-size:14px;line-height:1.5}
+.pkband>img{width:36px;height:36px;flex:none}.pkband b{color:#b5361f}.pkband small{display:block;font-size:12px;color:#6b5a44}
+.sritem.pk-on,.ucard.pk-on{position:relative;outline:4px solid #e8452c;outline-offset:1px}
+.pk-rib{position:absolute;top:-11px;left:-6px;z-index:3;background:#e8452c;color:#fff;font-size:12px;font-weight:900;border-radius:8px;padding:1px 8px;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transform:rotate(-5deg);white-space:nowrap;pointer-events:none}
+.pk-rib.test{background:#2a6fdb}.pk-rib.aim{background:#ffb800;color:#4a2a10;border-color:#8a5a2b}
+.pk-gn{position:absolute;top:-11px;right:-6px;z-index:3;color:#fff;font-size:13px;font-weight:900;border-radius:99px;padding:1px 9px;border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.25);pointer-events:none}
+.pk-gn{display:inline-flex;align-items:center;gap:2px}.pk-gn svg{width:15px;height:15px;flex:none}
+.pk-gn.g3{background:#d2361b}.pk-gn.g2{background:#c77a12}.pk-gn.g1{background:#8a7a66}.pk-gn.ok{background:#3a8a4a}
+.ucard.pk-aim{outline-color:#ffb800}
+.dg-w.dg-pk{background:linear-gradient(180deg,#fff6d8,#ffe9a8);border-color:#e8452c}
+@media (max-width:760px){
+  .gh-pk{left:10px;right:10px;bottom:auto;width:auto;top:calc(45% - 92px);padding:5px 10px;gap:8px}.gh-pk>img{width:34px;height:34px}.gh-pk .pk-u{font-size:15px;line-height:1.25}.gh-pk .pk-cd{display:table;margin:1px 0}.gh-pk .pk-pr{display:none}.gh-pk .pk-g{font-size:14px;padding:3px 7px}
+  .gh-lobby.has-pk .gh-hero{top:13%;width:30%}
+}
+@media (max-width:760px) and (max-height:740px){.gh-pk{top:calc(41% - 86px)}}
 .clshwband{display:block;margin:2px auto 10px;padding:8px 14px;border-radius:14px;background:#fffbea;border:2.5px solid #8a5a2b;box-shadow:0 3px 0 #8a5a2b;font-weight:800;color:#4a2a10;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;font-size:14px}
 .ucard.clshw,.sritem.clshw{outline:4px solid #e8452c;outline-offset:1px}
 .clslock{opacity:.45;filter:grayscale(1);cursor:not-allowed}
@@ -3161,8 +3188,8 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/learnhelp.js?v=062f8140"></script>
 <script src="data/nekko.js?v=626823b1"></script><!-- ねっこの たんげん（もとに なる 単元へ あんない。表と えらびかた） --><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
-<script src="data/classlib.js?v=5892a318"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=b2f0a5c9"></script>
+<script src="data/classlib.js?v=567d06c8"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
+<script src="data/collection.js?v=3e53b2e6"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -3288,6 +3315,13 @@ const TX={
  "cl.rest.t":["ひろばは いま おやすみ"],"cl.rest.d":[(t,a,b)=>`「${t}」の 学校《がっこう》の 時間《じかん》（${a}〜${b}）は ひろばに 入《はい》れないよ。どうじょうで とっくんしよう！`,(t,a,b)=>`「${t}」の がっこうの じかん（${a}〜${b}）は ひろばに はいれないよ。どうじょうで とっくんしよう！`],
  "cl.lock.t":["いまは あそべないよ"],"cl.lock.ud":[t=>`「${t}」の 先生《せんせい》が いまは とめて いるよ。`,t=>`「${t}」の せんせいが いまは とめて いるよ。`],
  "cl.lock.u":["先生《せんせい》が えらんだ ものじゃないよ","せんせいが えらんだ ものじゃないよ"],
+ "pk.t":[c=>`${c}の おすすめ`],"pk.now":["じゅぎょうで やってるよ"],"pk.test":[n=>n>0?`テストまで あと ${n}日《にち》`:"きょうは テスト！",n=>n>0?`テストまで あと ${n}にち`:"きょうは テスト！"],
+ "pk.pr":[(a,b)=>`★1いじょう ${a}/${b}`],"pk.day":[(a,b)=>`きょう ${a}/${b}`],"pk.done":["きょうは おわり"],"pk.go":["やる ▶"],
+ "pk.say":[(t,g)=>`きょうの ねらいめは「${t}」！ どんぐり +${g}`],"pk.say.done":["おすすめの どんぐりは また あした！"],
+ "pk.aim":["🎯 きょうの ねらいめ"],"pk.got":["✓ きょう もらった"],"pk.rib.now":["📣 じゅぎょう"],"pk.rib.test":["📝 テスト"],
+ "pk.rule":["★が すくない 単元《たんげん》ほど どんぐりが おおい。おなじ 単元《たんげん》は 1日《にち》1回《かい》、1日《にち》 2つまで","★が すくない たんげんほど どんぐりが おおい。おなじ たんげんは 1にち 1かい、1にち 2つまで"],
+ "dg.pick":[t=>`先生《せんせい》の おすすめ「${t}」`,t=>`せんせいの おすすめ「${t}」`],"dg.pick.d":["★が すくない 単元《たんげん》ほど おおい。5問《もん》 いじょう・7わり 正解《せいかい》。おなじ 単元《たんげん》は 1日《にち》1回《かい》、1日《にち》 2つまで（1日《にち》の 10こ とは べつ）","★が すくない たんげんほど おおい。5もん いじょう・7わり せいかい。おなじ たんげんは 1にち 1かい、1にち 2つまで（1にちの 10こ とは べつ）"],
+ "dg.n.pick":[(t,g)=>`おすすめの「${t}」で +${g}`],"col.r.pick":[(t,g)=>`先生《せんせい》の おすすめ「${t}」で +${g}！`,(t,g)=>`せんせいの おすすめ「${t}」で +${g}！`],
  "cl.hw":[(t,x)=>`${t}の しゅくだい：${x}`],"cl.hw.more":[" ほか"],"cl.hw.all":["ぜんぶの 単元《たんげん》","ぜんぶの たんげん"],"cl.url.dojo":["どうじょうへ"],
  "rec.t":["じぶんの きろく"],
  "rec.total":["メダルの ごうけい"],
@@ -5562,8 +5596,8 @@ function colDoor(){
 function colRun(info){
   colRun.paid=0;                                 // この回で ふえた どんぐり（結果の 上の ふだ .rs-pill 用。出さない回は 0）
   if(colMode()==="off") return "";
-  const S=colGet(), today=colToday(); colStSync(S);
-  const r=COL.recordRun(S,{today,grade:ui.grade|0,units:info.units||[],answered:info.answered|0,correct:info.correct|0,quiz:!!info.quiz,nekko:info.nekko||null});
+  const S=colGet(), today=colToday(), pick=info.quiet?null:clsPickMap(S); colStSync(S);      // おすすめ：その回の 前の ★で（授業モードは なし）
+  const r=COL.recordRun(S,{today,grade:ui.grade|0,units:info.units||[],answered:info.answered|0,correct:info.correct|0,quiz:!!info.quiz,nekko:info.nekko||null,pick});
   colSave();
   if(r.paid>0&&!info.quiet&&!r.blocked) setTimeout(()=>sfx("coin"),700);      // どんぐりがふえたとき（メダルの音のあと）
   if(info.quiet||r.blocked) return "";           // 授業モードは記録だけ。日付がもどっているときは何も出さない
@@ -5572,6 +5606,7 @@ function colRun(info){
   ev("can").slice(0,2).forEach(e=>L.push(T("col.r.can",ttl(e.id))));
   ev("master").slice(0,2).forEach(e=>L.push(T("col.r.master",ttl(e.id))));
   ev("review").slice(0,2).forEach(e=>L.push(T("col.r.review",ttl(e.id))));
+  ev("pick").forEach(e=>L.push(T("col.r.pick",ttl(e.id),e.gain)));
   ev("nekko").forEach(e=>L.push(T("col.r.nekko",ttl(e.id))));
   if(ev("found").length) L.push(T("col.r.found"));
   if(ev("pend").length) L.push(T("col.r.pend"));
@@ -5600,7 +5635,9 @@ function dgWays(S,today){
   const can=ids.filter(id=>u[id][0]===1&&u[id][1]), canT=can.filter(id=>today>u[id][1]), canA=can.filter(id=>!(today>u[id][1]));
   const mas=ids.filter(id=>u[id][0]===2&&today>u[id][2]), rv=rvLeft?ids.filter(id=>u[id][0]===3&&today>u[id][2]&&!d.rv.includes(id)):[];
   const pdIn=S.pd%COL.PD_EVERY, pdGot=!!d.pd&&!pdIn&&S.pd>0;      // pdGot：きょう 5日めで もらった
-  return [
+  const pk=typeof clsPick==="function"&&clsPick()?clsPickUnits():[], pkA=pk.find(x=>x.aim), pkN=pk.filter(x=>x.got).length;      // 先生の おすすめ（2026-12-03）：いちばん 上に
+  const pkRow=pk.length?[{k:"pick",ic:"megaphone",g:pkA?pkA.gain:"1〜3",ok:!pkA,a:pkName(clsPick()),units:pk.filter(x=>!x.got).slice(0,4).map(x=>[x.id,pkA?1:0]),st:pkA?T("pk.day",pkN,COL.PK_MAX):T("dg.got")}]:[];
+  return [...pkRow,
     {k:"first",ic:"sparkles",g:1,ok:!!d.first,st:d.first?T("dg.got"):T("dg.today")},
     {k:"days",ic:"flag",g:COL.PD_GIVE,ok:pdGot,dots:[COL.PD_EVERY,pdGot?COL.PD_EVERY:pdIn],st:pdGot?T("dg.got"):T("dg.days.left",COL.PD_EVERY-pdIn)},
     {k:"can",ic:"lv2",g:2,units:canT.map(id=>[id,1]).concat(canA.map(id=>[id,0])),st:canT.length?T("dg.today"):canA.length?T("dg.tmr"):""},
@@ -5612,6 +5649,7 @@ function dgWays(S,today){
 /* いちばん ちかい どんぐり（結果画面の「つぎは」）。ない ときは "" */
 function dgNext(S,today){
   const w=dgWays(S,today), by=k=>w.find(x=>x.k===k), ttl=id=>UBY[id]?UBY[id].title:"";
+  const pa=typeof clsPick==="function"&&clsPick()?clsPickUnits().find(x=>x.aim):null; if(pa) return T("dg.n.pick",ttl(pa.id),pa.gain);      // 先生の おすすめを 先に
   if(!S.day.first) return T("dg.n.first");
   const c=by("can").units, m=by("mas").units, r=by("rv").units;
   if(c.length&&c[0][1]) return T("dg.n.can",ttl(c[0][0]));
@@ -5650,7 +5688,7 @@ function openDgSheet(need,ms){      // need：かおうとして たりない �
   if(document.getElementById("dgsheet")||!COLOK||colMode()!=="on") return;
   const S=colTouch(), today=colToday(), d=S.day, bal=COL.balance(S), full=d.got>=COL.CAP, easy=easyG(LG);
   const ttl=id=>UBY[id]?UBY[id].title:"";
-  const row=w=>`<li class="dg-w${w.ok?" ok":""}"><span class="dg-ic">${fl(w.ic)}</span><span class="dg-b"><b>${T("dg."+w.k)}</b><small>${T("dg."+w.k+".d")}</small>
+  const row=w=>`<li class="dg-w${w.ok?" ok":""}${w.k==="pick"?" dg-pk":""}"><span class="dg-ic">${fl(w.ic)}</span><span class="dg-b"><b>${T("dg."+w.k,w.a)}</b><small>${T("dg."+w.k+".d")}</small>
       ${w.dots?`<span class="dg-dots" aria-label="${esc(rbp(T("dg.days.now",w.dots[1],w.dots[0])))}">${Array.from({length:w.dots[0]},(_,i)=>`<i class="${i<w.dots[1]?"on":""}"></i>`).join("")}</span>`:""}
 </span>
       <span class="dg-g"><span class="dg-gn">${acornSvg()}+${w.g}</span>${w.st?`<em class="dg-st">${w.ok?"✓ ":""}${w.st}</em>`:""}</span>
@@ -11258,7 +11296,7 @@ function clsRanks(){
 /* 単元カードに 順位（タイム・サドンの ★の よこ）と、上に クラスの 帯。カードを かく 場所は さわらず、出たら あとから 足す */
 function clsDeco(){
   if(!clsOn()||!clsMine()) return;
-  clsRuleDeco();
+  clsRuleDeco(); clsPickDeco();
   if(!app.querySelector(".ucard[data-id] .ustrow")) return;
   clsRanks().then(R=>{
     if(!R) return;
@@ -11410,8 +11448,8 @@ let CLS_RSYNC=0;
 function clsRuleSync(){
   if(!clsOn()||Date.now()-CLS_RSYNC<180000) return; const c=clsMine(); if(!c) return;
   CLS_RSYNC=Date.now();
-  clsApi({a:"me",...clsId(c)}).then(j=>{ const c2=clsMine(); if(!c2||c2.code!==c.code) return; const was=JSON.stringify(c2.rule||null), now=JSON.stringify(j.rule||null);
-    store.set(CL.KEEP,{...c2,title:j.title,nick:j.nick,emoji:j.emoji,rule:j.rule||null}); if(j.last) CLS_LAST=j.last; if(was!==now) route(); else clsLastShow(); if(j.r1&&clsTrophy()) clsTrophyShow(); },
+  clsApi({a:"me",...clsId(c)}).then(j=>{ const c2=clsMine(); if(!c2||c2.code!==c.code) return; const was=JSON.stringify([c2.rule||null,c2.pick||null]), now=JSON.stringify([j.rule||null,j.pick||null]);
+    store.set(CL.KEEP,{...c2,title:j.title,nick:j.nick,emoji:j.emoji,rule:j.rule||null,pick:j.pick||null}); if(j.last) CLS_LAST=j.last; if(was!==now) route(); else clsLastShow(); if(j.r1&&clsTrophy()) clsTrophyShow(); },
     e=>{ if(e&&e.status===404){ store.set(CL.KEEP,null); } });
 }
 /* ひろば など：学校の 時間は おやすみ。うでだめし・バトル：モードで とめて いる とき */
@@ -11454,6 +11492,65 @@ if(typeof document!=="undefined") document.addEventListener("click",e=>{
 function clsSheetRule(el){
   const r=clsRuleOn(); if(!r||!r.strict||LESSON) return;
   ["n","ta","sd","ud"].forEach(m=>{ if(r.modes.includes(m)) return; const b=el.querySelector(".umbtn.um-"+m); if(b){ b.classList.add("clslock"); b.setAttribute("aria-disabled","true"); } });
+}
+/* ===== 先生の おすすめ（2026-12-03 ユーザー）。先生が えらんだ 大単元（じゅぎょう／テスト）を、クラスに 入って いる 子に 出す =====
+   ★が すくない 小単元ほど どんぐりが 多い（まんべんなく。data/collection.js の PK_*）。きょうの ミッション（dgMissions）も clsPickUnits の aim を 先に えらぶ */
+const pkYmd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const pkDays=end=>{ const [y,m,d]=end.split("-").map(Number), n=new Date(); n.setHours(0,0,0,0); return Math.round((new Date(y,m-1,d)-n)/864e5); };
+function clsPick(){
+  if(!CL||!clsOn()||LESSON) return null; const c=clsMine(), p=c&&c.pick;
+  if(!p||!Array.isArray(p.units)||!p.units.length) return null;
+  if(p.end&&p.end<pkYmd(new Date())) return null;      // テストの 日・おわりの 日を すぎたら 出さない
+  return p;
+}
+const pkCol=()=>COLOK&&typeof COL!=="undefined"&&colMode()==="on";
+function pkGot(){ if(!pkCol()) return []; const S=colGet(); return S.day&&S.day.n===colToday()?(S.day.pk||[]):[]; }
+/* [{id, kind, days, st(いつもの★), gain, got(きょう もらった), aim(きょうの ねらいめ)}]：★が すくない 順 */
+function clsPickUnits(){
+  const p=clsPick(); if(!p) return [];
+  const b=bests(), got=pkGot(), mx=pkCol()?COL.PK_MAX:2, gn=st=>pkCol()?COL.pkGain(st):(st<=1?3:st===2?2:1), days=p.end?pkDays(p.end):null;
+  const L=p.units.filter(id=>UBY[id]).map((id,i)=>{ const st=uStars(id,b).n; return {id,kind:p.kind,days,st,gain:gn(st),got:got.includes(id),i}; });
+  L.sort((x,y)=>x.st-y.st||x.i-y.i);
+  if(got.length<mx){ const a=L.find(x=>!x.got); if(a) a.aim=true; }
+  return L;
+}
+/* 結果の どんぐり（colRun）に わたす {id: その回の 前の いつもの★} */
+function clsPickMap(S){
+  const p=clsPick(); if(!p) return null; const m={};
+  p.units.forEach(id=>{ const a=S&&S.st&&S.st[id]; m[id]=a?a[0]|0:uStars(id).n; }); return m;
+}
+const pkGroups=p=>{ const gs=(p.groups||[]).slice(); if(!gs.length&&SI) p.units.forEach(id=>{ const u=UBY[id], g=u&&SI.groupOf(u); if(g&&!gs.includes(g)) gs.push(g); }); return gs; };
+const pkName=p=>pkGroups(p).slice(0,2).map(g=>{ const x=SI&&SI.GROUPS.find(y=>y.id===g); return x?siName(x.t):""; }).filter(Boolean).join("・")||T("cl.hw.all");
+const pkCd=p=>p.kind==="test"?`<span class="pk-cd">${T("pk.test",pkDays(p.end))}</span>`:`<span class="pk-cd now">${T("pk.now")}</span>`;
+const pkBar=L=>{ const on=L.filter(x=>x.st>=1).length; return `<span class="pk-pr">${T("pk.pr",on,L.length)}<span class="pk-bar" aria-hidden="true">${L.slice(0,12).map((x,i)=>`<i class="${i<on?"on":""}"></i>`).join("")}</span></span>`; };
+function pkGoUnit(){ const L=clsPickUnits(), a=L.find(x=>x.aim)||L[0]; if(a) dgPlayUnit(a.id); }
+function clsPickDeco(){
+  const p=clsPick(); if(!p) return;
+  const L=clsPickUnits(); if(!L.length) return;
+  const ttl=id=>UBY[id]?UBY[id].title:"", aim=L.find(x=>x.aim), got=pkGot().length, mx=pkCol()?COL.PK_MAX:2;
+  /* ホーム：おしらせ と まなびっこの ふきだし */
+  const lob=app.querySelector(".gh-lobby");
+  if(lob&&!lob.querySelector(".gh-pk")){
+    lob.classList.add("has-pk");
+    const bt=h("button",{type:"button",class:"gh-pk",innerHTML:`${fl("megaphone")}<span class="pk-b"><span class="pk-t">${fl("school")}${T("pk.t",esc(c0t()))}</span><span class="pk-u">${pkCd(p)}${pkName(p)}</span>${pkBar(L)}</span>
+      ${pkCol()?`<span class="pk-g">${aim?`<b>${acornSvg()}+${aim.gain}</b><small>${T("pk.day",got,mx)}</small>`:`<small>${T("pk.done")}</small>`}</span>`:""}<span class="pk-go">${T("pk.go")}</span>`});
+    bt.onclick=pkGoUnit; lob.appendChild(bt);
+    const say=lob.querySelector("#ghSay"); if(say&&pkCol()) say.innerHTML=aim?T("pk.say",esc(ttl(aim.id)),aim.gain):T("pk.say.done");
+  }
+  /* 算数の へや：まとまりの タイル */
+  const gs=pkGroups(p), rib=`<span class="pk-rib${p.kind==="test"?" test":""}">${T(p.kind==="test"?"pk.rib.test":"pk.rib.now")}</span>`;
+  app.querySelectorAll(".sritem[data-item]").forEach(t=>{ if(t.dataset.pk||!gs.includes(t.dataset.item)) return; t.dataset.pk="1"; t.classList.add("pk-on"); t.insertAdjacentHTML("beforeend",rib); });
+  /* 単元カード：もらえる 数・きょうの ねらいめ */
+  let any=false;
+  app.querySelectorAll(".ucard[data-id]").forEach(cd=>{ const x=L.find(y=>y.id===cd.dataset.id); if(!x) return; any=true; if(cd.dataset.pk) return; cd.dataset.pk="1";
+    cd.classList.add("pk-on"); if(x.aim) cd.classList.add("pk-aim");
+    if(pkCol()) cd.insertAdjacentHTML("beforeend",x.got?`<span class="pk-gn ok">${T("pk.got")}</span>`:`<span class="pk-gn g${x.gain}">${acornSvg()}+${x.gain}</span>`);
+    cd.insertAdjacentHTML("beforeend",x.aim?`<span class="pk-rib aim">${T("pk.aim")}</span>`:rib); });
+  const room=app.querySelector(".sritem[data-item]")&&gs.some(g=>app.querySelector(`.sritem[data-item="${g}"]`));
+  if((any||room)&&!app.querySelector(".pkband")){
+    const at=app.querySelector(".ugrid, .zone")||(app.querySelector(".sritem[data-item]")||{}).parentElement;
+    if(at) at.before(h("div",{class:"pkband",role:"note",innerHTML:`${fl("megaphone")}<span><b>${p.kind==="test"?T("pk.test",pkDays(p.end)):T("pk.now")}</b>：${pkName(p)}${pkCol()?`<small>${T("pk.rule")}</small>`:""}${pkBar(L)}</span>`}));
+  }
 }
 /* #cls?c=コード：先生が くばった URL・QR から クラスに 入る（2026-12-01 ユーザー） */
 async function renderClsJoin(q){
@@ -11536,6 +11633,43 @@ async function clsTeacherBind(){
   box.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ CLS_OPEN=CLS_OPEN===b.dataset.open?null:b.dataset.open; clsTeacherBind(); });
   if(CLS_OPEN&&mine.some(c=>c.code===CLS_OPEN)) clsDetail(CLS_OPEN,t,fail);
 }
+/* 先生：おすすめの 大単元（2026-12-03 ユーザー）。じゅぎょうで やって いる／テストに 出る まとまりを えらぶ → クラスの 児童に どんぐりボーナス */
+function clsPickForm(code,p0,t,fail){
+  const box=$("#clsPick"); if(!box) return;
+  const p=p0||{}, today=new Date(), ymd=n=>{ const d=new Date(today); d.setDate(d.getDate()+n); return pkYmd(d); };
+  let sel=new Set(p.units||[]), grp=new Set(p.groups||[]);
+  const g0=p.g||((p.units||[]).map(id=>UBY[id]).find(Boolean)||{}).g||ui.grade||3, clean=x=>String(x).replace(/《[^》]*》/g,"");
+  const endTxt=e=>{ const [y,m,d]=e.split("-").map(Number); return `${m}/${d}`; };
+  box.innerHTML=`<div class="clsrule">
+    <p class="note">えらんだ大単元が、クラスの児童のホーム・算数のへや・単元カード・「どんぐりの もらいかた」・きょうのミッションに出ます。中の小単元を とっくん（5問以上・7割正解）すると どんぐりがもらえ、★が少ない小単元ほど多くなります（★0〜1：+3／★2：+2／★3：+1）。同じ小単元は1日1回、1日2つまで（ふだんの1日10こ とはべつ）。かんたんな小単元だけを くりかえしても ふえません。</p>
+    <fieldset><legend>大単元</legend><div class="row"><label>学年 <select id="cpG">${[1,2,3,4,5,6].map(g=>`<option value="${g}"${g===g0?" selected":""}>${g}年</option>`).join("")}</select></label><span class="note" id="cpN"></span></div><div id="cpU"></div></fieldset>
+    <fieldset><legend>しゅるい</legend>
+      <div class="row"><label><input type="radio" name="cpK" value="now"${p.kind!=="test"?" checked":""}>いま授業でやっている</label>
+        <label>おわり <select id="cpE">${p.kind==="now"&&p.end?`<option value="${p.end}" selected>${endTxt(p.end)}まで（いまのまま）</option>`:""}<option value="${ymd(6)}"${p.kind==="now"&&p.end?"":" selected"}>1週間（${endTxt(ymd(6))}まで）</option><option value="${ymd(13)}">2週間（${endTxt(ymd(13))}まで）</option><option value="${ymd(27)}">4週間（${endTxt(ymd(27))}まで）</option><option value=""${p.kind==="now"&&!p.end&&p0?" selected":""}>先生が けすまで</option></select></label></div>
+      <div class="row"><label><input type="radio" name="cpK" value="test"${p.kind==="test"?" checked":""}>テストに出る</label>
+        <label>テストの日 <input type="date" id="cpD" value="${p.kind==="test"&&p.end?p.end:ymd(7)}" min="${ymd(0)}"></label><span class="note">テストの日がすぎたら自動でおわります。児童には「テストまで あと○日」と出ます。</span></div></fieldset>
+    <div class="clsbtns"><button class="tc-btn" id="cpSave">保存</button><button class="tc-btn sub" id="cpOff">おすすめをなくす</button><span class="note" id="cpMsg" role="status">${p0?(p0.end&&p0.end<ymd(0)?"おわりの日がすぎています。":""):"いまは おすすめがありません。"}</span></div></div>`;
+  const draw=()=>{
+    const g=+$("#cpG").value, gs=siGroups(g).filter(x=>x.units.length);
+    $("#cpN").textContent=`えらんだ小単元：${sel.size}こ`;
+    $("#cpU").innerHTML=gs.map(x=>{ const ids=x.units.map(u=>u.id), on=ids.filter(id=>sel.has(id)).length;
+      return `<details class="clsgrp"${on&&on<ids.length?" open":""}><summary><label onclick="event.stopPropagation()"><input type="checkbox" class="cpGp" data-g="${esc(x.id)}" data-ids="${ids.join(",")}"${on===ids.length?" checked":""}> ${esc(clean(siName(x.t)))}</label> <span class="note">${on}/${ids.length}</span></summary>
+        <div class="units">${x.units.map(u=>`<label><input type="checkbox" class="cpUn" data-g="${esc(x.id)}" value="${u.id}"${sel.has(u.id)?" checked":""}>${esc(clean(u.title))}</label>`).join("")}</div></details>`; }).join("")||`<p class="note">この学年の算数の単元が まだありません。</p>`;
+    $("#cpU").querySelectorAll(".cpGp").forEach(c=>{ const ids=c.dataset.ids.split(","); c.indeterminate=!c.checked&&ids.some(id=>sel.has(id));
+      c.onchange=()=>{ ids.forEach(id=>c.checked?sel.add(id):sel.delete(id)); c.checked?grp.add(c.dataset.g):grp.delete(c.dataset.g); draw(); }; });
+    $("#cpU").querySelectorAll(".cpUn").forEach(c=>c.onchange=()=>{ c.checked?sel.add(c.value):sel.delete(c.value); grp.add(c.dataset.g); const op=[...$("#cpU").querySelectorAll("details")].map(d=>d.open); draw(); $("#cpU").querySelectorAll("details").forEach((d,i)=>d.open=op[i]); });
+  };
+  $("#cpG").onchange=draw; draw();
+  $("#cpSave").onclick=async()=>{
+    const kind=(box.querySelector("[name=cpK]:checked")||{}).value||"now", g=+$("#cpG").value;
+    const units=[...sel].filter(id=>UBY[id]), groups=[...grp].filter(x=>units.some(id=>SI&&SI.groupOf(UBY[id])===x));
+    const end=kind==="test"?$("#cpD").value:($("#cpE").value||null);
+    if(!units.length){ $("#cpMsg").textContent="大単元を1つ以上えらんでください。"; return; }
+    if(kind==="test"&&(!end||end<ymd(0))){ $("#cpMsg").textContent="テストの日を、きょう いこうで えらんでください。"; return; }
+    try{ await clsApi({a:"pick",code,pick:{kind,g,groups,units,end}},t.tok); $("#cpMsg").textContent="保存しました。児童の端末には数分で とどきます。"; }catch(e){ if(!fail(e)) $("#cpMsg").textContent="保存できませんでした。"; }
+  };
+  $("#cpOff").onclick=async()=>{ try{ await clsApi({a:"pick",code,pick:null},t.tok); sel=new Set(); grp=new Set(); clsPickForm(code,null,t,fail); $("#cpMsg").textContent="おすすめをなくしました。"; }catch(e){ fail(e); } };
+}
 /* 先生：クラスの きまり（2026-12-01） */
 function clsRuleForm(code,rule0,t,fail){
   const box=$("#clsRule"); if(!box) return;
@@ -11583,6 +11717,7 @@ async function clsDetail(code,t,fail,pick){
   const url=location.origin+location.pathname+"#cls?c="+code;
   el.innerHTML=`<div class="clsdet"><h3 class="tc-h3">${esc(d.title)} に入るURL・QR</h3>
     <div class="clsurl"><button type="button" class="qr" id="clsQr" aria-label="QRコードを大きくする"></button><div><code>${esc(url)}</code><div class="clsbtns" style="margin-top:8px"><button class="tc-btn sub" id="clsCopy">URLをコピー</button><button class="tc-btn sub" id="clsZoom">QRを大きく表示</button></div><p class="note">児童が開くと「${esc(d.title)}に入る？」と出ます。クラスコード <b>${code}</b> でも入れます。</p></div></div>
+    <h3 class="tc-h3">${esc(d.title)} のおすすめ（どんぐりボーナス）</h3><div id="clsPick"></div>
     <h3 class="tc-h3">${esc(d.title)} のきまり</h3><div id="clsRule"></div>
     <h3 class="tc-h3">${esc(d.title)} のランキング</h3>
     ${d.kinds.length?`<label>種類<select id="clsKind">${d.kinds.map(x=>`<option value="${esc(x.k+"|"+x.m)}"${x.k+"|"+x.m===k0?" selected":""}>${esc(clsKindName(x.k).replace(/《[^》]*》/g,""))}${x.k.startsWith("m100:")?"":x.m==="ta"?"・タイムアタック":"・サドンデス"}（${x.n}人）</option>`).join("")}</select></label><table class="clstb"><thead><tr><th>順位</th><th>ニックネーム</th><th>名前のメモ</th><th>ベスト</th><th>日にち</th></tr></thead><tbody id="clsBoard"></tbody></table>`:`<p class="note">まだ記録がありません。児童が、算数の単元を1つ、または計算の学年をえらんで、タイムアタックかサドンデスをすると のります。</p>`}
@@ -11590,7 +11725,7 @@ async function clsDetail(code,t,fail,pick){
     <table class="clstb"><thead><tr><th>ニックネーム</th><th>名前のメモ</th><th>入った日</th><th></th></tr></thead><tbody>${d.members.map(x=>`<tr><td>${esc(x.emoji)} ${esc(x.nick)}</td><td><input type="text" class="clsmemo" data-mid="${x.mid}" value="${nm(x.mid)}" maxlength="20" aria-label="${esc(x.nick)} の名前のメモ"></td><td>${clsDay(x.joined)}</td><td><button class="tc-btn sub" data-kick="${x.mid}">外す</button></td></tr>`).join("")}</tbody></table></div>`;
   loadScript("vendor/qrcode-generator-2.0.4.js?v=79ec86f8",()=>typeof qrcode==="function").then(()=>{ if(!qrCache[url]){ const q=qrcode(0,"M"); q.addData(url); q.make(); qrCache[url]=q.createSvgTag({cellSize:6,margin:4,scalable:true}); } const b=$("#clsQr"); if(b) b.innerHTML=qrCache[url]; }).catch(()=>{});
   $("#clsQr").onclick=$("#clsZoom").onclick=()=>qrZoom(url);
-  clsRuleForm(code,d.rule,t,fail);
+  clsPickForm(code,d.pick,t,fail); clsRuleForm(code,d.rule,t,fail);
   $("#clsCopy").onclick=()=>navigator.clipboard?.writeText(url).then(()=>$("#clsCopy").textContent="コピーしました",()=>{});
   el.querySelectorAll(".clsmemo").forEach(i=>i.onchange=()=>{ const all=clsMemo(), o=all[code]||{}; const v=i.value.trim().slice(0,20); if(v) o[i.dataset.mid]=v; else delete o[i.dataset.mid]; all[code]=o; store.set(CL.MEMO,all); });
   el.querySelectorAll("[data-kick]").forEach(b=>b.onclick=async()=>{ const x=d.members.find(y=>y.mid===b.dataset.kick);

@@ -155,6 +155,16 @@ assert.equal((await call({a:'logout'},L3)).s,200); assert.equal((await call({a:'
   const kk=(await call({a:'join',code:cc.code})).j; const me=(await call({a:'me',code:kk.code,mid:kk.mid,mk:kk.mk})).j;
   assert.equal(me.rule.strict,true,'子どもにも きまりが とどく'); assert.equal(me.rule.rest,true);
   assert.equal((await call({a:'rule',code:cc.code,rule:null},T1)).j.rule,null); assert.equal((await call({a:'me',code:kk.code,mid:kk.mid,mk:kk.mk})).j.rule,null);
+  /* 2026-12-03：先生の おすすめ（大単元・じゅぎょう／テスト） */
+  assert.equal(CL.cleanPick({kind:'test',units:['m3-amari']}),null,'テストは 日が いる');
+  assert.equal(CL.cleanPick({kind:'now',units:[]}),null,'小単元が いる');
+  assert.deepEqual(CL.cleanPick({kind:'zz',g:3,groups:['wari','<x>'],units:['m3-amari','m3-amari','<y>'],end:'2026-13-01'}),{kind:'now',g:3,groups:['wari'],units:['m3-amari'],end:null});
+  assert.equal((await call({a:'pick',code:cc.code,pick:{kind:'now',units:['m3-amari']}},T2)).s,404,'ほかの 先生は きめられない');
+  assert.equal((await call({a:'pick',code:cc.code,pick:{kind:'test',units:['m3-amari']}},T1)).s,400);
+  const pk=await call({a:'pick',code:cc.code,pick:{kind:'test',g:3,groups:['wari'],units:['m3-wari99','m3-amari'],end:'2026-12-08'}},T1); assert.equal(pk.s,200);
+  assert.deepEqual((await call({a:'members',code:cc.code},T1)).j.pick.units,['m3-wari99','m3-amari']);
+  assert.equal((await call({a:'me',code:kk.code,mid:kk.mid,mk:kk.mk})).j.pick.end,'2026-12-08','子どもにも おすすめが とどく');
+  assert.equal((await call({a:'pick',code:cc.code,pick:null},T1)).j.pick,null); assert.equal((await call({a:'me',code:kk.code,mid:kk.mid,mk:kk.mk})).j.pick,null);
   /* つなぐ：アカウント3で クラスを 作って から アカウント1に つなぐ → 3で 入っても 1の クラスが 見える。3を 消しても（もう 使わなくても）1から 見える */
   const T3=(await call({a:'login',cred:await jwt({...good,sub:'3333'})})).j.tok; const c3=(await call({a:'make',title:'がっこうで つくった'},T3)).j;
   assert.equal((await call({a:'link',cred:await jwt(good)},T1)).s,409,'じぶんと おなじ');
