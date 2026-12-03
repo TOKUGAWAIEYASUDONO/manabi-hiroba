@@ -876,6 +876,24 @@ t("ねっこボーナス：もどって 7わりで +2（単元ごとに 1回）�
   const T = C.clean(JSON.parse(JSON.stringify(S)), D + 2); assert.deepStrictEqual(T.nk, ["m3-amari"], "保存して よみなおしても のこる");
   assert.deepStrictEqual(C.clean({ v: 1, nk: ["nai", "m3-amari", "m3-amari", 3] }, D).nk, ["m3-amari"]);
 });
+t("先生の おすすめ：★が すくない 小単元ほど 多い・同じ 小単元は 1日1回・1日2つまで・上限の 外・7わりから（2026-12-03）", () => {
+  const S = C.clean(null, D), pk = { "m3-amari": 0, "m3-wari99": 2, "m3-div-kuku": 3 };
+  const go = (units, day, p) => C.recordRun(S, { today: day || D, grade: 3, units, answered: units.reduce((a, u) => a + u.n, 0), correct: units.reduce((a, u) => a + u.o, 0), pick: p === undefined ? pk : p });
+  assert.deepStrictEqual([0, 1, 2, 3].map(C.pkGain), [3, 3, 2, 1]);
+  let r = go([{ id: "m3-amari", n: 10, o: 6 }]); assert.ok(!r.events.some(e => e.t === "pick"), "6わりは まだ");
+  r = go([{ id: "m3-amari", n: 4, o: 4 }]); assert.ok(!r.events.some(e => e.t === "pick"), "5問 いじょう");
+  r = go([{ id: "m3-kuuran", n: 10, o: 10 }]); assert.ok(!r.events.some(e => e.t === "pick"), "おすすめで ない 単元");
+  S.day.got = C.CAP;      // 1日の 上限に とどいて いても もらえる
+  const e0 = S.ac.e; r = go([{ id: "m3-amari", n: 10, o: 7 }]); const e = r.events.find(e => e.t === "pick");
+  assert.ok(e && e.gain === 3 && e.id === "m3-amari"); assert.strictEqual(S.ac.e - e0 >= 3, true);
+  r = go([{ id: "m3-amari", n: 10, o: 10 }]); assert.ok(!r.events.some(e => e.t === "pick"), "同じ 小単元は 1日1回");
+  r = go([{ id: "m3-wari99", n: 10, o: 10 }]); assert.strictEqual(r.events.find(e => e.t === "pick").gain, 2);
+  r = go([{ id: "m3-div-kuku", n: 10, o: 10 }]); assert.ok(!r.events.some(e => e.t === "pick"), "1日 2つまで");
+  r = go([{ id: "m3-div-kuku", n: 10, o: 10 }], D + 1); assert.strictEqual(r.events.find(e => e.t === "pick").gain, 1, "つぎの 日は また もらえる（★3は +1）");
+  r = go([{ id: "m3-amari", n: 10, o: 10 }], D + 1, null); assert.ok(!r.events.some(e => e.t === "pick"), "おすすめが ない（クラスの 外）");
+  const T = C.clean(JSON.parse(JSON.stringify(S)), D + 1); assert.deepStrictEqual(T.day.pk, ["m3-div-kuku"], "保存しても のこる");
+  assert.deepStrictEqual(C.clean({ v: 1, day: { n: D, pk: ["nai", "m3-amari", "m3-amari", "m3-man", "m3-en"] } }, D).day.pk, ["m3-amari", "m3-man"]);
+});
 console.log(`\n${n} 件のテストを実行${process.exitCode ? "（失敗あり）" : "：すべて成功"}`);
 
 /* まとまり（大単元）の ごほうび（2026-12-03）：金 +3・虹 +10、1回ずつ、1日の 上限の 外、のこる */

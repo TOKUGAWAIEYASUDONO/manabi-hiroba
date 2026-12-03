@@ -33,6 +33,11 @@
   "use strict";
   const CAP = 10, GIFT = 5, CELLS = 35;      // CELLS：ひろばの島の「おける ばしょ」の数（2026-11-25 12→35。バックアップの1字＝36進数で 35 まで）
   const RV_MAX = 2, PD_EVERY = 5, PD_GIVE = 3;
+  /* 先生の おすすめ（2026-12-03 ユーザー）：クラスの 先生が えらんだ 大単元の 小単元を とっくん（5問 いじょう・7わり）すると、
+     その 小単元の いつもの★が すくない ほど 多く（★0〜1：+3／★2：+2／★3：+1）。同じ 小単元は 1日1回、1日 PK_MAX こまで。1日の 上限（CAP）の 外。
+     かんたんな 小単元だけを くりかえしても ふえない（まんべんなく やる ように） */
+  const PK_MAX = 2, PK_ACC = 0.7;
+  const pkGain = st => (st | 0) <= 1 ? 3 : st === 2 ? 2 : 1;
   const NK_BONUS = 2;                         // ねっこボーナス（data/nekko.js の BONUS と そろえる）
   const TK_MAX = 3, TK_GET = 2, TK_STARS = 5, TK_USE = 2, TK_USE_MAX = 5;
   /* 単元の ID の固定表（追加だけ。順番を変えない）。id の1字目＝教科（m算数 j国語 s社会 e英語）、2字目＝学年 */
@@ -167,7 +172,7 @@
   const dayDate = n => new Date(n * 864e5 + 12 * 36e5);   // 表示用（その日の昼）
 
   function fresh(today) {
-    return { v: 1, d0: today, last: today, u: {}, ac: { e: 0, s: 0 }, day: { n: today, got: 0, carry: 0, first: 0, quiz: 0, cap: 0, shown: 0, rv: [], pd: 0 }, pd: 0,
+    return { v: 1, d0: today, last: today, u: {}, ac: { e: 0, s: 0 }, day: { n: today, got: 0, carry: 0, first: 0, quiz: 0, cap: 0, shown: 0, rv: [], pd: 0, pk: [] }, pd: 0,
       own: [], pl: {}, gift: 0, done: 0, theme: 0, vp: 0, vz: 0, tk: { n: 0, star: 0, d: today, got: 0, used: 0 }, mo: [], mu: [], mk: mkFresh(), kz: kzFresh(), sb: sbFresh(), y: yaFresh(), st: {}, kp: kpFresh(), bz: bzFresh(), nk: [], gb: {} };
   }
   /* mk：w はじめの1たいを もらった／q えらべる分（QCODE の字）／own { id: { d もらった日, p なかよし, ld なかよしが ふえた日, k きらきら(のちの段階), v 見せた段階 } }
@@ -265,7 +270,7 @@
     if (raw.ac) { S.ac.e = int(raw.ac.e, 0, 9e6, 0); S.ac.s = Math.min(S.ac.e, int(raw.ac.s, 0, 9e6, 0)); }
     const d = raw.day || {};
     S.day = { n: int(d.n, 0, 9e6, today), got: int(d.got, 0, CAP, 0), carry: int(d.carry, 0, 9e6, 0), first: d.first ? 1 : 0, quiz: d.quiz ? 1 : 0, cap: d.cap ? 1 : 0, shown: d.shown ? 1 : 0,
-      rv: uniq(d.rv, id => id in IDX).slice(0, RV_MAX), pd: d.pd ? 1 : 0 };      // rv・pd（2026-11-25）：古い記録には無い（そのときは 0 から）
+      rv: uniq(d.rv, id => id in IDX).slice(0, RV_MAX), pd: d.pd ? 1 : 0, pk: uniq(d.pk, id => id in IDX).slice(0, PK_MAX) };      // rv・pd（2026-11-25）・pk（2026-12-03）：古い記録には無い（そのときは 0 から）
     S.pd = int(raw.pd, 0, 9e6, 0);
     S.own = (Array.isArray(raw.own) ? raw.own : []).filter((id, i, a) => id in DIDX && a.indexOf(id) === i);
     const used = new Set();
@@ -300,7 +305,7 @@
     S.last = today;
     if (S.day.n !== today) {
       const pay = Math.min(S.day.carry, CAP);
-      S.day = { n: today, got: pay, carry: S.day.carry - pay, first: 0, quiz: 0, cap: 0, shown: 0, rv: [], pd: 0 };
+      S.day = { n: today, got: pay, carry: S.day.carry - pay, first: 0, quiz: 0, cap: 0, shown: 0, rv: [], pd: 0, pk: [] };
       S.ac.e += pay;
     }
     return false;
@@ -765,6 +770,12 @@
         S.day.rv.push(r.id); give(S, 1, ctx); ctx.events.push({ t: "review", id: r.id, gain: 1 });      // ふくしゅう（案B）
       }
     }
+    /* 先生の おすすめ：run.pick＝{小単元の id: その回の 前の いつもの★}（クラスに 入って いて、おすすめが ある ときだけ 画面が わたす） */
+    if (run.pick && typeof run.pick === "object") for (const r of run.units || []) {
+      if (!(r.id in IDX) || !Object.prototype.hasOwnProperty.call(run.pick, r.id) || !(r.n >= 5 && r.o / r.n >= PK_ACC)) continue;
+      if (S.day.pk.length >= PK_MAX || S.day.pk.includes(r.id) || (S.done && !kzLeft(S))) continue;
+      const g = pkGain(run.pick[r.id]); S.day.pk.push(r.id); S.ac.e += g; ctx.paid += g; ctx.events.push({ t: "pick", id: r.id, gain: g });
+    }
     tkRoll(S, today);
     S.tk.star = Math.min(TK_STARS, S.tk.star + ctx.events.filter(e => e.t === "can" || e.t === "master").length);
     ctx.tickets = tkGrant(S);
@@ -1159,5 +1170,5 @@
     SB, SB_IDS, SB_PRICE, sbFresh, sbStart, sbBuy, sbSet,
     KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzGrant, kzWear, kzOf, kzHatOk, kzTtlOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
     YA_ACH, YA_SUBJ, YA_KIRA_C, YA_KIRA_K, yaFresh, yaRank, yaRankNow, yaRankOld, yaNeed, stSync, stOf, stSum, kpFresh, keepUp, yaRankCount, yaCheck, yaList,
-    RV_MAX, PD_EVERY, PD_GIVE, NK_BONUS, count, parts, stage, pending, recordRun, m100Run, claimGift, buy, cellOf, place, unplace, checkDone, summary, hrMake, hrParse, hrMerge, YA_BK };
+    RV_MAX, PD_EVERY, PD_GIVE, PK_MAX, PK_ACC, pkGain, NK_BONUS, count, parts, stage, pending, recordRun, m100Run, claimGift, buy, cellOf, place, unplace, checkDone, summary, hrMake, hrParse, hrMerge, YA_BK };
 });
