@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>見本B：切り絵・はんが調</title>
+<link rel="stylesheet" href="../../../vendor/fonts/biz-udpgothic.css"><link rel="stylesheet" href="../../../vendor/fonts/mochiy-pop-one.css">
+<style>
+/* 方向B：切り絵・はんが。絵は ぜんぶ 手で 書いた SVG（自動生成の 絵を 使わない）。色は 5色だけ。 */
+:root{--ai:#1d2b64;--ai2:#27397f;--shu:#e4472b;--ki:#f4b82e;--kinari:#f7edd6;--kami:#efe2c2;--midori:#2e9d8f;--sumi:#15193a;
+  --gf:'Mochiy Pop One','BIZ UDPGothic',sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'BIZ UDPGothic',sans-serif;color:var(--sumi);background:var(--ai);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+.stage{position:fixed;inset:0;overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%}
+.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;opacity:.5;z-index:8}
+/* 問題の 紙：左に 大きく、少し かたむける */
+.sheet{position:absolute;left:5.5%;top:13%;width:57%;height:51%;transform:rotate(-2.2deg);background:var(--kinari);
+  box-shadow:10px 12px 0 var(--sumi);display:grid;place-items:center;container-type:inline-size}
+.sheet::before{content:"";position:absolute;inset:10px;border:3px solid var(--ai);pointer-events:none}
+.no{position:absolute;right:-22px;top:-26px;width:74px;padding:14px 0 12px;background:var(--shu);color:var(--kinari);font-family:var(--gf);font-size:22px;line-height:1.15;text-align:center;writing-mode:vertical-rl;text-orientation:upright;display:grid;place-items:center;box-shadow:5px 6px 0 var(--sumi);transform:rotate(3deg);z-index:2}
+.no b{font-size:40px;font-weight:400}
+.q{font-family:var(--gf);font-size:17cqw;line-height:1;color:var(--ai);white-space:nowrap;text-shadow:.035em .04em 0 var(--shu);letter-spacing:.02em}
+.q .op{color:var(--shu);text-shadow:none;margin:0 .08em}
+.ansrow{position:absolute;left:0;right:0;bottom:9%;display:flex;justify-content:center;align-items:baseline;gap:.5em;font-family:var(--gf);font-size:6.4cqw;color:var(--ai)}
+.ansrow i{font-style:normal;display:inline-block;min-width:5.2em;text-align:center;border-bottom:.12em solid var(--ai);padding-bottom:.08em;color:var(--shu)}
+.sheet.done .q{font-size:12cqw;transform:translateY(-22%)}
+.hana{position:absolute;right:-12%;bottom:-22%;width:31%;z-index:3;pointer-events:none;overflow:visible}
+.hana path{fill:none;stroke:var(--shu);stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+/* まなびっこ（切り絵）：右に 大きく */
+.mana{position:absolute;right:6%;bottom:21%;width:27%;max-width:400px;z-index:4;transform-origin:50% 100%}
+.mana svg{display:block;width:100%;overflow:visible}
+.say{position:absolute;right:26%;bottom:62%;z-index:6;padding:12px 18px 13px;background:var(--kinari);font-family:var(--gf);font-size:22px;white-space:nowrap;box-shadow:5px 6px 0 var(--sumi);transform:rotate(-3deg);opacity:0}
+.say::after{content:"";position:absolute;right:-16px;bottom:8px;border:10px solid transparent;border-left:18px solid var(--kinari);filter:drop-shadow(4px 5px 0 var(--sumi))}
+/* 上：もどる・単元・進みぐあい（はんこ）・時間 */
+.back{position:absolute;left:2.2%;top:3%;width:58px;height:58px;background:var(--kinari);box-shadow:4px 5px 0 var(--sumi);font-family:var(--gf);font-size:26px;z-index:7;transform:rotate(-4deg)}
+.back:active{transform:rotate(-4deg) translate(3px,4px);box-shadow:1px 1px 0 var(--sumi)}
+.unit{position:absolute;left:calc(2.2% + 78px);top:3.6%;z-index:7;color:var(--kinari);font-family:var(--gf);font-size:21px;line-height:1.2}
+.unit small{display:block;font:700 13px 'BIZ UDPGothic';color:var(--ki);letter-spacing:.12em;margin-bottom:3px}
+.steps{position:absolute;right:13%;top:4%;display:flex;gap:9px;z-index:7}
+.steps i{width:26px;height:26px;border-radius:50%;border:3px solid var(--kinari);opacity:.55}
+.steps i.ok{background:var(--shu);border-color:var(--shu);opacity:1;position:relative;transform:rotate(-12deg)}
+.steps i.ok::after{content:"";position:absolute;inset:4px;border:2.5px solid var(--kinari);border-radius:50%}
+.steps i.now{opacity:1;background:var(--ki);border-color:var(--ki);transform:scale(1.25)}
+.time{position:absolute;right:2.5%;top:2.4%;width:86px;height:86px;border-radius:50%;background:var(--ki);display:grid;place-items:center;font-family:var(--gf);font-size:34px;color:var(--sumi);box-shadow:5px 6px 0 var(--sumi);z-index:7}
+/* 下：答えの ふだ（かるた）。4まいを 少しずつ かたむけて ならべる */
+.cards{position:absolute;left:5%;right:31%;bottom:4.5%;height:21%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2%;z-index:5;container-type:inline-size}
+.card{position:relative;height:100%;background:var(--kinari);box-shadow:6px 7px 0 var(--sumi);font-family:var(--gf);font-size:4.2cqw;white-space:nowrap;display:grid;place-items:center;padding-top:14%;transition:transform .09s,box-shadow .09s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:26%;background:var(--c)}
+.card kbd{position:absolute;left:8px;top:calc(13% - 15px);width:30px;height:30px;border-radius:50%;background:var(--kinari);font:400 16px var(--gf);display:grid;place-items:center;color:var(--sumi)}
+.card:nth-child(1){--c:var(--shu);transform:rotate(-3deg) translateY(4%)}.card:nth-child(2){--c:var(--ai2);transform:rotate(1.5deg) translateY(-3%)}
+.card:nth-child(3){--c:var(--ki);transform:rotate(-1deg) translateY(2%)}.card:nth-child(4){--c:var(--midori);transform:rotate(2.5deg) translateY(-2%)}
+.card:active{box-shadow:1px 2px 0 var(--sumi);translate:5px 5px}
+.card.out{background:#cfc6ae;color:#8d8672;box-shadow:2px 3px 0 var(--sumi);translate:4px 4px;pointer-events:none}
+.card.out::before{background:#a59f8c}
+.card.hit{background:var(--ki)}
+/* 右下：道具と ★ */
+.side{position:absolute;right:3%;bottom:5%;z-index:6;display:flex;gap:14px;align-items:flex-end}
+.tool{width:96px;display:grid;justify-items:center;gap:6px;font-family:var(--gf);font-size:14px;color:var(--kinari)}
+.tool svg{width:72px;height:72px;overflow:visible;transition:transform .09s}
+.tool:active svg{transform:translate(3px,4px)}
+.bank{position:absolute;right:3%;top:17%;z-index:6;display:flex;align-items:center;gap:8px;font-family:var(--gf);font-size:30px;color:var(--kinari)}
+.bank svg{width:46px;height:46px}
+.combo{position:absolute;right:4%;top:27%;z-index:6;font-family:var(--gf);color:var(--ki);text-align:center;opacity:0;transform:rotate(6deg);line-height:1}
+.combo b{font-size:96px;font-weight:400;text-shadow:6px 7px 0 var(--sumi)}.combo span{display:block;font-size:20px;color:var(--kinari);margin-top:6px}
+.bit{position:fixed;z-index:9;pointer-events:none;width:22px;height:22px}
+@media(max-width:700px){
+  .sheet{left:5%;top:15%;width:86%;height:25%}.no{width:52px;font-size:15px;right:-12px;top:-20px}.no b{font-size:26px}
+  .unit{font-size:16px;left:calc(2.2% + 64px)}.unit small{font-size:11px}.back{width:48px;height:48px}
+  .steps{right:auto;left:5%;top:10.2%;gap:6px}.steps i{width:16px;height:16px;border-width:2px}.steps i.ok::after{display:none}
+  .time{width:60px;height:60px;font-size:24px;right:4%}
+  .mana{right:auto;left:8%;bottom:37%;width:44%}.say{right:auto;left:50%;bottom:55%;font-size:16px}.say::after{right:auto;left:-16px;transform:scaleX(-1)}
+  .bank{top:auto;bottom:40%;right:6%;font-size:24px}.combo{top:auto;bottom:45%;right:8%}.combo b{font-size:64px}
+  .cards{left:5%;right:5%;bottom:13%;height:23%;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px 12px}.card{font-size:6.4cqw;padding-top:8%}.card kbd{display:none}
+  .side{right:auto;left:5%;bottom:1.5%}.tool{width:auto;grid-auto-flow:column;align-items:center}.tool svg{width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="stage">
+  <!-- 背景：紺の 地に 大きな 朱の 日と、2まいの 色紙だけ。小物は 置かない。 -->
+  <svg class="bg" viewBox="0 0 1366 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1366" height="768" fill="#1d2b64"/>
+    <circle cx="1090" cy="330" r="250" fill="#e4472b"/>
+    <path d="M0 768V610l1366-34v192z" fill="#2e9d8f"/>
+    <path d="M0 768V668l1366-26v126z" fill="#f7edd6"/>
+  </svg>
+
+  <button class="back" aria-label="もどる">←</button>
+  <div class="unit"><small>算数どうじょう</small>あまりの ある わり算</div>
+  <div class="steps" id="steps" role="img" aria-label="10問の うち 3問め"></div>
+  <div class="time" id="time">52</div>
+  <div class="bank"><svg viewBox="0 0 48 48"><path d="M24 3l6.2 13.4 14.6 1.8-10.7 10 2.8 14.5L24 35.600 11.100 42.700l2.800-14.500-10.700-10 14.600-1.800z" fill="#f4b82e" stroke="#15193a" stroke-width="3" stroke-linejoin="round"/></svg><span id="stars">12</span></div>
+  <div class="combo" id="combo"><b id="cn">3</b><span>れんぞく！</span></div>
+
+  <div class="sheet" id="sheet">
+    <div class="no"><span>第<b>3</b>問</span></div>
+    <div class="q" id="q">50<span class="op">÷</span>9</div>
+    <div class="ansrow">こたえ<i id="ans">？</i></div>
+    <svg class="hana" id="hana" viewBox="0 0 300 300"><path pathLength="1" d="M150 150c18-22 46-6 36 20s-50 30-68 2 2-78 46-80 86 34 80 86-58 88-110 78-88-62-76-116S126 46 180 54"/><path pathLength="1" d="M214 44c26 14 22 44 2 52M256 106c20 22 6 50-16 50M250 190c8 28-18 46-38 36M186 256c-8 28-40 28-52 10M96 250c-28 8-46-18-38-38M44 180c-22-20-8-48 14-50M52 96c-8-28 18-46 38-36"/></svg>
+  </div>
+
+  <div class="mana" id="mana">
+    <svg viewBox="0 0 400 440" id="msvg">
+      <ellipse cx="200" cy="424" rx="120" ry="14" fill="#15193a" opacity=".5"/>
+      <g id="mbody">
+        <path d="M118 400c-8 0-16 8-12 18h70c2-10-6-18-16-18zM240 400c-8 0-16 8-12 18h70c2-10-6-18-16-18z" fill="#1e7f74"/>
+        <path id="armL" d="M78 262c-34 6-56 30-52 52 30 6 60-8 74-30z" fill="#f4b82e"/>
+        <path id="armR" d="M322 262c34 6 56 30 52 52-30 6-60-8-74-30z" fill="#f4b82e"/>
+        <path d="M200 96c-92 20-142 104-142 190 0 80 62 124 142 124s142-44 142-124c0-86-50-170-142-190z" fill="#2e9d8f"/>
+        <path d="M200 96c-92 20-142 104-142 190 0 30 9 55 24 74C74 250 110 150 200 96z" fill="#15193a" opacity=".18"/>
+        <path d="M200 280c-56 0-92 34-92 76 0 34 40 54 92 54s92-20 92-54c0-42-36-76-92-76z" fill="#f7edd6" opacity=".35"/>
+        <path d="M200 150c-62 0-104 34-104 84 0 44 44 70 104 70s104-26 104-70c0-50-42-84-104-84z" fill="#f7edd6"/>
+        <path d="M200 8l84 104c-52 26-116 26-168 0z" fill="#f4b82e"/>
+        <path d="M200 8l84 104c-20 10-42 16-64 18z" fill="#15193a" opacity=".2"/>
+        <g id="face">
+          <g id="f-think"><circle cx="160" cy="228" r="10" fill="#15193a"/><circle cx="240" cy="228" r="10" fill="#15193a"/><path d="M140 204l34 8M260 204l-34 8" stroke="#15193a" stroke-width="7" stroke-linecap="round"/><ellipse cx="200" cy="262" rx="9" ry="11" fill="#15193a"/></g>
+          <g id="f-joy" style="display:none"><path d="M144 230q16-20 32 0M224 230q16-20 32 0" fill="none" stroke="#15193a" stroke-width="8" stroke-linecap="round"/><path d="M172 250h56c0 26-12 38-28 38s-28-12-28-38z" fill="#15193a"/><path d="M184 274c10-8 22-8 32 0-4 9-10 14-16 14s-12-5-16-14z" fill="#e4472b"/></g>
+          <g id="f-oshii" style="display:none"><circle cx="160" cy="228" r="10" fill="#15193a"/><path d="M226 230q14-14 28 0" fill="none" stroke="#15193a" stroke-width="8" stroke-linecap="round"/><path d="M176 258q24 22 48 0" fill="none" stroke="#15193a" stroke-width="8" stroke-linecap="round"/><path d="M286 168c10 14 14 22 14 30a14 14 0 01-28 0c0-8 4-16 14-30z" fill="#7fd0e6"/></g>
+          <ellipse cx="126" cy="256" rx="17" ry="11" fill="#e4472b" opacity=".45"/><ellipse cx="274" cy="256" rx="17" ry="11" fill="#e4472b" opacity=".45"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="say" id="say"></div>
+
+  <div class="cards" id="cards">
+    <button class="card"><kbd>1</kbd>5 あまり 6</button>
+    <button class="card"><kbd>2</kbd>5 あまり 4</button>
+    <button class="card" data-ok><kbd>3</kbd>5 あまり 5</button>
+    <button class="card"><kbd>4</kbd>6 あまり 5</button>
+  </div>
+  <div class="side">
+    <button class="tool"><svg viewBox="0 0 72 72"><rect x="8" y="12" width="56" height="56" fill="#15193a" transform="translate(4 5)"/><rect x="8" y="12" width="56" height="56" fill="#f7edd6"/><path d="M36 22a13 13 0 00-8 23v5h16v-5a13 13 0 00-8-23zM29 54h14v5H29z" fill="#f4b82e" stroke="#15193a" stroke-width="3" stroke-linejoin="round"/></svg>れいだい</button>
+    <button class="tool" id="t-tool"><svg viewBox="0 0 72 72"><rect x="8" y="12" width="56" height="56" fill="#15193a" transform="translate(4 5)"/><rect x="8" y="12" width="56" height="56" fill="#f7edd6"/><g fill="#e4472b" stroke="#15193a" stroke-width="2.5"><circle cx="24" cy="30" r="6"/><circle cx="40" cy="30" r="6"/><circle cx="24" cy="48" r="6"/></g><g fill="#2e9d8f" stroke="#15193a" stroke-width="2.5"><circle cx="40" cy="48" r="6"/><circle cx="54" cy="39" r="5"/></g></svg>ずで かんがえる</button>
+  </div>
+  <svg class="grain" aria-hidden="true"><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+<script src="../../../vendor/gsap-3.15.1.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#steps').innerHTML=['ok','ok','now','','','','','','',''].map(c=>`<i class="${c}"></i>`).join('');
+let combo=2,busy=false;
+const face=k=>['think','joy','oshii'].forEach(n=>$('#f-'+n).style.display=n===k?'':'none');
+function say(t){ const s=$('#say'); s.textContent=t; gsap.fromTo(s,{opacity:0,scale:.5},{opacity:1,scale:1,duration:.2,ease:'back.out(2.2)'}); }
+if(!RM){ gsap.to('#mbody',{rotate:-3,transformOrigin:'50% 100%',duration:1.6,yoyo:true,repeat:-1,ease:'sine.inOut'}); }
+function ok(b){
+  if(busy) return; busy=true; combo++; b.classList.add('hit');
+  $('#ans').textContent=b.lastChild.textContent.trim(); $('#sheet').classList.add('done');
+  face('joy'); say(combo>=3?combo+'れんぞく！ すごい！':'せいかい！'); $('#cn').textContent=combo; $('#steps').children[2].className='ok';
+  const paths=document.querySelectorAll('#hana path');
+  if(RM){ paths.forEach(p=>p.style.strokeDashoffset=0); $('#combo').style.opacity=1; $('#stars').textContent=13; return; }
+  gsap.killTweensOf('#mbody');
+  gsap.timeline().to('#mana',{scaleY:.82,scaleX:1.12,duration:.09}).to('#mana',{y:-90,scaleY:1.1,scaleX:.94,duration:.22,ease:'power2.out'}).to('#mana',{y:0,scaleY:.9,scaleX:1.08,duration:.2,ease:'power2.in'}).to('#mana',{scaleY:1,scaleX:1,duration:.3,ease:'elastic.out(1,.4)'});
+  gsap.to('#armL',{rotate:70,transformOrigin:'100% 0%',duration:.2}); gsap.to('#armR',{rotate:-70,transformOrigin:'0% 0%',duration:.2});
+  gsap.to(paths[0],{strokeDashoffset:0,duration:.45,ease:'power2.inOut',delay:.05}); gsap.to(paths[1],{strokeDashoffset:0,duration:.4,ease:'power1.out',delay:.45});
+  gsap.fromTo('#sheet',{rotate:-2.2},{rotate:-.6,duration:.12,yoyo:true,repeat:1,delay:.05});
+  gsap.fromTo('#combo',{opacity:0,scale:.2,rotate:-20},{opacity:1,scale:1,rotate:6,duration:.4,ease:'back.out(2.6)',delay:.2});
+  const r=b.getBoundingClientRect(), to=$('.bank svg').getBoundingClientRect(), cols=['#e4472b','#f4b82e','#2e9d8f','#f7edd6'];
+  for(let i=0;i<14;i++){ const d=document.createElement('div'); d.className='bit'; d.style.background=cols[i%4]; d.style.clipPath=i%2?'polygon(50% 0,100% 100%,0 100%)':'none'; document.body.appendChild(d);
+    const a=-Math.PI/2+(i-6.5)*.2, v=220+Math.random()*160;
+    gsap.fromTo(d,{x:r.left+r.width/2,y:r.top,rotate:0,scale:1},{keyframes:[{x:r.left+r.width/2+Math.cos(a)*v,y:r.top+Math.sin(a)*v,rotate:200,duration:.4,ease:'power2.out'},{x:to.left+10,y:to.top+10,rotate:540,scale:.5,duration:.4,ease:'power2.in'}],delay:i*.015,onComplete(){ d.remove(); if(i===13){ $('#stars').textContent=13; gsap.fromTo('.bank',{scale:1.5},{scale:1,duration:.35,ease:'back.out(3)',transformOrigin:'100% 50%'}); } }}); }
+}
+function ng(b){
+  if(busy) return; combo=0; b.classList.add('out'); face('oshii'); say('おしい！ もう いちど');
+  gsap.to('#combo',{opacity:0,duration:.15});
+  if(!RM){ gsap.fromTo(b,{x:-10},{x:0,duration:.4,ease:'elastic.out(1.2,.25)'}); gsap.fromTo('#mana',{rotate:-8},{rotate:0,duration:.6,ease:'elastic.out(1,.4)'}); gsap.fromTo('#t-tool svg',{scale:1},{scale:1.18,duration:.4,yoyo:true,repeat:5,ease:'sine.inOut'}); }
+}
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>('ok' in b.dataset?ok(b):ng(b)));
+addEventListener('keydown',e=>{ const b=document.querySelectorAll('.card')[+e.key-1]; if(b) b.click(); });
+const st=new URLSearchParams(location.search).get('state');
+if(st==='ng') document.querySelectorAll('.card')[0].click();
+if(st==='ok') document.querySelectorAll('.card')[2].click();
+</script>
+</body></html>
