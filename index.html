@@ -666,7 +666,7 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .clsu b{display:block;font-size:15px}.clsu small{font-size:12px;color:var(--muted)}.clsu em{font-style:normal;font-weight:800;color:#b05a00}.clsu em.g1{color:#c0392b}.clsu i{font-style:normal;color:var(--muted)}
 .clsnobi{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:2px 8px;margin-top:8px;padding:8px 10px;border-radius:12px;background:#e9f8ea;border:2px solid #6cbf73;color:#1f5e27;text-decoration:none;font-weight:800}
 .clsnobi b{font-size:22px;color:#1f7a2e}.clsnobi small{grid-column:1/-1;font-weight:400;font-size:12px}
-.clslast h3{font-size:22px;text-align:center}.clslastr{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;background:#fff3c4;font-weight:800}.clslastr i{font-style:normal;font-size:26px}.clslastr b{margin-left:auto;display:flex;white-space:nowrap;flex:none;align-items:center;gap:4px}.clslastr b svg{width:22px;height:22px}
+.clslast h3{font-size:22px;text-align:center}.clslastr{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;background:#fff3c4;font-weight:800}.clslastr i{font-style:normal;font-size:26px}.clslastr b{margin-left:auto;display:flex;white-space:nowrap;flex:none;align-items:center;gap:4px}.clslastr b svg{width:22px;height:22px}.clslastr span small{display:block;font-size:12px;font-weight:700;color:#8a5a2b}.clstro{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(#fff8d6,#ffe08a);border:2px solid #d9a300;color:#5a3a00}.clstro>i{font-style:normal;font-size:34px;line-height:1}.clstro>span{flex:1;min-width:10em;text-align:left}.clstro b{display:block;font-size:17px}
 .clsic .mkav,.clsic .mkavw{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0}.clsic .mkavw>.mkav{width:100%;height:100%}.clsme .e .clsic .mkav,.clsme .e .clsic .mkavw{width:56px;height:56px}
 .clsnkb{margin-left:auto;padding:6px 12px;border:2px solid var(--edge);border-radius:99px;background:#fffdf6;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .clsnkp{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px}.clsnkp b{font-size:22px}.clsnkp .clsic .mkav,.clsnkp .clsic .mkavw{width:64px;height:64px}
@@ -3081,8 +3081,8 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/tools-viz.js?v=0582ba52"></script>
 <script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
-<script src="data/classlib.js?v=cd7bdbb1"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=ab915d14"></script>
+<script src="data/classlib.js?v=5892a318"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
+<script src="data/collection.js?v=67bbe549"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -3179,12 +3179,14 @@ const TX={
  "cl.aw.pb":["のびたで賞《しょう》","のびたでしょう"],"cl.aw.days":["コツコツ賞《しょう》","コツコツしょう"],"cl.aw.plays":["チャレンジ賞《しょう》","チャレンジしょう"],
  "cl.aw.d.pb":["じこベスト こうしん"],"cl.aw.d.days":["あそんだ 日《ひ》","あそんだ ひ"],"cl.aw.d.plays":["あそんだ かいすう"],
  "cl.aw.u.pb":[n=>`${n}かい`],"cl.aw.u.days":[n=>`${n}日《にち》`,n=>`${n}にち`],"cl.aw.u.plays":[n=>`${n}かい`],
+ "cl.aw.sp":["はやさ賞《しょう》","はやさしょう"],"cl.aw.d.sp":["たんげんの はやさの じゅんい"],
+ "cl.tro.t":["クラスで はじめての 1位《い》！","クラスで はじめての 1い！"],"cl.tro.d":[n=>`とくべつな きせかえ「${n}」を もらったよ`],
  "cl.aw.none":["こんしゅうは まだ だれも のって いないよ"],
  "cl.aw.go.pb":["じこベストを こえると のるよ！"],"cl.aw.go.days":["タイムアタックか サドンデスで あそぶと のるよ！"],"cl.aw.go.plays":["タイムアタックか サドンデスで あそぶと のるよ！"],
  "cl.aw.how.pb":["タイムアタック・サドンデス・100マスで じぶんの じこベストを こえた 回数《かいすう》。はやいこも これからのこも おなじ スタートだよ。"],
  "cl.aw.how.days":["タイムアタック・サドンデス・100マスで あそんだ 日《ひ》の 数《かず》（月曜《げつよう》〜日曜《にちよう》）。","タイムアタック・サドンデス・100マスで あそんだ ひの かず（げつよう〜にちよう）。"],
  "cl.aw.how.plays":["タイムアタック・サドンデス・100マスで あそんだ 回数《かいすう》。","タイムアタック・サドンデス・100マスで あそんだ かいすう。"],
- "cl.prize":["<b>月曜《げつよう》の あさに「せんしゅうの けっか」</b>。どれかの 賞《しょう》で 3位《い》までの こは、1週間《しゅうかん》 名前《なまえ》に 👑。じこベストを こえたこは みんな どんぐり！","<b>げつようの あさに「せんしゅうの けっか」</b>。どれかの しょうで 3いまでの こは、1しゅうかん なまえに 👑。じこベストを こえたこは みんな どんぐり！"],
+ "cl.prize":["<b>月曜《げつよう》の あさに「せんしゅうの けっか」</b>。どれかの 賞《しょう》で 3位《い》までの こは、1週間《しゅうかん》 名前《なまえ》に 👑。じこベストを こえたこは みんな どんぐり！<br>⚡ はやさ賞《しょう》：たんげんの はやさの ランキングで 3位《い》までなら どんぐり（1位《い》5・2位《い》3・3位《い》2）。はじめて 1位《い》に なったら とくべつな きせかえ 🏆！","<b>げつようの あさに「せんしゅうの けっか」</b>。どれかの しょうで 3いまでの こは、1しゅうかん なまえに 👑。じこベストを こえたこは みんな どんぐり！<br>⚡ はやさしょう：たんげんの はやさの ランキングで 3いまでなら どんぐり（1い5・2い3・3い2）。はじめて 1いに なったら とくべつな きせかえ 🏆！"],
  "cl.u.t":["たんげんの じゅんい"],"cl.u.s":["ずっとの きろく"],"cl.u.time":["タイム"],
  "cl.last.t":["せんしゅうの けっか"],"cl.last.cw":["こんしゅうは 名前《なまえ》に 👑が つくよ！","こんしゅうは なまえに 👑が つくよ！"],
  "cl.last.pb":[n=>`じこベストを ${n}かい こえたね！`],"cl.last.ok":["やったね！"],
@@ -3473,9 +3475,9 @@ const TX={
  "ks.how.a.mt":["めもりめいじんの ★を ぜんぶ あつめると もらえるよ"],
  "ks.how.a.kira":[(c,k)=>`ひろばの なかまが きらきらに なると もらえるよ。なかまの きょうかで ${c}もん せいかいして、いつもの ★3つの たんげんを ${k}こ つくろう`],
  "ks.now":[(v,n)=>`いま ${v} / ${n}`],"ks.go.dojo":["どうじょうへ いく"],"ks.go.tan":["たんけんへ いく"],"ks.go.hiroba":["ひろばへ いく"],"ks.go.sansu":["さんすうの へやへ いく"],"ks.go.meter":["めもりめいじんへ いく"],
- "ks.tag.boss":["ボス"],"ks.tag.rare":["レアボス"],"ks.tag.nk":["なかま"],"ks.tag.ach":["きろく"],"sg.kzgot":[n=>`きせかえ「${n}」を もらったよ！`],
+ "ks.tag.boss":["ボス"],"ks.tag.cls":["クラス"],"ks.how.cls":[n=>`クラスの はやさの ランキング（${n}人《にん》いじょう）で はじめて 1位《い》に なると もらえるよ`,n=>`クラスの はやさの ランキング（${n}にんいじょう）で はじめて 1いに なると もらえるよ`],"ks.tag.rare":["レアボス"],"ks.tag.nk":["なかま"],"ks.tag.ach":["きろく"],"sg.kzgot":[n=>`きせかえ「${n}」を もらったよ！`],
  "col.kz.i.h-bz1":["きのこの ぼうし"],"col.kz.i.p-bz2":["キャンディの つえ"],"col.kz.i.p-bz3":["ささの は"],"col.kz.i.p-bz4":["おまつり だいこ"],"col.kz.i.b-bz5":["くもの うえ"],"col.kz.i.h-bz6":["ほうせきの かんむり"],
- "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],"col.kz.i.p-neko":["ねこじゃらし"],
+ "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],"col.kz.i.p-cls1":["きんの トロフィー"],"col.kz.i.p-neko":["ねこじゃらし"],
  "hb.kise":["きせかえの へやへ いく"],"hb.kise.d":["ぼうし・もちもの・すがたを えらべるよ"],"hb.star":[n=>`あつめた ★ ${n}`],
  "ks.hint":["もっている ものは おすと つけられるよ。まだの ものは おすと ためしに つけられるよ。"],"ks.cancel":["やめる"],"ks.bought":[n=>`「${n}」を ゲット！`],
  "gh.home":["ホーム"],"gh.hiroba":[`<span class="gh-l">じぶんの </span>ひろば`],"gh.kise":["きせかえ"],"gh.rec":["きろく"],"gh.code":[`コード<span class="gh-l">で はいる</span>`],
@@ -3655,7 +3657,7 @@ const TX={
  "col.mk.c.kotohane.say":["ことばの 種《たね》を 集《あつ》めて、すてきな お話《はなし》を 育《そだ》てるよ。","ことばの たねを あつめて、すてきな おはなしを そだてるよ。"],
  "col.mk.c.chizupon":["ちずぽん"],"col.mk.c.chizupon.kind":["好奇心《こうきしん》いっぱい","しりたがりやさん"],"col.mk.c.chizupon.like":["地図《ちず》の 丘《おか》","ちずの おか"],
  "col.mk.c.chizupon.say":["地図《ちず》を ひらけば、知《し》らない 町《まち》も 友《とも》だちに なるよ。","ちずを ひらけば、しらない まちも ともだちに なるよ。"],
- "col.mk.c.eimaru":["えいまる"],"col.mk.c.eimaru.kind":["元気《げんき》で 人《ひと》なつっこい","げんきで ひとなつっこい"],"col.mk.c.eimaru.like":["ことばの 港《みなと》","ことばの みなと"],
+ "col.mk.c.hatenappa":["はてなっぱ"],"col.mk.c.hatenappa.kind":["ふしぎが 大好《だいす》き","ふしぎが だいすき"],"col.mk.c.hatenappa.like":["はっぱの 研究所《けんきゅうじょ》","はっぱの けんきゅうじょ"],"col.mk.c.hatenappa.say":["虫《むし》めがねで のぞくと、小《ちい》さな「なぜ？」が いっぱい 見《み》つかるよ。","むしめがねで のぞくと、ちいさな「なぜ？」が いっぱい みつかるよ。"],"col.mk.c.eimaru":["えいまる"],"col.mk.c.eimaru.kind":["元気《げんき》で 人《ひと》なつっこい","げんきで ひとなつっこい"],"col.mk.c.eimaru.like":["ことばの 港《みなと》","ことばの みなと"],
  "col.mk.c.eimaru.say":["世界《せかい》の あいさつを 覚《おぼ》えて、みんなに 笑顔《えがお》を 届《とど》けるよ。","せかいの あいさつを おぼえて、みんなに えがおを とどけるよ。"],
  /* v2：たんけんチケット・ひろばたんけん・たんけんメモ */
  "col.tk.name":["たんけんチケット"],"col.tk.go":["たんけんに いく"],
@@ -4433,6 +4435,7 @@ function ksRare(x){
   if(c==="bz") return n[0]==="r"?4:3;
   if(c==="st") return n>=100?4:n>=30?3:n>=10?2:1;
   if(c==="nk") return n>=2?3:2;
+  if(c==="cls") return 4;
   return 1;
 }
 const ksRb=(r,full)=>`<span class="ks-r r${r}">${T(full?"ks.r."+r:"ks.rs."+r)}</span>`;
@@ -4449,6 +4452,7 @@ function ksHow(S,k){
   const mk=(to,tag,txt,v,need)=>({tag,txt,v:need>1?Math.min(need,v|0):0,need:need>1?need:0,gl:T("ks.go."+to),go:G[to]});
   if(c==="st") return mk("dojo","★"+n,T("ks.how.st",n),COL.stSum(S),n);
   if(c==="bz") return mk("tan",T(n[0]==="r"?"ks.tag.rare":"ks.tag.boss"),T(n[0]==="r"?"ks.how.rare":"ks.how.boss",rbp(sgName(n)),+n.slice(1),COL.BZ_RARE),0,0);
+  if(c==="cls") return {tag:T("ks.tag.cls"),txt:T("ks.how.cls",CL?CL.SP_MIN:3),v:0,need:0,gl:T("cl.rkgo"),go:()=>go("#crank")};
   if(c==="nk"){ const need=COL.MK_STAGE[n]; return mk("hiroba",T("ks.tag.nk"),T("ks.how.nk",need),Math.max(0,...Object.values(S.mk.own).map(o=>o.p|0)),need); }
   if(c==="ach"){ const a=COL.yaList(S,yaExt()).find(x=>x.id===n)||{g:"",v:0,need:1}, to={c:"dojo",nm:"dojo",r4_:"dojo",m100t:"sansu",mt:"meter",kira:"hiroba"}[a.g]||"dojo";
     return mk(to,T("ks.tag.ach"),a.g==="kira"?T("ks.how.a.kira",COL.YA_KIRA_C,COL.YA_KIRA_K):T("ks.how.a."+a.g,a.need),a.v,a.need); }
@@ -4456,7 +4460,7 @@ function ksHow(S,k){
 }
 function ksDraw(keep){
   const S=colGet(), bal=COL.balance(S), eq=COL.kzOf(S,"sb"), tab=KS.tab;
-  const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t).sort((a,b)=>ksRare(a)-ksRare(b)||(a.price?0:1)-(b.price?0:1)||(a.price||0)-(b.price||0));      // レア度の じゅん（同じ レア度は 買う物を さきに・やすい じゅん。2026-12-03 ユーザー「ねこじゃらし レアなのに 場所が おかしい」）
+  const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t&&kzVis(S,k)).sort((a,b)=>ksRare(a)-ksRare(b)||(a.price?0:1)-(b.price?0:1)||(a.price||0)-(b.price||0));      // レア度の じゅん（同じ レア度は 買う物を さきに・やすい じゅん。2026-12-03 ユーザー「ねこじゃらし レアなのに 場所が おかしい」）
   const has=x=>x.sb?S.sb.o.includes(x.id):COL.kzHas(S,x.id), on=x=>x.sb?S.sb.c===x.id:eq[x.s]===x.id;
   const nm=x=>x.sb?sbNm(x.id):kzNm(x.id), price=x=>x.sb?COL.SB_PRICE:x.price;
   const items=list(tab), cur=items.find(x=>x.id===KS.sel&&!has(x))||null; if(!cur) KS.sel=null;
@@ -5582,6 +5586,7 @@ function mkImg(c,st,px,cls){
 /* ----- きせかえ（v3.3。中身は data/collection.js の kz*）：ぼうし・もちものは 絵文字を 絵の 上に かさねる（SVG の文字なので 大きさに あわせて のびちぢみ）。
    はいけいは 絵の うしろの 色と もよう。しょうごうは 決まった表の ことばだけ（自由な 文字は ない）。先生の オフ・授業モードでは ひろばごと 出ない ----- */
 const kzC=id=>COL.KZ.find(k=>k.id===id);
+const kzVis=(S,k)=>!k.un||k.un[0]!=="cls"||COL.kzHas(S,k.id)||(typeof clsMine==="function"&&!!clsMine());      // クラスの きせかえは クラスに 入って いる 子（か もって いる 子）だけに 見せる
 const kzNm=id=>T("col.kz.i."+id);
 const kzBgCss=k=>k&&k.bg?`background:linear-gradient(180deg,${k.bg.join(",")})`:"";
 const kzImg=(k,c)=>`<img${c?` class="${c}"`:""} src="vendor/img/kz/${k.im}-128.webp" alt="" width="128" height="128" decoding="async">`;      // 絵文字の ない きせかえ（im）の 絵
@@ -5685,7 +5690,7 @@ function kzShopHtml(S,bal){        // おみせの「きせかえ」：ぜんぶ
     return `<div class="kzcd${own?" own":""}">${kzIcon(k)}<b>${kzNm(k.id)}</b>${act}</div>`; };
   return `<p class="note">${T("col.kz.d")}</p>${has?"":`<p class="note"><b>${T("col.kz.need")}</b></p>`}
     ${HS.kzMsg?`<div class="hmsg" role="status">${T("col.kz.bought",kzNm(HS.kzMsg))}<br><button type="button" class="btn s" id="kzGoWear">${T("col.kz.wear")}</button></div>`:""}
-    ${COL.KZ_SLOT.map(sl=>`<h4 class="kzh4">${T("col.kz.s."+sl)}</h4><div class="kzg">${COL.KZ.filter(k=>k.s===sl).map(card).join("")}</div>`).join("")}`;
+    ${COL.KZ_SLOT.map(sl=>`<h4 class="kzh4">${T("col.kz.s."+sl)}</h4><div class="kzg">${COL.KZ.filter(k=>k.s===sl&&kzVis(S,k)).map(card).join("")}</div>`).join("")}`;
 }
 function kzWearHtml(S,id,at){      // ずかんの くわしい所：もっている物から えらんで つける（「なし」で はずす）。at＝ボタンの しるし（じぶんの まなびっこは "sbw"）
   const eq=COL.kzOf(S,id), A=at||"kzw";
@@ -10994,8 +10999,24 @@ function clsSend(p,spr){
   box.textContent=T("cl.wait");
   (v!=null?clsApi({a:"put",...clsId(c),k,m,v}):clsApi({a:"rank",...clsId(c),k,m}).then(j=>({rank:j.me?j.me.rank:0,n:j.n,near:j.near||[]}))).then(j=>{
     clsRkSet(k,m,j.rank,j.n);
-    box.innerHTML=clsResHtml(j,k,m);
+    box.innerHTML=clsResHtml(j,k,m)+(j.rank===1&&j.n>=CL.SP_MIN&&clsTrophy()?clsTrophyHtml():"");
   },e=>{ if(e&&e.status===404){ store.set(CL.KEEP,null); box.textContent=T("cl.off"); } else box.textContent=""; });
+}
+/* はじめての 1位の きせかえ（2026-12-03 ユーザー「ランキングに応じた報酬」）：はやさの ランキング（3人 いじょう）で 1位に なったら 1回だけ。
+   おわった 画面で 1位に なった とき と、ホームで サーバーの me が r1 を かえした とき（100マスで 1位に なった 子も ここで もらう） */
+const CLS_TROPHY="p-cls1";
+function clsTrophy(){ if(!COLOK||colMode()!=="on"||LESSON) return false; try{ const S=colGet(); if(!COL.kzGrant(S,CLS_TROPHY)) return false; colSave(); try{ sfx("coin"); }catch(e){} return true; }catch(e){ return false; } }
+const clsTrophyHtml=()=>`<div class="clstro" role="status"><i aria-hidden="true">${kzIcon(kzC(CLS_TROPHY))}</i><span><b>${T("cl.tro.t")}</b>${T("cl.tro.d",rbp(kzNm(CLS_TROPHY)))}</span><button type="button" class="btn sub s" onclick="go('#kisekae')">${T("gh.kise")}</button></div>`;
+let CLS_TROS=false;
+function clsTrophyShow(){
+  const pth=params().path; if(pth&&pth!=="home"){ CLS_TROS=true; return; }      // ホームで 見せる（route から）
+  if(document.getElementById("clstros")) return;
+  if(document.getElementById("clslast")){ setTimeout(clsTrophyShow,800); return; }
+  CLS_TROS=false;
+  const el=document.createElement("div"); el.className="sheetbg"; el.id="clstros";
+  el.innerHTML=`<div class="sheet clslast" role="dialog" aria-modal="true" aria-label="${esc(rbp(T("cl.tro.t")))}"><h3>🎉 ${T("cl.tro.t")}</h3>${clsTrophyHtml()}<button type="button" class="btn" id="clsTroOk">${T("cl.last.ok")}</button></div>`;
+  const close=()=>el.remove(); el.onclick=e=>{ if(e.target===el) close(); };
+  document.body.appendChild(el); el.querySelector("#clsTroOk").onclick=close;
 }
 function clsResHtml(j,k,m){
   const rk=j.rank, was=j.was|0;
@@ -11153,15 +11174,16 @@ function clsLastShow(){
   CLS_LAST=null; const c=clsMine(); if(!c) return;
   const seen=store.get(CLS_LASTK,null); if(seen&&seen.c===c.code&&seen.wk>=L.wk) return;
   store.set(CLS_LASTK,{c:c.code,wk:L.wk});
-  const tops=CLS_AW.filter(([id])=>L.top&&L.top[id]);
-  if(!L.pb&&!tops.length) return;
-  let paid=0;
-  if(L.pb>0&&COLOK&&colMode()==="on"&&!LESSON){ try{ const ctx=COL.m100Run(colGet(),colToday(),CLS_GIFT,0); if(!ctx.blocked){ colSave(); paid=ctx.paid+ctx.deferred; } }catch(e){} }
+  const tops=CLS_AW.filter(([id])=>L.top&&L.top[id]), sp=L.top&&L.top.sp|0;
+  if(!L.pb&&!tops.length&&!sp) return;
+  const give=n=>{ if(!(n>0)||!COLOK||colMode()!=="on"||LESSON) return 0; try{ const ctx=COL.m100Run(colGet(),colToday(),n,0); if(!ctx.blocked){ colSave(); return ctx.paid+ctx.deferred; } }catch(e){} return 0; };
+  const spPaid=sp?give(CL.SP_GIFT[sp]||0):0, pbPaid=L.pb>0?give(CLS_GIFT):0, paid=spPaid+pbPaid;
   const el=document.createElement("div"); el.className="sheetbg"; el.id="clslast";
   el.innerHTML=`<div class="sheet clslast" role="dialog" aria-modal="true" aria-label="${esc(rbp(T("cl.last.t")))}"><h3>🎉 ${T("cl.last.t")}</h3>
+    ${sp?`<div class="clslastr sp"><i aria-hidden="true">⚡</i><span>${T("cl.aw.sp")}<small>${T("cl.aw.d.sp")}</small></span><b>👑 ${T("cl.rank",sp)}${spPaid?` ${acornSvg()} +${spPaid}`:""}</b></div>`:""}
     ${tops.map(([id,ic])=>`<div class="clslastr"><i aria-hidden="true">${ic}</i><span>${T("cl.aw."+id)}</span><b>👑 ${T("cl.rank",L.top[id])}</b></div>`).join("")}
-    ${tops.length?`<p class="note">${T("cl.last.cw")}</p>`:""}
-    ${L.pb>0?`<div class="clslastr"><i aria-hidden="true">📈</i><span>${T("cl.last.pb",L.pb)}</span>${paid?`<b>${acornSvg()} +${paid}</b>`:""}</div>`:""}
+    ${tops.length||sp?`<p class="note">${T("cl.last.cw")}</p>`:""}
+    ${L.pb>0?`<div class="clslastr"><i aria-hidden="true">📈</i><span>${T("cl.last.pb",L.pb)}</span>${pbPaid?`<b>${acornSvg()} +${pbPaid}</b>`:""}</div>`:""}
     <button type="button" class="btn" id="clsLastOk">${T("cl.last.ok")}</button><button type="button" class="btn sub" id="clsLastRk">${T("cl.rkgo")}</button></div>`;
   const close=()=>el.remove();
   el.onclick=e=>{ if(e.target===el) close(); };
@@ -11182,7 +11204,7 @@ function clsRuleSync(){
   if(!clsOn()||Date.now()-CLS_RSYNC<180000) return; const c=clsMine(); if(!c) return;
   CLS_RSYNC=Date.now();
   clsApi({a:"me",...clsId(c)}).then(j=>{ const c2=clsMine(); if(!c2||c2.code!==c.code) return; const was=JSON.stringify(c2.rule||null), now=JSON.stringify(j.rule||null);
-    store.set(CL.KEEP,{...c2,title:j.title,nick:j.nick,emoji:j.emoji,rule:j.rule||null}); if(j.last) CLS_LAST=j.last; if(was!==now) route(); else clsLastShow(); },
+    store.set(CL.KEEP,{...c2,title:j.title,nick:j.nick,emoji:j.emoji,rule:j.rule||null}); if(j.last) CLS_LAST=j.last; if(was!==now) route(); else clsLastShow(); if(j.r1&&clsTrophy()) clsTrophyShow(); },
     e=>{ if(e&&e.status===404){ store.set(CL.KEEP,null); } });
 }
 /* ひろば など：学校の 時間は おやすみ。うでだめし・バトル：モードで とめて いる とき */
@@ -11404,7 +11426,8 @@ function route(){
   const lesson=!!lockedHash||((path==="play"||path==="mode"||path==="meter")&&q.get("task")==="1")||((path==="qlink"||path==="ulink")&&/[&?]task=1(?![0-9])/.test(location.hash));
   LESSON=lesson; document.body.classList.toggle("lesson",lesson); const lic=document.getElementById("licLink"); if(lic) lic.hidden=lesson;
   if(!lesson&&clsOn()){ clsRuleSync(); if(clsGuard(path)) return; }
-  if(CLS_LAST&&(!path||path==="home")) setTimeout(clsLastShow,600);      // せんしゅうの けっか（2026-12-03）      // クラスの きまり（学校の 時間の ひろば おやすみ など）
+  if(CLS_LAST&&(!path||path==="home")) setTimeout(clsLastShow,600);
+  if(CLS_TROS&&(!path||path==="home")) setTimeout(clsTrophyShow,700);      // はじめての 1位の きせかえ（2026-12-03）      // せんしゅうの けっか（2026-12-03）      // クラスの きまり（学校の 時間の ひろば おやすみ など）
   const lg=$("#logo"); if(lg) lg.disabled=lesson;          // 授業モードではロゴからホームへ行けない
   delete document.body.dataset.sg; delete document.body.dataset.bw; if(typeof SGFX!=="undefined") SGFX.kill();
   window.scrollTo(0,0);

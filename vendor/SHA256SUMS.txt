@@ -1,4 +1,4 @@
-3fdc89abc3b772bbbf1adef0d75f00c79f7cc9b0e529017c1cb6981267d84859  THIRD-PARTY-LICENSES.txt
+da711630ee2428e59ee317b94113a8aa132fb054d428c9908c69aca0d27564db  THIRD-PARTY-LICENSES.txt
 c7d7a3ed97c241bd0766e5b6400d0091c53af83e47206fb454494a2da605c75d  audio/bgm-adventure.mp3
 df6cc9aab9a5165e0a410180217ba115bd2cc26e1405b812a756f0639e7153da  audio/bgm-ending.mp3
 e81311c5b304659717fa7e4e347c7b1b098c4adf7a2d8ac4becc4943ea77d557  audio/clear.mp3
@@ -325,6 +325,12 @@ d8aa36e7c4083c4ab255f2a7e03e1d370dceb19f35f045cc4bc957f9e2d8d460  img/manabikko/
 7c0b28af90534d315eef23e7193c73d3c72b0f5c4a932a691c7007dddce7cdf0  img/manabikko/math-grown-v3-256.webp
 3ace8cbd7513773225c24658d6033ce4e6d958f3baa3df3e9cef45752d5af014  img/manabikko/math-joy-v3-128.webp
 e258f2b6142cf1c41b69b3cbd413feea6c886ce2227a6a501686049e29782dc7  img/manabikko/math-joy-v3-256.webp
+a402296773ccbaf8016d38be1241dfd29dd85a5f8b74c594a5302c0642978f0e  img/manabikko/science-base-v3-128.webp
+790d66a068179501a8525d07e64a39e0be31c8d1467bd49ca2796dbaf2ae57f3  img/manabikko/science-base-v3-256.webp
+bfaa4882ad723936e395514653fcb782085940f10b6c08be7ba788a344373e71  img/manabikko/science-grown-v3-128.webp
+9044a79f1d7c76eba2d0cd97111b253f6e85542ecf5bae2628f4cca5fafe30c4  img/manabikko/science-grown-v3-256.webp
+884ea254d2b2927395577bad9ab68f9ed5e4085b1a1595809e3f28cc9052f4de  img/manabikko/science-joy-v3-128.webp
+0c75899405f41b07782838d3d70e2ee1840d9b47e60c36b3619043868a6bc798  img/manabikko/science-joy-v3-256.webp
 bfd81f7c5a55834b7b2b16ee1138f4feddbe19ee7a01fd63d228d545b58a09a9  img/manabikko/social-base-v3-128.webp
 ccef8372c8a0afb3631581b525e8da5ac0eb102000943e960c1a371c36f9a9d8  img/manabikko/social-base-v3-256.webp
 10eb5b2a1fcc4dde801c32e4f818db24f24daae47cb224354c66a5cb18cb393d  img/manabikko/social-grown-v3-128.webp
