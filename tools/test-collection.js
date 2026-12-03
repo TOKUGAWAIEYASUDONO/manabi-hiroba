@@ -865,4 +865,15 @@ t("アバター：じぶんの まなびっこ（素体）が いれば その�
   assert.deepStrictEqual(C.mkWire("neko", 2, "h-cap"), { mk: "neko", ms: 0, mh: "h-cap" }); assert.deepStrictEqual(C.mkWire("tako", 0, "p-pencil"), { mk: "tako", ms: 0 });
   assert.strictEqual(C.mkWire("nekoX", 0), null);
 });
+t("ねっこボーナス：もどって 7わりで +2（単元ごとに 1回）。6わりや べつの 単元では 出ない（2026-12-03）", () => {
+  const S = C.clean(null, D), nk = (units, id, day) => C.recordRun(S, { today: day || D, grade: 3, units, answered: 10, correct: 9, nekko: id });
+  let r = nk([{ id: "m3-amari", n: 10, o: 6 }], "m3-amari"); assert.ok(!r.events.some(e => e.t === "nekko"), "6わりは まだ");
+  r = nk([{ id: "m3-wari99", n: 10, o: 9 }], "m3-amari"); assert.ok(!r.events.some(e => e.t === "nekko"), "べつの 単元の 回では 出ない");
+  r = nk([{ id: "m3-amari", n: 10, o: 7 }], "m3-amari"); const e = r.events.find(e => e.t === "nekko");
+  assert.ok(e && e.gain === C.NK_BONUS && C.NK_BONUS === 2); assert.deepStrictEqual(S.nk, ["m3-amari"]);
+  r = nk([{ id: "m3-amari", n: 10, o: 10 }], "m3-amari", D + 1); assert.ok(!r.events.some(e => e.t === "nekko"), "2回めは 出ない");
+  r = nk([{ id: "m3-amari", n: 4, o: 4 }], "m3-kuuran"); assert.ok(!r.events.some(e => e.t === "nekko"));
+  const T = C.clean(JSON.parse(JSON.stringify(S)), D + 2); assert.deepStrictEqual(T.nk, ["m3-amari"], "保存して よみなおしても のこる");
+  assert.deepStrictEqual(C.clean({ v: 1, nk: ["nai", "m3-amari", "m3-amari", 3] }, D).nk, ["m3-amari"]);
+});
 console.log(`\n${n} 件のテストを実行${process.exitCode ? "（失敗あり）" : "：すべて成功"}`);
