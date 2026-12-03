@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+// ぼうけんたい（ためし版 apps/bouken）の しくみの しらべ。
+//   node tools/test-bouken.js          … きまりの しらべ（こわれて いたら 終了コード 1）
+//   node tools/test-bouken.js --sim    … ロボットに 遊ばせて、せいかいの 割合ごとの クリアの 割合を 出す（強さを きめる 時）
+const path = require('path'), root = path.join(__dirname, '..');
+global.window = global;
+require(path.join(root, 'apps/bouken/data.js')); require(path.join(root, 'apps/bouken/engine.js'));
+const BK = global.BK, D = global.BK_DATA;
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('✗ ' + m); } };
+
+/* ロボット：よこくを 見て、あぶない 時は たて、そうで なければ こうげき。acc＝せいかいの 割合 */
+function botTurn(run, b, R, acc) {
+  for (let g = 0; g < 40 && !b.over; g++) {
+    const incoming = BK.alive(b).reduce((s, e) => { const it = BK.intent(run, b, e); return s + (it.n || 0) * (it.times || 0); }, 0);
+    const cs = b.hand.filter(c => BK.canPlay(b, c.uid)); if (!cs.length) break;
+    const score = c => { const d = BK.def(c); if (d.type === 'moya') return 50; if (d.type === 'pow') return b.turn <= 2 ? 40 : 5; const blk = d.ops.some(o => o.op === 'block'); if (blk) return incoming > b.block ? 30 : 1; if (d.type === 'atk') return 20 + (d.cost === 0 ? 5 : 0); return 15; };
+    cs.sort((x, y) => score(y) - score(x));
+    const c = cs[0]; if (score(c) <= 1 && cs.length === 1 && incoming <= b.block) break;
+    const tg = BK.alive(b).sort((x, y) => x.hp - y.hp)[0];
+    BK.play(run, b, c.uid, b.enemies.indexOf(tg), R() < acc);
+    const z = BK.zoneCount(b); for (const u in z) ok(z[u] === 1, 'ふだ ' + u + ' が ' + z[u] + ' つの 山に ある');
+  }
+}
+function botRun(seed, acc, opt) {
+  const run = BK.newRun(seed, opt), R = BK.rng(seed + '|bot'); let guard = 0;
+  while (!run.over && guard++ < 60) {
+    const ch = BK.choices(run); if (!ch.length) break;
+    const pref = { rest: run.hp < run.maxHp * 0.6 ? 9 : 3, treasure: 8, event: 5, battle: 4, shop: run.kakera >= 60 ? 6 : 2, elite: run.hp > run.maxHp * 0.7 ? 5 : 0, boss: 1 };
+    const node = BK.enter(run, ch.slice().sort((a, b) => pref[BK.nodeOf(run, b).type] - pref[BK.nodeOf(run, a).type])[0]);
+    if (['battle', 'elite', 'boss'].includes(node.type)) {
+      const { b } = BK.startBattle(run, node); let t = 0;
+      while (!b.over && t++ < 80) { botTurn(run, b, R, acc); if (!b.over) BK.endTurn(run, b); }
+      ok(b.over, 'たたかいが おわらない ' + seed + ' ' + node.id);
+      if (b.over === 'win') { const rw = BK.rewards(run, b); if (rw.cards.length && run.deck.length < 22) BK.addCard(run, rw.cards.slice().sort((x, y) => BK.CARD[y].rar - BK.CARD[x].rar)[0]); }
+    } else if (node.type === 'rest') { if (run.hp < run.maxHp * 0.65) BK.restHeal(run); else { const c = run.deck.find(x => !x.up); if (c) BK.upgradeCard(run, c.uid); } }
+    else if (node.type === 'treasure') { const id = BK.rollRelic(run, node.id); if (id) BK.gainRelic(run, id); }
+    else if (node.type === 'event') { const e = BK.eventOf(run, node.id); if (e.a.fx.heal) BK.heal(run, e.a.fx.heal); else if (e.a.fx.kakera) BK.gainKakera(run, e.a.fx.kakera); else BK.removeCard(run, run.deck.find(c => c.id === 'hitofuri').uid); }
+    else if (node.type === 'shop') { const s = BK.shopStock(run, node.id); for (const c of s.cards) if (run.kakera >= c.price && BK.CARD[c.id].rar >= 2) { run.kakera -= c.price; BK.addCard(run, c.id); } if (run.kakera >= s.remove) { run.kakera -= s.remove; BK.removeCard(run, run.deck.find(c => c.id === 'hitofuri' || c.id === 'tate').uid); } }
+  }
+  return run;
+}
+
+if (process.argv.includes('--sim')) {
+  for (const easy of [false, true]) for (const acc of [1, 0.9, 0.8, 0.65, 0.5]) {
+    let win = 0, fl = 0, hp = 0, turns = 0, bt = 0; const N = 400;
+    for (let i = 0; i < N; i++) { const r = botRun('sim' + i, acc, { easy }); if (r.over === 'win') { win++; hp += r.hp; } fl += r.floor; turns += r.stats.turns; bt += r.stats.battles; }
+    console.log(`${easy ? 'やさしい' : 'ふつう　'} せいかい${Math.round(acc * 100)}%  クリア ${(win / N * 100).toFixed(0)}%  へいきん ${(fl / N).toFixed(1)}かい  クリア時の げんき ${(hp / Math.max(1, win)).toFixed(0)}  1たたかい ${(turns / bt).toFixed(1)}番`);
+  }
+  process.exit(0);
+}
+
+// 1) 同じ たねなら 同じ 塔・同じ けっか
+const h = r => JSON.stringify([r.map, r.deck, r.hp, r.kakera, r.relics, r.floor, r.stats]);
+ok(h(botRun('abc', 0.8)) === h(botRun('abc', 0.8)), '同じ たねで けっかが ちがう');
+// 2) 地図：500の たねで、どの マスにも 行けて、きまりの マスが ある
+for (let i = 0; i < 500; i++) {
+  const m = BK.genMap('m' + i), by = t => m.filter(n => n.type === t).length;
+  ok(m.filter(n => n.f === 10).length === 1 && m.find(n => n.f === 10).type === 'boss', '10かいが ばんにんで ない');
+  ok(m.filter(n => n.f === 1).every(n => n.type === 'battle') && m.filter(n => n.f === 5).every(n => n.type === 'treasure') && m.filter(n => n.f === 9).every(n => n.type === 'rest'), 'きまりの かいが ちがう');
+  ok(by('elite') >= 1 && by('shop') >= 1, '大きな もや・みせが ない');
+  ok(m.every(n => n.f === 10 || n.next.length >= 1), '行きどまりが ある');
+}
+// 3) まぜ方の かたより（4まいを 24000回。24とおりが ほぼ 1000回ずつ）
+{ const r = BK.rng('shuffle'), cnt = {}; for (let i = 0; i < 24000; i++) { const k = r.shuffle([1, 2, 3, 4]).join(''); cnt[k] = (cnt[k] || 0) + 1; }
+  const chi = Object.values(cnt).reduce((s, n) => s + (n - 1000) ** 2 / 1000, 0); ok(Object.keys(cnt).length === 24 && chi < 41.6, 'まぜ方が かたよって いる chi=' + chi.toFixed(1)); }
+// 4) ふだの 文に 数字が 入る・きたえた ふだが ある
+for (const c of D.CARDS) { const t = BK.cardText({ id: c.id, up: false }), u = BK.cardText({ id: c.id, up: true }); ok(!/undefined|\{/.test(t + u), c.id + ' の 文が おかしい: ' + t); ok(c.up, c.id + ' に きたえた 形が ない'); }
+// 5) まけたら おわり・せいかい 100% の ロボットは よく かつ／50% だと むずかしい
+{ let w1 = 0, w5 = 0; for (let i = 0; i < 150; i++) { if (botRun('t' + i, 1).over === 'win') w1++; if (botRun('t' + i, 0.5).over === 'win') w5++; }
+  console.log(`ロボット 150回：せいかい100% → クリア ${w1}、50% → クリア ${w5}`); ok(w1 > w5, '正しく 答えても とくに ならない'); }
+console.log(bad ? `✗ ${bad} けん` : '✓ ぼうけんたいの しくみ：ぜんぶ 合格');
+process.exit(bad ? 1 : 0);
