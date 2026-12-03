@@ -44,7 +44,7 @@
       + '#mh-cls ol{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}'
       + '#mh-cls li{display:grid;grid-template-columns:2.6em 1.5em minmax(0,1fr) auto;align-items:center;gap:4px;padding:2px 6px;border-radius:8px}'
       + '#mh-cls li.me{background:#ffe7a3;font-weight:800}#mh-cls .rk{font-weight:800;color:#8a5a2b}#mh-cls .nk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
-      + '#mh-cls .nt{margin-top:4px;font-size:13px;color:#8a5a2b}#mh-cls .gap{margin-top:4px;font-weight:800;color:#c0392b;text-align:right}'
+      + '#mh-cls .nb{margin-top:6px;padding:6px 8px;border-radius:10px;background:#e9f8ea;border:2px solid #6cbf73;color:#1f5e27;font-weight:800;font-size:14px}#mh-cls .nb b{font-size:18px;color:#1f7a2e}#mh-cls .nt{margin-top:4px;font-size:13px;color:#8a5a2b}#mh-cls .gap{margin-top:4px;font-weight:800;color:#c0392b;text-align:right}'
       + '#mh-cls .ft{display:flex;justify-content:space-between;margin-top:4px;font-size:13px;color:#8a5a2b}#mh-cls .ft a{color:#8a5a2b;font-weight:800}';
     document.head.appendChild(s);
   }
@@ -70,6 +70,7 @@
     return '<div class="k">🏫 クラスの 100マス（' + OPN[op] + '）</div>'
       + '<div class="top"><span class="tr" aria-hidden="true">🏆</span><span>' + head + '</span>' + (badge ? '<span class="up">' + badge + '</span>' : '') + '</div>'
       + (near ? '<ol>' + near + '</ol>' : '') + (rk ? gap(j.near || []) : '')
+      + (j.nobi ? '<div class="nb">📈 こんしゅう のびた <b>' + j.nobi.rank + 'い</b>（−' + fmt(j.nobi.d) + '・' + j.nobi.n + 'にん ちゅう）</div>' : '')
       + (rk && !counted ? '<div class="nt">100もん ぜんぶ・9わり せいかいの かいが クラスの きろくに なるよ</div>' : '')
       + '<div class="ft"><span>' + (j.n ? j.n + 'にん ちゅう' : '') + '</span><a href="' + esc(home.href + 'index.html#crank?k=' + encodeURIComponent(k) + '&m=ta') + '">ぜんぶ みる ▶</a></div>';
   }

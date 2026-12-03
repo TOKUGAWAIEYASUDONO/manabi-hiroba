@@ -132,7 +132,11 @@
     /* 2026-12-01：ニックネームに つける しょうごう（きせかえの s:"t" の 品の ID だけ。文字は 画面の 表から 出す） */
     "CREATE TABLE IF NOT EXISTS cl_mt (code TEXT NOT NULL, mid TEXT NOT NULL, mt TEXT NOT NULL, PRIMARY KEY (code, mid))",
     /* 2026-12-02：アイコンに する きせかえた まなびっこ（素体の ID と ぼうしの ID だけ。絵は 画面の 表から 出す） */
-    "CREATE TABLE IF NOT EXISTS cl_av (code TEXT NOT NULL, mid TEXT NOT NULL, mk TEXT NOT NULL, mh TEXT, PRIMARY KEY (code, mid))"];
+    "CREATE TABLE IF NOT EXISTS cl_av (code TEXT NOT NULL, mid TEXT NOT NULL, mk TEXT NOT NULL, mh TEXT, PRIMARY KEY (code, mid))",
+    /* 2026-12-03 ユーザー「はやい子が1位は そのまま、じこベストを のばした子も ほめたい」：週（月曜〜日曜・日本の時間）ごとの のびた・がんばり。
+       cl_wk：その週に じこベストを こえた 種類ごとの 週の はじめの ベスト v0 と いまの ベスト v1。cl_wa：その週の じこベストを こえた 回数 pb・あそんだ 回数 plays・あそんだ 曜日 dm（7ビット） */
+    "CREATE TABLE IF NOT EXISTS cl_wk (code TEXT NOT NULL, mid TEXT NOT NULL, wk INTEGER NOT NULL, k TEXT NOT NULL, m TEXT NOT NULL, v0 REAL NOT NULL, v1 REAL NOT NULL, PRIMARY KEY (code, mid, wk, k, m))",
+    "CREATE TABLE IF NOT EXISTS cl_wa (code TEXT NOT NULL, mid TEXT NOT NULL, wk INTEGER NOT NULL, pb INTEGER NOT NULL, plays INTEGER NOT NULL, dm INTEGER NOT NULL, PRIMARY KEY (code, mid, wk))"];
   let made = false;
   async function ensure(db) { if (!made) { for (const s of SCHEMA) await db.prepare(s).run(); made = true; } }
   const q = (db, sql, ...a) => db.prepare(sql).bind(...a);
@@ -150,6 +154,7 @@
     await q(db, "DELETE FROM cl_rule WHERE code IN (" + old + ")", now).run();
     await q(db, "DELETE FROM cl_mt WHERE code IN (" + old + ")", now).run();
     await q(db, "DELETE FROM cl_av WHERE code IN (" + old + ")", now).run();
+    for (const t of ["cl_wk", "cl_wa"]) { await q(db, "DELETE FROM " + t + " WHERE code IN (" + old + ")", now).run(); await q(db, "DELETE FROM " + t + " WHERE wk < ?1", weekOf(now) - 1).run(); }      // 先週の ぶんまで のこす（「せんしゅうの けっか」）
     await q(db, "DELETE FROM cl_class WHERE exp <= ?1", now).run();
     await q(db, "DELETE FROM cl_sess WHERE exp <= ?1", now).run();
   }
@@ -174,8 +179,33 @@
   async function board(env, code, k, m) {
     return ranked(await all(env.DB, "SELECT s.mid, s.v, s.at, m.nick, m.emoji, t.mt, v.mk, v.mh FROM cl_score s JOIN cl_mem m ON m.code = s.code AND m.mid = s.mid LEFT JOIN cl_mt t ON t.code = s.code AND t.mid = s.mid LEFT JOIN cl_av v ON v.code = s.code AND v.mid = s.mid WHERE s.code = ?1 AND s.k = ?2 AND s.m = ?3", code, k, m), m);
   }
+  /* 週の 番号：日本の 時間（UTC+9）の 月曜 0時 から 1週。1970-01-01 は 木曜 */
+  const weekOf = ms => Math.floor((Math.floor((ms + 9 * 36e5) / 864e5) + 3) / 7);
+  const dowOf = ms => (Math.floor((ms + 9 * 36e5) / 864e5) + 3) % 7;        // 0＝月曜 〜 6＝日曜
+  const AWARDS = ["pb", "days", "plays"];      // のびたで賞（じこベストを こえた 回数）・コツコツ賞（あそんだ 日）・チャレンジ賞（あそんだ 回数）
+  const popc = n => { let c = 0; for (; n; n &= n - 1) c++; return c; };
+  const MEMJ = "JOIN cl_mem m ON m.code = x.code AND m.mid = x.mid LEFT JOIN cl_mt t ON t.code = x.code AND t.mid = x.mid LEFT JOIN cl_av v ON v.code = x.code AND v.mid = x.mid";
+  /* その週の がんばり（賞ごと）。0の 子は のせない */
+  async function awardBoards(env, code, wk) {
+    const rows = await all(env.DB, "SELECT x.mid, x.pb, x.plays, x.dm, m.nick, m.emoji, t.mt, v.mk, v.mh FROM cl_wa x " + MEMJ + " WHERE x.code = ?1 AND x.wk = ?2", code, wk);
+    const out = {};
+    for (const a of AWARDS) out[a] = ranked(rows.map(r => ({ ...r, v: a === "pb" ? r.pb : a === "days" ? popc(r.dm) : r.plays, at: 0 })).filter(r => r.v > 0), "sd");
+    return out;
+  }
+  /* 先週の どれかの 賞で 3位までの 子（👑の 札） */
+  async function crowns(env, code, now) {
+    const b = await awardBoards(env, code, weekOf(now) - 1), s = new Set();
+    for (const a of AWARDS) for (const r of b[a]) if (r.rank <= 3) s.add(r.mid);
+    return s;
+  }
+  /* のびた ランキング（その週・その種類）。d＝のばした 分（ta は 秒・sd は 問） */
+  async function nobiBoard(env, code, wk, k, m) {
+    const rows = await all(env.DB, "SELECT x.mid, x.v0, x.v1, m.nick, m.emoji, t.mt, v.mk, v.mh FROM cl_wk x " + MEMJ + " WHERE x.code = ?1 AND x.wk = ?2 AND x.k = ?3 AND x.m = ?4", code, wk, k, m);
+    return ranked(rows.map(r => ({ ...r, v: Math.round((m === "ta" ? r.v0 - r.v1 : r.v1 - r.v0) * 10) / 10, at: 0 })).filter(r => r.v > 0), "sd");
+  }
+  const withCw = (bd, cw) => { for (const r of bd) if (cw.has(r.mid)) r.cw = 1; return bd; };
   async function ruleOf(db, code) { const r = await one(db, "SELECT rule FROM cl_rule WHERE code = ?1", code); try { return r ? cleanRule(JSON.parse(r.rule)) : null; } catch (e) { return null; } }
-  const strip = r => { const o = { rank: r.rank, nick: r.nick, emoji: r.emoji, v: r.v }; if (r.mt) o.mt = r.mt; if (r.mk) { o.mk = r.mk; if (r.mh) o.mh = r.mh; } return o; };
+  const strip = r => { const o = { rank: r.rank, nick: r.nick, emoji: r.emoji, v: r.v }; if (r.mt) o.mt = r.mt; if (r.mk) { o.mk = r.mk; if (r.mh) o.mh = r.mh; } if (r.cw) o.cw = 1; if (r.v0 != null) { o.v0 = r.v0; o.v1 = r.v1; } return o; };
   const MT_RE = /^t-[a-z0-9-]{1,24}$/, MH_RE = /^h-[a-z0-9-]{1,24}$/;
   /* じぶんの まわり：1位・じぶんの 1つ上・じぶん・1つ下（3人に みたなければ 下を 足す）。2026-12-01 単元カード・モードえらび・リザルト用 */
   function near(bd, mid) {
@@ -224,7 +254,7 @@
       await q(db, "INSERT INTO cl_mem (code, mid, mk, nick, emoji, joined) VALUES (?1, ?2, ?3, ?4, ?5, ?6)", code, mid, await sha(mk), n[0], n[1], now).run();
       return res(200, { code, mid, mk, nick: n[0], emoji: n[1], title: c.title, exp: c.exp });
     }
-    if (a === "me" || a === "put" || a === "rank" || a === "leave" || a === "ranks" || a === "nick") {
+    if (a === "me" || a === "put" || a === "rank" || a === "leave" || a === "ranks" || a === "nick" || a === "nobi" || a === "week") {
       const me = await member(env, b, now); if (!me) return E(404, "member");
       if ("mt" in b && a !== "leave") {      // しょうごう：ID の 形だけ たしかめる（ない・ちがう 形なら はずす）
         if (typeof b.mt === "string" && MT_RE.test(b.mt)) await q(db, "INSERT INTO cl_mt (code, mid, mt) VALUES (?1, ?2, ?3) ON CONFLICT (code, mid) DO UPDATE SET mt = excluded.mt", me.code, me.mid, b.mt).run();
@@ -244,11 +274,31 @@
         await q(db, "UPDATE cl_mem SET nick = ?1 WHERE code = ?2 AND mid = ?3", nick, me.code, me.mid).run();
         return res(200, { nick });
       }
-      if (a === "me") return res(200, { nick: me.nick, emoji: me.emoji, title: me.title, exp: me.exp, rule: await ruleOf(db, me.code) });
+      if (a === "me") {
+        /* last：せんしゅうの けっか（月曜に 子どもの 画面で 1回 見せる。どんぐりは 子どもの 端末で わたす） */
+        const lw = weekOf(now) - 1, lb = await awardBoards(env, me.code, lw), last = { wk: lw, top: {}, pb: 0 };
+        for (const x of AWARDS) { const r = lb[x].find(y => y.mid === me.mid); if (r) { if (r.rank <= 3) last.top[x] = r.rank; if (x === "pb") last.pb = r.v; } }
+        return res(200, { nick: me.nick, emoji: me.emoji, title: me.title, exp: me.exp, rule: await ruleOf(db, me.code), last });
+      }
+      /* nobi：その 種類の こんしゅうの のびた ランキング */
+      if (a === "nobi") {
+        if (typeof b.k !== "string" || !KEY_RE.test(b.k) || !MODES.includes(b.m)) return E(400, "k");
+        const bd = withCw(await nobiBoard(env, me.code, weekOf(now), b.k, b.m), await crowns(env, me.code, now)), mine = bd.find(x => x.mid === me.mid);
+        return res(200, { n: bd.length, top: bd.slice(0, TOP).map(x => ({ ...strip(x), me: x.mid === me.mid })), me: mine ? strip(mine) : null, near: near(bd, me.mid) });
+      }
+      /* week：こんしゅうの がんばり（3つの 賞）と じぶんの 数。prev＝1 で せんしゅう */
+      if (a === "week") {
+        const wk = weekOf(now) - (b.prev === 1 ? 1 : 0), bs = await awardBoards(env, me.code, wk), cw = await crowns(env, me.code, now), out = {};
+        for (const x of AWARDS) { const bd = withCw(bs[x], cw), mine = bd.find(y => y.mid === me.mid); out[x] = { n: bd.length, top: bd.slice(0, TOP).map(y => ({ ...strip(y), me: y.mid === me.mid })), me: mine ? strip(mine) : null, near: near(bd, me.mid) }; }
+        const dl = Math.max(0, 7 - dowOf(now));      // のこり 日
+        return res(200, { wk, left: dl, aw: out, cw: cw.has(me.mid) ? 1 : 0, nick: me.nick, emoji: me.emoji, title: me.title });
+      }
       if (a === "leave") {
         await q(db, "DELETE FROM cl_score WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
         await q(db, "DELETE FROM cl_mt WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
         await q(db, "DELETE FROM cl_av WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
+        await q(db, "DELETE FROM cl_wk WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
+        await q(db, "DELETE FROM cl_wa WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
         await q(db, "DELETE FROM cl_mem WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();
         return res(200, {});
       }
@@ -264,13 +314,23 @@
         let was = 0; if (up && old) { const b0 = await board(env, me.code, b.k, b.m), m0 = b0.find(x => x.mid === me.mid); was = m0 ? m0.rank : 0; }      // 記録が よくなる 前の 順位（はじめての 記録は 0）
         if (up) await q(db, "INSERT INTO cl_score (code, mid, k, m, v, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT (code, mid, k, m) DO UPDATE SET v = excluded.v, at = excluded.at",
           me.code, me.mid, b.k, b.m, v, now).run();
-        const bd = await board(env, me.code, b.k, b.m), mine = bd.find(x => x.mid === me.mid);
-        return res(200, { up, best: mine ? mine.v : v, rank: mine ? mine.rank : 0, was: up ? was : (mine ? mine.rank : 0), n: bd.length, near: near(bd, me.mid) });
+        /* こんしゅうの がんばり：あそんだ 回数・曜日、じこベストを こえた 回数（はじめての 記録は こえたに 入れない）と のびた 分 */
+        const wk = weekOf(now), pb = up && old ? 1 : 0;
+        await q(db, "INSERT INTO cl_wa (code, mid, wk, pb, plays, dm) VALUES (?1, ?2, ?3, ?4, 1, ?5) ON CONFLICT (code, mid, wk) DO UPDATE SET pb = pb + excluded.pb, plays = MIN(plays + 1, 9999), dm = dm | excluded.dm",
+          me.code, me.mid, wk, pb, 1 << dowOf(now)).run();
+        if (pb) await q(db, "INSERT INTO cl_wk (code, mid, wk, k, m, v0, v1) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT (code, mid, wk, k, m) DO UPDATE SET v1 = excluded.v1",
+          me.code, me.mid, wk, b.k, b.m, old.v, v).run();
+        const cw = await crowns(env, me.code, now);
+        const bd = withCw(await board(env, me.code, b.k, b.m), cw), mine = bd.find(x => x.mid === me.mid);
+        const out = { up, best: mine ? mine.v : v, rank: mine ? mine.rank : 0, was: up ? was : (mine ? mine.rank : 0), n: bd.length, near: near(bd, me.mid) };
+        const nb = await nobiBoard(env, me.code, wk, b.k, b.m), nm = nb.find(x => x.mid === me.mid);
+        if (nm) out.nobi = { rank: nm.rank, n: nb.length, d: nm.v, v0: nm.v0, v1: nm.v1, pb: !!pb };
+        return res(200, out);
       }
       /* rank：k・m が なければ 種類の 一覧 */
       if (b.k == null) return res(200, { title: me.title, nick: me.nick, emoji: me.emoji, kinds: await kinds(env, me.code) });
       if (typeof b.k !== "string" || !KEY_RE.test(b.k) || !MODES.includes(b.m)) return E(400, "k");
-      const bd = await board(env, me.code, b.k, b.m), mine = bd.find(x => x.mid === me.mid);
+      const bd = withCw(await board(env, me.code, b.k, b.m), await crowns(env, me.code, now)), mine = bd.find(x => x.mid === me.mid);
       return res(200, { title: me.title, n: bd.length, top: bd.slice(0, TOP).map(x => ({ ...strip(x), me: x.mid === me.mid })), me: mine ? strip(mine) : null, near: near(bd, me.mid) });
     }
     /* ここから 先生（ログインが いる） */
@@ -311,7 +371,7 @@
     }
     const c = await ownClass(env, who, b.code, now); if (!c) return E(404, "class");
     if (a === "del") {
-      for (const t of ["cl_score", "cl_mem", "cl_rule", "cl_mt", "cl_av", "cl_class"]) await q(db, "DELETE FROM " + t + " WHERE code = ?1", c.code).run();
+      for (const t of ["cl_score", "cl_mem", "cl_rule", "cl_mt", "cl_av", "cl_wk", "cl_wa", "cl_class"]) await q(db, "DELETE FROM " + t + " WHERE code = ?1", c.code).run();
       return res(200, {});
     }
     if (a === "title") { const t = cleanTitle(b.title); if (!t) return E(400, "title"); await q(db, "UPDATE cl_class SET title = ?1 WHERE code = ?2", t, c.code).run(); return res(200, { title: t }); }
@@ -327,6 +387,7 @@
       await q(db, "DELETE FROM cl_score WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
       await q(db, "DELETE FROM cl_mt WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
       await q(db, "DELETE FROM cl_av WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
+      for (const t of ["cl_wk", "cl_wa"]) await q(db, "DELETE FROM " + t + " WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
       await q(db, "DELETE FROM cl_mem WHERE code = ?1 AND mid = ?2", c.code, b.mid).run();
       return res(200, {});
     }
@@ -337,7 +398,7 @@
     return E(400, "a");
   }
 
-  const API = { SB_NAME, NICK_ADJ, PUBLIC, ENDPOINT, KEEP, MEMO, TOK, CODE_CH, CODE_LEN, cleanRule, inSchool, RMODES, MAX_CLASS, MAX_MEM, TOP, MODES, KEY_RE,
+  const API = { weekOf, dowOf, AWARDS, SB_NAME, NICK_ADJ, PUBLIC, ENDPOINT, KEEP, MEMO, TOK, CODE_CH, CODE_LEN, cleanRule, inSchool, RMODES, MAX_CLASS, MAX_MEM, TOP, MODES, KEY_RE,
     normCode, okCode, keyOf, cleanScore, better, cleanTitle, expOf, pickNick, ranked, verifyGoogle, handleGet, handlePost,
     _reset() { made = false; keyCache = null; } };
   if (typeof module === "object" && module.exports) module.exports = API;
