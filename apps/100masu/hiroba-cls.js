@@ -71,6 +71,7 @@
       + '<div class="top"><span class="tr" aria-hidden="true">🏆</span><span>' + head + '</span>' + (badge ? '<span class="up">' + badge + '</span>' : '') + '</div>'
       + (near ? '<ol>' + near + '</ol>' : '') + (rk ? gap(j.near || []) : '')
       + (j.nobi ? '<div class="nb">📈 こんしゅう のびた <b>' + j.nobi.rank + 'い</b>（−' + fmt(j.nobi.d) + '・' + j.nobi.n + 'にん ちゅう）</div>' : '')
+      + (rk === 1 && j.up && j.n >= (CL.SP_MIN || 3) ? '<div class="nb">🏆 クラスで 1いに なったよ！ はじめての ときは、ホームに もどると とくべつな きせかえが もらえるよ</div>' : '')
       + (rk && !counted ? '<div class="nt">100もん ぜんぶ・9わり せいかいの かいが クラスの きろくに なるよ</div>' : '')
       + '<div class="ft"><span>' + (j.n ? j.n + 'にん ちゅう' : '') + '</span><a href="' + esc(home.href + 'index.html#crank?k=' + encodeURIComponent(k) + '&m=ta') + '">ぜんぶ みる ▶</a></div>';
   }
