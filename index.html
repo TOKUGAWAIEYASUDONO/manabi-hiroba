@@ -1469,7 +1469,7 @@ body[data-sg="s"] .sgsel h2{color:#fff;text-shadow:0 2px 0 #1b1530}body[data-sg=
 .isle-spot::after{content:"＋";font-weight:800;color:#d96a00;font-size:20px;line-height:1}
 .isle-spot:focus-visible{outline:4px solid var(--edge);outline-offset:2px}
 .isle-st:not(.placing) .isle-decor:hover img{transform:scale(1.05)}
-.isle-mk{position:absolute;width:6.6%;transform:translate(-50%,-92%);transition:left 2.4s linear,top 2.4s linear;pointer-events:none}
+.isle-mk{position:absolute;width:6.6%;transform:translate(-50%,-92%);transition:left 2.4s linear,top 2.4s linear;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.isle-mk.calm{transition:left 5s linear,top 5s linear}.isle-st.placing .isle-mk{pointer-events:none}.isle-mk.isle-jump{animation:isleJump .45s ease-out}@keyframes isleJump{40%{translate:0 -30%}}
 .isle-mk img{width:100%;display:block;animation:isleHop .6s ease-in-out infinite}
 .isle-sway{animation:isleSway 3.6s ease-in-out infinite}img.isle-fx.isle-sway{animation-name:isleSwayF}
 .isle-wob{animation:isleWob .5s ease-out!important}
@@ -1478,7 +1478,7 @@ body[data-sg="s"] .sgsel h2{color:#fff;text-shadow:0 2px 0 #1b1530}body[data-sg=
 @keyframes isleSway{50%{transform:rotate(2deg)}}
 @keyframes isleSwayF{50%{transform:translate(-50%,-96%) rotate(2deg)}}
 @keyframes isleWob{30%{transform:translate(-50%,-96%) scale(1.12,.9)}60%{transform:translate(-50%,-96%) scale(.94,1.1)}}
-@media (prefers-reduced-motion:reduce){.isle-spot,.isle-mk img,.isle-sway,.isle-wob{animation:none!important}.isle-mk{transition:none}}
+@media (prefers-reduced-motion:reduce){.isle-spot,.isle-mk img,.isle-sway,.isle-wob,.isle-mk.isle-jump{animation:none!important}}
 .isle-btns{display:flex;gap:6px;justify-content:flex-end;width:min(100%,1040px,117vh);margin:6px auto 0}
 .isle-btns .btn{min-width:44px;min-height:44px}
 .hc{aspect-ratio:1;min-height:48px;background:rgba(255,255,255,.6);border:3px dashed rgba(22,55,42,.4);border-radius:12px;padding:4px;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -3100,7 +3100,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
 <script src="data/classlib.js?v=cd7bdbb1"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=8e87548d"></script>
+<script src="data/collection.js?v=c5759d50"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -3608,7 +3608,7 @@ const TX={
  "col.mk.got":[n=>`${n}が なかまに なったよ！`],"col.mk.close":["とじる"],
  
  "col.mk.next0":["れんしゅうを 1かい（5問《もん》）すると、さいしょの なかまが 来《き》てくれるよ。","れんしゅうを 1かい（5もん）すると、さいしょの なかまが きてくれるよ。"],
- "col.mk.next":["単元《たんげん》を 1つ「できた」に すると、つぎの なかまを えらべるよ。","たんげんを 1つ「できた」に すると、つぎの なかまを えらべるよ。"],
+ "col.mk.next":["同《おな》じ 単元《たんげん》を、べつの 日《ひ》に 2回《かい》 れんしゅうして、どちらも 10問《もん》に 7問《もん》 いじょう 正解《せいかい》すると、つぎの なかまを 1たい えらべるよ。","おなじ たんげんを、べつの ひに 2かい れんしゅうして、どちらも 10もんに 7もん いじょう せいかいすると、つぎの なかまを 1たい えらべるよ。"],"col.mk.pend":[n=>`あと 1日《にち》の 単元《たんげん》が ${n}こ あるよ。べつの 日《ひ》に もう 1回《かい》 れんしゅうしよう！`,n=>`あと 1にちの たんげんが ${n}こ あるよ。べつの ひに もう 1かい れんしゅうしよう！`],"col.mk.pend0":["まず、すきな 単元《たんげん》を 1回《かい》 れんしゅうして みよう。","まず、すきな たんげんを 1かい れんしゅうして みよう。"],
  "col.mk.next.all":["いまは みんな なかま！ あたらしい なかまも じゅんびちゅうだよ。"],
  "col.mk.st.0":["であったよ"],"col.mk.st.1":["なかよし"],"col.mk.st.2":["いっしょに まなぶ なかま"],
  "col.mk.left":[(s,n)=>`${s}を べつの 日《ひ》に れんしゅうすると、なかよしが ふえるよ。つぎの すがたまで あと ${n}。`,(s,n)=>`${s}を べつの ひに れんしゅうすると、なかよしが ふえるよ。つぎの すがたまで あと ${n}。`],
@@ -3673,7 +3673,7 @@ const TX={
  "col.mk.c.kotohane.say":["ことばの 種《たね》を 集《あつ》めて、すてきな お話《はなし》を 育《そだ》てるよ。","ことばの たねを あつめて、すてきな おはなしを そだてるよ。"],
  "col.mk.c.chizupon":["ちずぽん"],"col.mk.c.chizupon.kind":["好奇心《こうきしん》いっぱい","しりたがりやさん"],"col.mk.c.chizupon.like":["地図《ちず》の 丘《おか》","ちずの おか"],
  "col.mk.c.chizupon.say":["地図《ちず》を ひらけば、知《し》らない 町《まち》も 友《とも》だちに なるよ。","ちずを ひらけば、しらない まちも ともだちに なるよ。"],
- "col.mk.c.eimaru":["えいまる"],"col.mk.c.eimaru.kind":["元気《げんき》で 人《ひと》なつっこい","げんきで ひとなつっこい"],"col.mk.c.eimaru.like":["ことばの 港《みなと》","ことばの みなと"],
+ "col.mk.c.hatenappa":["はてなっぱ"],"col.mk.c.hatenappa.kind":["ふしぎが 大好《だいす》き","ふしぎが だいすき"],"col.mk.c.hatenappa.like":["はっぱの 研究所《けんきゅうじょ》","はっぱの けんきゅうじょ"],"col.mk.c.hatenappa.say":["虫《むし》めがねで のぞくと、小《ちい》さな「なぜ？」が いっぱい 見《み》つかるよ。","むしめがねで のぞくと、ちいさな「なぜ？」が いっぱい みつかるよ。"],"col.mk.c.eimaru":["えいまる"],"col.mk.c.eimaru.kind":["元気《げんき》で 人《ひと》なつっこい","げんきで ひとなつっこい"],"col.mk.c.eimaru.like":["ことばの 港《みなと》","ことばの みなと"],
  "col.mk.c.eimaru.say":["世界《せかい》の あいさつを 覚《おぼ》えて、みんなに 笑顔《えがお》を 届《とど》けるよ。","せかいの あいさつを おぼえて、みんなに えがおを とどけるよ。"],
  /* v2：たんけんチケット・ひろばたんけん・たんけんメモ */
  "col.tk.name":["たんけんチケット"],"col.tk.go":["たんけんに いく"],
@@ -5510,7 +5510,7 @@ function renderHiroba(){
   setLG(ui.grade); HS={sel:null,shop:false,gift:0,cap:0,done:0,mkGot:null,mkInfo:null,mkGrow:[],tab:"d",kzMsg:null,ya:false,pane:null,isle:null,iv:null,sbNew:null,sbTab:null,sbMsg:null};
   { const S0=colGet(); colStSync(S0); if(COL.yaCheck(S0,yaExt()).length) colSave(); }
   app.innerHTML=`<div class="hb"></div>`;
-  Promise.all([loadScript("data/hiroba-art.js?v=eddf43ff",()=>!!document.getElementById("hiroba-art")),loadScript("data/hiroba-island.js?v=2",()=>!!window.MH_ISLE)]).then(()=>{ if(params().path==="hiroba") hbDraw(true); },()=>{ app.innerHTML=`<div class="q">${T("col.err")}</div>`; });
+  Promise.all([loadScript("data/hiroba-art.js?v=eddf43ff",()=>!!document.getElementById("hiroba-art")),loadScript("data/hiroba-island.js?v=3",()=>!!window.MH_ISLE)]).then(()=>{ if(params().path==="hiroba") hbDraw(true); },()=>{ app.innerHTML=`<div class="q">${T("col.err")}</div>`; });
 }
 function hbDraw(first){
   const S=colTouch(), today=colToday(), P=COL.parts(S), pm={}; P.forEach(p=>{ pm[p.id]=p; });
@@ -5559,6 +5559,7 @@ function hbDraw(first){
     <div class="hud rt">
       ${tk?`<button type="button" class="hrb go" id="hbTk"${tk.ok?"":" disabled"}>${svgU("h-door")}<span><b>${T("col.tk.go")}</b><small>${tk.ok?T("col.hud.tk.ok",tk.n):tk.why==="none"?T("col.hud.tk.left",Math.max(1,COL.TK_STARS-S.tk.star)):T("col.tk.day")}</small></span></button>`:""}
       ${colTanken()?`<button type="button" class="hrb go" id="hbBoss">${svgU("a-boss")}<span><b>${T("col.hud.tan")}</b><small>${T("col.hud.tan.d")}</small></span></button>`:""}
+      <button type="button" class="hrb" data-pane="mate"><i aria-hidden="true">${ic("users")}</i><span><b>${T("col.hud.mate")}</b><small>${T("col.hud.mate.d")}</small></span></button>
       <button type="button" class="hrb" data-pane="shop"><i aria-hidden="true">${ic("pencil")}</i><span><b>${T("col.hud.deco")}</b><small>${T("col.hud.deco.d")}</small></span></button>
       <button type="button" class="hrb" onclick="go('#record')"><i aria-hidden="true">${ic("trophy")}</i><span><b>${T("col.ya.t")}</b><small>${T("col.hud.ya.d")}</small></span></button>
       ${nx.length?`<div class="nx"><b>${T("col.next")}</b><span class="nxs">${nx.map(id=>`<img class="art sil" src="vendor/img/island/${id}-256.webp?v=1" alt="" width="44" height="44" decoding="async">`).join("")}</span><small>${T("col.next.how")}</small></div>`:""}
@@ -5795,7 +5796,7 @@ function mkRowHtml(S){
 }
 function mkZkHtml(S){
   const have=COL.MK.filter(c=>S.mk.own[c.id]).length, n=COL.mkAvail(S);
-  const nx=!S.mk.w?T("col.mk.next0"):COL.mkFree(S).length?T("col.mk.next"):T("col.mk.next.all");
+  const nx=!S.mk.w?T("col.mk.next0"):COL.mkFree(S).length?T("col.mk.next")+" "+(pend=>pend?T("col.mk.pend",pend):T("col.mk.pend0"))(Object.keys(S.u).filter(id=>S.u[id][0]===1&&S.u[id][1]).length):T("col.mk.next.all");
   const cards=COL.MK.map(c=>{ const o=S.mk.own[c.id];
     if(o){ const st=COL.mkStage(S,c.id), eq=COL.kzOf(S,c.id); return `<button type="button" class="mkz on${HS.mkInfo===c.id?" sel":""}" data-mki="${c.id}" aria-expanded="${HS.mkInfo===c.id}" aria-controls="mkInfo">${mkDress(c,st,256,eq,"",!!o.k)}<b>${mkNm(c.id)}</b>${kzTitle(eq)}${mkHearts(st)}</button>`; }
     return `<div class="mkz off">${mkImg(c,0,128)}<b>${mkNm(c.id)}</b><small>${T("col.mk.where",T("col.mk.s."+c.subj))}</small></div>`; }).join("")
@@ -5858,7 +5859,8 @@ function hbIsle(root,S,pm,D){
   if(HS.isle) HS.isle.destroy();
   HS.isle=I.mount(host,{world:w,placing:!!HS.sel,sel:HS.sel,mates,cover:1,zoom:HS.iv,scroll:sc,aria:T("col.grid"),
     spotLabel:c=>T("col.cell",c),decorLabel:id=>T("col.d."+id),
-    onSpot:c=>hbCell(c),onDecor:c=>hbCell(c),onZoom:z=>{ HS.iv=z; }});
+    onSpot:c=>hbCell(c),onDecor:c=>hbCell(c),onZoom:z=>{ HS.iv=z; },
+    onMate:()=>{ if(HS.sel||HS.pane==="mate") return; sfx("click"); setTimeout(()=>{ if(params().path!=="hiroba"||HS.sel) return; HS.shop=false; HS.pane="mate"; hbDraw(false); },450); }});      // 島の まなびっこを おすと はねて、なかまの 画面が ひらく
   root.querySelectorAll("[data-iz]").forEach(b=>b.onclick=()=>{ const f=+b.dataset.iz; if(f) HS.isle.zoom(f); else HS.isle.home(); });
 }
 

@@ -421,11 +421,11 @@ t("ひろばたんけんの地図：ひろばの物が多いほど、かべが�
 });
 /* ---------- v3.0：まなびっこ ---------- */
 const OLD_HR1 = "HR11CA00-U00F0000-33000000-05023IAP-B7C20001-000001KW-00000000-00000000-00000000-00000000-00000000-000017I";   // v3.0 の前の版で作った文字
-t("まなびっこ：表は4たい・番号は重ならない・絵がそろっている", () => {
+t("まなびっこ：表は5たい・番号は重ならない・絵がそろっている", () => {
   assert.deepStrictEqual(C.MK.map(c => c.id), C.MK_IDS); assert.strictEqual(new Set(C.MK_IDS).size, C.MK_IDS.length);
-  assert.deepStrictEqual(C.MK.map(c => c.subj).sort(), ["e", "j", "m", "s"]); assert(C.MK.every(c => /^[a-z]+$/.test(c.art)));
+  assert.deepStrictEqual(C.MK.map(c => c.subj).sort(), ["e", "j", "m", "r", "s"]); assert(C.MK.every(c => /^[a-z]+$/.test(c.art)));
   for (const c of C.MK) for (const st of C.MK_ART) for (const px of [128, 256]) assert(fs.existsSync(path.join(__dirname, "..", "vendor/img/manabikko", `${c.art}-${st}-v3-${px}.webp`)), c.art + st + px);
-  assert.deepStrictEqual(C.MK_SOON, ["r"]);
+  assert.deepStrictEqual(C.MK_SOON, []);
 });
 t("まなびっこ：はじめの日、1回 れんしゅうすると かならず 1たい えらべる（候補は3つ）", () => {
   const S = C.fresh(D); assert.strictEqual(C.mkAvail(S), 0);
@@ -520,7 +520,7 @@ t("バックアップ：v3.0 の前の HR1 も 読める。合成した あと�
   const r = C.hrParse(OLD_HR1); assert(r); assert.strictEqual(r.mk, null);
   assert.strictEqual(r.e, 30); assert.deepStrictEqual(r.own, ["tree", "flower"]); assert.deepStrictEqual(r.mo, ["school"]); assert.strictEqual(r.u["s4-kencho-th"], 3);
   const L = C.fresh(D + 9); C.hrMerge(L, r, D + 9);
-  assert.deepStrictEqual(L.mk.q.slice().sort(), ["*", "e", "m", "m", "s"]); assert.strictEqual(L.mk.w, 1); assert.strictEqual(C.mkAvail(L), 4);
+  assert.deepStrictEqual(L.mk.q.slice().sort(), ["*", "e", "m", "m", "s"]); assert.strictEqual(L.mk.w, 1); assert.strictEqual(C.mkAvail(L), 5);
   C.hrMerge(L, C.hrParse(OLD_HR1), D + 9); assert.strictEqual(L.mk.q.length, 5);
   const P = C.fresh(D + 9); run(P, D + 9, [U("m3-amari")]); C.mkPick(P, "sankakuru", D + 9);            // この端末で はじめの1たいを もう もらった
   C.hrMerge(P, C.hrParse(OLD_HR1), D + 9); assert(!P.mk.q.includes("*")); assert.deepStrictEqual(P.mk.q.slice().sort(), ["e", "m", "m", "s"]);
