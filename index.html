@@ -5473,13 +5473,15 @@ function dgPlayUnit(id){
 }
 const dgShort=(n,lbl)=>`<button type="button" class="btn s dg-need" data-dg="1" data-dgs="${n}" aria-label="${esc(rbp(T("dg.short",n)+"・"+T("dg.t")))}">${acornSvg("ac")}${lbl}</button>`;      // たりない：おすと もらいかた（2026-12-03）
 /* きょうの ミッション（2026-12-03 見本）：どんぐりの もらいかたから 3つ。ホームの 入り口と シートの 上に 出す */
-const msPick=()=>{ try{ return typeof clsPickUnits==="function"?(clsPickUnits()||[]).map(x=>x&&x.id).filter(id=>UBY[id]):[]; }catch(e){ return []; } };
+const msPickRaw=()=>{ try{ return typeof clsPickUnits==="function"?(clsPickUnits()||[]).filter(x=>x&&UBY[x.id]):[]; }catch(e){ return []; } };
+const msPick=()=>msPickRaw().map(x=>x.id);
+const msAim=()=>{ const L=msPickRaw(), a=L.find(x=>x.aim); return a?a.id:null; };      // きょうの ねらいめ（★が すくない 順の 先頭。まんべんなく）
 function dgMissions(S,today){
   const d=S.day, u=S.u, ttl=id=>UBY[id]?UBY[id].title:"", w=dgWays(S,today), by=k=>w.find(x=>x.k===k);
   /* 先生が えらんだ 単元（clsPickUnits：先生の おすすめ [{id,kind,days}]。スレッド「先生がえらんだ単元にボーナス」で 作る。無い あいだは []）を 先に（2026-12-03 ユーザー） */
   const tp=msPick(), pr=L=>L.slice().sort((x,y)=>(tp.includes(y[0])?1:0)-(tp.includes(x[0])?1:0));
   const c=pr(by("can").units.filter(x=>x[1])), m=pr(by("mas").units), r=pr(by("rv").units);
-  const tpNew=tp.find(id=>!u[id]||(u[id][0]===1&&!u[id][1]));      // まだ 7わりに なっていない おすすめ単元
+  const tpNew=msAim()||tp.find(id=>!u[id]||(u[id][0]===1&&!u[id][1]));      // ねらいめ（aim）を 先に      // まだ 7わりに なっていない おすすめ単元
   const doneU=Object.keys(u).some(id=>UBY[id]&&u[id][2]===today&&u[id][0]>=2);
   const tpFirst=L=>L.length&&tp.includes(L[0][0]);
   const um=tpNew&&!tpFirst(c)&&!tpFirst(m)?{t:T("ms.tp",ttl(tpNew)),g:2,id:tpNew,tmr:1,tp:1}:c.length?{t:T("ms.can",ttl(c[0][0])),g:2,id:c[0][0]}:m.length?{t:T("ms.mas",ttl(m[0][0])),g:3,id:m[0][0]}:r.length?{t:T("ms.rv",ttl(r[0][0])),g:1,id:r[0][0]}:{t:T("ms.new"),g:2,tmr:1};
