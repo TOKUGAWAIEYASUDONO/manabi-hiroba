@@ -4,7 +4,8 @@
 (function () {
   "use strict";
   const BK = window.BK, D = window.BK_DATA, ART = window.BK_ART.get, stage = document.getElementById("stage");
-  const SAVE = "mh_bouken_try", IMG = "img/";
+  const PATH = window.BK_PATH || { img: "img/", vendor: "../../vendor/" };
+  const SAVE = "mh_bouken_try", IMG = PATH.img;
   const $ = (s, r) => (r || stage).querySelector(s), $$ = (s, r) => [...(r || stage).querySelectorAll(s)];
   const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
   const ic = (k, cls) => `<span class="ic ${cls || ""}">${ART(k)}</span>`;
@@ -24,7 +25,7 @@
   let zzLoad = null;
   function sfx(k) {
     if (!G.snd) return;
-    if (typeof zzfx !== "function") { if (!zzLoad) zzLoad = new Promise(ok => { const s = document.createElement("script"); s.src = "../../vendor/zzfx-1.4.0.micro.min.js"; s.onload = ok; document.head.appendChild(s); }).then(() => { try { zzfxV = .16; } catch (e) {} }); zzLoad.then(() => sfx(k)); return; }
+    if (typeof zzfx !== "function") { if (!zzLoad) zzLoad = new Promise(ok => { const s = document.createElement("script"); s.src = PATH.vendor + "zzfx-1.4.0.micro.min.js"; s.onload = ok; document.head.appendChild(s); }).then(() => { try { zzfxV = .16; } catch (e) {} }); zzLoad.then(() => sfx(k)); return; }
     try { if (zzfxX.state === "suspended") zzfxX.resume(); zzfx(...SFX[k]); } catch (e) {}
   }
 
