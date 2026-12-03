@@ -5244,7 +5244,12 @@ function udCount(ids){ const o=udDay(); ids.forEach(id=>{ if(uIsMath(id)) o.c[id
 function udNextUnit(id){
   const u=UBY[id]; if(!u||!SI||!uIsMath(id)) return null;
   const b=bests(), gid=SI.groupOf(u), pool=UREADY.filter(v=>v.subj==="sansu"&&v.g===u.g&&v.id!==id&&!uBattleOk(v.id,b));
-  const same=pool.filter(v=>SI.groupOf(v)===gid), list=same.length?same:pool; if(!list.length) return null;
+  /* 2026-12-03 ユーザー「なるべく 履修中の ものを 優先」：先生が えらんだ 授業中・テストの 単元（clsPickUnits。べつの スレッドで 作る。ない ときは 今までどおり）
+     その 単元 → その 単元と おなじ まとまり → おなじ まとまり → おなじ 学年 の じゅん */
+  let pk=[]; try{ pk=typeof clsPickUnits==="function"?(clsPickUnits()||[]).map(x=>x&&x.id).filter(id=>UBY[id]):[]; }catch(e){ pk=[]; }
+  const pkG=new Set(pk.map(id=>SI.groupOf(UBY[id])).filter(Boolean));
+  const tiers=[pool.filter(v=>pk.includes(v.id)),pool.filter(v=>pkG.has(SI.groupOf(v))),pool.filter(v=>SI.groupOf(v)===gid),pool];
+  const list=tiers.find(t=>t.length); if(!list) return null;
   const best=list.reduce((a,v)=>uStarSum(v.id,b)>uStarSum(a.id,b)?v:a);
   return {u:best,left:9-uStarSum(best.id,b)};
 }
