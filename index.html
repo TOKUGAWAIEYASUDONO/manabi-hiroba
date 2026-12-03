@@ -4456,7 +4456,7 @@ function ksHow(S,k){
 }
 function ksDraw(keep){
   const S=colGet(), bal=COL.balance(S), eq=COL.kzOf(S,"sb"), tab=KS.tab;
-  const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t);
+  const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t).sort((a,b)=>ksRare(a)-ksRare(b)||(a.price?0:1)-(b.price?0:1)||(a.price||0)-(b.price||0));      // レア度の じゅん（同じ レア度は 買う物を さきに・やすい じゅん。2026-12-03 ユーザー「ねこじゃらし レアなのに 場所が おかしい」）
   const has=x=>x.sb?S.sb.o.includes(x.id):COL.kzHas(S,x.id), on=x=>x.sb?S.sb.c===x.id:eq[x.s]===x.id;
   const nm=x=>x.sb?sbNm(x.id):kzNm(x.id), price=x=>x.sb?COL.SB_PRICE:x.price;
   const items=list(tab), cur=items.find(x=>x.id===KS.sel&&!has(x))||null; if(!cur) KS.sel=null;
