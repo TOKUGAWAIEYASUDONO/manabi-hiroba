@@ -100,12 +100,13 @@
   /* まなびっこ（v3.0）。MK_IDS は バックアップ・（のちの）友だち対戦で送る番号なので、追加だけ。順番を変えない。
      subj は 単元 ID の1字目と同じ。art は vendor/img/manabikko/{art}-{base|grown|joy}-v3-{256|128}.webp（null なら絵がまだ＝出さない）。
      理科（r）など 絵のない教科は MK_SOON に 書いておき、画面では「もうすぐ」の枠だけ出す */
-  const MK_IDS = ["sankakuru", "kotohane", "chizupon", "eimaru"];
+  const MK_IDS = ["sankakuru", "kotohane", "chizupon", "eimaru", "hatenappa"];
   const MK = [
     { id: "sankakuru", subj: "m", art: "math" }, { id: "kotohane", subj: "j", art: "japanese" },
-    { id: "chizupon", subj: "s", art: "social" }, { id: "eimaru", subj: "e", art: "english" }
+    { id: "chizupon", subj: "s", art: "social" }, { id: "eimaru", subj: "e", art: "english" },
+    { id: "hatenappa", subj: "r", art: "science" }      // 理科の子（2026-12-03 ユーザー決定「理科の子を 1たいだけ 足す」）
   ];
-  const MK_SOON = ["r"];
+  const MK_SOON = [];
   const MK_BY = {}; MK.forEach(c => { MK_BY[c.id] = c; });
   const MK_STAGE = [0, 3, 8], MK_CAND = 3, MK_SHOW = 3, MK_QMAX = 24, MK_ART = ["base", "grown", "joy"];
   const QCODE = "*mjser";        // q の中身：* はじめの1たい／m j s e r その教科の「できた」
