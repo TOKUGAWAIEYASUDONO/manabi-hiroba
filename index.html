@@ -2218,6 +2218,18 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 .sdoor .dst{font-size:14px;font-weight:700;opacity:1;letter-spacing:0}
 .udarr{text-align:center;color:var(--btl);font-size:18px;line-height:1;margin:8px 0 -4px}
 .udebtn{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;margin:8px auto 0;text-align:left;font:inherit;cursor:pointer;background:var(--btl);color:#fff;border:3px solid var(--edge);border-radius:18px;box-shadow:0 5px 0 var(--edge);padding:10px 14px;min-height:84px}
+.tn-vs{margin:10px 0;padding:10px 12px 12px;border:4px solid var(--edge);border-radius:20px;background:linear-gradient(var(--cream1),var(--cream2));box-shadow:0 5px 0 var(--edge);color:var(--ink)}
+.tn-vh{margin:0 0 8px;font-size:18px;font-family:var(--gf);font-weight:400}
+.tn-vcs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}.tn-vor{align-self:center;font-family:var(--gf);font-size:18px;opacity:.7}
+.tn-vc{position:relative;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:8px 10px;border:3px solid var(--edge);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--edge);min-width:0}
+.tn-vc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}.tn-vc.on{background:#fff3c4;outline:4px solid #ffc83d;outline-offset:1px}.tn-vc.rr{background:linear-gradient(#3b2a6b,#6a4bb0);color:#fff}.tn-vc.rr.on{background:linear-gradient(#4a2f8f,#8a5fe0)}
+.tn-vpic{flex:none;width:72px;height:72px;display:grid;place-items:center}.tn-vpic .sg-art{position:static;display:block;width:72px;height:72px;max-width:none;max-height:none;object-fit:contain;transform:none;animation:none}.tn-vpic .sg-art.sil{filter:brightness(0) opacity(.45)}.tn-vc.rr .tn-vpic .sg-art.sil{filter:brightness(0) invert(1) opacity(.5)}
+.tn-vt{display:grid;gap:1px;min-width:0;line-height:1.3}.tn-vt small{font-weight:800;font-size:13px}.tn-vt b{font-family:var(--gf);font-weight:400;font-size:19px}.tn-vt em{font-style:normal;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap}.tn-vt em svg{width:16px;height:16px;flex:none}
+.tn-vk{position:absolute;right:-8px;top:-10px;width:28px;height:28px;border-radius:50%;background:#2e9b5b;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;border:3px solid #fff}.tn-vk:empty{display:none}
+.tn-vi{margin-top:10px;padding:8px 12px;border-radius:14px;background:#efe6ff;border:2px solid #6a4bb0;font-size:14px;line-height:1.5}.tn-vi ul{margin:2px 0 4px;padding-left:1.2em}.tn-vn{margin:0;font-weight:800;color:#4a2f8f}
+.tn-uq{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;background:#e9e4da;color:#6b665c}.tn-uq.ok{background:#6a4bb0;color:#fff}
+.bus-go.rr{background:linear-gradient(#8a5fe0,#4a2f8f)}.tn-goa{display:inline-flex;align-items:center;gap:2px;font-weight:800}.tn-goa svg{width:22px;height:22px}
+@media (max-width:599px){.tn-vcs{grid-template-columns:1fr}.tn-vor{display:none}.tn-vpic,.tn-vpic .sg-art{width:56px;height:56px}.bus-din .tn-rrn{grid-column:1/-1;max-width:none;font-size:13px}}
 .tn-rrb{flex:none;width:auto;background:linear-gradient(var(--gold1),var(--gold2));color:var(--edge);font-weight:800}.tn-rrb span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.tn-rrb svg{width:18px;height:18px;flex:none}.tn-rrn{max-width:260px}.bus-gate{margin-top:14px}.bus-gate .note{text-align:left;margin:0 0 6px}.bus .tn-ban{margin:10px 0}.udebtn.tanbtn{background:#2f7f86;margin-top:12px}.udebtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--edge)}.udebtn:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 .udebtn .dico{flex:none;width:60px;height:60px;border-radius:14px;background:#fff;display:grid;place-items:center;border:3px solid var(--edge)}.udebtn .dico .art{width:48px;height:48px}
 .udebtn .dbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.udebtn .dt{font-size:24px;font-weight:900;letter-spacing:.06em;line-height:1.3}.udebtn .dd{font-size:14px;line-height:1.4;color:#fff3d6}.udebtn .udego{font-size:20px}
@@ -3448,7 +3460,7 @@ const TX={
  "ust.h.sd":[n=>`${n}問《もん》 れんぞくで せいかい`,n=>`${n}もん れんぞくで せいかい`],
  "ust.h.d":["○は 1回《かい》目《め》で せいかい（ずで かんがえた 問題《もんだい》は 入《はい》らない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ","○は 1かいめで せいかい（ずで かんがえた もんだいは はいらない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ"],
  "ust.lock":[n=>`あと ★${n}つで ひらくよ`],
- "tn.gate":[n=>`うでだめしで「${n}」に かつと ひらくよ`],"tn.gate.map":[n=>`まず うでだめしで「${n}」に かとう。かった たんげんで ボスに ちょうせんできるよ`],"tn.rr.need":[n=>`この たんげんで おうかんを 3つ とると、レアボスに ちょうせんできるよ（いま ${n}/3）`],"tn.rr.go":[n=>`レアボスに ちょうせん（どんぐり ${n}こ）`],"tn.rr.paid":["レアボスと たたかう！"],"tn.gate.to":["うでだめしへ"],"tn.gate.n":[n=>`下《した》の たんげんは、うでだめしの たからばこか すごろくで「${n}」に かつと、ボスに ちょうせんできるよ`],"ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
+ "tn.gate":[n=>`うでだめしで「${n}」に かつと ひらくよ`],"tn.gate.map":[n=>`まず うでだめしで「${n}」に かとう。かった たんげんで ボスに ちょうせんできるよ`],"tn.rr.need":[n=>`この たんげんで おうかんを 3つ とると、レアボスに ちょうせんできるよ（いま ${n}/3）`],"tn.rr.go":[n=>`レアボスに ちょうせん（どんぐり ${n}こ）`],"tn.rr.paid":["レアボスと たたかう！"],"tn.vs.h":["あいてを えらぼう"],"tn.vs.b":["ふつうの ボス"],"tn.vs.r":["レアボス"],"tn.vs.or":["か"],"tn.vs.free":["いつでも たたかえる"],"tn.vs.ih":["レアボスは ここが ちがう"],"tn.vs.need":["ちょうせん できるのは、この ステージの おうかんを 3つ そろえた たんげん だけ。下《した》から「ちょうせん できる！」の たんげんを えらんでね","ちょうせん できるのは、この ステージの おうかんを 3つ そろえた たんげん だけ。したから「ちょうせん できる！」の たんげんを えらんでね"],"tn.vs.set":["どの たんげんで レアボスと たたかう？"],"tn.vs.uok":["ちょうせん できる！"],"tn.vs.uno":[n=>`おうかん あと ${n}つ`],"tn.vs.pick":["「ちょうせん できる！」の たんげんを えらんでね"],"tn.vs.go":["レアボスと たたかう！"],"tn.gate.to":["うでだめしへ"],"tn.gate.n":[n=>`下《した》の たんげんは、うでだめしの たからばこか すごろくで「${n}」に かつと、ボスに ちょうせんできるよ`],"ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
  "hd.dj":["どうじょう"],"hd.dojo":["① どうじょうで とっくん","どうじょうで とっくん"],"hd.dojo.s":["★を あつめよう"],
  "hd.ude":["② うでだめし","うでだめし"],"hd.ude.d":["とっくんの ちからを バトルで ためそう"],"hd.tan":["③ たんけん","たんけん"],"hd.tan.d":["ちずを すすんで ボスを おいはらおう"],
  "hd.st":[(a,k)=>k?`★ ${a}　ひらいた ${k}こ`:`★ ${a}`],
@@ -6539,7 +6551,7 @@ function renderModeSetup(q){
   const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>UREADY.some(u=>u.subj===SJR[k]));
   let sj=subjs.includes(q.get("s"))?q.get("s"):subjs[0];
   const gradesOf=k=>[...new Set(UREADY.filter(u=>u.subj===SJR[k]).map(u=>u.g))].sort((a,c)=>a-c);
-  let fg=0, sel=[], lv=2, lvTouched=false, t=120, rule=G?defaultRule(G):"auto", lockOpen=false;
+  let fg=0, sel=[], lv=2, lvTouched=false, t=120, rule=G?defaultRule(G):"auto", lockOpen=false, wr=false;      // wr（2026-12-03）：たんけんで「レアボス」を あいてに えらんで いる
   const pickGrade=()=>{ const gs=gradesOf(sj); fg=G&&gs.includes(G)?G:0; };
   pickGrade();
   const open=u=>!lock||uBattleOk(u.id,b);
@@ -6552,10 +6564,30 @@ function renderModeSetup(q){
     return h("button",{type:"button",class:"bus-card"+(on?" on":""),role:"checkbox","aria-checked":on?"true":"false","data-uid":u.id,onclick:()=>{ const k=sel.indexOf(u.id); if(sg) sel=k>=0?[]:[u.id]; else if(k>=0) sel.splice(k,1); else if(sel.length<UMAX) sel.push(u.id); lvTouched=false; draw(); }},
       h("span",{class:"bus-ck","aria-hidden":"true",text:on?"✓":""}),
       h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),
-        h("span",{class:"bus-meta"},lock&&!bossOnly?h("span",{class:"bus-st",innerHTML:uStarH(udStars(u.id,b)[mi])}):null,tst>=0?h("span",{class:"ubz",innerHTML:sgCrH(sgURec("u:"+u.id)[tst])}):null,m.solo||!lock?null:lvMarks(u),sg&&tst<0&&sgUBoss("u:"+u.id)?h("span",{class:"ubz",text:"👑 "+T0("sg.ubz",sgUBoss("u:"+u.id))}):null))); };
+        h("span",{class:"bus-meta"},lock&&!bossOnly?h("span",{class:"bus-st",innerHTML:uStarH(udStars(u.id,b)[mi])}):null,tst>=0?h("span",{class:"ubz",innerHTML:sgCrH(sgURec("u:"+u.id)[tst])}):null,tst>=0&&wr?(n=>h("span",{class:"tn-uq"+(n===3?" ok":""),text:n===3?T("tn.vs.uok"):T("tn.vs.uno",3-n)}))([1,2,4].filter(v=>sgURec("u:"+u.id)[tst]&v).length):null,m.solo||!lock?null:lvMarks(u),sg&&tst<0&&sgUBoss("u:"+u.id)?h("span",{class:"ubz",text:"👑 "+T0("sg.ubz",sgUBoss("u:"+u.id))}):null))); };
   const lockCard=u=>h("button",{type:"button",class:"bus-card lk","data-uid":u.id,onclick:()=>uLockSheet(u)},
     h("span",{class:"bus-ck","aria-hidden":"true"},fluImg("lock","flu sm")),h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),h("small",{class:"bus-lkn",text:T("ud.row.lock")})));
+  /* たんけん：あいてを えらぶ（ふつうの ボス／レアボス。2026-12-03 ユーザー「レアボスの 選択が わかりにくい」）。
+     前は 単元を えらんだ あとに 下の 帯に 小さな ボタンが 出る だけ だった。レアボスの 絵・ちがい・ちょうせん できる 単元を 先に 見せる */
+  let rr={ok:false,why:"",msg:""};
+  const rrState=()=>{ if(tst<0||!wr) return {ok:false,why:"",msg:""}; const S=colGet(), B=sgBz(), today=colToday();
+    if(sel.length!==1) return {ok:false,why:"unit",msg:T("tn.vs.pick")};
+    const n=[1,2,4].filter(v=>sgURec("u:"+sel[0])[tst]&v).length;
+    if(sgRareWhy("u:"+sel[0],tst)) return {ok:false,why:"crown",msg:T("tn.rr.need",n)};
+    if(B.rd===today) return {ok:false,why:"day",msg:T("sg.rare.done")};
+    if(!COL.bzRareOk(S,today)) return {ok:false,why:"short",msg:T("sg.rare.short",COL.balance(S))};
+    return {ok:true,why:"",msg:""}; };
+  const vsBox=()=>{ const B=sgBz(), bid="b"+(tst+1), rid="r"+(tst+1), bs=B.s.includes(bid), rs=B.s.includes(rid);
+    const vc=(rare,id,seen)=>h("button",{type:"button",class:"tn-vc"+(rare?" rr":"")+(wr===rare?" on":""),role:"radio","aria-checked":wr===rare?"true":"false","data-vs":rare?"r":"b",onclick:()=>{ if(wr===rare) return; wr=rare; draw(); }},
+      h("span",{class:"tn-vpic",innerHTML:sgImg(id,0,seen?"":"sil")}),
+      h("span",{class:"tn-vt"},h("small",{text:T(rare?"tn.vs.r":"tn.vs.b")}),h("b",{text:seen?sgName(id):"？？？"}),h("em",{innerHTML:rare?acornSvg()+T("sg.rr.sub",COL.BZ_RARE):T("tn.vs.free")})),
+      h("i",{class:"tn-vk","aria-hidden":"true",text:wr===rare?"✓":""}));
+    return h("section",{class:"tn-vs"},h("h2",{class:"tn-vh",text:T("tn.vs.h")}),
+      h("div",{class:"tn-vcs",role:"radiogroup","aria-label":T("tn.vs.h")},vc(false,bid,bs),h("span",{class:"tn-vor","aria-hidden":"true",text:T("tn.vs.or")}),vc(true,rid,rs)),
+      wr?h("div",{class:"tn-vi"},h("b",{text:T("tn.vs.ih")}),h("ul",null,h("li",{text:T("sg.rr.i1")}),h("li",{text:T("sg.rr.i2")}),h("li",{text:T("sg.rr.i3")}),h("li",{text:T("sg.rr.i4")})),
+        h("p",{class:"tn-vn",text:T("tn.vs.need")})):null); };
   function draw(){
+    rr=rrState();
     const pool=UREADY.filter(u=>u.subj===SJR[sj]&&(!fg||u.g===fg)), opened=pool.filter(u=>open(u)&&gate(u)), gated=pool.filter(u=>open(u)&&!gate(u)), locked=pool.filter(u=>!open(u));
     const groups=[]; for(const u of opened){ const k=(fg?"":u.g+"|")+(u.series||""); let gr=groups.find(x=>x.k===k); if(!gr) groups.push(gr={k,t:(fg?"":T("bus.g",u.g))+(u.series?(fg?"":"・")+u.series:""),us:[]}); gr.us.push(u); }
     const max=lvMaxOf(); if(!lvTouched) lv=max===3&&sel.length!==1?2:max; if(lv>max) lv=max;
@@ -6563,7 +6595,8 @@ function renderModeSetup(q){
     root.replaceChildren(
       h("div",{class:"bus-hero"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go(tst>=0?"#tanken":"#ude")}),
         h("div",{class:"bus-sign"},h("span",{class:"bus-sico",innerHTML:svgU(m.art)}),h("span",null,h("b",{text:tst>=0?T("tn.t"):m.t}),h("small",{text:sg?T("m.sboss.sgd"):m.d})))),
-      tst>=0?h("div",{class:"tn-ban",style:`background-image:url(${SG_IMG}stage${tst+1}.webp)`,innerHTML:`${sgImg((trare?"r":"b")+(tst+1),0,sgBz().s.includes((trare?"r":"b")+(tst+1))?"":"sil")}<span class="tn-bt"><small>${T("sg.stn",tst+1)}</small><b>${sgStName(tst)}</b></span><p>${T("tn.set.d")}</p>`}):"",      // null だと replaceChildren が「null」と 字で 出す（2026-12-02）
+      tst>=0?h("div",{class:"tn-ban",style:`background-image:url(${SG_IMG}stage${tst+1}.webp)`,innerHTML:`${sgImg((trare||wr?"r":"b")+(tst+1),0,sgBz().s.includes((trare||wr?"r":"b")+(tst+1))?"":"sil")}<span class="tn-bt"><small>${T("sg.stn",tst+1)}</small><b>${sgStName(tst)}</b></span><p>${T(wr?"tn.vs.set":"tn.set.d")}</p>`}):"",
+      tst>=0&&!trare?vsBox():"",      // null だと replaceChildren が「null」と 字で 出す（2026-12-02）
       h("div",{class:"bus-cols"},
         h("div",{class:"bus-side"},
           m.solo?h("div",{class:"bus-riv"},h("div",{class:"bus-rtx"},h("b",{text:T("bus.boss.h")}),h("span",{text:bossOnly?T("tn.rule",COOP.SG.ZAKO):T(sg?"ud.boss.sg":"ud.boss")})))
@@ -6587,11 +6620,11 @@ function renderModeSetup(q){
             h("span",{class:"bus-lvp",role:"radiogroup","aria-label":T("ud.lv")},...[1,2,3].map(n=>{ const off=n>max; return h("button",{type:"button",role:"radio","aria-checked":n===lv?"true":"false",class:"bus-lvb l"+n+(n===lv?" on":"")+(off?" off":""),disabled:off,title:off?T("ud.lv.lock",T("ud.lv"+(n-1))):"",onclick:()=>{ lv=n; lvTouched=true; draw(); }},fluImg(off?"lock":"lv"+n,"flu xs"),h("span",{text:T("ud.lv"+n)})); }))),
         h("div",{class:"bus-opts"},...(sg?[]:[[120,"ms.2"],[180,"ms.3"]]).map(([v,k])=>h("button",{type:"button",class:"bus-opt"+(t===v?" on":""),text:T(k),onclick:()=>{ t=v; draw(); }})),
           ...(G?RULES:[{id:"auto",t:T("ru.auto")},...RULES]).map(r=>h("button",{type:"button",class:"bus-opt"+(rule===r.id?" on":""),text:r.id==="auto"?r.t:T("bus.rule",r.t),onclick:()=>{ rule=r.id; draw(); }}))),
-        tst>=0&&sel.length===1&&!trare?(()=>{ const S=colGet(), today=colToday(), cv=sgURec("u:"+sel[0])[tst], why=sgRareWhy("u:"+sel[0],tst), ok=!why&&!sgBz().rp&&COL.bzRareOk(S,today);      // レアボス：その 単元で おうかん 3つ → どんぐりで ちょうせん（ボスバトルの きまりと 同じ）
-          return why==="crown"?h("small",{class:"bus-free tn-rrn",text:T("tn.rr.need",[1,2,4].filter(v=>cv&v).length)})
-            :ok?h("button",{type:"button",class:"bus-opt tn-rrb",id:"tnRare",onclick:()=>{ if(!COL.bzRarePay(S,today,tst)) return; colSave(); sfx("coin"); $("#ugo").click(); }},h("span",{innerHTML:acornSvg()+T("tn.rr.go",COL.BZ_RARE)}))
-            :!why&&!sgBz().rp?(sgBz().rd===today?h("small",{class:"bus-free tn-rrn",text:T("sg.rare.done")}):h("button",{type:"button",class:"bus-opt tn-rrb dg-need","data-dg":"1","data-dgs":String(Math.max(1,COL.BZ_RARE-COL.balance(S)))},h("span",{innerHTML:acornSvg()+T("tn.rr.go",COL.BZ_RARE)}))):null; })():null,
-        h("button",{type:"button",class:"bus-go",id:"ugo",disabled:!sel.length,onclick:()=>{ if(!sel.length) return; withGrade(g=>go(`#mode?m=${m.id}&game=unit&g=${g}&t=${t}&r=${rule==="auto"?defaultRule(g):rule}&units=${sel.join(",")}${m.solo?"":"&lv="+lv}${stq}`)); }},fluImg("swords","flu sm"),h("span",{text:trare?T("tn.rr.paid"):T("bus.go")})))));
+        wr&&rr.msg?(rr.why==="short"?h("button",{type:"button",class:"bus-opt tn-rrb dg-need","data-dg":"1","data-dgs":String(Math.max(1,COL.BZ_RARE-COL.balance(colGet())))},h("span",{innerHTML:acornSvg()+rr.msg})):h("small",{class:"bus-free tn-rrn",role:"status",text:rr.msg})):null,
+        h("button",{type:"button",class:"bus-go"+(wr?" rr":""),id:"ugo",disabled:wr?!rr.ok:!sel.length,onclick:()=>{ if(!sel.length) return;
+          if(wr){ const S=colGet(); if(!rr.ok||!COL.bzRarePay(S,colToday(),tst)) return; colSave(); sfx("coin"); }      // レアボス：どんぐりを はらって から はじめる
+          withGrade(g=>go(`#mode?m=${m.id}&game=unit&g=${g}&t=${t}&r=${rule==="auto"?defaultRule(g):rule}&units=${sel.join(",")}${m.solo?"":"&lv="+lv}${stq}`)); }},
+          wr?h("span",{class:"tn-goa",innerHTML:acornSvg()+COL.BZ_RARE}):fluImg("swords","flu sm"),h("span",{text:trare?T("tn.rr.paid"):wr?T("tn.vs.go"):T("bus.go")})))));
   }
   app.replaceChildren(root); draw();
 }
