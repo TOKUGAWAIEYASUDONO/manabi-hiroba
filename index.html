@@ -827,6 +827,27 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .stamp.ustamp{flex-wrap:wrap;gap:4px 10px}.stamp.ustamp .sn{flex:1 1 100%}.stamp.ustamp .ustrow{margin-top:0;flex:none}
 .umsheet{width:min(100%,460px);max-height:calc(100vh - 28px);overflow:auto}
 .umsheet h3{font-size:22px;text-align:center;margin:0}
+/* ねっこの たんげん（2026-12-03） */
+.nk{border:3px solid #7aa84a;background:#f3fae8;border-radius:16px;padding:10px 12px;margin:0 0 14px;text-align:left;color:var(--ink)}
+.nk h4{margin:0 0 2px;font-family:var(--gf);font-weight:400;font-size:18px;color:#2f5d12;display:flex;align-items:center;gap:6px}
+.nk .nks{font-size:13px;color:#3f5f2a;margin:0 0 8px;line-height:1.5;font-weight:700}
+.nkr{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--edge);border-radius:14px;box-shadow:0 4px 0 var(--edge);padding:5px 10px;margin:0 0 9px;font:inherit;width:100%;text-align:left;color:var(--ink);cursor:pointer;min-height:48px}
+.nkr:last-child{margin-bottom:2px}.nkr:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.nkr.weak{border-color:#4f7d1c;box-shadow:0 4px 0 #3f6b12;background:#fbfff4}.nkr.weak:active{box-shadow:0 1px 0 #3f6b12}
+.nkt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:0}.nkn{font-weight:800;font-size:15px;line-height:1.35}
+.nkg{font-size:11px;line-height:1.5;font-weight:800;background:#ffe9a8;color:#6b4200;border:2px solid #e2b23a;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.nkg.now{background:#e3f1ff;color:#1d4f86;border-color:#8bb7e6}
+.nkst{flex:none}.nkst .mtst i{font-size:17px;letter-spacing:-1px}
+.nkgo{flex:none;font-family:var(--gf);font-size:14px;background:#4f9a2a;color:#fff;border-radius:10px;padding:5px 9px}.nkgo::after{content:" ▶";font-size:11px}
+.nkok{flex:none;font-weight:800;color:#2e8b3c;font-size:15px}
+.nkbig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:3px solid #3f6b12;box-shadow:0 5px 0 #3f6b12;background:#5fae32;color:#fff;border-radius:16px;font-family:var(--gf);font-size:19px;padding:12px 10px;margin:6px 0 4px;cursor:pointer}
+.nkbig:active{transform:translateY(4px);box-shadow:0 1px 0 #3f6b12}.nkbig::after{content:" ▶";font-size:14px}
+.nkbig.nkback{border-color:#1d4f86;box-shadow:0 5px 0 #1d4f86;background:#3a8be0}.nkbig.nkback:active{box-shadow:0 1px 0 #1d4f86}
+.nkdg{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:#6b4200;background:#fff4d6;border:2px solid #e2b23a;border-radius:999px;padding:2px 10px;font-size:14px;margin-top:6px}.nkdg svg{width:20px;height:20px}
+.lhhow .nk.nkin{margin:8px 0 0}
+.rs .nk{margin:10px 0 12px}
+.nk.nkall{padding:0}.nk.nkall>summary{list-style:none;cursor:pointer;padding:8px 12px;font-weight:800;color:#2f5d12;font-size:14px;display:flex;align-items:center;gap:6px}.nk.nkall>summary::-webkit-details-marker{display:none}
+.nk.nkall>summary::after{content:"▼";margin-left:auto;font-size:11px}.nk.nkall[open]>summary::after{content:"▲"}.nk.nkall>.nkr{margin:0 12px 9px;width:calc(100% - 24px)}
 .umu{text-align:center;margin:2px 0 10px;font-weight:700;color:var(--muted);font-size:15px}
 .umbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:3px solid var(--edge);border-radius:14px;box-shadow:0 4px 0 var(--edge);padding:10px 12px;margin:0 0 12px;min-height:84px;cursor:pointer;font:inherit;color:inherit}
 .umbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
@@ -3076,10 +3097,11 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/units.js?v=89994373"></script>
 <script src="data/sansu-items.js?v=54e3fedb"></script>
 <script src="data/tools-viz.js?v=0582ba52"></script>
-<script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
+<script src="data/learnhelp.js?v=062f8140"></script>
+<script src="data/nekko.js?v=626823b1"></script><!-- ねっこの たんげん（もとに なる 単元へ あんない。表と えらびかた） --><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
 <script src="data/classlib.js?v=cd7bdbb1"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=8e87548d"></script>
+<script src="data/collection.js?v=89c664b2"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -3412,6 +3434,15 @@ const TX={
  "lh.slow":["🐢 ゆっくり よんでから えらぼう"],"lh.read":["🤔 もんだいを もう一度《いちど》 よもう","🤔 もんだいを もういちど よもう"],
  "lh.again":["🔁 さっきの もんだいだよ"],"lh.got":["⭕ おぼえた！"],"lh.hint":["💡 ヒント："],"lh.how":["📝 この もんだいの ときかた"],"lh.ok":["わかった"],
  "lh.stuck":["この たんげん、むずかしいかな？"],"lh.ex":["💡 れいだいを みる"],"lh.easy":[n=>`⬇ やさしい ステップ（${n}）に する`],
+/* ねっこの たんげん（2026-12-03）：もとに なる 単元へ あんない。「できない・にがて・下の学年」は 使わない */
+"nk.t":["ねっこの 単元《たんげん》","ねっこの たんげん"],"nk.d":["この 単元《たんげん》の もとに なる 単元《たんげん》だよ。ねっこが じょうぶだと、ぐんぐん とけるように なる！","この たんげんの もとに なる たんげんだよ。ねっこが じょうぶだと、ぐんぐん とけるように なる！"],
+"nk.prev":[g=>`${g}年《ねん》で ならった`,g=>`${g}ねんで ならった`],"nk.now":[g=>`${g}年《ねん》`,g=>`${g}ねん`],"nk.go":["やる"],"nk.ok":["できた"],
+"nk.st.t":["ねっこで ちからを ためよう"],"nk.st.kuku":["九九《くく》を つかう もんだいだよ。","くくを つかう もんだいだよ。"],
+"nk.st.d":[(t,g)=>g?`${g}年《ねん》で ならった「${t}」を れんしゅうしてから もどってこよう。`:`「${t}」を れんしゅうしてから もどってこよう。`],"nk.st.go":[t=>`${t}へ いく`],
+"nk.r.t":["ねっこから やってみよう"],"nk.r.d":[t=>`「${t}」の もとに なる 単元《たんげん》だよ。ここが できると、もどって きたとき ぐっと とけるよ。`,t=>`「${t}」の もとに なる たんげんだよ。ここが できると、もどって きたとき ぐっと とけるよ。`],
+"nk.ok.t":["ねっこが そだった！"],"nk.ok.d":[(r,f)=>`「${r}」で 7わり 正解《せいかい》。さあ「${f}」に もどって ちょうせんしよう！`,(r,f)=>`「${r}」で 7わり せいかい。さあ「${f}」に もどって ちょうせんしよう！`],
+"nk.back":["もどって ちょうせん"],"nk.all":["ねっこの 単元《たんげん》は ぜんぶ ★3 ✓","ねっこの たんげんは ぜんぶ ★3 ✓"],"nk.bonus":[n=>`もどって 7わりで ねっこボーナス +${n}`],
+"nk.more.t":["ねっこの ねっこも あるよ"],"nk.more.d":[t=>`「${t}」の もとに なる 単元《たんげん》だよ。`,t=>`「${t}」の もとに なる たんげんだよ。`],
  "u.ok2":["△ 2回《かい》目《め》でせいかい！","△ 2かいめで せいかい！"],
  "u.marks":["○ 1回《かい》で正解《せいかい》　△ 2回《かい》目《め》で正解《せいかい》　× まちがい","○ 1かいで せいかい　△ 2かいめで せいかい　× まちがい"],
  "u.marks.t":["○△×のきろく","○△×の きろく"],
@@ -3551,7 +3582,7 @@ const TX={
  "col.r.can":[t=>`「${t}」が できた！`],"col.r.master":[t=>`「${t}」が マスター！`],
  "col.r.found":["ずかんに シールが はれたよ"],
  "col.r.pend":["あした もういちど 7わり 正解《せいかい》すると、どんぐり +2","あした もういちど 7わり せいかいすると、どんぐり +2"],
-  "col.r.first":["きょうの 1かいめ！"],"col.r.review":[t=>`「${t}」を ふくしゅう！`],"col.r.days":[n=>`あそんだ ひが ${n}にちに なった！`],"col.r.quiz":["クイズに さんか！"],"col.r.rocket":["ロケットに さんか！"],
+  "col.r.first":["きょうの 1かいめ！"],"col.r.review":[t=>`「${t}」を ふくしゅう！`],"col.r.nekko":[t=>`「${t}」に もどって 7わり！ ねっこボーナス`],"col.r.days":[n=>`あそんだ ひが ${n}にちに なった！`],"col.r.quiz":["クイズに さんか！"],"col.r.rocket":["ロケットに さんか！"],
  "col.r.part":["ひろばに あたらしい ものが きたよ！"],
  "col.r.day1":["単元《たんげん》れんしゅうを すると、ずかんに シールが はれるよ","たんげんれんしゅうを すると、ずかんに シールが はれるよ"],
  "col.r.go":["ひろばを みる"],
@@ -4687,8 +4718,8 @@ function lhHint(p,c,fb){
    「わかった」を 押してから つぎへ（done）。出すものが なければ false */
 function lhHow(p,c,stuck,done){
   const lines=lhMath(c)?((c.u&&Array.isArray(c.u.how)&&c.u.how.length?c.u.how:null)||LH.howTo(c.q,c.hissan,c.a)||(c.ex?String(c.ex).split("\n").filter(Boolean):null)):null;
-  const u=UBY[c.uid], easy=stuck&&u&&!p.task?LH.easier(u,UREADY):null;
-  stuck=stuck&&!!(easy||(u&&u.ex));      // かける ことばが ないときは 声かけしない
+  const u=UBY[c.uid], nk=stuck&&u&&!p.task?nkPick(u,c):null, easy=stuck&&u&&!p.task&&!nk?LH.easier(u,UREADY):null;      // ねっこが あれば ねっこ（2026-12-03）、なければ 同じ ならびの 1つ 前
+  stuck=stuck&&!!(nk||easy||(u&&u.ex));      // かける ことばが ないときは 声かけしない
   if(!lines&&!stuck) return false;
   const fb=$("#fb"); if(!fb) return false;
   tlClose();      // 図は とじて、問題と とき方を ならべる（スマホで 問題が かくれないように）
@@ -4697,6 +4728,11 @@ function lhHow(p,c,stuck,done){
   if(stuck){
     box.append(h("div",{class:"lhst",text:T("lh.stuck")}));
     if(u&&u.ex&&!lines) box.append(h("p",{class:"lhex",text:u.ex}));
+    if(nk){ const r=UBY[nk.id];
+      box.append(h("div",{class:"nk nkin"},h("h4",{},h("span",{class:"nki","aria-hidden":"true",text:"🌱"}),h("span",{text:T("nk.st.t")})),
+        h("p",{class:"nks",text:(nk.kuku?T("nk.st.kuku"):"")+T("nk.st.d",r.title,r.g<u.g?r.g:0)}),
+        h("button",{type:"button",class:"nkbig",onclick:()=>{ if(P!==p) return; stopTimer(); nkGo(u.id,nk.id); }},h("span",{class:"nki","aria-hidden":"true",text:"🌱"}),h("span",{text:T("nk.st.go",r.title)}))));
+    }
   }
   const btns=h("div",{class:"lhbtns"});
   if(stuck&&u&&u.ex&&lines) btns.append(h("button",{type:"button",class:"btn sub",text:T("lh.ex"),onclick:()=>uEx(u)}));
@@ -4706,6 +4742,47 @@ function lhHow(p,c,stuck,done){
   fb.after(box); mathIn(box);
   try{ ok.focus({preventScroll:true}); }catch(e){}
   return true;
+}
+/* ---- ねっこの たんげん（data/nekko.js。2026-12-03 ユーザー「下位の 子は 前の 学年の 内容も わかって いない。前の 単元が わかりやすく、誘導も」）----
+   ・「どれで あそぶ？」の 上に いつも、つまずいた とき（lhHow）・★が とれなかった 結果（finish）に 出す。おすと すぐ その 単元の いつもの
+   ・行って（mh_nekko {from,root}）→ ねっこで 7わり → 「もどって ちょうせん」（{from,back:1}）→ もとの 単元で 7わり＝ねっこボーナス（data/collection.js recordRun の run.nekko）
+   ・いつもの だけ。先生の 部屋・課題リンク（p.task）・授業（LESSON）では 出さない */
+const NKD=window.MH_NEKKO||null, NK_KEY="mh_nekko";
+const nkOn=()=>!!NKD&&!LESSON;
+const nkStar=id=>uStars(id).n;
+function nkRoots(id){      // 表の じゅん（前の 学年が さき）。★3の ものは あとへ
+  if(!nkOn()||!uIsMath(id)) return [];
+  const r=NKD.roots(id).filter(x=>UBY[x]);
+  return r.filter(x=>nkStar(x)<3).concat(r.filter(x=>nkStar(x)>=3));
+}
+const nkTrip=()=>{ const t=store.get(NK_KEY,null); return t&&typeof t==="object"&&UBY[t.from]?t:null; };
+function nkStart(id){ SPM="n"; startUnitRun({ids:[id],n:20,t:20,seed:uSeed(),mix:true,choice:uChoice([id],UPK.choice)}); }
+function nkGo(from,root){ store.set(NK_KEY,{from,root}); nkStart(root); }
+function nkBack(from){ store.set(NK_KEY,{from,back:1}); nkStart(from); }
+const nkGrade=(r,u)=>UBY[r].g<u.g?T("nk.prev",UBY[r].g):T("nk.now",UBY[r].g);
+/* ねっこの 行（「どれで あそぶ？」と 結果画面）。onGo は おす 前に する こと（シートを とじる など） */
+function nkRow(u,r,onGo){
+  const n=nkStar(r), done=n>=3;
+  return h("button",{type:"button",class:"nkr"+(done?"":" weak")+(UBY[r].g<u.g?" prev":""),"aria-label":rbp(nkGrade(r,u)+"・"+UBY[r].title+"・ほし "+n),onclick:()=>{ if(onGo) onGo(); nkGo(u.id,r); }},
+    h("span",{class:"nkt"},h("span",{class:"nkg"+(UBY[r].g<u.g?"":" now"),text:nkGrade(r,u)}),h("span",{class:"nkn",text:UBY[r].title})),
+    h("span",{class:"nkst",innerHTML:uStarH(n)}),
+    done?h("span",{class:"nkok",text:"✓","aria-hidden":"true"}):h("span",{class:"nkgo",text:T("nk.go")}));
+}
+function nkBox(u,title,desc,onGo,ids){
+  const roots=ids||nkRoots(u.id); if(!roots.length) return null;
+  return h("div",{class:"nk",role:"group","aria-label":rbp(title)},h("h4",{},h("span",{class:"nki","aria-hidden":"true",text:"🌱"}),h("span",{text:title})),h("p",{class:"nks",text:desc}),...roots.map(r=>nkRow(u,r,onGo)));
+}
+/* 「どれで あそぶ？」：ねっこが ぜんぶ ★3なら 1行に たたむ（下の あそびかたが 画面から 出ないように） */
+function nkSheet(u,close){
+  const r=nkRoots(u.id); if(!r.length) return null;
+  if(!r.every(x=>nkStar(x)>=3)) return nkBox(u,T("nk.t"),T("nk.d"),close,r);
+  return h("details",{class:"nk nkall"},h("summary",{},h("span",{"aria-hidden":"true",text:"🌱"}),h("span",{text:T("nk.all")})),...r.map(x=>nkRow(u,x,close)));
+}
+/* つまずいた とき：まちがえた 問題に 合わせて ねっこを 1つ（33÷7 → 7の だん） */
+function nkPick(u,c){
+  if(!nkOn()||!u||!uIsMath(u.id)) return null;
+  const ex=LH&&c?LH.parse(c.q,c.hissan):null, id=NKD.pick(u.id,ex,nkStar,x=>UBY[x]?UBY[x].g:9);
+  return id&&UBY[id]?{id,kuku:!!ex&&/^m2-kuku-[2-9]$/.test(id)&&NKD.dan(ex)>0}:null;
 }
 /* 回答スピード：1回の 練習が おわったら 名前なしの 数字を 1回だけ 送る（data/statlib.js の ON・本番の 住所・先生の オフで きまる） */
 const ST=window.MH_STAT||null;
@@ -4759,7 +4836,14 @@ function finish(){
   if(bx) nextMsg=boxLeft?T("sp.box.left",boxLeft):T("sp.box.clear");
   const numHtml=sp==="ta"&&p.el!=null?`${T("sp.sec",spFmt(p.el))}<small class="spsub">${T("r.num",p.ok)}／${T("r.n",total)}</small>`:sp==="sd"?T("sp.streak",p.ok):T("r.num",p.ok);
   const bestHtml=plain?(p.u||!all[key]||!all[key].score?"":`<span>${T("r.best")} <b>${T("r.n",all[key].score)}</b></span>`):spr&&spr.best!=null?`<span>${T("sp.best","")} <b>${spBestTxt(sp,spr.best)}</b></span>`:"";
+  /* ねっこの たんげん（2026-12-03）：nkOk＝ねっこで 7わり（もどって ちょうせん）、p.nkBack＝もどって きた 回（7わりで ねっこボーナス）、nkLow＝★が とれなかった（ねっこを すすめる） */
+  const nkId=plain&&p.u&&!bx&&p.u.ids.length===1&&!p.task&&nkOn()&&uIsMath(p.u.ids[0])?p.u.ids[0]:null, nkT=nkId?nkTrip():null, nkS=nkId&&p.uSt?p.uSt[nkId]:null;
+  const nk7=!!nkS&&nkS.n>=5&&nkS.o/nkS.n>=0.7;
+  const nkOk=!!nkT&&!nkT.back&&nkT.root===nkId&&nk7;
+  p.nkBack=nkT&&nkT.back&&nkT.from===nkId?nkId:null;
+  const nkLow=!!nkId&&!nkOk&&starRun&&!!ures&&ures.length===1&&ures[0].medal===0&&nkRoots(nkId).length>0;
   const colHtml=COLOK?colRunPlay(p):"";
+  if(p.nkBack&&nk7) store.set(NK_KEY,null);      // もどって 7わり：たびは おしまい
   const report=`【${T0("g."+p.x.id+".t")}】${p.g}年 ${p.t}秒｜せいかい${p.ok}問／${total}問（正答率${acc}%）`;   //T
   if(p.u&&p.cur&&p.cur.tries>0&&!p.cur.re&&!p.missObjs.includes(p.cur)) p.missObjs.push(p.cur);
    const repFull=(p.u?unitReport(p):report)+tlReport(p)+missIds(p.missObjs,p.x);          // 課題リンクの結果の末尾に、まちがえた問題のID（単元のリンクは、単元名と ○△× の数）
@@ -4788,6 +4872,7 @@ function finish(){
     ${p.task||!nextMsg?"":`<div class="nextm">${medalize(esc(nextMsg))}</div>`}${spNote?`<div class="note">${esc(spNote)}</div>`:""}${spr&&clsOn()&&CL.keyOf(p)&&!p.task&&!LESSON?(clsMine()?`<div id="clsres" role="status"></div>`:clsAskHtml()):""}
     ${paid>0?`<button type="button" class="rs-pill dgb" data-dg="1" aria-label="${esc(rbp(T("col.r.get",paid)+"・"+T("dg.t")))}">${acornSvg()}${T("col.r.get",paid)}</button>`:""}
     </div>
+    ${nkOk||nkLow?`<div id="nkres"></div>`:""}
     <div class="rs-act">
     ${spPick?`<div class="rs-np"><span class="rs-npl">${T("rs.np")}</span><div id="spres"></div></div>`:""}
     <div class="actions"><button class="btn again" id="again">${ic("rotate-ccw")}${bx&&!boxLeft?T("sp.box.back"):T("r.again")}</button>
@@ -4799,6 +4884,15 @@ function finish(){
   mathIn(app); clsSend(p,spr);
   const spres=$("#spres"); if(spres) spres.replaceChildren(spChips({note:false}));      // つぎの あそびかたを えらんで「もう一回」
   $("#again").onclick=()=>bx&&!boxLeft?go(p.u.box.back):p.u?p.u.again():route();
+  const nkr=$("#nkres"), rsR=app.querySelector(".rs-r");
+  if(nkr&&rsR&&matchMedia("(min-width:900px)").matches) rsR.prepend(nkr);      // PC は 右の 列の いちばん 上（左の「もう一回」が 画面から 出ないように）
+  if(nkr&&nkOk){ const f=UBY[nkT.from], S=COLOK&&colMode()!=="off"?colGet():null, bon=!!S&&!(S.nk||[]).includes(f.id);
+    nkr.replaceWith(h("div",{class:"nk nkdone",role:"status"},h("h4",{},h("span",{class:"nki","aria-hidden":"true",text:"🌳"}),h("span",{text:T("nk.ok.t")})),
+      h("p",{class:"nks",text:T("nk.ok.d",UBY[nkId].title,f.title)}),
+      h("button",{type:"button",class:"nkbig nkback",id:"nkback",onclick:()=>nkBack(f.id)},h("span",{"aria-hidden":"true",text:"↩"}),h("span",{text:T("nk.back")})),
+      bon?h("span",{class:"nkdg"},h("span",{"aria-hidden":"true",innerHTML:acornSvg()}),h("span",{text:T("nk.bonus",COL.NK_BONUS)})):null)); }
+  else if(nkr&&nkLow){ const u=UBY[nkId], more=nkT&&!nkT.back&&nkT.root===nkId;      // ねっこでも つまずいた：ねっこの ねっこ
+    nkr.replaceWith(nkBox(u,T(more?"nk.more.t":"nk.r.t"),T(more?"nk.more.d":"nk.r.d",u.title),null)); }
   const rd=$("#redo"); if(rd) rd.onclick=()=>startReview(p.missObjs,p.x,p.g,p.task);
   const ug=$("#udgo"); if(ug) ug.onclick=()=>go("#ude?u="+openId);
   const cp=$("#cp"); if(cp) cp.onclick=()=>{ navigator.clipboard?.writeText(repFull).then(()=>cp.textContent=T("r.copied"),()=>{}); };
@@ -5390,7 +5484,7 @@ function colRun(info){
   colRun.paid=0;                                 // この回で ふえた どんぐり（結果の 上の ふだ .rs-pill 用。出さない回は 0）
   if(colMode()==="off") return "";
   const S=colGet(), today=colToday(); colStSync(S);
-  const r=COL.recordRun(S,{today,grade:ui.grade|0,units:info.units||[],answered:info.answered|0,correct:info.correct|0,quiz:!!info.quiz});
+  const r=COL.recordRun(S,{today,grade:ui.grade|0,units:info.units||[],answered:info.answered|0,correct:info.correct|0,quiz:!!info.quiz,nekko:info.nekko||null});
   colSave();
   if(r.paid>0&&!info.quiet&&!r.blocked) setTimeout(()=>sfx("coin"),700);      // どんぐりがふえたとき（メダルの音のあと）
   if(info.quiet||r.blocked) return "";           // 授業モードは記録だけ。日付がもどっているときは何も出さない
@@ -5399,6 +5493,7 @@ function colRun(info){
   ev("can").slice(0,2).forEach(e=>L.push(T("col.r.can",ttl(e.id))));
   ev("master").slice(0,2).forEach(e=>L.push(T("col.r.master",ttl(e.id))));
   ev("review").slice(0,2).forEach(e=>L.push(T("col.r.review",ttl(e.id))));
+  ev("nekko").forEach(e=>L.push(T("col.r.nekko",ttl(e.id))));
   if(ev("found").length) L.push(T("col.r.found"));
   if(ev("pend").length) L.push(T("col.r.pend"));
   if(ev("first").length) L.push(T("col.r.first"));
@@ -5416,7 +5511,7 @@ function colRun(info){
 }
 function colRunPlay(p){      // finish() から：単元ごとの正解数と、ゲーム全体の正解数（サドンデス・にがて ボックスの回は 単元の「できた」に 入れない）
   const units=p.u&&p.uSt&&p.sm!=="sd"&&!p.u.box?Object.keys(p.uSt).map(id=>({id,n:p.uSt[id].n,o:p.uSt[id].o})):[];
-  return colRun({units,answered:p.ok+p.ng,correct:p.ok,quiet:!!p.task});
+  return colRun({units,answered:p.ok+p.ng,correct:p.ok,quiet:!!p.task,nekko:p.nkBack||null});
 }
 /* ----- どんぐりの もらいかた（2026-12-02 ユーザー「どんぐりの もらい方が 分からない という 声が 多い」）-----
    どんぐりの 数を おすと、どこからでも この シートが ひらく（[data-dg]）。きょう もらえる ものを 上に、いま ちかい 単元を おすと すぐ とっくんへ。
@@ -9888,7 +9983,7 @@ function uModeSheet(u,choice,start,setHow){
       ...[[false,"u.type"],[true,"u.c4"]].map(([v,k])=>upill(T(k),choice===v,()=>{ if(choice===v) return; setHow(v); close(); uModeSheet(u,v,start,setHow); const nb=document.querySelector("#umsheet .umhow .pill.on"); if(nb) nb.focus(); }))):null;
   const el=h("div",{class:"sheetbg exbg",id:"umsheet",onclick:e=>{ if(e.target===el) close(); }},
     h("div",{class:"sheet umsheet",role:"dialog","aria-modal":"true","aria-label":T("um.t")},
-      h("h3",{text:T("um.t")}),h("p",{class:"umu",text:u.title}),howRow,
+      h("h3",{text:T("um.t")}),h("p",{class:"umu",text:u.title}),LESSON?null:nkSheet(u,close),howRow,
       first,btn("ta","🏁",s.ta),btn("sd","🔥",s.sd),udRow,
       h("button",{type:"button",class:"btn sub s umx",text:T("back"),onclick:close})));
   document.addEventListener("keydown",onKey); document.body.appendChild(el); firstB.focus();

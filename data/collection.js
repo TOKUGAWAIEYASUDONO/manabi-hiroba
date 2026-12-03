@@ -33,6 +33,7 @@
   "use strict";
   const CAP = 10, GIFT = 5, CELLS = 35;      // CELLS：ひろばの島の「おける ばしょ」の数（2026-11-25 12→35。バックアップの1字＝36進数で 35 まで）
   const RV_MAX = 2, PD_EVERY = 5, PD_GIVE = 3;
+  const NK_BONUS = 2;                         // ねっこボーナス（data/nekko.js の BONUS と そろえる）
   const TK_MAX = 3, TK_GET = 2, TK_STARS = 5, TK_USE = 2, TK_USE_MAX = 5;
   /* 単元の ID の固定表（追加だけ。順番を変えない）。id の1字目＝教科（m算数 j国語 s社会 e英語）、2字目＝学年 */
   const UNIT_IDS = [
@@ -162,7 +163,7 @@
 
   function fresh(today) {
     return { v: 1, d0: today, last: today, u: {}, ac: { e: 0, s: 0 }, day: { n: today, got: 0, carry: 0, first: 0, quiz: 0, cap: 0, shown: 0, rv: [], pd: 0 }, pd: 0,
-      own: [], pl: {}, gift: 0, done: 0, theme: 0, vp: 0, vz: 0, tk: { n: 0, star: 0, d: today, got: 0, used: 0 }, mo: [], mu: [], mk: mkFresh(), kz: kzFresh(), sb: sbFresh(), y: yaFresh(), st: {}, kp: kpFresh(), bz: bzFresh() };
+      own: [], pl: {}, gift: 0, done: 0, theme: 0, vp: 0, vz: 0, tk: { n: 0, star: 0, d: today, got: 0, used: 0 }, mo: [], mu: [], mk: mkFresh(), kz: kzFresh(), sb: sbFresh(), y: yaFresh(), st: {}, kp: kpFresh(), bz: bzFresh(), nk: [] };
   }
   /* mk：w はじめの1たいを もらった／q えらべる分（QCODE の字）／own { id: { d もらった日, p なかよし, ld なかよしが ふえた日, k きらきら(のちの段階), v 見せた段階 } }
      sh ひろばに だしている子／mg 古い記録から 計算した（はじめの 案内を出す） */
@@ -272,6 +273,7 @@
     const k = raw.tk && typeof raw.tk === "object" ? raw.tk : {};            // v2：古い記録には無い（そのときは 0 から）
     S.tk = { n: int(k.n, 0, TK_MAX, 0), star: int(k.star, 0, TK_STARS, 0), d: int(k.d, 0, 9e6, today), got: int(k.got, 0, TK_GET, 0), used: int(k.used, 0, TK_USE_MAX, 0) };
     S.mo = uniq(raw.mo, id => MEMO_O.includes(id)); S.mu = uniq(raw.mu, id => id in IDX);
+    S.nk = uniq(raw.nk, id => id in IDX);                                    // ねっこボーナスを もらった 単元（2026-12-03。古い記録には無い）
     S.mk = mkClean(raw.mk, S, today);                                       // v3.0：古い記録には無い（そのときは 学びから 計算）
     S.sb = sbClean(raw.sb);                                                // じぶんの まなびっこ（2026-11-26）：古い記録には無い（そのときは まだ きまっていない）
     S.kz = kzClean(raw.kz, S.mk, S.sb);                                           // v3.3：古い記録には無い（そのときは 空）
@@ -737,6 +739,12 @@
     if (!S.day.first && ans >= 5 && cor / ans >= 0.6) { S.day.first = 1; give(S, 1, ctx); ctx.events.push({ t: "first", gain: 1 }); }
     if (ans >= 5 && cor / ans >= 0.6) playDay(S, ctx);
     if (run.quiz && !S.day.quiz && ans >= 3) { S.day.quiz = 1; give(S, 2, ctx); ctx.events.push({ t: "quiz", gain: 2 }); }
+    /* ねっこボーナス（2026-12-03 ユーザー決定）：つまずいて ねっこの 単元へ 行き、もどって その 単元で 7わり 正解。単元ごとに 1回 NK_BONUS こ。
+       run.nekko＝もどって ちょうせんした 単元の ID（画面が「ねっこで 7わり」を たしかめてから わたす） */
+    if (run.nekko && run.nekko in IDX && !S.nk.includes(run.nekko)) {
+      const r = (run.units || []).find(x => x.id === run.nekko);
+      if (r && r.n >= 5 && r.o / r.n >= 0.7) { S.nk.push(run.nekko); give(S, NK_BONUS, ctx); ctx.events.push({ t: "nekko", id: run.nekko, gain: NK_BONUS }); }
+    }
     ctx.newParts = parts(S).filter(p => p.have && !before.has(p.id)).map(p => p.id);
     /* まなびっこ：はじめの1たい・「できた」で えらべる分。なかよしは べつの日の れんしゅうと「できた」「マスター」で。下の学年（2つ以上）は 数えない */
     const M = S.mk, low = id => !gapFull(run.grade, uGrade(id));
@@ -1118,5 +1126,5 @@
     SB, SB_IDS, SB_PRICE, sbFresh, sbStart, sbBuy, sbSet,
     KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzWear, kzOf, kzHatOk, kzTtlOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
     YA_ACH, YA_SUBJ, YA_KIRA_C, YA_KIRA_K, yaFresh, yaRank, yaRankNow, yaRankOld, yaNeed, stSync, stOf, stSum, kpFresh, keepUp, yaRankCount, yaCheck, yaList,
-    RV_MAX, PD_EVERY, PD_GIVE, count, parts, stage, pending, recordRun, m100Run, claimGift, buy, cellOf, place, unplace, checkDone, summary, hrMake, hrParse, hrMerge, YA_BK };
+    RV_MAX, PD_EVERY, PD_GIVE, NK_BONUS, count, parts, stage, pending, recordRun, m100Run, claimGift, buy, cellOf, place, unplace, checkDone, summary, hrMake, hrParse, hrMerge, YA_BK };
 });
