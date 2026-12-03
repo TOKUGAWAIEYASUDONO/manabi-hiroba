@@ -4445,6 +4445,8 @@ function homeZones(){
   const games=GAMESV.filter(x=>ui.grade===0||x.g.includes(ui.grade));
   return SUBJ_ORDER.map(k=>[k,games.filter(x=>x.s===k)]).filter(z=>z[1].length || (z[0]==="math" && UREADY.some(u=>u.subj==="sansu"&&(ui.grade===0||u.g===ui.grade))) || (z[0]==="rika" && (ui.grade===0 || ui.grade>=3) && UREADY.some(u=>u.subj==="rika")));
 }
+/* どうじょうの 中が「単元を えらぶ」だけの 教科（今は 理科）：教科を えらんだら すぐ 単元えらびへ（2026-12-03 ユーザー「理科道場を選んだ時点で単元選択画面に飛んでいい」） */
+const subjDirect=k=>k!=="math"&&!!SJR[k]&&!GAMESV.some(x=>x.s===k&&(ui.grade===0||x.g.includes(ui.grade)));
 const DOOR_ART={math:"a-soroban",jp:"a-kanji",soc:"a-japan",rika:"a-rika",eng:"a-abc"};
 /* 教科の とびら（3〜6年・「ぜんぶ」）。docs/screen-split.md 3章の 段階④ */
 function doorTile(k,l,b){      // 2026-11-26：とびらは「どうじょう」。上に かんばん、下に その学年の ★の 数（算数は うでだめしが ひらいた 単元の 数も）
@@ -4485,7 +4487,7 @@ function homeWire(root,pre){
   root.querySelectorAll("[data-door]").forEach(e=>e.onclick=P0(()=>{
     const k=e.dataset.door;
     if(k==="math") withGrade(g0=>go(g0>=3&&SI?"#subj?s=sansu":"#units?kid=1&subj=sansu"));      // 3〜6年は 算数の どうじょう
-    else go(`#subj?s=${SJR[k]}`);
+    else go(subjDirect(k)?`#units?kid=1&subj=${SJR[k]}`:`#subj?s=${SJR[k]}`);
   }));
   root.querySelectorAll("[data-un]").forEach(e=>e.onclick=P0(()=>e.dataset.un==="sansu"?withGrade(()=>go("#units?kid=1&subj=sansu")):go("#units?kid=1")));      // 1・2年だけ
 }
@@ -10450,7 +10452,10 @@ function renderUnits(q){
           h("div",{class:"usrb"},all,h("div",{class:"ugrid ucomp"},...list.map(card))));
       };
       cards.replaceChildren(...(grades.length?grades.map(g=>{ const byI={}; byG[g].forEach(u=>(byI[u.item||""]=byI[u.item||""]||[]).push(u));
-        const its=Object.keys(byI); its.forEach(it=>{ byI[it]=byI[it].map((u,i)=>({u,i})).sort((a,b)=>stepOf(a.u)-stepOf(b.u)||a.i-b.i).map(x=>x.u); });
+        let its=Object.keys(byI);
+        /* 項目ごとに 単元が 1つずつ（理科）：見出しを やめて 1つの グリッドに よこに ならべる（2026-12-03 ユーザー「単元が縦に並んでいるのが気になる」） */
+        if(its.length>1&&its.every(it=>byI[it].length===1)){ byI[""]=its.flatMap(it=>byI[it]); its.forEach(it=>{ if(it) delete byI[it]; }); its=[""]; }
+        its.forEach(it=>{ byI[it]=byI[it].map((u,i)=>({u,i})).sort((a,b)=>stepOf(a.u)-stepOf(b.u)||a.i-b.i).map(x=>x.u); });
         return h("section",{class:"ugrp",id:"ugrade-"+g},grades.length>1?h("h3",{class:"ugh",text:g+"年《ねん》"}):null,
           ...its.map(it=>item(g,it,byI[it],its.length>1))); }):[h("div",{class:"empty",text:"この条件《じょうけん》の単元《たんげん》はありません"})]));
       paint(); return;
@@ -10545,7 +10550,7 @@ function renderUnits(q){
   }
   const startBtn=h("button",{type:"button",class:"btn again ustart",text:T("u.go"),onclick:()=>{ if(!need()) return; uSave(); go(uHash({...cfg(),n:Math.min(UPK.n,20)})); }});
   if(kc) root.append(
-    h("div",{class:"topbar"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go(`#subj?s=${subj}`)}),h("h2",{class:"th2 uttl",text:`${SUBJ_JA[subj]}　${T("u.pick")}`}),h("span")),
+    h("div",{class:"topbar"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>{ if(subjDirect(SJ[subj])){ window.GH_AUTO=1; go("#home"); } else go(`#subj?s=${subj}`); }}),h("h2",{class:"th2 uttl",text:`${SUBJ_JA[subj]}　${T("u.pick")}`}),h("span")),
     ...[boxDoor(SJ[subj]?subj:"",location.hash)].filter(Boolean),
     h("div",{class:"ufilters"},filt,sets),cards,h("div",{class:"ufoot kbar"},panel,startBtn));
   if(kc&&window.ResizeObserver){ const uf=root.querySelector(".ufilters"); new ResizeObserver(()=>root.style.setProperty("--ufh",uf.offsetHeight+"px")).observe(uf); }      // 学年の見出しを しぼりこみの すぐ下に とめる
@@ -10628,6 +10633,7 @@ const SI_MARK={kazu:"123",tashihiki:"+−",kake:"×",wari:"÷",shosu:"0.1",bunsu
 function renderSubjMini(k){
   setLG(ui.grade);
   const z=homeZones().find(y=>y[0]===k); if(!z) return go("#home");
+  if(subjDirect(k)){ location.replace(location.href.split("#")[0]+`#units?kid=1&subj=${SJR[k]}`); return; }      // 古い リンク・もどる：単元えらびへ
   const b=bests(), l=z[1];
   const ut=k==="rika"?`<button class="tile unitgo" data-un="rika"><span class="tico">${svgU("a-rika")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span></span></button>`:unitTile(k);
   app.innerHTML=`<div class="up kid si sroom smini">
