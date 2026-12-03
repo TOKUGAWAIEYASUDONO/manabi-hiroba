@@ -101,12 +101,13 @@
   /* まなびっこ（v3.0）。MK_IDS は バックアップ・（のちの）友だち対戦で送る番号なので、追加だけ。順番を変えない。
      subj は 単元 ID の1字目と同じ。art は vendor/img/manabikko/{art}-{base|grown|joy}-v3-{256|128}.webp（null なら絵がまだ＝出さない）。
      理科（r）など 絵のない教科は MK_SOON に 書いておき、画面では「もうすぐ」の枠だけ出す */
-  const MK_IDS = ["sankakuru", "kotohane", "chizupon", "eimaru"];
+  const MK_IDS = ["sankakuru", "kotohane", "chizupon", "eimaru", "hatenappa"];
   const MK = [
     { id: "sankakuru", subj: "m", art: "math" }, { id: "kotohane", subj: "j", art: "japanese" },
-    { id: "chizupon", subj: "s", art: "social" }, { id: "eimaru", subj: "e", art: "english" }
+    { id: "chizupon", subj: "s", art: "social" }, { id: "eimaru", subj: "e", art: "english" },
+    { id: "hatenappa", subj: "r", art: "science" }      // 理科の子（2026-12-03 ユーザー決定「理科の子を 1たいだけ 足す」）
   ];
-  const MK_SOON = ["r"];
+  const MK_SOON = [];
   const MK_BY = {}; MK.forEach(c => { MK_BY[c.id] = c; });
   const MK_STAGE = [0, 3, 8], MK_CAND = 3, MK_SHOW = 3, MK_QMAX = 24, MK_ART = ["base", "grown", "joy"];
   const QCODE = "*mjser";        // q の中身：* はじめの1たい／m j s e r その教科の「できた」
@@ -137,7 +138,9 @@
     { id: "h-bz1", s: "h", ch: "🍄", un: ["bz", "b1"] }, { id: "p-bz2", s: "p", ch: "🍭", un: ["bz", "b2"] }, { id: "p-bz3", s: "p", ch: "🎋", un: ["bz", "b3"] },
     { id: "p-bz4", s: "p", ch: "🥁", un: ["bz", "b4"] }, { id: "b-bz5", s: "b", ch: "☁️", un: ["bz", "b5"], bg: ["#bfe3ff", "#f4fbff"] }, { id: "h-bz6", s: "h", ch: "💎", un: ["bz", "b6"] },
     { id: "b-bzr1", s: "b", ch: "✨", un: ["bz", "r1"], bg: ["#274b3c", "#7fb58f"] }, { id: "h-bzr2", s: "h", ch: "🍮", un: ["bz", "r2"] }, { id: "p-bzr3", s: "p", ch: "🎍", un: ["bz", "r3"] },
-    { id: "b-bzr4", s: "b", ch: "🎆", un: ["bz", "r4"], bg: ["#2a2f6b", "#8a6fc7"] }, { id: "p-bzr5", s: "p", ch: "🐉", un: ["bz", "r5"] }, { id: "h-bzr6", s: "h", ch: "🎁", un: ["bz", "r6"] }
+    { id: "b-bzr4", s: "b", ch: "🎆", un: ["bz", "r4"], bg: ["#2a2f6b", "#8a6fc7"] }, { id: "p-bzr5", s: "p", ch: "🐉", un: ["bz", "r5"] }, { id: "h-bzr6", s: "h", ch: "🎁", un: ["bz", "r6"] },
+    /* 2026-12-03 ユーザー「ランキングに応じた報酬」：クラスの はやさの ランキング（3人 いじょう）で はじめて 1位に なると もらえる（["cls",1]。kzGrant で kp.z に 入れる）。うしろに 足すだけ */
+    { id: "p-cls1", s: "p", ch: "🏆", un: ["cls", 1] }
   ];
   const KZ_IDS = KZ.map(k => k.id), KZ_SLOT = ["h", "p", "b", "t"];
   const KZ_BY = new Map(KZ.map(k => [k.id, k]));
@@ -533,9 +536,16 @@
     if (c === "ach") return !!(S.y && S.y.a.includes(n));
     if (c === "st") return stSum(S) >= n;
     if (c === "bz") return !!(S.bz && S.bz.s.includes(n));
+    if (c === "cls") return false;                                       // クラスの 1位：もらった 時に kp.z に 入る（上で 見る）
     if (c === "nk") return Object.keys(S.mk.own).some(id => mkStageP(S.mk.own[id].p) >= n);
     const sm = summary(S);
     return c === "can" ? sm.can >= n : c === "mst" ? sm.master >= n : false;
+  }
+  /* 学びの 外で もらう きせかえ（クラスの 1位 など）を わたす。かえす値＝はじめて もらった とき true */
+  function kzGrant(S, id) {
+    const k = KZ_BY.get(id); if (!k || !k.un || k.un[0] !== "cls") return false;
+    const K = S.kp || (S.kp = kpFresh()); if (K.z.includes(id)) return false;
+    K.z.push(id); return true;
   }
   const kzHas = (S, id) => { const k = KZ_BY.get(id); return !!k && (k.price ? S.kz.o.includes(id) : kzUnlocked(S, k)); };
   const kzLeft = S => KZ.filter(k => k.price && !S.kz.o.includes(k.id)).length + (S.sb.c ? SB_IDS.length - S.sb.o.length : 0);      // まだ 買っていない（どんぐりの）きせかえと 素体の数
@@ -914,7 +924,7 @@
   /* もらった物は、いまの 記録から 計算できない 物（前の 基準で もらった物）だけ 入れる。読んだ あとの keepUp が のこりを 計算する */
   function kpOnly(S) {
     const K = S.kp, P = new Map(PARTS.map(p => [p.id, p])), N = { ...S, kp: kpFresh() };      // N：もらった物を わすれた ときの 計算
-    return { p: K.p.filter(id => !partHave(N, P.get(id))), z: K.z.filter(id => KZ_BY.get(id).un[0] === "bz" || !kzUnlocked(N, KZ_BY.get(id))), r: UNIT_IDS.filter(id => K.r[id] > yaRankNow(S, id)) };
+    return { p: K.p.filter(id => !partHave(N, P.get(id))), z: K.z.filter(id => KZ_BY.get(id).un[0] === "bz" || KZ_BY.get(id).un[0] === "cls" || !kzUnlocked(N, KZ_BY.get(id))), r: UNIT_IDS.filter(id => K.r[id] > yaRankNow(S, id)) };
   }
   function kpStr(S) {
     const K = kpOnly(S);
@@ -1124,7 +1134,7 @@
   return { BZ_N, BZ_RARE, BZ_IDS, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
     MK, MK_IDS, MK_SOON, MK_STAGE, MK_CAND, MK_SHOW, MK_ART, mkFresh,
     SB, SB_IDS, SB_PRICE, sbFresh, sbStart, sbBuy, sbSet,
-    KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzWear, kzOf, kzHatOk, kzTtlOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
+    KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzGrant, kzWear, kzOf, kzHatOk, kzTtlOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
     YA_ACH, YA_SUBJ, YA_KIRA_C, YA_KIRA_K, yaFresh, yaRank, yaRankNow, yaRankOld, yaNeed, stSync, stOf, stSum, kpFresh, keepUp, yaRankCount, yaCheck, yaList,
     RV_MAX, PD_EVERY, PD_GIVE, NK_BONUS, count, parts, stage, pending, recordRun, m100Run, claimGift, buy, cellOf, place, unplace, checkDone, summary, hrMake, hrParse, hrMerge, YA_BK };
 });

@@ -421,11 +421,11 @@ t("ひろばたんけんの地図：ひろばの物が多いほど、かべが�
 });
 /* ---------- v3.0：まなびっこ ---------- */
 const OLD_HR1 = "HR11CA00-U00F0000-33000000-05023IAP-B7C20001-000001KW-00000000-00000000-00000000-00000000-00000000-000017I";   // v3.0 の前の版で作った文字
-t("まなびっこ：表は4たい・番号は重ならない・絵がそろっている", () => {
+t("まなびっこ：表は5たい・番号は重ならない・絵がそろっている", () => {
   assert.deepStrictEqual(C.MK.map(c => c.id), C.MK_IDS); assert.strictEqual(new Set(C.MK_IDS).size, C.MK_IDS.length);
-  assert.deepStrictEqual(C.MK.map(c => c.subj).sort(), ["e", "j", "m", "s"]); assert(C.MK.every(c => /^[a-z]+$/.test(c.art)));
+  assert.deepStrictEqual(C.MK.map(c => c.subj).sort(), ["e", "j", "m", "r", "s"]); assert(C.MK.every(c => /^[a-z]+$/.test(c.art)));
   for (const c of C.MK) for (const st of C.MK_ART) for (const px of [128, 256]) assert(fs.existsSync(path.join(__dirname, "..", "vendor/img/manabikko", `${c.art}-${st}-v3-${px}.webp`)), c.art + st + px);
-  assert.deepStrictEqual(C.MK_SOON, ["r"]);
+  assert.deepStrictEqual(C.MK_SOON, []);
 });
 t("まなびっこ：はじめの日、1回 れんしゅうすると かならず 1たい えらべる（候補は3つ）", () => {
   const S = C.fresh(D); assert.strictEqual(C.mkAvail(S), 0);
@@ -520,7 +520,7 @@ t("バックアップ：v3.0 の前の HR1 も 読める。合成した あと�
   const r = C.hrParse(OLD_HR1); assert(r); assert.strictEqual(r.mk, null);
   assert.strictEqual(r.e, 30); assert.deepStrictEqual(r.own, ["tree", "flower"]); assert.deepStrictEqual(r.mo, ["school"]); assert.strictEqual(r.u["s4-kencho-th"], 3);
   const L = C.fresh(D + 9); C.hrMerge(L, r, D + 9);
-  assert.deepStrictEqual(L.mk.q.slice().sort(), ["*", "e", "m", "m", "s"]); assert.strictEqual(L.mk.w, 1); assert.strictEqual(C.mkAvail(L), 4);
+  assert.deepStrictEqual(L.mk.q.slice().sort(), ["*", "e", "m", "m", "s"]); assert.strictEqual(L.mk.w, 1); assert.strictEqual(C.mkAvail(L), 5);
   C.hrMerge(L, C.hrParse(OLD_HR1), D + 9); assert.strictEqual(L.mk.q.length, 5);
   const P = C.fresh(D + 9); run(P, D + 9, [U("m3-amari")]); C.mkPick(P, "sankakuru", D + 9);            // この端末で はじめの1たいを もう もらった
   C.hrMerge(P, C.hrParse(OLD_HR1), D + 9); assert(!P.mk.q.includes("*")); assert.deepStrictEqual(P.mk.q.slice().sort(), ["e", "m", "m", "s"]);
@@ -550,16 +550,16 @@ t("アバター：自分の 子は もっている子だけ。きめていなけ
 });
 /* ---------- v3.3：きせかえ（Qalc 合体 段階4。どんぐりで 買う・学びで もらう） ---------- */
 const kzState = () => { const S = mkState(); S.ac.e = 200; S.ac.s = 0; return S; };
-t("きせかえ：品の表（ぼうし16・もちもの13・はいけい11・しょうごう18：うち6つは やりこみの じっせきで、12こは たんけんの ボスから もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
+t("きせかえ：品の表（ぼうし16・もちもの14・はいけい11・しょうごう18：うち6つは やりこみの じっせきで、12こは たんけんの ボスから、1つは クラスの 1位で もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
   const by = sl => C.KZ.filter(k => k.s === sl).length;
-  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [16, 13, 11, 18]);
+  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [16, 14, 11, 18]);
   assert.strictEqual(new Set(C.KZ_IDS).size, C.KZ_IDS.length);
   assert(C.KZ_IDS.length <= 1294, "番号＋1 が 2字に 入る");
   for (const k of C.KZ) {
     assert(/^[hpbt]-[a-z0-9]+$/.test(k.id) && k.id.length <= 16 && k.id[0] === k.s, k.id);
     assert(!!k.price !== !!k.un, k.id + "：買う物か もらう物の どちらか");
     if (k.price) assert(Number.isInteger(k.price) && k.price >= 1 && k.price <= C.CAP * 2, k.id);
-    if (k.un) assert((["can", "st", "nk"].includes(k.un[0]) && Number.isInteger(k.un[1])) || (k.un[0] === "bz" && C.BZ_IDS.includes(k.un[1])) || (k.un[0] === "ach" && C.YA_ACH.some(a => a.id === k.un[1])), k.id);
+    if (k.un) assert((["can", "st", "nk", "cls"].includes(k.un[0]) && Number.isInteger(k.un[1])) || (k.un[0] === "bz" && C.BZ_IDS.includes(k.un[1])) || (k.un[0] === "ach" && C.YA_ACH.some(a => a.id === k.un[1])), k.id);
     if (k.s === "b") assert(Array.isArray(k.bg) && k.bg.length >= 2 && k.bg.every(c => /^#[0-9a-f]{6}$/.test(c)), k.id);
     for (const ch of k.ch) { const cp = ch.codePointAt(0); assert(cp < 0x1FA70 || cp === 0xFE0F, k.id + " " + cp.toString(16)); }   // 1FA70〜（Unicode 12 の後半〜）は つかわない
   }
@@ -590,6 +590,11 @@ t("きせかえ：学びで もらう物（★の 合計・なかよし・ボス
   F.bz.s = []; assert(C.kzHas(F, "h-bz1"), "一度 もらった物は のこる");
   const B = C.hrParse(C.hrMake(F)); assert(B && B.kp.z.includes("h-bz1"), "ボスの きせかえは バックアップに 入る");
   F.mk.own.eimaru.p = 3; assert(C.kzHas(F, "p-bag")); assert(!C.kzHas(F, "b-stars"));
+  /* 2026-12-03：クラスの 1位の きせかえ（kzGrant で 1回だけ。のこる・バックアップに 入る。学びの 物は kzGrant では わたさない） */
+  assert(!C.kzHas(F, "p-cls1")); assert(!C.kzGrant(F, "h-bz2") && !C.kzGrant(F, "t-owl") && !C.kzGrant(F, "nai"));
+  assert(C.kzGrant(F, "p-cls1") && C.kzHas(F, "p-cls1")); assert(!C.kzGrant(F, "p-cls1"), "2回めは false");
+  const B2 = C.hrParse(C.hrMake(F)); assert(B2 && B2.kp.z.includes("p-cls1"), "クラスの きせかえは バックアップに 入る");
+  const G = C.hrMerge(C.fresh(D + 9), B2, D + 9); G.mk.own.eimaru = { d: D, p: 0, ld: D, k: 0, v: 0 }; assert(C.kzHas(G, "p-cls1"), "べつの 端末にも もどる");
 });
 t("きせかえ：つける・はずす・つけかえる（その場所の物で、もっている物だけ。もっていない子には つけない）", () => {
   const S = kzState(); C.kzBuy(S, "h-ribbon"); C.kzBuy(S, "h-cap"); C.kzBuy(S, "b-sea");

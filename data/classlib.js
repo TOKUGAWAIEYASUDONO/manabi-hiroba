@@ -192,10 +192,32 @@
     for (const a of AWARDS) out[a] = ranked(rows.map(r => ({ ...r, v: a === "pb" ? r.pb : a === "days" ? popc(r.dm) : r.plays, at: 0 })).filter(r => r.v > 0), "sd");
     return out;
   }
-  /* 先週の どれかの 賞で 3位までの 子（👑の 札） */
+  /* 2026-12-03 ユーザー「ランキングに応じた報酬」：はやさ賞＝先週の おわり（日曜の 夜）の はやさの ランキングで、どれかの 種類で 3位まで（3人 いじょうの 種類だけ）。
+     先週 1回も あそんで いない 子は 入れない。こんしゅう 記録を こえた 子は、こんしゅうの はじめの ベスト（cl_wk の v0）で 数える。こんしゅう はじめて のせた 記録は 数えない。
+     かえす値：Map（mid → いちばん よい 順位 1〜3） */
+  const weekStart = wk => (7 * wk - 3) * 864e5 - 9 * 36e5;
+  const SP_MIN = 3, SP_GIFT = [0, 5, 3, 2];      // はやさ賞の どんぐり（1位・2位・3位）。わたすのは 子どもの 端末
+  async function speedLast(env, code, now) {
+    const wk = weekOf(now), t0 = weekStart(wk), out = new Map();
+    const act = new Set((await all(env.DB, "SELECT mid FROM cl_wa WHERE code = ?1 AND wk = ?2 AND plays > 0", code, wk - 1)).map(r => r.mid));
+    if (!act.size) return out;
+    const sc = await all(env.DB, "SELECT s.mid, s.k, s.m, s.v, s.at, w.v0 FROM cl_score s JOIN cl_mem m ON m.code = s.code AND m.mid = s.mid LEFT JOIN cl_wk w ON w.code = s.code AND w.mid = s.mid AND w.k = s.k AND w.m = s.m AND w.wk = ?2 WHERE s.code = ?1", code, wk);
+    const by = new Map();
+    for (const r of sc) {
+      const v = r.at < t0 ? r.v : r.v0 != null ? r.v0 : null; if (v == null) continue;
+      const key = r.k + "|" + r.m; if (!by.has(key)) by.set(key, []); by.get(key).push({ mid: r.mid, v, at: r.at < t0 ? r.at : 0, m: r.m });
+    }
+    for (const rows of by.values()) {
+      if (rows.length < SP_MIN) continue;
+      for (const r of ranked(rows, rows[0].m)) if (r.rank <= 3 && act.has(r.mid) && !(out.get(r.mid) <= r.rank)) out.set(r.mid, r.rank);
+    }
+    return out;
+  }
+  /* 先週の どれかの 賞（はやさ賞も）で 3位までの 子（👑の 札） */
   async function crowns(env, code, now) {
     const b = await awardBoards(env, code, weekOf(now) - 1), s = new Set();
     for (const a of AWARDS) for (const r of b[a]) if (r.rank <= 3) s.add(r.mid);
+    for (const mid of (await speedLast(env, code, now)).keys()) s.add(mid);
     return s;
   }
   /* のびた ランキング（その週・その種類）。d＝のばした 分（ta は 秒・sd は 問） */
@@ -278,7 +300,10 @@
         /* last：せんしゅうの けっか（月曜に 子どもの 画面で 1回 見せる。どんぐりは 子どもの 端末で わたす） */
         const lw = weekOf(now) - 1, lb = await awardBoards(env, me.code, lw), last = { wk: lw, top: {}, pb: 0 };
         for (const x of AWARDS) { const r = lb[x].find(y => y.mid === me.mid); if (r) { if (r.rank <= 3) last.top[x] = r.rank; if (x === "pb") last.pb = r.v; } }
-        return res(200, { nick: me.nick, emoji: me.emoji, title: me.title, exp: me.exp, rule: await ruleOf(db, me.code), last });
+        const sp = (await speedLast(env, me.code, now)).get(me.mid); if (sp) last.top.sp = sp;
+        /* r1：いま どれかの 種類（3人 いじょう）で 1位（はじめての 1位の きせかえ。100マスの 画面で 1位に なった 子にも ホームで わたす） */
+        const r1 = await one(db, "SELECT 1 AS y FROM cl_score s WHERE s.code = ?1 AND s.mid = ?2 AND (SELECT COUNT(*) FROM cl_score t WHERE t.code = s.code AND t.k = s.k AND t.m = s.m) >= ?3 AND NOT EXISTS (SELECT 1 FROM cl_score t WHERE t.code = s.code AND t.k = s.k AND t.m = s.m AND ((s.m = 'ta' AND t.v < s.v) OR (s.m = 'sd' AND t.v > s.v)))", me.code, me.mid, SP_MIN);
+        return res(200, { nick: me.nick, emoji: me.emoji, title: me.title, exp: me.exp, rule: await ruleOf(db, me.code), last, r1: r1 ? 1 : 0 });
       }
       /* nobi：その 種類の こんしゅうの のびた ランキング */
       if (a === "nobi") {
@@ -398,7 +423,7 @@
     return E(400, "a");
   }
 
-  const API = { weekOf, dowOf, AWARDS, SB_NAME, NICK_ADJ, PUBLIC, ENDPOINT, KEEP, MEMO, TOK, CODE_CH, CODE_LEN, cleanRule, inSchool, RMODES, MAX_CLASS, MAX_MEM, TOP, MODES, KEY_RE,
+  const API = { weekOf, dowOf, weekStart, SP_MIN, SP_GIFT, AWARDS, SB_NAME, NICK_ADJ, PUBLIC, ENDPOINT, KEEP, MEMO, TOK, CODE_CH, CODE_LEN, cleanRule, inSchool, RMODES, MAX_CLASS, MAX_MEM, TOP, MODES, KEY_RE,
     normCode, okCode, keyOf, cleanScore, better, cleanTitle, expOf, pickNick, ranked, verifyGoogle, handleGet, handlePost,
     _reset() { made = false; keyCache = null; } };
   if (typeof module === "object" && module.exports) module.exports = API;
