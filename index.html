@@ -3863,11 +3863,11 @@ function loadScript(src,have){
 const SFX={                      // ZzFX（予備）：小さめ・短め（0.3秒以内）・やさしい音（サイン波）
   ok:[.7,0,660,.01,.05,.12,0,1,0,0,220,.05],            // ピンポン
   ng:[.6,0,260,.01,.05,.14,0,1,-5],                    // ポーン（下がる）
-  end:[.7,0,520,.01,.07,.16,0,1,0,0,-130,.08],         // 時間切れ（下がる2音）。素材は使わない
+  end:[.7,0,523,.01,.07,.16,0,1,0,0,262,.08],          // おわり（上がる2音。まけた音に聞こえないよう、下がる音は使わない）
   medal:[.7,0,660,.01,.07,.18,0,1,0,0,330,.07]         // メダル（上がる2音）
 };
 const ASET={      // 名前:[vendor/audio/ のファイル名（.mp3 なし）、音量、ながさ（秒。長い音だけ。おわりは小さくして止める）]
-  ok:["ok",.5], ng:["ng",.22], click:["click",.35], coin:["coin",.45], medal:["medal",.45],
+  ok:["ok",.5], ng:["ng",.22], click:["click",.35], coin:["coin",.45], medal:["clear",.45], end:["owari",.4],      // おわり・メダルは 上がっていく 明るい音（下がる音は「まけた」に聞こえるので使わない）
   launch:["launch",.3,2.6], tick:["tick",.4], star:["star",.45], open:["open",.45]
 };
 const HAS_AUDIO=!!(window.AudioContext||window.webkitAudioContext);
@@ -3911,7 +3911,7 @@ function audioUnlock(){
   try{
     const c=acx(); if(c.state!=="running"&&c.resume) c.resume().catch(()=>{});
     if(!AWARM){ AWARM=true; const s=c.createBufferSource(); s.buffer=c.createBuffer(1,1,22050); s.connect(c.destination); s.start(0); }
-    if(SND&&!ADEAD) ["ok","ng","click","coin","medal"].forEach(k=>aload(ASET[k][0]).catch(()=>{ ADEAD=true; }));
+    if(SND&&!ADEAD) ["ok","ng","click","coin","medal","end"].forEach(k=>aload(ASET[k][0]).catch(()=>{ ADEAD=true; }));
   }catch(e){}
 }
 ["pointerdown","touchend","click","keydown"].forEach(ev=>document.addEventListener(ev,audioUnlock,{capture:true,passive:true}));
