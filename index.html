@@ -222,7 +222,7 @@ h2{font-size:20px;margin:18px 0 8px}
 .play.pg>.q,#mmain>.q:first-child{display:flex;flex-direction:column;justify-content:center}
 .play.pg>.q{flex:1;min-height:110px}
 .q .big{font-size:clamp(40px,11vw,76px);font-weight:800;line-height:1.2}
-.play.pg .q:has(#qpic) .big{font-size:clamp(26px,7vw,34px);overflow-wrap:break-word;word-break:keep-all}
+.play.pg .q:has(#qpic:not(:empty)) .big{font-size:clamp(26px,7vw,34px);overflow-wrap:break-word;word-break:keep-all}
 .q .small{color:var(--chalk);margin-top:6px;font-size:16px}
 .answer{font-size:38px;font-weight:800;min-height:50px;border-bottom:4px solid var(--go);display:inline-block;min-width:170px;margin:0 auto 10px}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:0 auto;width:100%}
@@ -666,7 +666,7 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .clsu b{display:block;font-size:15px}.clsu small{font-size:12px;color:var(--muted)}.clsu em{font-style:normal;font-weight:800;color:#b05a00}.clsu em.g1{color:#c0392b}.clsu i{font-style:normal;color:var(--muted)}
 .clsnobi{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:2px 8px;margin-top:8px;padding:8px 10px;border-radius:12px;background:#e9f8ea;border:2px solid #6cbf73;color:#1f5e27;text-decoration:none;font-weight:800}
 .clsnobi b{font-size:22px;color:#1f7a2e}.clsnobi small{grid-column:1/-1;font-weight:400;font-size:12px}
-.clslast h3{font-size:22px;text-align:center}.clslastr{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;background:#fff3c4;font-weight:800}.clslastr i{font-style:normal;font-size:26px}.clslastr b{margin-left:auto;display:flex;white-space:nowrap;flex:none;align-items:center;gap:4px}.clslastr b svg{width:22px;height:22px}
+.clslast h3{font-size:22px;text-align:center}.clslastr{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;background:#fff3c4;font-weight:800}.clslastr i{font-style:normal;font-size:26px}.clslastr b{margin-left:auto;display:flex;white-space:nowrap;flex:none;align-items:center;gap:4px}.clslastr b svg{width:22px;height:22px}.clslastr span small{display:block;font-size:12px;font-weight:700;color:#8a5a2b}.clstro{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(#fff8d6,#ffe08a);border:2px solid #d9a300;color:#5a3a00}.clstro>i{font-style:normal;font-size:34px;line-height:1}.clstro>span{flex:1;min-width:10em;text-align:left}.clstro b{display:block;font-size:17px}
 .clsic .mkav,.clsic .mkavw{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0}.clsic .mkavw>.mkav{width:100%;height:100%}.clsme .e .clsic .mkav,.clsme .e .clsic .mkavw{width:56px;height:56px}
 .clsnkb{margin-left:auto;padding:6px 12px;border:2px solid var(--edge);border-radius:99px;background:#fffdf6;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .clsnkp{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px}.clsnkp b{font-size:22px}.clsnkp .clsic .mkav,.clsnkp .clsic .mkavw{width:64px;height:64px}
@@ -2125,7 +2125,7 @@ body[data-bw="jin"]{--bwc:#8fd04a;--bwi:url(vendor/img/battle/jin-field.webp)}
   .up:not(.play) .upsets .set-grid{grid-template-columns:minmax(0,1fr)}
   .up:not(.play)>.ufoot{grid-column:2}
   .play.pg{max-width:1000px;margin:0 auto;width:100%;min-height:calc(100dvh - 76px);display:flex;flex-direction:column}
-  .play.pg>.q{flex:1;min-height:0}.play.pg .q :is(.big){font-size:clamp(42px,5vw,76px)}
+  .play.pg>.q{flex:1;min-height:0}.play.pg .q :is(.big):not(.long):not(.xlong){font-size:clamp(42px,5vw,76px)}
   .play.pg .choices{grid-template-columns:repeat(4,minmax(0,1fr))}.play.pg .choice{min-height:76px}
   .play.pg:has(#qpic:not(:empty))>.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;align-items:center;column-gap:20px}
   .play.pg:has(#qpic:not(:empty)) #qpic{grid-column:1;grid-row:1/3}
@@ -2219,6 +2219,27 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 .sdoor .dst{font-size:14px;font-weight:700;opacity:1;letter-spacing:0}
 .udarr{text-align:center;color:var(--btl);font-size:18px;line-height:1;margin:8px 0 -4px}
 .udebtn{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;margin:8px auto 0;text-align:left;font:inherit;cursor:pointer;background:var(--btl);color:#fff;border:3px solid var(--edge);border-radius:18px;box-shadow:0 5px 0 var(--edge);padding:10px 14px;min-height:84px}
+.tn-vs{margin:10px 0}
+.tn-vcs{display:grid;grid-template-columns:1fr auto 1.25fr;gap:10px;align-items:stretch}
+.tn-vor{align-self:center;font-family:var(--gf);font-size:22px;color:#ffe9a6;text-shadow:0 2px 0 #000a}
+.tn-vc{position:relative;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:10px 12px;border:4px solid var(--edge);border-radius:20px;background:linear-gradient(var(--cream1),var(--cream2));box-shadow:0 5px 0 var(--edge);min-width:0;opacity:.8;transition:transform .12s,opacity .12s}
+.tn-vc:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}.tn-vc.on{opacity:1;outline:5px solid #ffc83d;outline-offset:2px}
+.tn-vc.rr{background:radial-gradient(120% 140% at 15% 40%,#b48cff 0,#6a4bb0 45%,#2f1f63 100%);color:#fff;border-color:#1d1240;box-shadow:0 5px 0 #1d1240}
+.tn-vc.rr:not(.lk){box-shadow:0 5px 0 #1d1240,0 0 18px #c9a6ff}.tn-vc.rr.lk{filter:saturate(.45)}
+.tn-vpic{flex:none;width:84px;height:84px;display:grid;place-items:center}.tn-vpic .sg-art{position:static;display:block;width:84px;height:84px;max-width:none;max-height:none;object-fit:contain;transform:none;animation:none}
+.tn-vpic .sg-art.sil{filter:brightness(0) opacity(.45)}.tn-vc.rr .tn-vpic .sg-art.sil{filter:brightness(0) invert(1) opacity(.55) drop-shadow(0 0 8px #fff)}.tn-vc.rr .tn-vpic .sg-art:not(.sil){filter:drop-shadow(0 0 10px #ffe066)}
+.tn-vt{display:grid;gap:2px;min-width:0;line-height:1.25}.tn-vt small{font-weight:800;font-size:13px;opacity:.9}.tn-vt b{font-family:var(--gf);font-weight:400;font-size:22px}
+.tn-vchs{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.tn-vch{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px 2px 5px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.45);font-size:12px;font-weight:800;white-space:nowrap}.tn-vch i{font-style:normal;font-size:14px}
+.tn-vkey{margin-left:auto;flex:none}.tn-vkey em{font-style:normal;display:inline-flex;align-items:center;gap:4px;border-radius:14px;padding:5px 10px;font-weight:800;white-space:nowrap}
+.tn-vkey .pay{background:linear-gradient(var(--gold1),var(--gold2));color:var(--edge);border:3px solid var(--edge);font-size:22px;font-family:var(--gf)}.tn-vkey .pay svg{width:26px;height:26px}.tn-vkey .pay b{font-weight:400}
+.tn-vkey .lock{background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.5);font-size:15px}.tn-vkey .lock>i{font-style:normal;font-size:22px}.tn-vkey .zz{background:rgba(0,0,0,.45);font-size:14px}
+.tn-vcr{display:inline-flex;gap:1px}.tn-vcr i{font-style:normal;filter:grayscale(1) brightness(1.6);opacity:.5}.tn-vcr i.on{filter:none;opacity:1}
+.tn-vk{position:absolute;right:-8px;top:-10px;width:30px;height:30px;border-radius:50%;background:#2e9b5b;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;border:3px solid #fff}.tn-vk:empty{display:none}
+.tn-uq{display:inline-grid;place-items:center;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:800;background:#e9e4da;color:#6b665c}.tn-uq.ok{background:#6a4bb0;color:#fff}
+.bus-card.rq{border-color:#6a4bb0;box-shadow:0 3px 0 #6a4bb0,0 0 10px #c9a6ff}.bus-card.rqn{opacity:.5}
+.bus-go.rr{background:linear-gradient(#8a5fe0,#4a2f8f)}.tn-goa{display:inline-flex;align-items:center;gap:2px;font-weight:800}.tn-goa svg{width:22px;height:22px}
+@media (max-width:599px){.tn-vcs{grid-template-columns:1fr;gap:12px}.tn-vor{display:none}.tn-vpic,.tn-vpic .sg-art{width:64px;height:64px}.tn-vt b{font-size:19px}.bus-din .tn-rrn{grid-column:1/-1;max-width:none;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.tn-vc{transition:none}}
 .tn-rrb{flex:none;width:auto;background:linear-gradient(var(--gold1),var(--gold2));color:var(--edge);font-weight:800}.tn-rrb span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.tn-rrb svg{width:18px;height:18px;flex:none}.tn-rrn{max-width:260px}.bus-gate{margin-top:14px}.bus-gate .note{text-align:left;margin:0 0 6px}.bus .tn-ban{margin:10px 0}.udebtn.tanbtn{background:#2f7f86;margin-top:12px}.udebtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--edge)}.udebtn:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 .udebtn .dico{flex:none;width:60px;height:60px;border-radius:14px;background:#fff;display:grid;place-items:center;border:3px solid var(--edge)}.udebtn .dico .art{width:48px;height:48px}
 .udebtn .dbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.udebtn .dt{font-size:24px;font-weight:900;letter-spacing:.06em;line-height:1.3}.udebtn .dd{font-size:14px;line-height:1.4;color:#fff3d6}.udebtn .udego{font-size:20px}
@@ -2270,7 +2291,7 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 .rs-open>span{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.rs-open .udgo{background:var(--btl);color:#fff}
 </style>
 <style id="mathview-style"> .ugrade-jump{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.ugrade-jump a{font-size:13px;padding:3px 7px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border-radius:6px;background:#e1f0e3;color:var(--ink)}.ugrp{scroll-margin-top:12px}@media (min-width:1400px){.up:not(.play):not(.kid) .ugrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:900px) and (max-height:740px){.home:not(.easy){gap:4px}.home:not(.easy) .zone{padding-bottom:5px}.home:not(.easy) .tiles{gap:5px}.home:not(.easy) .tile{min-height:50px}.home:not(.easy) .bottom{gap:2px}.home:not(.easy) .bottom .gdlink{padding:0}}</style>
-<style>.qclock{margin:0 auto 4px}.kidunits{grid-template-columns:1fr}.kidunits .ucard{min-height:76px;justify-content:center;text-align:center;font-size:1.25rem}.lesson-end{display:block;margin:16px auto 8px;padding:10px 16px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(to right,var(--go) var(--hold-progress,0%),var(--paper) var(--hold-progress,0%));color:var(--ink);font-size:14px;font-weight:700;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.colorpick{grid-template-columns:repeat(2,minmax(0,1fr))}.colorpick .choice[data-c="あお"]{background:#3979e5;color:#fff}.colorpick .choice[data-c="あか"]{background:#e35a56;color:#fff}.colorpick .choice[data-c="きいろ"]{background:#f5cd49;color:#243447}@media(max-width:375px){.play.pg .q:has(#qpic){padding:5px 6px;margin-bottom:3px}.play.pg .q:has(#qpic) .big{font-size:20px;line-height:1.25}.play.pg .q:has(#qpic) .big:not(.long){white-space:nowrap}.play.pg .q:has(#qpic) svg{max-height:90px}.play.pg .q:has(#qpic)~.umarks{margin:2px auto}.play.pg:has(#qpic) .choices .choice{min-height:44px;padding:5px}.play.pg:has(#qpic) .fb{min-height:20px;font-size:18px;margin-bottom:3px}.play.pg:has(#qpic) .choices{gap:6px}.play.pg:has(#qpic) .topbar{margin-bottom:3px}.play.pg:has(#qpic) .tbar{margin-bottom:4px}}
+<style>.qclock{margin:0 auto 4px}.kidunits{grid-template-columns:1fr}.kidunits .ucard{min-height:76px;justify-content:center;text-align:center;font-size:1.25rem}.lesson-end{display:block;margin:16px auto 8px;padding:10px 16px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(to right,var(--go) var(--hold-progress,0%),var(--paper) var(--hold-progress,0%));color:var(--ink);font-size:14px;font-weight:700;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.colorpick{grid-template-columns:repeat(2,minmax(0,1fr))}.colorpick .choice[data-c="あお"]{background:#3979e5;color:#fff}.colorpick .choice[data-c="あか"]{background:#e35a56;color:#fff}.colorpick .choice[data-c="きいろ"]{background:#f5cd49;color:#243447}@media(max-width:375px){.play.pg .q:has(#qpic:not(:empty)){padding:5px 6px;margin-bottom:3px}.play.pg .q:has(#qpic:not(:empty)) .big{font-size:20px;line-height:1.25}.play.pg .q:has(#qpic:not(:empty)) .big:not(.long){white-space:nowrap}.play.pg .q:has(#qpic) svg{max-height:90px}.play.pg .q:has(#qpic)~.umarks{margin:2px auto}.play.pg:has(#qpic) .choices .choice{min-height:44px;padding:5px}.play.pg:has(#qpic) .fb{min-height:20px;font-size:18px;margin-bottom:3px}.play.pg:has(#qpic) .choices{gap:6px}.play.pg:has(#qpic) .topbar{margin-bottom:3px}.play.pg:has(#qpic) .tbar{margin-bottom:4px}}
  .ugrade-jump{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.ugrade-jump a{font-size:13px;padding:3px 7px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border-radius:6px;background:#e1f0e3;color:var(--ink)}.ugrp{scroll-margin-top:12px}@media (min-width:1400px){.up:not(.play):not(.kid) .ugrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:900px) and (max-height:740px){.home:not(.easy){gap:4px}.home:not(.easy) .zone{padding-bottom:5px}.home:not(.easy) .tiles{gap:5px}.home:not(.easy) .tile{min-height:50px}.home:not(.easy) .bottom{gap:2px}.home:not(.easy) .bottom .gdlink{padding:0}}</style>
 <style id="hissan-style">
 .hissan{display:inline-grid;grid-template-columns:1.15em auto;max-width:100%;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;font-size:clamp(24px,7vw,44px);line-height:1.15;text-align:right;vertical-align:middle;white-space:pre;color:inherit}
@@ -2427,6 +2448,29 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 .sdc .sdsub{flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:0 14px;font-size:14px;font-weight:700;color:var(--ink)}
 .sdc .sdsub:empty{display:none}
 .sdc.hot{background:#ffe3c2}
+.spc .sdn{color:#1c6fb8}.play.pg:has(#spc)>#scw{display:none}
+/* 2026-12-03「すうじを いれる」で 問題が 小さい：よこに ひろい 画面（PC・Chromebook）では 左に 問題、右に キー。問題の 字は 画面の 高さに あわせて 大きく */
+@media (min-width:1024px){
+  .play.pg.padmode{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:20px}
+  .play.pg.padmode>*{grid-column:1/-1}
+  .play.pg.padmode>.sdc{grid-column:1;grid-row:3;margin-bottom:8px}
+  .play.pg.padmode>.q{grid-column:1;grid-row:4/8;margin:0;display:flex;flex-direction:column;justify-content:center}
+  .play.pg.padmode:not(:has(>.sdc))>.q{grid-row:3/8}
+  .play.pg.padmode>.uexrow{grid-column:2;grid-row:3;margin:0 0 4px}.play.pg.padmode>#um{grid-column:2;grid-row:4}.play.pg.padmode>#fb{grid-column:2;grid-row:5;text-align:center}
+  .play.pg.padmode>#area{grid-column:2;grid-row:6;align-self:end}.play.pg.padmode>.score{grid-column:2;grid-row:7}
+  .play.pg.padmode .q .big.short,html[data-fit] #app .play.pg.padmode .q .big.short{font-size:clamp(44px,min(7vw,12dvh),104px)}      /* みじかい 式は うんと 大きく */
+  .play.pg.padmode .q .big:not(.short):not(.long):not(.xlong){font-size:clamp(30px,min(3.6vw,7.5dvh),60px)}
+  .play.pg.padmode .pad{max-width:none}
+  .play.pg.padmode:not(.tlopen){min-height:0;flex:none}
+  .play.pg.padmode .q .big.long{font-size:clamp(24px,min(2.6vw,5.5dvh),40px)}
+  html[data-fit="2"] #app .play.pg.padmode .q .big.long{font-size:clamp(18px,4.4dvh,30px)}html[data-fit="3"] #app .play.pg.padmode .q .big.long{font-size:clamp(16px,3.8dvh,26px)}
+  .play.pg.padmode:has(#qpic:not(:empty))>.q{display:flex;flex-direction:column;justify-content:center;gap:6px}      /* 絵の ある 問題は 絵の 下に 文（左の ボードが せまいので よこに ならべない） */
+  .play.pg.padmode .q #qpic svg{max-height:30dvh;width:auto;max-width:100%}      /* 高い PC 画面で 右の キーの 上に すきまが できないように（問題の ボードは キーの 高さに そろう） */
+}
+@media (max-width:420px),(max-height:700px){.spc{flex-wrap:nowrap}.spc .sdsub{flex-basis:auto;font-size:12.5px}}
+@media (max-width:599px){.play.pg.padmode .q .big:not(.short):not(.long):not(.xlong):not(.hscw){font-size:clamp(26px,8.4vw,40px)}}      /* スマホ：13〜16字の 式が 2行に わかれないように */
+html[data-fit="3"] #app .play.pg:is(.padmode,.cellmode)>#um{display:none}html[data-fit="3"] #app .play.pg.padmode>.q{margin-bottom:4px}html[data-fit="3"] #app .play.pg.padmode .uans{min-height:36px;margin-bottom:2px}html[data-fit="3"] #app .play.pg.padmode .pad{gap:4px}
+html[data-fit="3"] #app .play.pg>.sdc{flex-wrap:nowrap;padding:0 10px;margin-bottom:4px;gap:0 6px}html[data-fit="3"] #app .play.pg>.sdc .sdn{font-size:28px}html[data-fit="3"] #app .play.pg>.sdc .sdsub{flex-basis:auto;font-size:12px;white-space:nowrap}      /* ちいさい スマホ：○△× の れつを かくして キーを 画面に 入れる（結果の 画面で 見られる） */
 .sdc .sdn.sdbump{animation:sdpop .35s ease-out}
 @keyframes sdpop{0%{transform:scale(1.5)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.sdc .sdn.sdbump{animation:none}}
@@ -3088,8 +3132,8 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/tools-viz.js?v=0582ba52"></script>
 <script src="data/learnhelp.js?v=062f8140"></script><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
-<script src="data/classlib.js?v=cd7bdbb1"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=b9db24e9"></script>
+<script src="data/classlib.js?v=5892a318"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
+<script src="data/collection.js?v=d2391165"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -3186,12 +3230,14 @@ const TX={
  "cl.aw.pb":["のびたで賞《しょう》","のびたでしょう"],"cl.aw.days":["コツコツ賞《しょう》","コツコツしょう"],"cl.aw.plays":["チャレンジ賞《しょう》","チャレンジしょう"],
  "cl.aw.d.pb":["じこベスト こうしん"],"cl.aw.d.days":["あそんだ 日《ひ》","あそんだ ひ"],"cl.aw.d.plays":["あそんだ かいすう"],
  "cl.aw.u.pb":[n=>`${n}かい`],"cl.aw.u.days":[n=>`${n}日《にち》`,n=>`${n}にち`],"cl.aw.u.plays":[n=>`${n}かい`],
+ "cl.aw.sp":["はやさ賞《しょう》","はやさしょう"],"cl.aw.d.sp":["たんげんの はやさの じゅんい"],
+ "cl.tro.t":["クラスで はじめての 1位《い》！","クラスで はじめての 1い！"],"cl.tro.d":[n=>`とくべつな きせかえ「${n}」を もらったよ`],
  "cl.aw.none":["こんしゅうは まだ だれも のって いないよ"],
  "cl.aw.go.pb":["じこベストを こえると のるよ！"],"cl.aw.go.days":["タイムアタックか サドンデスで あそぶと のるよ！"],"cl.aw.go.plays":["タイムアタックか サドンデスで あそぶと のるよ！"],
  "cl.aw.how.pb":["タイムアタック・サドンデス・100マスで じぶんの じこベストを こえた 回数《かいすう》。はやいこも これからのこも おなじ スタートだよ。"],
  "cl.aw.how.days":["タイムアタック・サドンデス・100マスで あそんだ 日《ひ》の 数《かず》（月曜《げつよう》〜日曜《にちよう》）。","タイムアタック・サドンデス・100マスで あそんだ ひの かず（げつよう〜にちよう）。"],
  "cl.aw.how.plays":["タイムアタック・サドンデス・100マスで あそんだ 回数《かいすう》。","タイムアタック・サドンデス・100マスで あそんだ かいすう。"],
- "cl.prize":["<b>月曜《げつよう》の あさに「せんしゅうの けっか」</b>。どれかの 賞《しょう》で 3位《い》までの こは、1週間《しゅうかん》 名前《なまえ》に 👑。じこベストを こえたこは みんな どんぐり！","<b>げつようの あさに「せんしゅうの けっか」</b>。どれかの しょうで 3いまでの こは、1しゅうかん なまえに 👑。じこベストを こえたこは みんな どんぐり！"],
+ "cl.prize":["<b>月曜《げつよう》の あさに「せんしゅうの けっか」</b>。どれかの 賞《しょう》で 3位《い》までの こは、1週間《しゅうかん》 名前《なまえ》に 👑。じこベストを こえたこは みんな どんぐり！<br>⚡ はやさ賞《しょう》：たんげんの はやさの ランキングで 3位《い》までなら どんぐり（1位《い》5・2位《い》3・3位《い》2）。はじめて 1位《い》に なったら とくべつな きせかえ 🏆！","<b>げつようの あさに「せんしゅうの けっか」</b>。どれかの しょうで 3いまでの こは、1しゅうかん なまえに 👑。じこベストを こえたこは みんな どんぐり！<br>⚡ はやさしょう：たんげんの はやさの ランキングで 3いまでなら どんぐり（1い5・2い3・3い2）。はじめて 1いに なったら とくべつな きせかえ 🏆！"],
  "cl.u.t":["たんげんの じゅんい"],"cl.u.s":["ずっとの きろく"],"cl.u.time":["タイム"],
  "cl.last.t":["せんしゅうの けっか"],"cl.last.cw":["こんしゅうは 名前《なまえ》に 👑が つくよ！","こんしゅうは なまえに 👑が つくよ！"],
  "cl.last.pb":[n=>`じこベストを ${n}かい こえたね！`],"cl.last.ok":["やったね！"],
@@ -3435,7 +3481,7 @@ const TX={
  "sp.streak":[n=>`${n} 問《もん》 れんぞく せいかい`,n=>`${n} もん れんぞく せいかい`],
  "sp.best":[v=>`じぶんの ベスト ${v}`],
  /* サドンデスの れんぞく カウンター（2026-12-02 子どもの 要望「カウントが 見えるように」） */
- "sd.ren":["れんぞく せいかい"],"sd.quit":["おわる"],"sd.quit.x":["ここで "],"sd.unit":["問《もん》","もん"],"sd.next":[(n,s)=>`★${s}まで あと ${n}問《もん》`,(n,s)=>`★${s}まで あと ${n}もん`],"sd.max":["★3 とれた！ どこまで いけるかな？"],"sd.best":[n=>`ベスト ${n}`],"sd.newbest":["ベスト こうしん中《ちゅう》！","ベスト こうしんちゅう！"],
+ "sd.ren":["れんぞく せいかい"],"spc.now":["いま"],"spc.left":["のこり"],"spc.unit.n":["問《もん》め","もんめ"],"spc.of":[(i,n)=>`いま ${i}問《もん》め ／ ぜんぶで ${n}問《もん》`,(i,n)=>`いま ${i}もんめ ／ ぜんぶで ${n}もん`],"spc.ok":[n=>`せいかい ${n}問《もん》`,n=>`せいかい ${n}もん`],"sd.quit":["おわる"],"sd.quit.x":["ここで "],"sd.unit":["問《もん》","もん"],"sd.next":[(n,s)=>`★${s}まで あと ${n}問《もん》`,(n,s)=>`★${s}まで あと ${n}もん`],"sd.max":["★3 とれた！ どこまで いけるかな？"],"sd.best":[n=>`ベスト ${n}`],"sd.newbest":["ベスト こうしん中《ちゅう》！","ベスト こうしんちゅう！"],
  "sp.newbest":["★ じぶんの ベスト こうしん！"],
  "sp.tamin":[n=>`${n}問《もん》 いじょう せいかいすると、タイムが きろくに のこるよ`,n=>`${n}もん いじょう せいかいすると、タイムが きろくに のこるよ`],
  "how.m":["メダルの もらいかた"],"how.s":["★の もらいかた"],
@@ -3458,7 +3504,7 @@ const TX={
  "ust.h.sd":[n=>`${n}問《もん》 れんぞくで せいかい`,n=>`${n}もん れんぞくで せいかい`],
  "ust.h.d":["○は 1回《かい》目《め》で せいかい（ずで かんがえた 問題《もんだい》は 入《はい》らない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ","○は 1かいめで せいかい（ずで かんがえた もんだいは はいらない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ"],
  "ust.lock":[n=>`あと ★${n}つで ひらくよ`],
- "tn.gate":[n=>`うでだめしで「${n}」に かつと ひらくよ`],"tn.gate.map":[n=>`まず うでだめしで「${n}」に かとう。かった たんげんで ボスに ちょうせんできるよ`],"tn.rr.need":[n=>`この たんげんで おうかんを 3つ とると、レアボスに ちょうせんできるよ（いま ${n}/3）`],"tn.rr.go":[n=>`レアボスに ちょうせん（どんぐり ${n}こ）`],"tn.rr.paid":["レアボスと たたかう！"],"tn.gate.to":["うでだめしへ"],"tn.gate.n":[n=>`下《した》の たんげんは、うでだめしの たからばこか すごろくで「${n}」に かつと、ボスに ちょうせんできるよ`],"ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
+ "tn.gate":[n=>`うでだめしで「${n}」に かつと ひらくよ`],"tn.gate.map":[n=>`まず うでだめしで「${n}」に かとう。かった たんげんで ボスに ちょうせんできるよ`],"tn.rr.need":[n=>`この たんげんで おうかんを 3つ とると、レアボスに ちょうせんできるよ（いま ${n}/3）`],"tn.rr.go":[n=>`レアボスに ちょうせん（どんぐり ${n}こ）`],"tn.rr.paid":["レアボスと たたかう！"],"tn.vs.h":["あいてを えらぼう"],"tn.vs.b":["ボス"],"tn.vs.r":["レアボス"],"tn.vs.c1":["×1.3"],"tn.vs.c2":["はやい"],"tn.vs.c3":["おこる"],"tn.vs.c4":["でんせつ"],"tn.vs.day":["また あした"],"tn.vs.uok":["レアボスに ちょうせん できる"],"tn.vs.go":["レアボスと たたかう！"],"tn.gate.to":["うでだめしへ"],"tn.gate.n":[n=>`下《した》の たんげんは、うでだめしの たからばこか すごろくで「${n}」に かつと、ボスに ちょうせんできるよ`],"ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
  "hd.dj":["どうじょう"],"hd.dojo":["① どうじょうで とっくん","どうじょうで とっくん"],"hd.dojo.s":["★を あつめよう"],
  "hd.ude":["② うでだめし","うでだめし"],"hd.ude.d":["とっくんの ちからを バトルで ためそう"],"hd.tan":["③ たんけん","たんけん"],"hd.tan.d":["ちずを すすんで ボスを おいはらおう"],
  "hd.st":[(a,k)=>k?`★ ${a}　ひらいた ${k}こ`:`★ ${a}`],
@@ -3480,9 +3526,9 @@ const TX={
  "ks.how.a.mt":["めもりめいじんの ★を ぜんぶ あつめると もらえるよ"],
  "ks.how.a.kira":[(c,k)=>`ひろばの なかまが きらきらに なると もらえるよ。なかまの きょうかで ${c}もん せいかいして、いつもの ★3つの たんげんを ${k}こ つくろう`],
  "ks.now":[(v,n)=>`いま ${v} / ${n}`],"ks.go.dojo":["どうじょうへ いく"],"ks.go.tan":["たんけんへ いく"],"ks.go.hiroba":["ひろばへ いく"],"ks.go.sansu":["さんすうの へやへ いく"],"ks.go.meter":["めもりめいじんへ いく"],
- "ks.tag.boss":["ボス"],"ks.tag.rare":["レアボス"],"ks.tag.nk":["なかま"],"ks.tag.ach":["きろく"],"sg.kzgot":[n=>`きせかえ「${n}」を もらったよ！`],
+ "ks.tag.boss":["ボス"],"ks.tag.cls":["クラス"],"ks.how.cls":[n=>`クラスの はやさの ランキング（${n}人《にん》いじょう）で はじめて 1位《い》に なると もらえるよ`,n=>`クラスの はやさの ランキング（${n}にんいじょう）で はじめて 1いに なると もらえるよ`],"ks.tag.rare":["レアボス"],"ks.tag.nk":["なかま"],"ks.tag.ach":["きろく"],"sg.kzgot":[n=>`きせかえ「${n}」を もらったよ！`],
  "col.kz.i.h-bz1":["きのこの ぼうし"],"col.kz.i.p-bz2":["キャンディの つえ"],"col.kz.i.p-bz3":["ささの は"],"col.kz.i.p-bz4":["おまつり だいこ"],"col.kz.i.b-bz5":["くもの うえ"],"col.kz.i.h-bz6":["ほうせきの かんむり"],
- "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],
+ "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],"col.kz.i.p-cls1":["きんの トロフィー"],
  "hb.kise":["きせかえの へやへ いく"],"hb.kise.d":["ぼうし・もちもの・すがたを えらべるよ"],"hb.star":[n=>`あつめた ★ ${n}`],
  "ks.hint":["もっている ものは おすと つけられるよ。まだの ものは おすと ためしに つけられるよ。"],"ks.cancel":["やめる"],"ks.bought":[n=>`「${n}」を ゲット！`],
  "gh.home":["ホーム"],"gh.hiroba":[`<span class="gh-l">じぶんの </span>ひろば`],"gh.kise":["きせかえ"],"gh.rec":["きろく"],"gh.code":[`コード<span class="gh-l">で はいる</span>`],
@@ -3669,7 +3715,7 @@ const TX={
  "col.mk.c.kotohane.say":["ことばの 種《たね》を 集《あつ》めて、すてきな お話《はなし》を 育《そだ》てるよ。","ことばの たねを あつめて、すてきな おはなしを そだてるよ。"],
  "col.mk.c.chizupon":["ちずぽん"],"col.mk.c.chizupon.kind":["好奇心《こうきしん》いっぱい","しりたがりやさん"],"col.mk.c.chizupon.like":["地図《ちず》の 丘《おか》","ちずの おか"],
  "col.mk.c.chizupon.say":["地図《ちず》を ひらけば、知《し》らない 町《まち》も 友《とも》だちに なるよ。","ちずを ひらけば、しらない まちも ともだちに なるよ。"],
- "col.mk.c.eimaru":["えいまる"],"col.mk.c.eimaru.kind":["元気《げんき》で 人《ひと》なつっこい","げんきで ひとなつっこい"],"col.mk.c.eimaru.like":["ことばの 港《みなと》","ことばの みなと"],
+ "col.mk.c.hatenappa":["はてなっぱ"],"col.mk.c.hatenappa.kind":["ふしぎが 大好《だいす》き","ふしぎが だいすき"],"col.mk.c.hatenappa.like":["はっぱの 研究所《けんきゅうじょ》","はっぱの けんきゅうじょ"],"col.mk.c.hatenappa.say":["虫《むし》めがねで のぞくと、小《ちい》さな「なぜ？」が いっぱい 見《み》つかるよ。","むしめがねで のぞくと、ちいさな「なぜ？」が いっぱい みつかるよ。"],"col.mk.c.eimaru":["えいまる"],"col.mk.c.eimaru.kind":["元気《げんき》で 人《ひと》なつっこい","げんきで ひとなつっこい"],"col.mk.c.eimaru.like":["ことばの 港《みなと》","ことばの みなと"],
  "col.mk.c.eimaru.say":["世界《せかい》の あいさつを 覚《おぼ》えて、みんなに 笑顔《えがお》を 届《とど》けるよ。","せかいの あいさつを おぼえて、みんなに えがおを とどけるよ。"],
  /* v2：たんけんチケット・ひろばたんけん・たんけんメモ */
  "col.tk.name":["たんけんチケット"],"col.tk.go":["たんけんに いく"],
@@ -4447,6 +4493,7 @@ function ksRare(x){
   if(c==="bz") return n[0]==="r"?4:3;
   if(c==="st") return n>=100?4:n>=30?3:n>=10?2:1;
   if(c==="nk") return n>=2?3:2;
+  if(c==="cls") return 4;
   return 1;
 }
 const ksRb=(r,full)=>`<span class="ks-r r${r}">${T(full?"ks.r."+r:"ks.rs."+r)}</span>`;
@@ -4463,6 +4510,7 @@ function ksHow(S,k){
   const mk=(to,tag,txt,v,need)=>({tag,txt,v:need>1?Math.min(need,v|0):0,need:need>1?need:0,gl:T("ks.go."+to),go:G[to]});
   if(c==="st") return mk("dojo","★"+n,T("ks.how.st",n),COL.stSum(S),n);
   if(c==="bz") return mk("tan",T(n[0]==="r"?"ks.tag.rare":"ks.tag.boss"),T(n[0]==="r"?"ks.how.rare":"ks.how.boss",rbp(sgName(n)),+n.slice(1),COL.BZ_RARE),0,0);
+  if(c==="cls") return {tag:T("ks.tag.cls"),txt:T("ks.how.cls",CL?CL.SP_MIN:3),v:0,need:0,gl:T("cl.rkgo"),go:()=>go("#crank")};
   if(c==="nk"){ const need=COL.MK_STAGE[n]; return mk("hiroba",T("ks.tag.nk"),T("ks.how.nk",need),Math.max(0,...Object.values(S.mk.own).map(o=>o.p|0)),need); }
   if(c==="ach"){ const a=COL.yaList(S,yaExt()).find(x=>x.id===n)||{g:"",v:0,need:1}, to={c:"dojo",nm:"dojo",r4_:"dojo",m100t:"sansu",mt:"meter",kira:"hiroba"}[a.g]||"dojo";
     return mk(to,T("ks.tag.ach"),a.g==="kira"?T("ks.how.a.kira",COL.YA_KIRA_C,COL.YA_KIRA_K):T("ks.how.a."+a.g,a.need),a.v,a.need); }
@@ -4470,7 +4518,7 @@ function ksHow(S,k){
 }
 function ksDraw(keep){
   const S=colGet(), bal=COL.balance(S), eq=COL.kzOf(S,"sb"), tab=KS.tab;
-  const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t);
+  const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t&&kzVis(S,k));
   const has=x=>x.sb?S.sb.o.includes(x.id):COL.kzHas(S,x.id), on=x=>x.sb?S.sb.c===x.id:eq[x.s]===x.id;
   const nm=x=>x.sb?sbNm(x.id):kzNm(x.id), price=x=>x.sb?COL.SB_PRICE:x.price;
   const items=list(tab), cur=items.find(x=>x.id===KS.sel&&!has(x))||null; if(!cur) KS.sel=null;
@@ -4626,7 +4674,7 @@ function calcCells(c,g){
 function drawCur(){
   P.t0q=Date.now(); lhReNote(P.cur);
   P.inp=""; P.lock=false; P.hs=P.cur.hsL&&hsPref()?hsNew(P.cur.hsL):null; tlSync();
-  const pg=app.querySelector(".play.pg"); if(pg) pg.classList.toggle("cellmode",!!P.hs);
+  const pg=app.querySelector(".play.pg"); if(pg){ pg.classList.toggle("cellmode",!!P.hs); pg.classList.toggle("padmode",!P.hs&&c.mode!=="choice4"); }
   const tg=$("#hstog"); if(tg) tg.replaceChildren(...(P.cur.hsL?[upill(T("hs.on"),!!P.hs,()=>hsSwitch(true)),upill(T("hs.off"),!P.hs,()=>hsSwitch(false))]:[]));
   const qq=$("#qq"); qq.classList.toggle("hscw",!!P.hs);
   if(P.hs){ qq.textContent=""; qq.setAttribute("aria-label",P.cur.q); hsRender(); } else { qq.removeAttribute("aria-label"); showQuestion(qq,P.cur); } if(P.x.id==="eigo") $("#qq").insertAdjacentHTML("beforeend",spkBtn(P.x.id,P.cur.q)); $("#qs").textContent=P.cur.small||"= ?";
@@ -5002,6 +5050,17 @@ function sdQuit(){
   const fb=$("#fb"); if(fb){ fb.className="fb end"; fb.textContent=T("p.end"); }
   $("#area").querySelectorAll("button").forEach(b=>b.disabled=true);
   setTimeout(()=>{ if(P===p) finish(); },500);
+}
+/* 2026-12-03 子どもの声「いつもの・タイムアタックで いま なん問めか・のこり なん問かが 見にくい」：サドンデスの れんぞく せいかいと 同じ 形で 大きく 出す。
+   タイムアタック＝のこり なん問（下に いま なん問め／ぜんぶ）、いつもの＝いま なん問め（下に せいかいの 数）。下の「せいかい ○問」は かくす */
+const SPC=`<div class="sdc spc" id="spc" aria-live="polite"><span class="sdl"><span class="spcl"></span></span><span class="sdn" id="spcn">1</span><span class="sdu"></span><span class="sdsub" id="spcs"></span></div>`;
+function spcTick(p){
+  const w=$("#spc"); if(!w||!p||p.review) return;
+  const ta=p.sm==="ta", done=p.marks?p.marks.length:p.ok+p.ng, now=Math.max(1,p.shown|0);
+  const n=ta?Math.max(0,p.spN-done):now, nb=$("#spcn");
+  w.querySelector(".spcl").innerHTML=T(ta?"spc.left":"spc.now"); w.querySelector(".sdu").innerHTML=T(ta?"sd.unit":"spc.unit.n");
+  if(nb.textContent!==String(n)){ nb.textContent=n; nb.classList.remove("sdbump"); void nb.offsetWidth; nb.classList.add("sdbump"); }
+  $("#spcs").innerHTML=`<span>${ta?T("spc.of",Math.min(now,p.spN),p.spN):T("spc.ok",p.ok)}</span>`;
 }
 function sdTick(p){
   const w=$("#sdc"); if(!w) return;
@@ -5632,6 +5691,7 @@ function mkImg(c,st,px,cls){
 /* ----- きせかえ（v3.3。中身は data/collection.js の kz*）：ぼうし・もちものは 絵文字を 絵の 上に かさねる（SVG の文字なので 大きさに あわせて のびちぢみ）。
    はいけいは 絵の うしろの 色と もよう。しょうごうは 決まった表の ことばだけ（自由な 文字は ない）。先生の オフ・授業モードでは ひろばごと 出ない ----- */
 const kzC=id=>COL.KZ.find(k=>k.id===id);
+const kzVis=(S,k)=>!k.un||k.un[0]!=="cls"||COL.kzHas(S,k.id)||(typeof clsMine==="function"&&!!clsMine());      // クラスの きせかえは クラスに 入って いる 子（か もって いる 子）だけに 見せる
 const kzNm=id=>T("col.kz.i."+id);
 const kzBgCss=k=>k&&k.bg?`background:linear-gradient(180deg,${k.bg.join(",")})`:"";
 const kzIcon=k=>k.s==="b"?`<span class="kzi bg" style="${kzBgCss(k)}" aria-hidden="true">${k.ch}</span>`:`<span class="kzi" aria-hidden="true">${k.ch}</span>`;
@@ -5727,7 +5787,7 @@ function kzShopHtml(S,bal){        // おみせの「きせかえ」：ぜんぶ
     return `<div class="kzcd${own?" own":""}">${kzIcon(k)}<b>${kzNm(k.id)}</b>${act}</div>`; };
   return `<p class="note">${T("col.kz.d")}</p>${has?"":`<p class="note"><b>${T("col.kz.need")}</b></p>`}
     ${HS.kzMsg?`<div class="hmsg" role="status">${T("col.kz.bought",kzNm(HS.kzMsg))}<br><button type="button" class="btn s" id="kzGoWear">${T("col.kz.wear")}</button></div>`:""}
-    ${COL.KZ_SLOT.map(sl=>`<h4 class="kzh4">${T("col.kz.s."+sl)}</h4><div class="kzg">${COL.KZ.filter(k=>k.s===sl).map(card).join("")}</div>`).join("")}`;
+    ${COL.KZ_SLOT.map(sl=>`<h4 class="kzh4">${T("col.kz.s."+sl)}</h4><div class="kzg">${COL.KZ.filter(k=>k.s===sl&&kzVis(S,k)).map(card).join("")}</div>`).join("")}`;
 }
 function kzWearHtml(S,id,at){      // ずかんの くわしい所：もっている物から えらんで つける（「なし」で はずす）。at＝ボタンの しるし（じぶんの まなびっこは "sbw"）
   const eq=COL.kzOf(S,id), A=at||"kzw";
@@ -6599,7 +6659,7 @@ function renderModeSetup(q){
   const subjs=["math","jp","soc",...(window.RIKA_PUBLIC?["rika"]:[]),"eng"].filter(k=>UREADY.some(u=>u.subj===SJR[k]));
   let sj=subjs.includes(q.get("s"))?q.get("s"):subjs[0];
   const gradesOf=k=>[...new Set(UREADY.filter(u=>u.subj===SJR[k]).map(u=>u.g))].sort((a,c)=>a-c);
-  let fg=0, sel=[], lv=2, lvTouched=false, t=120, rule=G?defaultRule(G):"auto", lockOpen=false;
+  let fg=0, sel=[], lv=2, lvTouched=false, t=120, rule=G?defaultRule(G):"auto", lockOpen=false, wr=false;      // wr（2026-12-03）：たんけんで「レアボス」を あいてに えらんで いる
   const pickGrade=()=>{ const gs=gradesOf(sj); fg=G&&gs.includes(G)?G:0; };
   pickGrade();
   const open=u=>!lock||uBattleOk(u.id,b);
@@ -6612,13 +6672,39 @@ function renderModeSetup(q){
     h("span",{class:"bus-ck","aria-hidden":"true",text:"💤"}),h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),h("small",{class:"bus-lkn",text:T("ud.tired.s")})));
   const card=u=>{ const on=sel.includes(u.id);
     if(lock&&!m.solo&&udLeft(u.id)<=0) return tiredCard(u);
-    return h("button",{type:"button",class:"bus-card"+(on?" on":""),role:"checkbox","aria-checked":on?"true":"false","data-uid":u.id,onclick:()=>{ const k=sel.indexOf(u.id); if(sg) sel=k>=0?[]:[u.id]; else if(k>=0) sel.splice(k,1); else if(sel.length<UMAX) sel.push(u.id); lvTouched=false; draw(); }},
+    return h("button",{type:"button",class:"bus-card"+(on?" on":"")+(tst>=0&&wr?(sgURec("u:"+u.id)[tst]===7?" rq":" rqn"):""),role:"checkbox","aria-checked":on?"true":"false","data-uid":u.id,onclick:()=>{ const k=sel.indexOf(u.id); if(sg) sel=k>=0?[]:[u.id]; else if(k>=0) sel.splice(k,1); else if(sel.length<UMAX) sel.push(u.id); lvTouched=false; draw(); }},
       h("span",{class:"bus-ck","aria-hidden":"true",text:on?"✓":""}),
       h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),
-        h("span",{class:"bus-meta"},lock&&!bossOnly?h("span",{class:"bus-st",innerHTML:uStarH(udStars(u.id,b)[mi])}):null,tst>=0?h("span",{class:"ubz",innerHTML:sgCrH(sgURec("u:"+u.id)[tst])}):null,m.solo||!lock?null:lvMarks(u),sg&&tst<0&&sgUBoss("u:"+u.id)?h("span",{class:"ubz",text:"👑 "+T0("sg.ubz",sgUBoss("u:"+u.id))}):null))); };
+        h("span",{class:"bus-meta"},lock&&!bossOnly?h("span",{class:"bus-st",innerHTML:uStarH(udStars(u.id,b)[mi])}):null,tst>=0?h("span",{class:"ubz",innerHTML:sgCrH(sgURec("u:"+u.id)[tst])}):null,tst>=0&&wr?h("span",{class:"tn-uq"+(sgURec("u:"+u.id)[tst]===7?" ok":""),"aria-label":sgURec("u:"+u.id)[tst]===7?T0("tn.vs.uok"):T0("sg.rr.lock"),text:sgURec("u:"+u.id)[tst]===7?"OK!":"🔒"}):null,m.solo||!lock?null:lvMarks(u),sg&&tst<0&&sgUBoss("u:"+u.id)?h("span",{class:"ubz",text:"👑 "+T0("sg.ubz",sgUBoss("u:"+u.id))}):null))); };
   const lockCard=u=>h("button",{type:"button",class:"bus-card lk","data-uid":u.id,onclick:()=>uLockSheet(u)},
     h("span",{class:"bus-ck","aria-hidden":"true"},fluImg("lock","flu sm")),h("span",{class:"bus-cb"},h("b",{class:"bus-tt",text:u.title}),h("small",{class:"bus-lkn",text:T("ud.row.lock")})));
+  /* たんけん：あいてを えらぶ（ふつうの ボス／レアボス。2026-12-03 ユーザー「レアボスの 選択が わかりにくい」）。
+     前は 単元を えらんだ あとに 下の 帯に 小さな ボタンが 出る だけ だった。レアボスの 絵・ちがい・ちょうせん できる 単元を 先に 見せる */
+  let rr={ok:false,why:"",msg:""};
+  const rrState=()=>{ if(tst<0||!wr) return {ok:false,why:"",msg:""}; const S=colGet(), B=sgBz(), today=colToday();
+    if(sel.length!==1) return {ok:false,why:"unit",msg:""};
+    const n=[1,2,4].filter(v=>sgURec("u:"+sel[0])[tst]&v).length;
+    if(sgRareWhy("u:"+sel[0],tst)) return {ok:false,why:"crown",msg:"🔒 👑 "+n+"/3"};
+    if(B.rd===today) return {ok:false,why:"day",msg:"💤 "+T("tn.vs.day")};
+    if(!COL.bzRareOk(S,today)) return {ok:false,why:"short",msg:" "+COL.balance(S)+"/"+COL.BZ_RARE};
+    return {ok:true,why:"",msg:""}; };
+  /* 2026-12-03 ユーザー「説明が 多い。もっと 直観的に」：文では なく 絵・色・かぎ・しるしで 見せる。
+     レアの カード：かぎ（🔒＋おうかん 3つの うち いくつ）→ そろうと ひらいて 光る。ちがいは 4つの しるし（げんき・はやい・おこる・ごほうび）。ねだんは どんぐりの 札 */
+  const rrBest=()=>Math.max(0,...UREADY.map(u=>[1,2,4].filter(v=>sgURec("u:"+u.id)[tst]&v).length));
+  const vsBox=()=>{ const B=sgBz(), S=colGet(), bid="b"+(tst+1), rid="r"+(tst+1), bs=B.s.includes(bid), rs=B.s.includes(rid), best=rrBest(), open=best>=3, day=B.rd===colToday();
+    const crowns=n=>h("span",{class:"tn-vcr","aria-label":T0("sg.ucn",n,3)},...[0,1,2].map(i=>h("i",{class:i<n?"on":"",text:"👑"})));
+    const chip=(ico,k)=>h("span",{class:"tn-vch"},h("i",{"aria-hidden":"true",text:ico}),T(k));
+    const vc=rare=>h("button",{type:"button",class:"tn-vc"+(rare?" rr":"")+(rare&&!open?" lk":"")+(wr===rare?" on":""),role:"radio","aria-checked":wr===rare?"true":"false","data-vs":rare?"r":"b",onclick:()=>{ if(wr===rare) return; wr=rare;
+        if(wr){ const ok=UREADY.filter(u=>sgURec("u:"+u.id)[tst]===7&&uBattleOk(u.id,b)&&gate(u)); if(ok.length&&!(sel.length===1&&ok.some(u=>u.id===sel[0]))){ const u=ok.find(u=>u.subj===SJR[sj])||ok[0]; if(u.subj!==SJR[sj]){ sj=subjs.find(k=>SJR[k]===u.subj)||sj; pickGrade(); } if(fg&&u.g!==fg) fg=0; sel=[u.id]; } }      // ちょうせん できる 単元を さきに えらんで おく
+        draw(); }},
+      h("span",{class:"tn-vpic",innerHTML:sgImg(rare?rid:bid,0,(rare?rs:bs)?"":"sil")}),
+      h("span",{class:"tn-vt"},h("small",{text:T(rare?"tn.vs.r":"tn.vs.b")}),h("b",{text:(rare?rs:bs)?sgName(rare?rid:bid):"？？？"}),
+        rare?h("span",{class:"tn-vchs"},chip("❤️","tn.vs.c1"),chip("⚡","tn.vs.c2"),chip("💢","tn.vs.c3"),chip("🎁","tn.vs.c4")):null),
+      rare?h("span",{class:"tn-vkey"},open?(day?h("em",{class:"zz",text:"💤 "+T("tn.vs.day")}):h("em",{class:"pay",innerHTML:acornSvg()+"<b>"+COL.BZ_RARE+"</b>"})):h("em",{class:"lock"},h("i",{"aria-hidden":"true",text:"🔒"}),crowns(best))):null,
+      h("i",{class:"tn-vk","aria-hidden":"true",text:wr===rare?"✓":""}));
+    return h("section",{class:"tn-vs"},h("div",{class:"tn-vcs",role:"radiogroup","aria-label":T0("tn.vs.h")},vc(false),h("span",{class:"tn-vor","aria-hidden":"true",text:"VS"}),vc(true))); };
   function draw(){
+    rr=rrState();
     const pool=UREADY.filter(u=>u.subj===SJR[sj]&&(!fg||u.g===fg)), opened=pool.filter(u=>open(u)&&gate(u)), gated=pool.filter(u=>open(u)&&!gate(u)), locked=pool.filter(u=>!open(u));
     const groups=[]; for(const u of opened){ const k=(fg?"":u.g+"|")+(u.series||""); let gr=groups.find(x=>x.k===k); if(!gr) groups.push(gr={k,t:(fg?"":T("bus.g",u.g))+(u.series?(fg?"":"・")+u.series:""),us:[]}); gr.us.push(u); }
     const max=lvMaxOf(); if(!lvTouched) lv=max===3&&sel.length!==1?2:max; if(lv>max) lv=max;
@@ -6626,7 +6712,8 @@ function renderModeSetup(q){
     root.replaceChildren(
       h("div",{class:"bus-hero"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go(tst>=0?"#tanken":"#ude")}),
         h("div",{class:"bus-sign"},h("span",{class:"bus-sico",innerHTML:svgU(m.art)}),h("span",null,h("b",{text:tst>=0?T("tn.t"):m.t}),h("small",{text:sg?T("m.sboss.sgd"):m.d})))),
-      tst>=0?h("div",{class:"tn-ban",style:`background-image:url(${SG_IMG}stage${tst+1}.webp)`,innerHTML:`${sgImg((trare?"r":"b")+(tst+1),0,sgBz().s.includes((trare?"r":"b")+(tst+1))?"":"sil")}<span class="tn-bt"><small>${T("sg.stn",tst+1)}</small><b>${sgStName(tst)}</b></span><p>${T("tn.set.d")}</p>`}):"",      // null だと replaceChildren が「null」と 字で 出す（2026-12-02）
+      tst>=0?h("div",{class:"tn-ban",style:`background-image:url(${SG_IMG}stage${tst+1}.webp)`,innerHTML:`${sgImg((trare||wr?"r":"b")+(tst+1),0,sgBz().s.includes((trare||wr?"r":"b")+(tst+1))?"":"sil")}<span class="tn-bt"><small>${T("sg.stn",tst+1)}</small><b>${sgStName(tst)}</b></span><p>${T("tn.set.d")}</p>`}):"",
+      tst>=0&&!trare?vsBox():"",      // null だと replaceChildren が「null」と 字で 出す（2026-12-02）
       h("div",{class:"bus-cols"},
         h("div",{class:"bus-side"},
           m.solo?h("div",{class:"bus-riv"},h("div",{class:"bus-rtx"},h("b",{text:T("bus.boss.h")}),h("span",{text:bossOnly?T("tn.rule",COOP.SG.ZAKO):T(sg?"ud.boss.sg":"ud.boss")})))
@@ -6650,11 +6737,11 @@ function renderModeSetup(q){
             h("span",{class:"bus-lvp",role:"radiogroup","aria-label":T("ud.lv")},...[1,2,3].map(n=>{ const off=n>max; return h("button",{type:"button",role:"radio","aria-checked":n===lv?"true":"false",class:"bus-lvb l"+n+(n===lv?" on":"")+(off?" off":""),disabled:off,title:off?T("ud.lv.lock",T("ud.lv"+(n-1))):"",onclick:()=>{ lv=n; lvTouched=true; draw(); }},fluImg(off?"lock":"lv"+n,"flu xs"),h("span",{text:T("ud.lv"+n)})); }))),
         h("div",{class:"bus-opts"},...(sg?[]:[[120,"ms.2"],[180,"ms.3"]]).map(([v,k])=>h("button",{type:"button",class:"bus-opt"+(t===v?" on":""),text:T(k),onclick:()=>{ t=v; draw(); }})),
           ...(G?RULES:[{id:"auto",t:T("ru.auto")},...RULES]).map(r=>h("button",{type:"button",class:"bus-opt"+(rule===r.id?" on":""),text:r.id==="auto"?r.t:T("bus.rule",r.t),onclick:()=>{ rule=r.id; draw(); }}))),
-        tst>=0&&sel.length===1&&!trare?(()=>{ const S=colGet(), today=colToday(), cv=sgURec("u:"+sel[0])[tst], why=sgRareWhy("u:"+sel[0],tst), ok=!why&&!sgBz().rp&&COL.bzRareOk(S,today);      // レアボス：その 単元で おうかん 3つ → どんぐりで ちょうせん（ボスバトルの きまりと 同じ）
-          return why==="crown"?h("small",{class:"bus-free tn-rrn",text:T("tn.rr.need",[1,2,4].filter(v=>cv&v).length)})
-            :ok?h("button",{type:"button",class:"bus-opt tn-rrb",id:"tnRare",onclick:()=>{ if(!COL.bzRarePay(S,today,tst)) return; colSave(); sfx("coin"); $("#ugo").click(); }},h("span",{innerHTML:acornSvg()+T("tn.rr.go",COL.BZ_RARE)}))
-            :!why&&!sgBz().rp?(sgBz().rd===today?h("small",{class:"bus-free tn-rrn",text:T("sg.rare.done")}):h("button",{type:"button",class:"bus-opt tn-rrb dg-need","data-dg":"1","data-dgs":String(Math.max(1,COL.BZ_RARE-COL.balance(S)))},h("span",{innerHTML:acornSvg()+T("tn.rr.go",COL.BZ_RARE)}))):null; })():null,
-        h("button",{type:"button",class:"bus-go",id:"ugo",disabled:!sel.length,onclick:()=>{ if(!sel.length) return; withGrade(g=>go(`#mode?m=${m.id}&game=unit&g=${g}&t=${t}&r=${rule==="auto"?defaultRule(g):rule}&units=${sel.join(",")}${m.solo?"":"&lv="+lv}${stq}`)); }},fluImg("swords","flu sm"),h("span",{text:trare?T("tn.rr.paid"):T("bus.go")})))));
+        wr&&rr.msg?(rr.why==="short"?h("button",{type:"button",class:"bus-opt tn-rrb dg-need","data-dg":"1","data-dgs":String(Math.max(1,COL.BZ_RARE-COL.balance(colGet())))},h("span",{innerHTML:acornSvg()+rr.msg})):h("small",{class:"bus-free tn-rrn",role:"status",text:rr.msg})):null,
+        h("button",{type:"button",class:"bus-go"+(wr?" rr":""),id:"ugo",disabled:wr?!rr.ok:!sel.length,onclick:()=>{ if(!sel.length) return;
+          if(wr){ const S=colGet(); if(!rr.ok||!COL.bzRarePay(S,colToday(),tst)) return; colSave(); sfx("coin"); }      // レアボス：どんぐりを はらって から はじめる
+          withGrade(g=>go(`#mode?m=${m.id}&game=unit&g=${g}&t=${t}&r=${rule==="auto"?defaultRule(g):rule}&units=${sel.join(",")}${m.solo?"":"&lv="+lv}${stq}`)); }},
+          wr?h("span",{class:"tn-goa",innerHTML:acornSvg()+COL.BZ_RARE}):fluImg("swords","flu sm"),h("span",{text:trare?T("tn.rr.paid"):wr?T("tn.vs.go"):T("bus.go")})))));
   }
   app.replaceChildren(root); draw();
 }
@@ -10426,13 +10513,13 @@ function startUnitRun(c){
   app.innerHTML=`<div class="play pg">
     <div class="topbar">${c.task?`<button class="back" id="bk">${ic("x")}${T("back.end")}</button>`:`<button class="back" onclick="stopTimer();go(runBack())">${BK()}</button>`}
       <span><b>${tico(UNITX)} ${T("g.unit.t")}</b> ${sm==="n"?"":`<span class="spbadge">${T("sp."+sm)}</span>`}<span class="note" id="unm"></span></span>${sm==="sd"?SDQ():`<span class="timer${sm==="n"?"":" sp"}" id="tm" aria-hidden="true">${sm==="n"?t:sm==="ta"?"0.0":""}</span>`}</div>
-    <div class="tbar${sm==="n"?"":" up"}" id="tbar"><i id="tb"${sm==="n"?"":' style="width:0%"'}></i></div>${sm==="sd"?SDC:""}
+    <div class="tbar${sm==="n"?"":" up"}" id="tbar"><i id="tb"${sm==="n"?"":' style="width:0%"'}></i></div>${sm==="sd"?SDC:SPC}
     <div class="q"><div id="qpic"></div><div class="big" id="qq"></div><div class="small" id="qs"></div>${TLP}</div>
     <div class="umarks" id="um" aria-label="${esc(T("u.marks"))}"></div>
     <div class="fb" id="fb" aria-live="polite"></div>
     <div id="area"></div>
     <div class="uexrow"><span class="pills hstog" id="hstog"></span><button type="button" class="btn sub s" id="uexb">💡 ${T("u.ex")}</button>${TLB()}</div>
-    <div class="score" id="scw">${T("p.score",0)}${sm==="ta"?"　"+T("sp.left",spN):""}</div></div>`;
+    <div class="score" id="scw">${T("p.score",0)}</div></div>`;
   if(c.task) $("#bk").onclick=()=>{ stopTimer(); finish(); };      // 授業モード：ホームへは行かず、結果の画面へ
   $("#unm").textContent=rbp(names).length>28?rbp(names).slice(0,27)+"…":names;
   $("#uexb").onclick=()=>{ if(P&&P.cur&&P.u&&UBY[P.cur.uid]) uEx(UBY[P.cur.uid]); };
@@ -10453,12 +10540,12 @@ function unitNext(){
   uDraw();
 }
 function uDraw(){
-  const c=P.cur; P.t0q=Date.now(); lhReNote(c); P.inp={f:(c.len||[]).map(()=>""),at:0}; P.lock=false; P.hs=c.mode==="cells"?hsNew(c.hsL):null; tlSync();
-  const pg=app.querySelector(".play.pg"); if(pg) pg.classList.toggle("cellmode",!!P.hs);
+  const c=P.cur; P.t0q=Date.now(); lhReNote(c); spcTick(P); P.inp={f:(c.len||[]).map(()=>""),at:0}; P.lock=false; P.hs=c.mode==="cells"?hsNew(c.hsL):null; tlSync();
+  const pg=app.querySelector(".play.pg"); if(pg){ pg.classList.toggle("cellmode",!!P.hs); pg.classList.toggle("padmode",!P.hs&&c.mode!=="choice4"); }
   const tg=$("#hstog"); if(tg) tg.replaceChildren(...(c.hsL?[upill(T("hs.on"),!!P.hs,()=>hsSwitch(true)),upill(T("hs.off"),!P.hs,()=>hsSwitch(false))]:[]));
   const ub=$("#uexb"); if(ub) ub.hidden=!UBY[c.uid];      // にがて ボックスの 計算スプリントの式には 例題が ない
   const pic=$("#qpic"); if(pic) pic.replaceChildren(...(c.picture?[MH_MATHVIEW.pictureSVG(c.picture,document)].filter(Boolean):[]));
-   const qq=$("#qq"); qq.className="big"+(P.hs?" hscw":rbp(c.q).length>16?" long":""); if(P.hs){ qq.textContent=""; qq.setAttribute("aria-label",c.q); hsRender(); } else { qq.removeAttribute("aria-label"); showQuestion(qq,c); } clockIn(qq,c.uid,c.q);
+   const qq=$("#qq"); qq.className="big"+(P.hs?" hscw":rbp(c.q).length>16?" long":rbp(c.q).length<=12?" short":""); if(P.hs){ qq.textContent=""; qq.setAttribute("aria-label",c.q); hsRender(); } else { qq.removeAttribute("aria-label"); showQuestion(qq,c); } clockIn(qq,c.uid,c.q);
   if(c.subj==="eigo") qq.insertAdjacentHTML("beforeend",spkBtn("eigo",c.q));
   $("#qs").textContent=c.small; $("#um").textContent=""; $("#um").insertAdjacentHTML("beforeend",uMarksHtml(P.marks,12,P.mtl));
   const area=$("#area");
@@ -10572,7 +10659,7 @@ function uJudge(right){
   if(!re){
     p.marks.push(mark); (p.mtl=p.mtl||[]).push(!!c.tl); $("#um").innerHTML=uMarksHtml(p.marks,12,p.mtl);
     p.uSt=p.uSt||{}; const us=p.uSt[c.uid]=p.uSt[c.uid]||{n:0,o:0}; us.n++; if(mark==="○"&&!c.tl) us.o++;      // ずで かんがえた ○ は 「できた」・単元メダルの ○ に 入れない（こたえた数には 入る）
-    $("#sc").textContent=p.ok;
+    $("#sc").textContent=p.ok; spcTick(p);
     boxNote(p,mark==="○");          // にがて ボックス：1回目で ○ なら けす、△・× なら ためる
     if(mark!=="○"&&p.reQ&&LH) LH.reAdd(p.reQ,c.u,p.shown,Math.random());      // △・× は すこし あとで もう一度
   }
@@ -11055,8 +11142,24 @@ function clsSend(p,spr){
   box.textContent=T("cl.wait");
   (v!=null?clsApi({a:"put",...clsId(c),k,m,v}):clsApi({a:"rank",...clsId(c),k,m}).then(j=>({rank:j.me?j.me.rank:0,n:j.n,near:j.near||[]}))).then(j=>{
     clsRkSet(k,m,j.rank,j.n);
-    box.innerHTML=clsResHtml(j,k,m);
+    box.innerHTML=clsResHtml(j,k,m)+(j.rank===1&&j.n>=CL.SP_MIN&&clsTrophy()?clsTrophyHtml():"");
   },e=>{ if(e&&e.status===404){ store.set(CL.KEEP,null); box.textContent=T("cl.off"); } else box.textContent=""; });
+}
+/* はじめての 1位の きせかえ（2026-12-03 ユーザー「ランキングに応じた報酬」）：はやさの ランキング（3人 いじょう）で 1位に なったら 1回だけ。
+   おわった 画面で 1位に なった とき と、ホームで サーバーの me が r1 を かえした とき（100マスで 1位に なった 子も ここで もらう） */
+const CLS_TROPHY="p-cls1";
+function clsTrophy(){ if(!COLOK||colMode()!=="on"||LESSON) return false; try{ const S=colGet(); if(!COL.kzGrant(S,CLS_TROPHY)) return false; colSave(); try{ sfx("coin"); }catch(e){} return true; }catch(e){ return false; } }
+const clsTrophyHtml=()=>`<div class="clstro" role="status"><i aria-hidden="true">${kzIcon(kzC(CLS_TROPHY))}</i><span><b>${T("cl.tro.t")}</b>${T("cl.tro.d",rbp(kzNm(CLS_TROPHY)))}</span><button type="button" class="btn sub s" onclick="go('#kisekae')">${T("gh.kise")}</button></div>`;
+let CLS_TROS=false;
+function clsTrophyShow(){
+  const pth=params().path; if(pth&&pth!=="home"){ CLS_TROS=true; return; }      // ホームで 見せる（route から）
+  if(document.getElementById("clstros")) return;
+  if(document.getElementById("clslast")){ setTimeout(clsTrophyShow,800); return; }
+  CLS_TROS=false;
+  const el=document.createElement("div"); el.className="sheetbg"; el.id="clstros";
+  el.innerHTML=`<div class="sheet clslast" role="dialog" aria-modal="true" aria-label="${esc(rbp(T("cl.tro.t")))}"><h3>🎉 ${T("cl.tro.t")}</h3>${clsTrophyHtml()}<button type="button" class="btn" id="clsTroOk">${T("cl.last.ok")}</button></div>`;
+  const close=()=>el.remove(); el.onclick=e=>{ if(e.target===el) close(); };
+  document.body.appendChild(el); el.querySelector("#clsTroOk").onclick=close;
 }
 function clsResHtml(j,k,m){
   const rk=j.rank, was=j.was|0;
@@ -11214,15 +11317,16 @@ function clsLastShow(){
   CLS_LAST=null; const c=clsMine(); if(!c) return;
   const seen=store.get(CLS_LASTK,null); if(seen&&seen.c===c.code&&seen.wk>=L.wk) return;
   store.set(CLS_LASTK,{c:c.code,wk:L.wk});
-  const tops=CLS_AW.filter(([id])=>L.top&&L.top[id]);
-  if(!L.pb&&!tops.length) return;
-  let paid=0;
-  if(L.pb>0&&COLOK&&colMode()==="on"&&!LESSON){ try{ const ctx=COL.m100Run(colGet(),colToday(),CLS_GIFT,0); if(!ctx.blocked){ colSave(); paid=ctx.paid+ctx.deferred; } }catch(e){} }
+  const tops=CLS_AW.filter(([id])=>L.top&&L.top[id]), sp=L.top&&L.top.sp|0;
+  if(!L.pb&&!tops.length&&!sp) return;
+  const give=n=>{ if(!(n>0)||!COLOK||colMode()!=="on"||LESSON) return 0; try{ const ctx=COL.m100Run(colGet(),colToday(),n,0); if(!ctx.blocked){ colSave(); return ctx.paid+ctx.deferred; } }catch(e){} return 0; };
+  const spPaid=sp?give(CL.SP_GIFT[sp]||0):0, pbPaid=L.pb>0?give(CLS_GIFT):0, paid=spPaid+pbPaid;
   const el=document.createElement("div"); el.className="sheetbg"; el.id="clslast";
   el.innerHTML=`<div class="sheet clslast" role="dialog" aria-modal="true" aria-label="${esc(rbp(T("cl.last.t")))}"><h3>🎉 ${T("cl.last.t")}</h3>
+    ${sp?`<div class="clslastr sp"><i aria-hidden="true">⚡</i><span>${T("cl.aw.sp")}<small>${T("cl.aw.d.sp")}</small></span><b>👑 ${T("cl.rank",sp)}${spPaid?` ${acornSvg()} +${spPaid}`:""}</b></div>`:""}
     ${tops.map(([id,ic])=>`<div class="clslastr"><i aria-hidden="true">${ic}</i><span>${T("cl.aw."+id)}</span><b>👑 ${T("cl.rank",L.top[id])}</b></div>`).join("")}
-    ${tops.length?`<p class="note">${T("cl.last.cw")}</p>`:""}
-    ${L.pb>0?`<div class="clslastr"><i aria-hidden="true">📈</i><span>${T("cl.last.pb",L.pb)}</span>${paid?`<b>${acornSvg()} +${paid}</b>`:""}</div>`:""}
+    ${tops.length||sp?`<p class="note">${T("cl.last.cw")}</p>`:""}
+    ${L.pb>0?`<div class="clslastr"><i aria-hidden="true">📈</i><span>${T("cl.last.pb",L.pb)}</span>${pbPaid?`<b>${acornSvg()} +${pbPaid}</b>`:""}</div>`:""}
     <button type="button" class="btn" id="clsLastOk">${T("cl.last.ok")}</button><button type="button" class="btn sub" id="clsLastRk">${T("cl.rkgo")}</button></div>`;
   const close=()=>el.remove();
   el.onclick=e=>{ if(e.target===el) close(); };
@@ -11243,7 +11347,7 @@ function clsRuleSync(){
   if(!clsOn()||Date.now()-CLS_RSYNC<180000) return; const c=clsMine(); if(!c) return;
   CLS_RSYNC=Date.now();
   clsApi({a:"me",...clsId(c)}).then(j=>{ const c2=clsMine(); if(!c2||c2.code!==c.code) return; const was=JSON.stringify(c2.rule||null), now=JSON.stringify(j.rule||null);
-    store.set(CL.KEEP,{...c2,title:j.title,nick:j.nick,emoji:j.emoji,rule:j.rule||null}); if(j.last) CLS_LAST=j.last; if(was!==now) route(); else clsLastShow(); },
+    store.set(CL.KEEP,{...c2,title:j.title,nick:j.nick,emoji:j.emoji,rule:j.rule||null}); if(j.last) CLS_LAST=j.last; if(was!==now) route(); else clsLastShow(); if(j.r1&&clsTrophy()) clsTrophyShow(); },
     e=>{ if(e&&e.status===404){ store.set(CL.KEEP,null); } });
 }
 /* ひろば など：学校の 時間は おやすみ。うでだめし・バトル：モードで とめて いる とき */
@@ -11465,7 +11569,8 @@ function route(){
   const lesson=!!lockedHash||((path==="play"||path==="mode"||path==="meter")&&q.get("task")==="1")||((path==="qlink"||path==="ulink")&&/[&?]task=1(?![0-9])/.test(location.hash));
   LESSON=lesson; document.body.classList.toggle("lesson",lesson); const lic=document.getElementById("licLink"); if(lic) lic.hidden=lesson;
   if(!lesson&&clsOn()){ clsRuleSync(); if(clsGuard(path)) return; }
-  if(CLS_LAST&&(!path||path==="home")) setTimeout(clsLastShow,600);      // せんしゅうの けっか（2026-12-03）      // クラスの きまり（学校の 時間の ひろば おやすみ など）
+  if(CLS_LAST&&(!path||path==="home")) setTimeout(clsLastShow,600);
+  if(CLS_TROS&&(!path||path==="home")) setTimeout(clsTrophyShow,700);      // はじめての 1位の きせかえ（2026-12-03）      // せんしゅうの けっか（2026-12-03）      // クラスの きまり（学校の 時間の ひろば おやすみ など）
   const lg=$("#logo"); if(lg) lg.disabled=lesson;          // 授業モードではロゴからホームへ行けない
   delete document.body.dataset.sg; delete document.body.dataset.bw; if(typeof SGFX!=="undefined") SGFX.kill();
   window.scrollTo(0,0);
@@ -11507,7 +11612,7 @@ const ANSFIT_V=["play","mode","ulink","qlink","lobby","meter","subj","units","ta
 let ansFitKey="";
 function ansFitEls(){
   const app=document.getElementById("app"); if(!app||!ANSFIT_V.includes(document.body.dataset.v)) return [];
-  return [...app.querySelectorAll(".choices .choice,.pad button")].filter(e=>e.offsetParent!==null);
+  return [...app.querySelectorAll(".choices .choice,.pad button,.unitrow button")].filter(e=>e.offsetParent!==null);      // 単位の ボタンも 答えの ボタン（2026-12-03）
 }
 function ansFit(force){
   const els=ansFitEls(), root=document.documentElement;
@@ -11520,6 +11625,7 @@ function ansFit(force){
 }
 new MutationObserver(()=>ansFit(false)).observe(document.getElementById("app"),{childList:true,subtree:true});
 window.addEventListener("resize",()=>ansFit(true));
+try{ document.fonts.addEventListener("loadingdone",()=>ansFit(true)); }catch(e){}      // 字の 形が あとから 読みこまれて 高さが かわった ときも はかりなおす
 /* ===== テスト用：ぜんぶ ひらく（2026-12-01 ユーザー「ローカルで 開いている ものは すべて 解放」） =====
    じぶんの PC の server.js を DEV_OPEN=1 で 起動した とき（window.DEV_OPEN）で、しかも localhost の ときだけ。本番の サイトでは 何も しない。
    かぎは ぜんぶ 記録（mh_best の ★・うでだめしの ★、ひろばの bz.o）から きまるので、記録を うめる：ぜんぶの 単元で ★3つ×3・うでだめし ★9、どんぐり 999、ボスの ステージ ぜんぶ */
