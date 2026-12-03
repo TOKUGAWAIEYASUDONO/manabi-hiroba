@@ -221,13 +221,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 - vendor/audio/tick.mp3（カウントダウン）: Kenney「Interface Sounds」tick_001 / https://kenney.nl/assets/interface-sounds
 - vendor/audio/open.mp3（たからばこを あける）: Kenney「Interface Sounds」open_001 / https://kenney.nl/assets/interface-sounds
 - vendor/audio/coin.mp3（コイン・どんぐり）: Kenney「RPG Audio」handleCoins2 / https://kenney.nl/assets/rpg-audio
-- vendor/audio/medal.mp3（メダル・クリアのファンファーレ）: Kenney「Music Jingles」jingles_NES00 / https://kenney.nl/assets/music-jingles
 - vendor/audio/launch.mp3（ロケット はっしゃ）: Kenney「Sci-Fi Sounds」thrusterFire_000 / https://kenney.nl/assets/sci-fi-sounds
 - vendor/audio/star.mp3（ほし）: Kenney「Digital Audio」powerUp10 / https://kenney.nl/assets/digital-audio
 - vendor/audio/bgm-adventure.mp3（BGM（ロケット・たからばこ））: Juhani Junkala「4 Chiptunes (Adventure)」stage_1 / https://opengameart.org/content/4-chiptunes-adventure
 - vendor/audio/bgm-ending.mp3（BGM（クイズ・すごろく））: Juhani Junkala「5 Chiptunes (Action)」ending / https://opengameart.org/content/5-chiptunes-action
 - vendor/img/planet.png（惑星（ロケット ステージ4。320px に縮小））: Kenney「Planets」planet00 / https://kenney.nl/assets/planets
 - vendor/img/coin.png（コイン（たからばこの大画面））: Kenney「Puzzle Pack 2」coin_01 / https://kenney.nl/assets/puzzle-pack-2
+
+## 効果音（vendor/audio/clear.mp3、vendor/audio/owari.mp3）— CC0 1.0（パブリックドメイン）
+UI SFX（uisfx 0.4.0、https://github.com/romainsimon/uisfx 、npm の uisfx パッケージの sounds/。音は CC0-1.0、プログラムは MIT）。2026-12-03 取得。
+音量を少し上げ、モノラル 96kbps の mp3 にして使っている。
+- vendor/audio/clear.mp3（メダル・★・クリアのファンファーレ。上がっていく明るい音）: sounds/dreamy/level-up.mp3
+- vendor/audio/owari.mp3（時間切れ・おわり。やさしい明るい音）: sounds/soft/success.mp3
 
 ## Fluent Emoji（microsoft/fluentui-emoji。3D の絵を 96px の webp にして vendor/img/fluent/ に同梱。2026-12-01 取得）
 # バトルの 単元えらびの 絵（ふたば・星・ほのお・王冠・かぎ・剣・きらきら）
