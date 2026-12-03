@@ -1807,6 +1807,9 @@ button.gh-cur{color:#fff}
 .mkw.kzbg{box-shadow:inset 0 0 0 2px rgba(22,55,42,.12)}
 .kzo,.kzb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .kzb{z-index:0}.kzo{z-index:2}
+/* きせかえの 絵文字は 色つきの 絵文字の 字体を さきに（日本語の 字体に ある ⚽ などが 線だけで 出て すけて 見えた。2026-12-03 子どもの声） */
+.kzo text,.kzb text,.kzi,.ks-w i,.ks-deco i,.kze{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif;font-style:normal}
+.kzim{width:1em;height:1em;object-fit:contain;vertical-align:-.1em}
 .mkr .mkw{width:min(100%,104px)}.mkr .mkw>.mki{filter:drop-shadow(0 3px 0 rgba(22,55,42,.2))}
 .mkr.hop .mkw{animation:mkhop .45s ease-out 2}.mkr.hop .mkw>.mki{animation:none}
 .mkz.on .mkw{width:min(100%,128px)}
@@ -3162,7 +3165,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/nekko.js?v=626823b1"></script><!-- ねっこの たんげん（もとに なる 単元へ あんない。表と えらびかた） --><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
 <script src="data/classlib.js?v=5892a318"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=b2f0a5c9"></script>
+<script src="data/collection.js?v=501c3fcd"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -3566,7 +3569,7 @@ const TX={
  "ks.now":[(v,n)=>`いま ${v} / ${n}`],"ks.go.dojo":["どうじょうへ いく"],"ks.go.tan":["たんけんへ いく"],"ks.go.hiroba":["ひろばへ いく"],"ks.go.sansu":["さんすうの へやへ いく"],"ks.go.meter":["めもりめいじんへ いく"],
  "ks.tag.boss":["ボス"],"ks.tag.cls":["クラス"],"ks.how.cls":[n=>`クラスの はやさの ランキング（${n}人《にん》いじょう）で はじめて 1位《い》に なると もらえるよ`,n=>`クラスの はやさの ランキング（${n}にんいじょう）で はじめて 1いに なると もらえるよ`],"ks.tag.rare":["レアボス"],"ks.tag.nk":["なかま"],"ks.tag.ach":["きろく"],"sg.kzgot":[n=>`きせかえ「${n}」を もらったよ！`],
  "col.kz.i.h-bz1":["きのこの ぼうし"],"col.kz.i.p-bz2":["キャンディの つえ"],"col.kz.i.p-bz3":["ささの は"],"col.kz.i.p-bz4":["おまつり だいこ"],"col.kz.i.b-bz5":["くもの うえ"],"col.kz.i.h-bz6":["ほうせきの かんむり"],
- "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],"col.kz.i.p-cls1":["きんの トロフィー"],
+ "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],"col.kz.i.p-cls1":["きんの トロフィー"],"col.kz.i.p-neko":["ねこじゃらし"],
  "hb.kise":["きせかえの へやへ いく"],"hb.kise.d":["ぼうし・もちもの・すがたを えらべるよ"],"hb.star":[n=>`あつめた ★ ${n}`],
  "ks.hint":["もっている ものは おすと つけられるよ。まだの ものは おすと ためしに つけられるよ。"],"ks.cancel":["やめる"],"ks.bought":[n=>`「${n}」を ゲット！`],
  "gh.home":["ホーム"],"gh.hiroba":[`<span class="gh-l">じぶんの </span>ひろば`],"gh.kise":["きせかえ"],"gh.rec":["きろく"],"gh.code":[`コード<span class="gh-l">で はいる</span>`],
@@ -4552,7 +4555,7 @@ function ksHow(S,k){
 }
 function ksDraw(keep){
   const S=colGet(), bal=COL.balance(S), eq=COL.kzOf(S,"sb"), tab=KS.tab;
-  const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t&&kzVis(S,k));
+  const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t&&kzVis(S,k)).sort((a,b)=>ksRare(a)-ksRare(b)||(a.price?0:1)-(b.price?0:1)||(a.price||0)-(b.price||0));      // レア度の じゅん（同じ レア度は 買う物を さきに・やすい じゅん。2026-12-03 ユーザー「ねこじゃらし レアなのに 場所が おかしい」）
   const has=x=>x.sb?S.sb.o.includes(x.id):COL.kzHas(S,x.id), on=x=>x.sb?S.sb.c===x.id:eq[x.s]===x.id;
   const nm=x=>x.sb?sbNm(x.id):kzNm(x.id), price=x=>x.sb?COL.SB_PRICE:x.price;
   const items=list(tab), cur=items.find(x=>x.id===KS.sel&&!has(x))||null; if(!cur) KS.sel=null;
@@ -4563,8 +4566,8 @@ function ksDraw(keep){
       ${bg?`<span class="ks-deco" aria-hidden="true"><i>${bg.ch}</i><i>${bg.ch}</i><i>${bg.ch}</i></span>`:""}
       ${cur?`<span class="ks-try">${T("ks.try")}</span>`:""}
       <div class="ks-me">${sbDress(pid,256,{h:peq.h,p:peq.p})}</div><span class="ks-floor" aria-hidden="true"></span>
-      <div class="ks-plate"><b>${sbNm(pid)}</b>${ttl?`<span class="kzt">${ttl.ch} ${kzNm(ttl.id)}</span>`:""}
-        ${worn.length?`<span class="ks-worn" role="group" aria-label="${esc(rbp(T("ks.worn")))}">${worn.map(k=>`<span class="ks-w r${ksRare(k)}"><i aria-hidden="true">${k.ch}</i>${ksRb(ksRare(k))}</span>`).join("")}</span>`:""}</div></div>`;
+      <div class="ks-plate"><b>${sbNm(pid)}</b>${ttl?`<span class="kzt"><i class="kze">${ttl.ch}</i> ${kzNm(ttl.id)}</span>`:""}
+        ${worn.length?`<span class="ks-worn" role="group" aria-label="${esc(rbp(T("ks.worn")))}">${worn.map(k=>`<span class="ks-w r${ksRare(k)}"><i aria-hidden="true">${kzCh(k)}</i>${ksRb(ksRare(k))}</span>`).join("")}</span>`:""}</div></div>`;
   const tabs=KS_TABS.map(t=>{ const l=list(t), n=l.filter(has).length; return `<button type="button" class="ks-tab${t===tab?" on":""}" role="tab" aria-selected="${t===tab}" data-kstab="${t}"><span class="ks-ti" aria-hidden="true">${KS_ICO[t]}</span><b>${t==="sb"?T("ks.tab.sb"):T("col.kz.s."+t)}</b><small${n>=l.length?' class="all"':""}>${n} / ${l.length}</small></button>`; }).join("");
   const card=x=>{ const h=has(x), o=on(x), s=cur&&cur.id===x.id;
     const pic=x.sb?`<img src="vendor/img/soutai/${x.id}-128.webp" alt="" width="128" height="128" decoding="async">`:kzIcon(x);
@@ -5777,13 +5780,21 @@ const kzC=id=>COL.KZ.find(k=>k.id===id);
 const kzVis=(S,k)=>!k.un||k.un[0]!=="cls"||COL.kzHas(S,k.id)||(typeof clsMine==="function"&&!!clsMine());      // クラスの きせかえは クラスに 入って いる 子（か もって いる 子）だけに 見せる
 const kzNm=id=>T("col.kz.i."+id);
 const kzBgCss=k=>k&&k.bg?`background:linear-gradient(180deg,${k.bg.join(",")})`:"";
-const kzIcon=k=>k.s==="b"?`<span class="kzi bg" style="${kzBgCss(k)}" aria-hidden="true">${k.ch}</span>`:`<span class="kzi" aria-hidden="true">${k.ch}</span>`;
+const kzImg=(k,c)=>`<img${c?` class="${c}"`:""} src="vendor/img/kz/${k.im}-128.webp" alt="" width="128" height="128" decoding="async">`;      // 絵文字の ない きせかえ（im）の 絵
+const kzCh=k=>k.im?kzImg(k,"kzim"):k.ch;
+const kzIcon=k=>k.s==="b"?`<span class="kzi bg" style="${kzBgCss(k)}" aria-hidden="true">${k.ch}</span>`:`<span class="kzi" aria-hidden="true">${kzCh(k)}</span>`;
+/* もちもの（手）の SVG：(x,y)＝手の 位置、fs＝大きさ。im は 絵（くきの 下が 手に くる）、fx は 左右 はんてん（ぼうの はしが 手に くる） */
+function kzHand(k,x,y,fs){
+  if(k.im){ const w=fs*2.2; return `<image href="vendor/img/kz/${k.im}-256.webp" x="${x-w*.3}" y="${y+fs*.3-w}" width="${w}" height="${w}" transform="rotate(10 ${x} ${y})"/>`; }      // 絵の くきの 下（よこ 3わり・いちばん下）が 手
+  if(k.fx) return `<text x="${x}" y="${y+fs*.4}" font-size="${fs}" text-anchor="middle" transform="translate(${2*x+fs*.42} ${-fs*.22}) scale(-1 1)">${k.ch}</text>`;
+  return `<text x="${x}" y="${y+fs*.4}" font-size="${fs}" text-anchor="middle">${k.ch}</text>`;
+}
 const kzHatSvg=(k,y,fs)=>`<text x="50" y="${y}" font-size="${fs}" text-anchor="middle" transform="rotate(-8 50 ${y-10})">${k.ch}</text>`;
 function mkDress(c,st,px,eq,cls,kira){          // まなびっこの絵＋きせかえ。eq＝COL.kzOf の { h, p, b, t }。kira＝きらきらの すがた（やりこみ）
   if(kira&&c&&c.art) return mkDress(c,2,px,eq,cls).replace('<span class="mkw','<span class="mkw kira');
   const img=mkImg(c,st,px,cls); if(!c||!c.art) return img;
   const e=eq||{}, b=e.b&&kzC(e.b), h=e.h&&kzC(e.h), p=e.p&&kzC(e.p);
-  const ov=h||p?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${h?kzHatSvg(h,26,30):""}${p?`<text x="83" y="94" font-size="26" text-anchor="middle">${p.ch}</text>`:""}</svg>`:"";
+  const ov=h||p?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${h?kzHatSvg(h,26,30):""}${p?kzHand(p,83,84,26):""}</svg>`:"";
   const bm=b?`<svg class="kzb" viewBox="0 0 100 100" aria-hidden="true"><text x="15" y="24" font-size="18" text-anchor="middle" opacity=".6">${b.ch}</text><text x="88" y="44" font-size="12" text-anchor="middle" opacity=".45">${b.ch}</text></svg>`:"";
   return `<span class="mkw${b?" kzbg":""}"${b?` style="${kzBgCss(b)}"`:""}>${bm}${img}${ov}</span>`;
 }
@@ -5793,7 +5804,7 @@ function sbDress(id,px,eq){
   const b0=COL.SB.find(x=>x.id===id); if(!b0) return "";
   const img=`<img class="mki" src="vendor/img/soutai/${id}-${px}.webp" alt="" width="${px}" height="${px}" decoding="async" onerror="this.style.visibility='hidden'">`;
   const e=eq||{}, b=e.b&&kzC(e.b), h=e.h&&kzC(e.h), p=e.p&&kzC(e.p), [hx,hy]=b0.h, [px2,py]=b0.p;
-  const ov=h||p?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${h?`<text x="${hx}" y="${hy+9}" font-size="24" text-anchor="middle" transform="rotate(-8 ${hx} ${hy})">${h.ch}</text>`:""}${p?`<text x="${px2}" y="${py+8}" font-size="20" text-anchor="middle">${p.ch}</text>`:""}</svg>`:"";
+  const ov=h||p?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${h?`<text x="${hx}" y="${hy+9}" font-size="24" text-anchor="middle" transform="rotate(-8 ${hx} ${hy})">${h.ch}</text>`:""}${p?kzHand(p,px2,py,20):""}</svg>`:"";
   const bm=b?`<svg class="kzb" viewBox="0 0 100 100" aria-hidden="true"><text x="15" y="24" font-size="18" text-anchor="middle" opacity=".6">${b.ch}</text><text x="88" y="44" font-size="12" text-anchor="middle" opacity=".45">${b.ch}</text></svg>`:"";
   return `<span class="mkw${b?" kzbg":""}"${b?` style="${kzBgCss(b)}"`:""}>${bm}${img}${ov}</span>`;
 }
@@ -5829,7 +5840,7 @@ function sbBind(root,S){
     const sl=b.dataset.sbw, id=b.dataset.kzi; if(!COL.kzWear(S,"sb",sl,id)) return; colSave(); redraw();
     const f=app.querySelector(`[data-sbw="${sl}"][data-kzi="${id}"]`); if(f) f.focus({preventScroll:true}); });
 }
-const kzTitle=eq=>{ const k=eq&&eq.t&&kzC(eq.t); return k?`<span class="kzt">${k.ch} ${kzNm(k.id)}</span>`:""; };
+const kzTitle=eq=>{ const k=eq&&eq.t&&kzC(eq.t); return k?`<span class="kzt"><i class="kze">${k.ch}</i> ${kzNm(k.id)}</span>`:""; };
 const YA_SJN={m:"さんすう",j:"こくご",s:"しゃかい",r:"りか",e:"えいご"};
 function yaName(id){
   let m;
@@ -5933,7 +5944,7 @@ function lbFit(box){
 function lbHat(p){ const b=COL.SB.find(x=>x.id===p.mk), h=p.mh&&kzC(p.mh); return b&&h?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true"><text x="${b.h[0]}" y="${b.h[1]+9}" font-size="24" text-anchor="middle" transform="rotate(-8 ${b.h[0]} ${b.h[1]})">${h.ch}</text></svg>`:""; }      // 待合室の じぶんの まなびっこの ぼうし
 const mkPubOf=p=>p&&p.mk?{mk:p.mk,ms:p.ms|0,...(p.mh?{mh:p.mh,mt:p.mt}:{}),...(p.mt?{mt:p.mt}:{})}:{};
 /* しょうごう（2026-12-01）：なまえの 前に 出す 札。表に ある しょうごうの ID の ときだけ（文字は 表から 出すので、ほかの 子の 画面に 出るのは きまった ことばだけ） */
-const nmT=p=>{ const k=p&&typeof p.mt==="string"&&kzC(p.mt); return k&&k.s==="t"?`<span class="nmt">${k.ch} ${kzNm(k.id)}</span>`:""; };     // 部屋の表から 送るとき（先生の端末で 調べた 値だけが 入っている）
+const nmT=p=>{ const k=p&&typeof p.mt==="string"&&kzC(p.mt); return k&&k.s==="t"?`<span class="nmt"><i class="kze">${k.ch}</i> ${kzNm(k.id)}</span>`:""; };     // 部屋の表から 送るとき（先生の端末で 調べた 値だけが 入っている）
 function mkAvPicker(){          // 待合室：もっている子から えらぶ（もっていなければ 出さない）
   if(!mkAvOn()) return "";
   const S=colGet(), have=COL.MK.filter(c=>c.art&&S.mk.own[c.id]); if(!have.length&&!S.sb.c) return "";
@@ -11150,7 +11161,7 @@ const clsIcMe=c=>{ const a=clsAv(); return clsIc(a?{...a,emoji:c&&c.emoji}:c); }
 function clsMtH(id){
   if(typeof nmT==="function") return nmT({mt:id});
   if(!id||!COLOK||!TX["col.kz.i."+id]) return ""; const k=COL.KZ.find(x=>x.id===id&&x.s==="t"); if(!k) return "";
-  return `<span class="nmt">${esc(k.ch||"")} ${T("col.kz.i."+id)}</span>`;
+  return `<span class="nmt"><i class="kze">${esc(k.ch||"")}</i> ${T("col.kz.i."+id)}</span>`;
 }
 async function clsApi(body,tok){
   const r=await fetch(CL.ENDPOINT,{method:"POST",headers:{"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{})},body:JSON.stringify(body)});
