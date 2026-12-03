@@ -1,0 +1,7 @@
+# 使う 時だけ 取りこむ Taste Skill の 道具と 素材（tools/get-taste-kit.sh）
+.claude/skills/design-taste-frontend/assets/
+.claude/skills/design-taste-frontend/scripts/
+.taste-skill/
+.impeccable/
+node_modules/
+__pycache__/
