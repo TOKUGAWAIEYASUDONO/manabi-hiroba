@@ -2415,6 +2415,11 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 @media (prefers-reduced-motion:reduce){.sdc .sdn.sdbump{animation:none}}
 @media (max-width:420px),(max-height:700px){.sdc{margin-bottom:6px;padding:2px 12px}.sdc .sdn{font-size:34px}.sdc .sdl{font-size:14px}.sdc .sdu{font-size:15px}.sdc .sdsub{font-size:12.5px}}
 .timer.sp{font-variant-numeric:tabular-nums;min-width:3.6ch}
+.sdq{flex:none;min-height:44px;padding:6px 14px;border:3px solid var(--edge);border-radius:999px;background:#fff;color:var(--edge);font:inherit;font-size:16px;font-weight:800;white-space:nowrap;box-shadow:0 3px 0 rgba(90,51,6,.35);cursor:pointer;touch-action:manipulation}
+.sdq:active{transform:translateY(3px);box-shadow:none}
+.sdq:disabled{opacity:.5;cursor:default}
+@media (max-width:420px){.sdq{min-height:40px;padding:2px 8px;font-size:14px;border-width:2px}}
+@media (max-width:640px){.sdq .sdqx{display:none}}
 .res .num .spsub{display:block;font-size:16px;font-weight:700;color:var(--muted)}
 .boxdoor{display:flex;align-items:center;gap:10px;width:100%;max-width:640px;margin:2px 0 8px;padding:6px 12px;min-height:52px;background:#fff3d6;border:3px solid var(--edge);border-radius:12px;box-shadow:0 3px 0 var(--edge);text-align:left;color:var(--ink);cursor:pointer;font:inherit}
 .boxdoor .bxi{font-size:24px;flex:none}
@@ -3413,7 +3418,7 @@ const TX={
  "sp.streak":[n=>`${n} 問《もん》 れんぞく せいかい`,n=>`${n} もん れんぞく せいかい`],
  "sp.best":[v=>`じぶんの ベスト ${v}`],
  /* サドンデスの れんぞく カウンター（2026-12-02 子どもの 要望「カウントが 見えるように」） */
- "sd.ren":["れんぞく せいかい"],"sd.unit":["問《もん》","もん"],"sd.next":[(n,s)=>`★${s}まで あと ${n}問《もん》`,(n,s)=>`★${s}まで あと ${n}もん`],"sd.max":["★3 とれた！ どこまで いけるかな？"],"sd.best":[n=>`ベスト ${n}`],"sd.newbest":["ベスト こうしん中《ちゅう》！","ベスト こうしんちゅう！"],
+ "sd.ren":["れんぞく せいかい"],"sd.quit":["おわる"],"sd.quit.x":["ここで "],"sd.unit":["問《もん》","もん"],"sd.next":[(n,s)=>`★${s}まで あと ${n}問《もん》`,(n,s)=>`★${s}まで あと ${n}もん`],"sd.max":["★3 とれた！ どこまで いけるかな？"],"sd.best":[n=>`ベスト ${n}`],"sd.newbest":["ベスト こうしん中《ちゅう》！","ベスト こうしんちゅう！"],
  "sp.newbest":["★ じぶんの ベスト こうしん！"],
  "sp.tamin":[n=>`${n}問《もん》 いじょう せいかいすると、タイムが きろくに のこるよ`,n=>`${n}もん いじょう せいかいすると、タイムが きろくに のこるよ`],
  "how.m":["メダルの もらいかた"],"how.s":["★の もらいかた"],
@@ -4557,7 +4562,7 @@ function renderPlay(q){
     <div class="topbar">
       ${task?`<button class="back" id="bk">${ic("x")}${T("back.end")}</button>`:`<button class="back" onclick="stopTimer();go(runBack())">${BK()}</button>`}
        <span><b>${tico(x)} ${x.t}</b> ${sm==="n"?"":`<span class="spbadge">${T("sp."+sm)}</span>`}<span class="note">${g<=2?"":g+"年《ねん》"}${info?(g<=2?"":"・")+esc(info):""}</span></span>
-      <span class="timer${sm==="n"?"":" sp"}" id="tm" aria-hidden="true">${sm==="n"?t:sm==="ta"?"0.0":""}</span>
+      ${sm==="sd"?SDQ():`<span class="timer${sm==="n"?"":" sp"}" id="tm" aria-hidden="true">${sm==="n"?t:sm==="ta"?"0.0":""}</span>`}
     </div>
     <div class="tbar${sm==="n"?"":" up"}" id="tbar"><i id="tb"${sm==="n"?"":' style="width:0%"'}></i></div>${sm==="sd"?SDC:""}
     <div class="q"><div class="big" id="qq"></div><div class="small" id="qs"></div>${x.id==="calc"?TLP:""}</div>
@@ -4963,6 +4968,17 @@ function spHold(p){ if(p&&!p.pz&&(p.end||p.t0)) p.pz=Date.now(); }
 function spGo(p){ if(!p||!p.pz) return; const d=Date.now()-p.pz; p.pz=0; if(p.end) p.end+=d; if(p.t0) p.t0+=d; }
 /* サドンデス：れんぞく せいかいの 数を 大きく 出す（タイマーの バーの かわり）。つぎの ★まで あと なん問・じぶんの ベストも */
 const SDC=`<div class="sdc" id="sdc" aria-live="polite"><span class="sdl">🔥 <span class="sdlt"></span></span><span class="sdn" id="sdn">0</span><span class="sdu"></span><span class="sdsub" id="sds"></span></div>`;
+/* 2026-12-03 子どもの声「サドンデスを とめたい」：れんぞく せいかいが ながく つづくと おわれないので、じぶんで「ここで おわる」。
+   一時停止では なく、そこまでの れんぞく せいかいの 数で おわる（まちがえて おわった ときと 同じく ベスト・★・クラスの じゅんいに 入る） */
+const SDQ=()=>`<button type="button" class="sdq" id="sdq" onclick="sdQuit()">✋ <span class="sdqx">${T("sd.quit.x")}</span>${T("sd.quit")}</button>`;
+function sdQuit(){
+  const p=P; if(!p||p.sm!=="sd"||p.done||p.over||p.review) return;
+  p.over=true; p.lock=true; p.el=(Date.now()-p.t0)/1000; stopTimer();
+  const q=$("#sdq"); if(q) q.disabled=true;
+  const fb=$("#fb"); if(fb){ fb.className="fb end"; fb.textContent=T("p.end"); }
+  $("#area").querySelectorAll("button").forEach(b=>b.disabled=true);
+  setTimeout(()=>{ if(P===p) finish(); },500);
+}
 function sdTick(p){
   const w=$("#sdc"); if(!w) return;
   const n=p.ok, nb=$("#sdn"), lt=w.querySelector(".sdlt"), un=w.querySelector(".sdu");
@@ -10322,7 +10338,7 @@ function startUnitRun(c){
   const names=bx?T("sp.box.t"):ids.map(i=>UBY[i].title).join("・");
   app.innerHTML=`<div class="play pg">
     <div class="topbar">${c.task?`<button class="back" id="bk">${ic("x")}${T("back.end")}</button>`:`<button class="back" onclick="stopTimer();go(runBack())">${BK()}</button>`}
-      <span><b>${tico(UNITX)} ${T("g.unit.t")}</b> ${sm==="n"?"":`<span class="spbadge">${T("sp."+sm)}</span>`}<span class="note" id="unm"></span></span><span class="timer${sm==="n"?"":" sp"}" id="tm" aria-hidden="true">${sm==="n"?t:sm==="ta"?"0.0":""}</span></div>
+      <span><b>${tico(UNITX)} ${T("g.unit.t")}</b> ${sm==="n"?"":`<span class="spbadge">${T("sp."+sm)}</span>`}<span class="note" id="unm"></span></span>${sm==="sd"?SDQ():`<span class="timer${sm==="n"?"":" sp"}" id="tm" aria-hidden="true">${sm==="n"?t:sm==="ta"?"0.0":""}</span>`}</div>
     <div class="tbar${sm==="n"?"":" up"}" id="tbar"><i id="tb"${sm==="n"?"":' style="width:0%"'}></i></div>${sm==="sd"?SDC:""}
     <div class="q"><div id="qpic"></div><div class="big" id="qq"></div><div class="small" id="qs"></div>${TLP}</div>
     <div class="umarks" id="um" aria-label="${esc(T("u.marks"))}"></div>
