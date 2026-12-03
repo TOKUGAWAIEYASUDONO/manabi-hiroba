@@ -11,79 +11,88 @@ body{font-family:'BIZ UDPGothic',sans-serif;color:var(--ink);overflow:hidden;bac
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* 舞台：画面いっぱい。絵の 上に 物を 置く */
 .stage{position:fixed;inset:0;background:url(../../../art-src/dojo/bg-dojo.jpg) center/cover no-repeat;display:grid;
-  grid-template-rows:auto 1fr auto;padding:clamp(8px,1.6vh,16px) clamp(10px,2vw,28px) clamp(10px,2vh,20px)}
+  grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding:clamp(8px,1.6vh,16px) clamp(10px,2vw,28px) clamp(10px,2vh,20px)}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(40,20,0,.38))}
 .stage>*{position:relative;z-index:1}
 /* 上：HUD は すみに 小さく */
 .hud{display:flex;align-items:flex-start;gap:12px}
-.back{width:56px;height:56px;border:0;background:url(../../../art-src/dojo/ic-back.png) center/contain no-repeat;filter:drop-shadow(0 3px 0 rgba(60,30,0,.55))}
-.sign{position:relative;margin-top:-18px;padding:26px 22px 10px;background:url(../../../art-src/dojo/sign.png) center/100% 100% no-repeat;font-family:var(--gf);font-size:17px;white-space:nowrap}
+.back{width:54px;height:54px;border:3px solid var(--edge);border-radius:50%;background:linear-gradient(var(--cream1),var(--cream2));box-shadow:0 4px 0 var(--edge);font-family:var(--gf);font-size:22px;line-height:1}
+.back:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.sign{position:relative;margin-top:-6px;padding:20px 46px 22px 40px;background:url(../../../art-src/dojo/ic-scroll.png) center/100% 100% no-repeat;line-height:1.35;font-family:var(--gf);font-size:17px;white-space:nowrap}
 .sign small{display:block;font-family:'BIZ UDPGothic';font-size:12px;font-weight:700;opacity:.8}
 .hud .sp{flex:1}
-.steps{display:flex;gap:6px;align-items:center;padding:8px 14px;background:rgba(59,34,6,.72);border-radius:8px;box-shadow:0 3px 0 rgba(30,15,0,.6)}
-.steps i{width:18px;height:18px;border-radius:50%;background:#7a5a36;box-shadow:inset 0 2px 0 rgba(0,0,0,.35)}
-.steps i.ok{background:url(../../../art-src/dojo/ic-star.png) center/135% no-repeat;box-shadow:none}
-.steps i.ng{background:#b9a488}
-.steps i.now{background:#fff1cf;box-shadow:0 0 0 3px var(--gold);animation:now 1.2s ease-in-out infinite}
+.steps{display:flex;gap:7px;align-items:center;padding:6px 0}
+.steps i{width:24px;height:24px;border-radius:50%;background:#c79a62;border:3px solid var(--edge);box-shadow:inset 0 3px 0 rgba(60,30,0,.35)}
+.steps i.ok{width:32px;height:32px;margin:0 -4px;border:0;border-radius:0;background:url(../../../art-src/dojo/ic-star.png) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 2px 0 rgba(60,30,0,.5))}
+.steps i.ng{background:#e9dcc3}
+.steps i.now{background:#fff6d8;box-shadow:0 0 0 3px #ffd84d,0 0 12px #ffd84d;animation:now 1.2s ease-in-out infinite}
 @keyframes now{50%{transform:scale(1.18)}}
-.time{display:flex;align-items:center;gap:4px;font-family:var(--gf);font-size:26px;color:#fff;text-shadow:0 2px 0 var(--edge),0 0 8px rgba(0,0,0,.5)}
-.time img{width:36px;height:36px}
+.time{display:flex;align-items:center;gap:4px;margin-left:10px;font-family:var(--gf);font-size:30px;color:#fff;text-shadow:0 2px 0 var(--edge),0 0 8px rgba(0,0,0,.5)}
+.time img{width:44px;height:44px;object-fit:contain}
 /* まん中：黒板が 主役、となりに まなびっこ */
-.mid{display:grid;grid-template-columns:minmax(150px,22%) 1fr minmax(90px,12%);align-items:end;gap:0;min-height:0}
-.board{position:relative;align-self:center;justify-self:center;width:min(100%,calc((100vh - 300px)*2));aspect-ratio:2/1;background:url(../../../art-src/dojo/board.png) center/contain no-repeat;display:grid;place-items:center}
-.q{font-family:var(--gf);font-size:clamp(54px,11vh,104px);color:#fdfbf2;letter-spacing:.04em;text-shadow:0 0 1px #fff,2px 3px 0 rgba(0,0,0,.25);transform:translateY(2%)}
+.mid{display:grid;grid-template-columns:minmax(170px,23%) 1fr minmax(90px,11%);align-items:end;gap:0;min-height:0}
+.board{position:relative;align-self:center;justify-self:center;width:min(100%,calc((100vh - 250px)*2));aspect-ratio:2/1;container-type:inline-size;background:url(../../../art-src/dojo/board.png) center/contain no-repeat;display:grid;place-items:center}
+.q{font-family:var(--gf);font-size:10.5cqw;white-space:nowrap;color:#fdfbf2;letter-spacing:.04em;text-shadow:0 0 1px #fff,2px 3px 0 rgba(0,0,0,.25);transform:translateY(2%)}
 .q .eq{opacity:.75;font-size:.6em;margin-left:.3em}
-.q .ans{display:inline-block;min-width:2.2em;margin-left:.2em;border-bottom:5px dashed rgba(255,255,255,.6);color:#ffe27a;text-align:center}
-.stamp{position:absolute;right:9%;top:14%;width:22%;aspect-ratio:1;background:url(../../../art-src/dojo/ic-maru.png) center/contain no-repeat;opacity:0;transform:scale(2) rotate(-18deg)}
-.mana{position:relative;align-self:end;justify-self:center;width:100%;max-width:250px;aspect-ratio:1;margin-bottom:-4%}
+.q .ans{display:inline-block;min-width:1.6em;margin-left:.2em;border-bottom:.06em dashed rgba(255,255,255,.6);color:#ffe27a;text-align:center}
+.q.done{font-size:7.4cqw}
+.stamp{position:absolute;right:5%;top:9%;width:17%;aspect-ratio:1;background:url(../../../art-src/dojo/ic-maru.png) center/contain no-repeat;opacity:0;transform:scale(2) rotate(-18deg)}
+.mana{position:relative;align-self:end;justify-self:center;width:112%;max-width:280px;aspect-ratio:1;margin-bottom:-5%;margin-left:-4%;z-index:3}
 .mana img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;filter:drop-shadow(0 8px 6px rgba(40,20,0,.35))}
 .mana img.on{opacity:1}
 .mana::after{content:"";position:absolute;left:18%;right:18%;bottom:2%;height:8%;border-radius:50%;background:rgba(40,20,0,.28);z-index:-1}
-.say{position:absolute;left:62%;bottom:86%;min-width:190px;padding:10px 16px;background:var(--cream1);border:3px solid var(--edge);border-radius:18px 18px 18px 4px;font-family:var(--gf);font-size:17px;line-height:1.5;box-shadow:0 4px 0 var(--edge);opacity:0;transform-origin:0 100%;white-space:nowrap;z-index:3}
+.say{position:absolute;left:58%;bottom:92%;min-width:190px;padding:10px 16px;background:var(--cream1);border:3px solid var(--edge);border-radius:18px 18px 18px 4px;font-family:var(--gf);font-size:17px;line-height:1.5;box-shadow:0 4px 0 var(--edge);opacity:0;transform-origin:0 100%;white-space:nowrap;z-index:3}
 .combo{align-self:start;justify-self:center;margin-top:12%;text-align:center;font-family:var(--gf);color:#fff;text-shadow:0 3px 0 var(--edge),0 0 10px rgba(0,0,0,.45);opacity:0}
-.combo b{display:block;font-size:64px;line-height:1;color:#ffe04d;-webkit-text-stroke:2px var(--edge)}
-.combo span{font-size:17px}
+.combo b{display:block;font-size:84px;line-height:1;color:#ffe04d;-webkit-text-stroke:2px var(--edge)}
+.combo span{font-size:20px}
 /* 下：答えの ふだ と 道具 */
-.foot{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:14px}
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:14px}
 .tools{display:flex;gap:10px}
-.tool{width:76px;border:0;background:none;display:grid;justify-items:center;gap:0;font-family:var(--gf);font-size:13px;color:#fff;text-shadow:0 2px 0 var(--edge),0 0 6px rgba(0,0,0,.6)}
-.tool img{width:60px;height:60px;filter:drop-shadow(0 4px 0 rgba(60,30,0,.5));transition:transform .1s}
+.tool{width:92px;border:0;background:none;display:grid;justify-items:center;gap:0;font-family:var(--gf);font-size:13px;color:#fff;text-shadow:0 2px 0 var(--edge),0 0 6px rgba(0,0,0,.6)}
+.tool img{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 4px 0 rgba(60,30,0,.5));transition:transform .1s}
 .tool:active img{transform:translateY(3px) scale(.96)}
 .tool.glow img{animation:glow 1s ease-in-out infinite}
 @keyframes glow{50%{filter:drop-shadow(0 0 10px #ffe04d) drop-shadow(0 4px 0 rgba(60,30,0,.5));transform:scale(1.08)}}
-.fudas{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,18px);max-width:1040px;width:100%;justify-self:center}
-.fuda{position:relative;border:0;aspect-ratio:2.5/1;background:center/100% 100% no-repeat;font-family:var(--gf);font-size:clamp(22px,4.2vh,36px);padding-left:15%;filter:drop-shadow(0 6px 0 rgba(50,25,0,.55));transition:transform .09s,filter .09s}
+.fudas{container-type:inline-size;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,18px);max-width:1040px;width:100%;justify-self:center}
+.fuda{position:relative;border:0;aspect-ratio:3.15/1;background:center/100% 100% no-repeat;font-family:var(--gf);font-size:clamp(15px,3.1cqw,34px);min-width:0;white-space:nowrap;padding-left:13%;filter:drop-shadow(0 6px 0 rgba(50,25,0,.55));transition:transform .09s,filter .09s}
 .fuda:nth-child(1){background-image:url(../../../art-src/dojo/fuda-1.png)}.fuda:nth-child(2){background-image:url(../../../art-src/dojo/fuda-2.png)}
 .fuda:nth-child(3){background-image:url(../../../art-src/dojo/fuda-3.png)}.fuda:nth-child(4){background-image:url(../../../art-src/dojo/fuda-4.png)}
-.fuda kbd{position:absolute;left:19%;top:12%;font:700 13px 'BIZ UDPGothic';opacity:.6}
+.fuda kbd{position:absolute;left:21%;top:18%;font:700 13px 'BIZ UDPGothic';opacity:.6}
 .fuda:active{transform:translateY(5px);filter:drop-shadow(0 1px 0 rgba(50,25,0,.55))}
-.fuda.out{filter:grayscale(.9) brightness(.82) drop-shadow(0 2px 0 rgba(50,25,0,.4));transform:translateY(4px);pointer-events:none}
-.fuda.out::after{content:"";position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-20%,-50%);background:url(../../../art-src/dojo/ic-oshii.png) center/contain no-repeat;opacity:.9}
+.fuda.out{filter:grayscale(.7) brightness(.86) drop-shadow(0 2px 0 rgba(50,25,0,.4));color:#7a6a58;transform:translateY(4px);pointer-events:none}
+.fuda.out::after{content:"";position:absolute;right:-2%;top:-22%;width:20%;aspect-ratio:1;background:url(../../../art-src/dojo/ic-oshii.png) center/contain no-repeat;filter:saturate(3)}
 .bank{display:flex;gap:10px;align-items:center;font-family:var(--gf);font-size:24px;color:#fff;text-shadow:0 2px 0 var(--edge),0 0 6px rgba(0,0,0,.6)}
-.bank img{width:44px;height:44px}
+.bank img{width:52px;height:52px;object-fit:contain}
 .fly{position:fixed;width:40px;height:40px;background:url(../../../art-src/dojo/ic-star.png) center/contain no-repeat;pointer-events:none;z-index:9}
 /* スマホ（たて）：黒板 → まなびっこは 黒板の 左下に 小さく → ふだ 2×2 */
+@media(min-width:701px) and (max-width:1100px){
+  .fudas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;gap:8px 14px}
+  .fuda{font-size:5cqw}
+  .mana{max-width:230px}
+}
 @media(max-width:700px){
-  .stage{background-position:50% 30%}
-  .sign{font-size:14px;padding:22px 14px 8px}.sign small{display:none}
-  .steps{padding:6px 8px;gap:4px}.steps i{width:12px;height:12px}
-  .time{font-size:20px}.time img{width:28px;height:28px}
-  .mid{grid-template-columns:1fr;grid-template-rows:1fr auto;align-items:center}
+  .stage{background-position:50% 30%;padding:8px 10px 12px}
+  .hud{flex-wrap:wrap;gap:6px 8px}
+  .back{width:46px;height:46px}
+  .sign{font-size:14px;padding:14px 30px 16px 26px}.sign small{display:none}
+  .steps{order:5;flex:1 0 60%;gap:4px;justify-content:center}.steps i{width:17px;height:17px;border-width:2px}.steps i.ok{width:24px;height:24px}
+  .time{font-size:24px;margin-left:auto}.time img{width:34px;height:34px}
+  .mid{display:block;position:relative;padding-top:6px;min-height:0}
   .board{width:100%}
-  .mana{position:absolute;left:-2%;bottom:-6%;width:34%;max-width:150px;margin:0}
-  .say{left:70%;bottom:70%;font-size:14px;min-width:0}
-  .combo{position:absolute;right:2%;bottom:0;margin:0}.combo b{font-size:44px}.combo span{font-size:13px}
-  .foot{grid-template-columns:1fr 1fr;gap:10px}
-  .fudas{grid-column:1/-1;grid-template-columns:1fr 1fr;order:-1;margin-top:18px}
-  .fuda{font-size:24px}
-  .bank{justify-self:end}
+  .mana{position:absolute;left:2%;top:calc(50vw + 6px);width:58%;max-width:260px;margin:0}
+  .say{left:70%;bottom:74%;font-size:15px;min-width:0}
+  .combo{position:absolute;right:6%;top:calc(50vw + 110px);margin:0}.combo b{font-size:60px}.combo span{font-size:15px}
+  .foot{grid-template-columns:1fr auto;gap:10px}
+  .fudas{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);order:-1;gap:10px 8px}
+  .fuda{font-size:5.4cqw}.fuda kbd{display:none}
+  .bank{justify-self:end;align-self:center}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
 <div class="stage" id="stage">
   <div class="hud">
-    <button class="back" aria-label="もどる"></button>
+    <button class="back" aria-label="もどる">←</button>
     <div class="sign">あまりの ある わり算<small>算数 どうじょう・3年</small></div>
     <span class="sp"></span>
     <div class="steps" id="steps" role="img" aria-label="10問の うち 3問め"></div>
@@ -106,7 +115,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <div class="foot">
     <div class="tools">
       <button class="tool" id="t-ex"><img src="../../../art-src/dojo/ic-bulb.png" alt="">れいだい</button>
-      <button class="tool" id="t-tool"><img src="../../../art-src/dojo/ic-box.png" alt="">ずで かんがえる</button>
+      <button class="tool" id="t-tool"><img src="../../../art-src/dojo/ic-box.png" alt="">どうぐ</button>
     </div>
     <div class="fudas" id="fudas">
       <button class="fuda"><kbd>1</kbd>5 あまり 6</button>
@@ -126,7 +135,7 @@ function pose(id){ document.querySelectorAll('.mana img').forEach(i=>i.classList
 function say(t){ const s=$('#say'); s.textContent=t; gsap.fromTo(s,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:'back.out(2)'}); }
 function ok(b){
   if(busy) return; busy=true; combo++;
-  $('#ans').textContent=b.textContent.replace(/^\d/,'').trim(); $('#ans').style.borderBottomColor='transparent';
+  $('#ans').textContent=b.textContent.replace(/^\d/,'').trim(); $('#ans').style.borderBottomColor='transparent'; $('#q').classList.add('done');
   pose('m-joy'); say(combo>=3?'すごい！ '+combo+'れんぞく！':'せいかい！');
   if(RM){ $('#stamp').style.opacity=1; $('#stamp').style.transform='rotate(-12deg)'; $('#combo').style.opacity=1; $('#stars').textContent=13; return; }
   const tl=gsap.timeline();
