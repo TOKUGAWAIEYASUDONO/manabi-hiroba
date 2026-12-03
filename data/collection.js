@@ -119,14 +119,14 @@
   /* きせかえ（v3.3）。s＝つける場所（h ぼうし／p もちもの／b はいけい／t しょうごう）。ch＝絵文字（Unicode 12 までの物だけ。Windows 10・ChromeOS で 出る）。
      price＝どんぐり（1日に もらえるのは 10こまで。毎日10分の子で 1日 4〜6こ なので、3〜4こ＝1日、5〜8こ＝1〜2日、10〜15こ＝2〜4日）。
      un＝買わずに 学びで もらえる：["st",n] どうじょうの ★の 合計が n こ（2026-12-01：「できた」「マスター」の 数から ★に かえた。子どもに 見える しるしは ★だけ なので）／["bz",id] たんけんで その ボスを たおした／["can",0] なかまが いれば／["nk",st] どれかの まなびっこが なかよしの すがた st。
-     bg＝はいけいの 色（上→下）。名前は 画面の文言の表（col.kz.i.*）。KZ_IDS は バックアップと 友だち対戦で 送る 番号なので、追加だけ。順番を変えない。
+     bg＝はいけいの 色（上→下）。im＝絵文字の かわりの 絵（vendor/img/kz/）。fx＝もちものを 左右 はんてんして もたせる（🍭 は どの 字体でも ぼうが 右下に のびて、手から はなれて 見えた。2026-12-03 子どもの声）。名前は 画面の文言の表（col.kz.i.*）。KZ_IDS は バックアップと 友だち対戦で 送る 番号なので、追加だけ。順番を変えない。
      品は Qalc（MIT, GIGAyama）src/data/shop.js の ぼうし・もちもの・はいけい・しょうごうから 学校に 合う物を えらび、値段を どんぐりに 合わせた */
   const KZ = [
     { id: "h-ribbon", s: "h", ch: "🎀", price: 3 }, { id: "h-leaf", s: "h", ch: "🍃", price: 3 }, { id: "h-cap", s: "h", ch: "🧢", price: 4 },
     { id: "h-flower", s: "h", ch: "🌸", price: 5 }, { id: "h-straw", s: "h", ch: "👒", price: 6 }, { id: "h-clover", s: "h", ch: "🍀", price: 6 },
     { id: "h-star", s: "h", ch: "🌟", price: 8 }, { id: "h-sunflower", s: "h", ch: "🌻", price: 8 }, { id: "h-tophat", s: "h", ch: "🎩", price: 10 },
     { id: "h-crown", s: "h", ch: "👑", price: 15 }, { id: "h-sprout", s: "h", ch: "🌱", un: ["st", 3] }, { id: "h-grad", s: "h", ch: "🎓", un: ["st", 100] },
-    { id: "p-pencil", s: "p", ch: "✏️", price: 3 }, { id: "p-book", s: "p", ch: "📖", price: 4 }, { id: "p-ball", s: "p", ch: "⚽", price: 4 },
+    { id: "p-pencil", s: "p", ch: "✏️", price: 3 }, { id: "p-book", s: "p", ch: "📖", price: 4 }, { id: "p-ball", s: "p", ch: "⚽\uFE0F", price: 4 },
     { id: "p-palette", s: "p", ch: "🎨", price: 6 }, { id: "p-ruler", s: "p", ch: "📐", price: 6 }, { id: "p-telescope", s: "p", ch: "🔭", price: 10 },
     { id: "p-bag", s: "p", ch: "🎒", un: ["nk", 1] }, { id: "p-abacus", s: "p", ch: "🧮", un: ["st", 30] },
     { id: "b-forest", s: "b", ch: "🌳", price: 6, bg: ["#e6f5d9", "#a9d98f"] }, { id: "b-sakura", s: "b", ch: "🌸", price: 8, bg: ["#fff0f5", "#f6bfd3"] },
@@ -140,12 +140,14 @@
     { id: "t-yac1000", s: "t", ch: "🏅", un: ["ach", "c1000"] }, { id: "t-yanm30", s: "t", ch: "🎯", un: ["ach", "nm30"] }, { id: "t-yaniji", s: "t", ch: "🌈", un: ["ach", "r4_10"] },
     { id: "t-yam100", s: "t", ch: "⏱️", un: ["ach", "m100t60"] }, { id: "t-yameter", s: "t", ch: "🧭", un: ["ach", "mtall"] }, { id: "t-yakira", s: "t", ch: "✨", un: ["ach", "kira1"] },
     /* 2026-12-01：たんけんの ボスを たおすと もらえる（["bz", ずかんの id]。b1〜b6 ステージボス／r1〜r6 レアボス）。うしろに 足すだけ */
-    { id: "h-bz1", s: "h", ch: "🍄", un: ["bz", "b1"] }, { id: "p-bz2", s: "p", ch: "🍭", un: ["bz", "b2"] }, { id: "p-bz3", s: "p", ch: "🎋", un: ["bz", "b3"] },
+    { id: "h-bz1", s: "h", ch: "🍄", un: ["bz", "b1"] }, { id: "p-bz2", s: "p", ch: "🍭", un: ["bz", "b2"], fx: 1 }, { id: "p-bz3", s: "p", ch: "🎋", un: ["bz", "b3"] },
     { id: "p-bz4", s: "p", ch: "🥁", un: ["bz", "b4"] }, { id: "b-bz5", s: "b", ch: "☁️", un: ["bz", "b5"], bg: ["#bfe3ff", "#f4fbff"] }, { id: "h-bz6", s: "h", ch: "💎", un: ["bz", "b6"] },
     { id: "b-bzr1", s: "b", ch: "✨", un: ["bz", "r1"], bg: ["#274b3c", "#7fb58f"] }, { id: "h-bzr2", s: "h", ch: "🍮", un: ["bz", "r2"] }, { id: "p-bzr3", s: "p", ch: "🎍", un: ["bz", "r3"] },
     { id: "b-bzr4", s: "b", ch: "🎆", un: ["bz", "r4"], bg: ["#2a2f6b", "#8a6fc7"] }, { id: "p-bzr5", s: "p", ch: "🐉", un: ["bz", "r5"] }, { id: "h-bzr6", s: "h", ch: "🎁", un: ["bz", "r6"] },
     /* 2026-12-03 ユーザー「ランキングに応じた報酬」：クラスの はやさの ランキング（3人 いじょう）で はじめて 1位に なると もらえる（["cls",1]。kzGrant で kp.z に 入れる）。うしろに 足すだけ */
-    { id: "p-cls1", s: "p", ch: "🏆", un: ["cls", 1] }
+    { id: "p-cls1", s: "p", ch: "🏆", un: ["cls", 1] },
+    /* 2026-12-03：ねこじゃらし（ユーザー「もちものに 猫じゃらしを」）。絵文字が ないので 絵（im＝vendor/img/kz/〇〇.webp。ch は 絵が 出ない ときの かわり） */
+    { id: "p-neko", s: "p", ch: "🌾", im: "nekojarashi", price: 7 }
   ];
   const KZ_IDS = KZ.map(k => k.id), KZ_SLOT = ["h", "p", "b", "t"];
   const KZ_BY = new Map(KZ.map(k => [k.id, k]));
@@ -171,7 +173,7 @@
 
   function fresh(today) {
     return { v: 1, d0: today, last: today, u: {}, ac: { e: 0, s: 0 }, day: { n: today, got: 0, carry: 0, first: 0, quiz: 0, cap: 0, shown: 0, rv: [], pd: 0, pk: [] }, pd: 0,
-      own: [], pl: {}, gift: 0, done: 0, theme: 0, vp: 0, vz: 0, tk: { n: 0, star: 0, d: today, got: 0, used: 0 }, mo: [], mu: [], mk: mkFresh(), kz: kzFresh(), sb: sbFresh(), y: yaFresh(), st: {}, kp: kpFresh(), bz: bzFresh(), nk: [] };
+      own: [], pl: {}, gift: 0, done: 0, theme: 0, vp: 0, vz: 0, tk: { n: 0, star: 0, d: today, got: 0, used: 0 }, mo: [], mu: [], mk: mkFresh(), kz: kzFresh(), sb: sbFresh(), y: yaFresh(), st: {}, kp: kpFresh(), bz: bzFresh(), nk: [], gb: {} };
   }
   /* mk：w はじめの1たいを もらった／q えらべる分（QCODE の字）／own { id: { d もらった日, p なかよし, ld なかよしが ふえた日, k きらきら(のちの段階), v 見せた段階 } }
      sh ひろばに だしている子／mg 古い記録から 計算した（はじめの 案内を出す） */
@@ -288,6 +290,7 @@
     S.y = yaClean(raw.y);                                                  // v3.4：古い記録には無い（そのときは 0 から）
     S.bz = bzClean(raw.bz);                                                // 2026-11-25：古い記録には無い（そのときは 0 から）
     S.kp = kpClean(raw.kp);                                                // もらった物（2026-11-19）：古い記録には無い（そのときは 下の keepUp で いまの 分を のこす）
+    S.gb = gbClean(raw.gb);                                                // まとまりの ごほうび（2026-12-03）：古い記録には無い（そのときは 空）
     S.st = stClean(raw.st);                                                // 単元の ★（2026-11-26）：古い記録には無い
     if (!raw.st) for (const id of Object.keys(S.y.u)) { const r = yaRankOld(S, id); if (r > (S.kp.r[id] || 0)) S.kp.r[id] = r; }      // ★に まとめる 前の 記録：その時の シールの ランクは のこす（1回だけ）
     for (const id of S.kz.o) if (!KZ_BY.get(id).price && !S.kp.z.includes(id)) S.kp.z.push(id);
@@ -314,6 +317,26 @@
     S.day.got += pay; S.ac.e += pay; S.day.carry += rest;
     ctx.paid += pay; ctx.deferred += rest;
     if (rest > 0 && !S.day.cap) { S.day.cap = 1; ctx.capFirst = true; }
+  }
+  /* まとまり（大単元）の ごほうび（2026-12-03 ユーザー「大単元の単元を すべて虹にすると どんぐりが もらえるように」）
+     gb = { "<学年><まとまりid>": 1 金（中の 単元が ぜんぶ 金か 虹）| 2 虹（ぜんぶ ★9） }。1つの まとまりで 金・虹 1回ずつ。
+     1日の 上限（CAP）とは べつに その場で わたす（持ちこしに しない）。金を とばして 虹に なったら 両方 わたす */
+  const GB_GOLD = 3, GB_NIJI = 10, GB_KEY = /^[1-6][a-z]{2,16}$/;
+  function gbClean(raw) {
+    const o = {}; if (!raw || typeof raw !== "object") return o;
+    for (const k of Object.keys(raw)) { const v = int(raw[k], 0, 2, 0); if (GB_KEY.test(k) && v) o[k] = v; }
+    return o;
+  }
+  /* lv＝いまの ようす（1 金・2 虹）。ふえた 分の どんぐりを 返す（0＝もう もらった） */
+  function grpBonus(S, key, lv) {
+    if (!GB_KEY.test(key) || !(lv >= 1)) return 0;
+    const G = S.gb || (S.gb = {}), was = G[key] || 0; lv = Math.min(2, lv | 0);
+    if (lv <= was) return 0;
+    G[key] = lv;
+    const n = (was < 1 ? GB_GOLD : 0) + (lv >= 2 ? GB_NIJI : 0);
+    if (S.done && !kzLeft(S)) return 0;          // 完成後は give と 同じ
+    S.ac.e += n;
+    return n;
   }
   const gapFull = (grade, ug) => !grade || grade - ug <= 1;      // 自分の学年と1つ下までは満額
   /* あそんだ日（案C）：その日 はじめての ときだけ pd を 1 ふやし、5日に なるたび +3（上限の 中。あふれた分は 持ちこし） */
@@ -1142,7 +1165,7 @@
     for (const id of x.sh) if (M.sh.length < MK_SHOW && !M.sh.includes(id)) M.sh.push(id);
   }
 
-  return { BZ_N, BZ_RARE, BZ_IDS, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
+  return { GB_GOLD, GB_NIJI, grpBonus, BZ_N, BZ_RARE, BZ_IDS, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
     MK, MK_IDS, MK_SOON, MK_STAGE, MK_CAND, MK_SHOW, MK_ART, mkFresh,
     SB, SB_IDS, SB_PRICE, sbFresh, sbStart, sbBuy, sbSet,
     KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzGrant, kzWear, kzOf, kzHatOk, kzTtlOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,

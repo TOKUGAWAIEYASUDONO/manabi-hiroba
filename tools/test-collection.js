@@ -550,9 +550,9 @@ t("アバター：自分の 子は もっている子だけ。きめていなけ
 });
 /* ---------- v3.3：きせかえ（Qalc 合体 段階4。どんぐりで 買う・学びで もらう） ---------- */
 const kzState = () => { const S = mkState(); S.ac.e = 200; S.ac.s = 0; return S; };
-t("きせかえ：品の表（ぼうし16・もちもの14・はいけい11・しょうごう18：うち6つは やりこみの じっせきで、12こは たんけんの ボスから、1つは クラスの 1位で もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
+t("きせかえ：品の表（ぼうし16・もちもの15・はいけい11・しょうごう18：うち6つは やりこみの じっせきで、12こは たんけんの ボスから、1つは クラスの 1位で もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
   const by = sl => C.KZ.filter(k => k.s === sl).length;
-  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [16, 14, 11, 18]);
+  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [16, 15, 11, 18]);
   assert.strictEqual(new Set(C.KZ_IDS).size, C.KZ_IDS.length);
   assert(C.KZ_IDS.length <= 1294, "番号＋1 が 2字に 入る");
   for (const k of C.KZ) {
@@ -651,12 +651,12 @@ t("きせかえ：HR3 の こわれた文字は 断る（1字かえる・表に 
   const mk = b => "HR3" + b + sum3("HR3" + b);
   assert(C.hrParse(mk(body)));
   assert.strictEqual(C.hrParse(s.slice(0, 10) + (s[10] === "A" ? "B" : "A") + s.slice(11)), null);
-  const kzLen = 1 + 4 * 2 + 1 + 10, rest = body.slice(kzLen);
-  assert.strictEqual(body.slice(0, kzLen), "2" + "0001" + "0000" + "1" + "00" + "01" + "00" + "00" + "00");
-  assert.strictEqual(C.hrParse(mk("2" + "0001" + "0000" + "1" + "00" + "0D" + "00" + "00" + "00" + rest)), null);   // ぼうしの場所に もちもの（p-pencil＝13番）
-  assert.strictEqual(C.hrParse(mk("2" + "0001" + "0000" + "1" + "00" + "ZZ" + "00" + "00" + "00" + rest)), null);   // 表に ない番号
-  assert.strictEqual(C.hrParse(mk("2" + "0001" + "0000" + "1" + "03" + "01" + "00" + "00" + "00" + rest)), null);   // もっていない子（えいまる）
-  assert.strictEqual(C.hrParse(mk("2" + "00SG" + "0000" + "0" + rest)), null);                                       // もらう物（h-sprout）は 買った物に 入らない
+  const NC = body[0], ZZ = "0000".repeat(parseInt(NC, 36) - 2), kzLen = 1 + 4 * parseInt(NC, 36) + 1 + 10, rest = body.slice(kzLen);      // 買える物が ふえると かたまりが ふえる（2026-12-03 ねこじゃらし）
+  assert.strictEqual(body.slice(0, kzLen), NC + "0001" + "0000" + ZZ + "1" + "00" + "01" + "00" + "00" + "00");
+  assert.strictEqual(C.hrParse(mk(NC + "0001" + "0000" + ZZ + "1" + "00" + "0D" + "00" + "00" + "00" + rest)), null);   // ぼうしの場所に もちもの（p-pencil＝13番）
+  assert.strictEqual(C.hrParse(mk(NC + "0001" + "0000" + ZZ + "1" + "00" + "ZZ" + "00" + "00" + "00" + rest)), null);   // 表に ない番号
+  assert.strictEqual(C.hrParse(mk(NC + "0001" + "0000" + ZZ + "1" + "03" + "01" + "00" + "00" + "00" + rest)), null);   // もっていない子（えいまる）
+  assert.strictEqual(C.hrParse(mk(NC + "00SG" + "0000" + ZZ + "0" + rest)), null);                                       // もらう物（h-sprout）は 買った物に 入らない
   assert.strictEqual(C.hrParse(mk("9" + "0001" + rest)), null);                                                      // かたまりの数が おかしい
   assert.strictEqual(C.hrParse(mk("2" + "0001")), null);                                                             // 短すぎる
   assert(C.hrParse(OLD_HR1)); assert(/^HR2/.test(C.hrMake(mkState())) && C.hrParse(C.hrMake(mkState())).kz === null);
@@ -895,3 +895,18 @@ t("先生の おすすめ：★が すくない 小単元ほど 多い・同じ 
   assert.deepStrictEqual(C.clean({ v: 1, day: { n: D, pk: ["nai", "m3-amari", "m3-amari", "m3-man", "m3-en"] } }, D).day.pk, ["m3-amari", "m3-man"]);
 });
 console.log(`\n${n} 件のテストを実行${process.exitCode ? "（失敗あり）" : "：すべて成功"}`);
+
+/* まとまり（大単元）の ごほうび（2026-12-03）：金 +3・虹 +10、1回ずつ、1日の 上限の 外、のこる */
+t("まとまりの ごほうび：金で +GB_GOLD・虹で +GB_NIJI・1回ずつ・上限の外", () => {
+  const S = C.fresh(D); S.day.got = C.CAP;                          // きょうの 上限 いっぱいでも もらえる
+  assert.strictEqual(C.grpBonus(S, "3kake", 1), C.GB_GOLD);
+  assert.strictEqual(C.grpBonus(S, "3kake", 1), 0);                 // 2回目は なし
+  assert.strictEqual(C.grpBonus(S, "3kake", 2), C.GB_NIJI);
+  assert.strictEqual(C.grpBonus(S, "3kake", 2), 0);
+  assert.strictEqual(C.grpBonus(S, "4wari", 2), C.GB_GOLD + C.GB_NIJI);   // 金を とばして 虹：両方
+  assert.strictEqual(C.grpBonus(S, "bad key", 2), 0);
+  assert.strictEqual(C.balance(S), C.GB_GOLD * 2 + C.GB_NIJI * 2);
+  const S2 = C.clean(JSON.parse(JSON.stringify(S)), D);
+  assert.deepStrictEqual(S2.gb, { "3kake": 2, "4wari": 2 });
+  assert.strictEqual(C.grpBonus(S2, "3kake", 2), 0);
+});
