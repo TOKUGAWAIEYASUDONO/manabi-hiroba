@@ -69,9 +69,25 @@
   stage.addEventListener("click", e => { const k = e.target.closest(".kw"); if (k) { e.stopPropagation(); sfx("tap"); toast(`${k.textContent}：${KW[k.textContent]}`, 4200); } }, true);
 
   /* ---------- 共通の 部品 ---------- */
+  /* たたかいの 中の ふだは、いまの ダメージで 数字を 出す（ふえて いれば みどり、へって いれば 青）。
+     live: てきの 番号。"auto" なら、生きて いる てきが みんな 同じ 数に なる 時だけ てきの ぶん（すきだらけ）を 入れる */
+  function liveDmg(c, live) {
+    const b = G.b; if (!b || live == null || b.over) return null;
+    const al = BK.alive(b); if (!al.length) return null;
+    if (live !== "auto") return BK.previewDmg(G.run, b, c, b.enemies[live]);
+    const ps = al.map(e => BK.previewDmg(G.run, b, c, e)); if (!ps[0]) return null;
+    return ps.every(p => p.val === ps[0].val) ? ps[0] : BK.previewDmg(G.run, b, c, null);
+  }
+  function cardTx(c, live) {
+    const p = liveDmg(c, live); let first = true;
+    return BK.cardText(c).replace(KWRE, "\u0001$1\u0002").replace(/(\d+)(?![^\u0001]*\u0002)/g, (m, n) => {
+      if (first && p && p.n != null && +n === p.n) { first = false; return p.val > p.n ? `<b class="upv">${p.val}</b>` : p.val < p.n ? `<b class="dnv">${p.val}</b>` : `<b>${n}</b>`; }
+      first = false; return `<b>${n}</b>`;
+    }).replace(/\u0001/g, '<span class="kw">').replace(/\u0002/g, "</span>").split("。").filter(Boolean).map(x => `<div>${x}</div>`).join("");
+  }
   function cardEl(c, o) {
     o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど" }[d.type];
-    const tx = BK.cardText(c).replace(KWRE, "\u0001$1\u0002").replace(/(\d+)(?![^\u0001]*\u0002)/g, "<b>$1</b>").replace(/\u0001/g, '<span class="kw">').replace(/\u0002/g, "</span>").split("。").filter(Boolean).map(x => `<div>${x}</div>`).join("");
+    const tx = cardTx(c, o.live);
     const e = el(`<div class="card ${d.type} ${c.up ? "up" : ""} ${o.static ? "static" : ""}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
       <div class="cost">${ART("i_cost")}<span>${d.cost}</span></div><div class="art">${ART(d.art)}</div>
       <div class="nm ${d.name.length > 9 ? "long" : ""}">${d.name}</div><div class="ty">${ty}</div>
@@ -281,15 +297,16 @@
     b.hand.forEach((c, i) => {
       if (!G.cardQ[c.uid]) assignQ(c.uid);
       let e = have[c.uid]; const p = fan(i, n), isNew = !e;
-      if (isNew) { e = cardEl(c); hand.append(e); e.addEventListener("mouseenter", () => { if (!G.busy && window.gsap) gsap.to(e, { y: -34, rotation: 0, scale: 1.08, duration: .12, overwrite: "auto" }); e.style.zIndex = 50; }); e.addEventListener("mouseleave", () => { const q = e._p; if (q && window.gsap) gsap.to(e, { y: q.y, rotation: q.a, scale: 1, duration: .14, overwrite: "auto" }); e.style.zIndex = q ? q.z : 1; }); }
+      if (isNew) { e = cardEl(c, { live: "auto" }); hand.append(e); e.addEventListener("mouseenter", () => { if (!G.busy && window.gsap) gsap.to(e, { y: -34, rotation: 0, scale: 1.08, duration: .12, overwrite: "auto" }); e.style.zIndex = 50; }); e.addEventListener("mouseleave", () => { const q = e._p; if (q && window.gsap) gsap.to(e, { y: q.y, rotation: q.a, scale: 1, duration: .14, overwrite: "auto" }); e.style.zIndex = q ? q.z : 1; }); }
       delete have[c.uid]; e._p = { x: p.x, y: p.y, a: p.a, z: i + 1 }; e.style.zIndex = i + 1;
       e.classList.toggle("off", !BK.canPlay(b, c.uid)); e.classList.remove("sel");
+      if (!isNew) $(".tx", e).innerHTML = cardTx(c, "auto");
       if (window.gsap && !G.fast) { if (isNew) gsap.fromTo(e, { x: -110, y: 150, rotation: -30, scale: .4, opacity: 0 }, { x: p.x, y: p.y, rotation: p.a, scale: 1, opacity: 1, duration: .32, delay: first ? .08 * i : .05 * i, ease: "power2.out" }); else gsap.to(e, { x: p.x, y: p.y, rotation: p.a, scale: 1, duration: .2, overwrite: "auto" }); }
       else e.style.transform = `translate(${p.x}px,${p.y}px) rotate(${p.a}deg)`;
     });
     for (const k in have) have[k].remove();
   }
-  function clearPick() { G.pick = null; $$(".unit.enemy").forEach(x => x.classList.remove("pick")); $$("#hand .card").forEach(x => x.classList.remove("sel")); }
+  function clearPick() { G.pick = null; $$(".pv").forEach(x => x.remove()); $$(".unit.enemy").forEach(x => x.classList.remove("pick")); $$("#hand .card").forEach(x => x.classList.remove("sel")); }
   function onCard(uid) {
     const b = G.b; if (G.busy || !b || b.over) return;
     const c = b.hand.find(x => x.uid === uid); if (!c) return;
@@ -299,7 +316,8 @@
     const d = BK.def(c), al = BK.alive(b);
     if (d.target === "one" && al.length > 1) {
       if (G.pick === uid) return clearPick();
-      clearPick(); G.pick = uid; e.classList.add("sel"); b.enemies.forEach((x, i) => { if (!x.dead) $(`.unit.enemy[data-e="${i}"]`).classList.add("pick"); });
+      clearPick(); G.pick = uid; e.classList.add("sel"); b.enemies.forEach((x, i) => { if (x.dead) return; $(`.unit.enemy[data-e="${i}"]`).classList.add("pick");
+        const p = BK.previewDmg(G.run, b, c, x), L = G.lay[i]; if (p) $("#bt").append(el(`<div class="pv ${p.vuln ? "up" : ""}" style="left:${L.cx}px;top:${L.feet - L.h * .5}px">${p.val}${p.times > 1 ? `<small>×${p.times}</small>` : ""}<small>ダメージ</small>${p.vuln ? "<i>すきだらけ！</i>" : ""}</div>`)); });
       return toast("どの もやに つかう？");
     }
     clearPick(); ask(uid, b.enemies.indexOf(al[0]));
@@ -311,7 +329,7 @@
     const s = el(`<div class="sheet paper q"><div class="ribbon ${d.type === "skl" ? "teal" : d.type === "pow" ? "gold" : d.type === "moya" ? "moya" : ""}">${d.type === "moya" ? "もういちど ちょうせん" : "せいかいで はつどう"}</div>
       <div class="qcard"></div><div class="unitname">${unitName(q.unit)}</div><div class="stem"></div><div class="text ${L > 44 ? "s" : L > 14 ? "m" : ""}"></div>
       <div class="choices"></div><div class="after"><button class="btn sm wd" data-a="cancel">${ic("i_back")}もどる</button></div></div>`);
-    $(".qcard", s).append(cardEl(c, { static: true, noUnit: true }));
+    $(".qcard", s).append(cardEl(c, { static: true, noUnit: true, live: d.target === "one" ? target : "auto" }));
     const kws = kwOf(c); if (kws.length) $(".qcard", s).append(el(`<div class="kwnote paper">${kws.map(k => `<div><b>${k}</b>${KW[k]}</div>`).join("")}</div>`));
     if (q.stem) $(".stem", s).append(rich(q.stem));
     const tx = $(".text", s);
@@ -354,7 +372,7 @@
       if (x.t === "hit") {
         if (!lunged && hero && window.gsap && !G.fast) { lunged = true; gsap.fromTo(hero, { x: 0 }, { x: 70, duration: .1, yoyo: true, repeat: 1, ease: "power2.out" }); await sleep(90); }
         V.e[x.who].hp = Math.max(0, V.e[x.who].hp - x.n); V.e[x.who].blk = Math.max(0, V.e[x.who].blk - x.blocked); bars(); sfx(x.n ? "hit" : "block");
-        const p = ePos(x.who); pop(x.n ? x.n : "ガード", p.x, p.y, x.n ? "" : "blk");
+        const p = ePos(x.who); pop(x.n ? x.n : "ガード", p.x, p.y, x.n ? (x.vuln ? "vul" : "") : "blk"); if (x.vuln && x.n) pop("すきだらけ！", p.x, p.y - 44, "sm vul");
         if (en && window.gsap && !G.fast) { gsap.fromTo(en, { x: 16 }, { x: 0, duration: .32, ease: "elastic.out(1,.35)" }); gsap.fromTo($("img", en), { filter: "brightness(2.2)" }, { filter: en.querySelector("img").style.filter && en.querySelector("img").style.filter.includes("hue") ? en.querySelector("img").style.filter.replace(/brightness\([^)]*\)/, "") : "brightness(1)", duration: .25, clearProps: "" }); }
         await sleep(230);
       } else if (x.t === "die") {
@@ -476,7 +494,9 @@
     const find = t => r.map.find(n => n.type === t), walk = n => { r.at = n.id; r.floor = n.f; return n; };
     if (key === "map") { const a = r.map.find(n => n.f === 1); r.cleared.push(a.id); r.at = a.id; const b2 = BK.nodeOf(r, a.next[0]); r.cleared.push(b2.id); r.at = b2.id; r.floor = 2; r.kakera = 31; BK.gainRelic(r, "shizuku"); return map(), true; }
     if (key === "wrong") setTimeout(() => { const q = Object.values(G.cardQ)[0], s = $(".sheet.q"); if (s) $$(".ch", s)[q.choices.findIndex(c => c !== (G.cardQ[+$(".qcard .card", s).dataset.uid] || q).a)].click(); }, 2000);
-    if (key === "battle" || key === "q" || key === "pick" || key === "wrong") {
+    if (key === "vuln" || key === "pick") setTimeout(() => { G.b.enemies[0].st.vuln = 2; syncBattle(); if (key === "pick") { const c = G.b.hand.find(x => BK.def(x).target === "one" && BK.canPlay(G.b, x.uid)); G.busy = false; onCard(c.uid); } }, 1900);
+    if (key === "pick") { const n = walk(r.map.find(x => x.f === 1)); r.lastEnc = "moyacchi"; D.ENCOUNTERS.easy = [["moyacchi", "chibi"]]; battle(n); return true; }
+    if (key === "battle" || key === "q" || key === "vuln" || key === "wrong") {
       const n = walk(r.map.find(x => x.f === 4 && x.type === "battle") || r.map.find(x => x.f >= 4 && x.type === "battle")); r.kakera = 46; BK.gainRelic(r, "shizuku"); BK.gainRelic(r, "enpitsu"); BK.addCard(r, "arashi"); BK.addCard(r, "hirameki"); r.hp = 38;
       battle(n); setTimeout(() => { if (key === "q" || key === "wrong") { const c = G.b.hand.find(x => BK.canPlay(G.b, x.uid)); G.busy = false; ask(c.uid, 0); } }, 1500); return true;
     }

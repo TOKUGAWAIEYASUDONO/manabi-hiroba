@@ -111,6 +111,11 @@ svg { display: block; width: 100%; height: 100%; }
 .card .tx b { font-family: var(--head); font-weight: 400; font-size: 19px; color: var(--red2); margin: 0 1px; }
 .card .un { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 26px; border: 2px solid var(--ink2); border-radius: 6px; background: var(--paper2); font-size: 13px; font-weight: 700; line-height: 22px; white-space: nowrap; overflow: hidden; }
 .card.up .nm { color: #2a8a2a; }
+.card .tx b.upv { color: #1f8f2e; font-size: 23px; } .card .tx b.dnv { color: #3f6fc0; }
+.pop.vul { color: #fff2a0; }
+.pv { position: absolute; transform: translate(-50%,-50%); z-index: 12; pointer-events: none; padding: 6px 14px 8px; background: #fff; border: 4px solid var(--ink); border-radius: 12px; font-family: var(--head); font-size: 34px; line-height: 1.1; text-align: center; white-space: nowrap; color: var(--red2); box-shadow: 0 5px 0 rgba(43,29,18,.5); }
+.pv small { font-size: 17px; margin-left: 4px; color: var(--ink); } .pv i { display: block; font-style: normal; font-size: 16px; color: #1f8f2e; }
+.pv.up { color: #1f8f2e; }
 .kw { border-bottom: 3px dotted var(--teal2); color: var(--teal2); cursor: help; padding: 2px 1px; }
 .kwnote { margin-top: 14px; width: 196px; margin-left: -10px; padding: 10px 12px; border-radius: 10px; border-width: 3px; font-size: 16px; font-weight: 700; line-height: 1.4; text-align: left; box-shadow: 0 5px 0 rgba(43,29,18,.5); }
 .kwnote div + div { margin-top: 8px; } .kwnote b { display: block; color: var(--teal2); font-family: var(--head); font-weight: 400; }

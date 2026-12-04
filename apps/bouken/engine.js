@@ -149,7 +149,7 @@
   function hitEnemy(run, b, e, dmg, ev, raw) {
     if (e.dead) return;
     const blocked = raw ? 0 : Math.min(e.block, dmg); e.block -= blocked; e.hp -= dmg - blocked;
-    ev.push({ t: "hit", who: b.enemies.indexOf(e), n: dmg - blocked, blocked });
+    ev.push({ t: "hit", who: b.enemies.indexOf(e), n: dmg - blocked, blocked, vuln: !raw && e.st.vuln > 0 });
     if (!raw && e.st.thorns > 0) hurtPlayer(run, b, e.st.thorns, ev, true);
     if (e.hp <= 0) { e.hp = 0; e.dead = true; e.block = 0; ev.push({ t: "die", who: b.enemies.indexOf(e) }); if (e.stolen) { run.kakera += e.stolen; ev.push({ t: "kakera", n: e.stolen }); e.stolen = 0; } }
     else { const d = D.ENEMIES[e.key]; if (d.moves2 && !e.phase2 && e.hp <= e.max / 2) { e.phase2 = true; e.mi = 0; ev.push({ t: "phase2", who: b.enemies.indexOf(e) }); } }
@@ -157,6 +157,15 @@
   function hurtPlayer(run, b, dmg, ev, raw) {
     const blocked = raw ? 0 : Math.min(b.block, dmg); b.block -= blocked; run.hp = Math.max(0, run.hp - (dmg - blocked));
     ev.push({ t: "hurt", n: dmg - blocked, blocked });
+  }
+  /* この ふだを、この てき（e。いなければ てきの ぶんを 入れない）に 出した 時の 1かいの ダメージ。ふだに 書く 数（n）と くらべて 見せる */
+  function previewDmg(run, b, c, e) {
+    const d = def(c);
+    for (const o of d.ops) {
+      const base = o.op === "dmg" ? o.n : o.op === "dmgBlock" ? b.block : o.op === "dmgGrow" ? o.n + (b.grow[c.uid] || 0) : o.op === "dmgPlayed" ? o.n + o.per * b.played : null;
+      if (base != null) return { n: o.op === "dmgBlock" ? null : o.n, val: atkValue(run, b, base, e), times: o.times || 1, vuln: !!(e && e.st.vuln > 0) };
+    }
+    return null;
   }
   function canPlay(b, uid) { const c = b.hand.find(x => x.uid === uid); return !!c && !b.over && def(c).cost <= b.energy; }
 
@@ -258,5 +267,5 @@
   function zoneCount(b) { const m = {}; for (const z of ["draw", "hand", "disc", "exh", "used"]) for (const c of b[z]) m[c.uid] = (m[c.uid] || 0) + 1; return m; }
 
   root.BK = { rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
-    rollRelic, rollCards, shopStock, restHeal, eventOf, startBattle, canPlay, play, endTurn, intent, rewards, alive, zoneCount, moveOf };
+    rollRelic, rollCards, shopStock, restHeal, eventOf, startBattle, canPlay, previewDmg, play, endTurn, intent, rewards, alive, zoneCount, moveOf };
 })(typeof window !== "undefined" ? window : globalThis);
