@@ -3187,6 +3187,38 @@ body[data-v="home"] #hRec{display:none}
   .up.kid.si .topbar>.uttl{padding:1px 16px;font-size:18px}
   .udsteps{border-radius:18px;padding:6px 8px}
 }
+/* はいけいの エフェクト（KZFX）。空＝ここの CSS、つぶ＝キャンバス。.aura＝ホームの まなびっこの うしろ（まるく ぼかす） */
+.kzfx{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.kzfx>i{position:absolute;inset:0;font-style:normal}
+.kzfx-c{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:1}
+.kzfx.aura{inset:-26% -30% -14%;border-radius:50%;-webkit-mask-image:radial-gradient(closest-side,#000 52%,rgba(0,0,0,.6) 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 52%,rgba(0,0,0,.6) 72%,transparent 100%)}
+.gh-hero .kzfx.aura{z-index:-1}
+.kzfx.aura{background:radial-gradient(closest-side,rgba(var(--kzg),.95),rgba(var(--kzg),.5) 50%,rgba(var(--kzg),0) 85%)!important}.kzfx.aura>i{display:none}
+.f-b-sakura{--kzg:255,190,215}.f-b-momiji{--kzg:255,190,120}.f-b-forest{--kzg:220,255,170}.f-b-sea{--kzg:180,230,255}.f-b-sunrise{--kzg:255,215,120}.f-b-rainbow{--kzg:255,255,255}.f-b-snow{--kzg:235,245,255}.f-b-stars{--kzg:255,236,150}.f-b-bz5{--kzg:255,255,255}.f-b-bzr1{--kzg:225,255,140}.f-b-bzr4{--kzg:215,190,255}
+.gh-hero:has(.kzfx){isolation:isolate}
+.f-b-sunrise .kzfx-a{inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,250,215,.55) 0 7deg,rgba(255,250,215,0) 7deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent 75%);mask-image:radial-gradient(closest-side,#000 20%,transparent 75%);animation:kzspin 60s linear infinite}
+.f-b-sunrise .kzfx-b{background:radial-gradient(36% 30% at 50% 46%,rgba(255,250,220,.95),rgba(255,214,140,.35) 60%,transparent 100%)}
+.f-b-rainbow .kzfx-a{background:radial-gradient(circle at 50% 100%,transparent 45%,rgba(201,162,255,.55) 46%,rgba(140,200,255,.55) 50%,rgba(143,224,138,.55) 54%,rgba(255,211,107,.6) 58%,rgba(255,154,168,.6) 62%,transparent 63%);animation:kzbreath 5s ease-in-out infinite}
+.f-b-rainbow .kzfx-b{background:radial-gradient(40% 30% at 50% 50%,rgba(255,255,255,.7),transparent 100%)}
+.f-b-forest .kzfx-a,.f-b-bzr1 .kzfx-a{background:linear-gradient(105deg,transparent 18%,rgba(255,252,205,.5) 22%,transparent 29%,transparent 44%,rgba(255,252,205,.38) 49%,transparent 55%,transparent 66%,rgba(255,252,205,.3) 70%,transparent 75%);animation:kzbreath 6s ease-in-out infinite}
+.f-b-bzr1 .kzfx-a{opacity:.35;filter:hue-rotate(40deg)}
+.f-b-forest .kzfx-b{background:radial-gradient(70% 22% at 50% 100%,rgba(70,130,50,.35),transparent 100%)}
+.f-b-bzr1 .kzfx-b{background:radial-gradient(60% 40% at 50% 55%,rgba(200,255,140,.25),transparent 100%)}
+.f-b-sea .kzfx-a{inset:-10% -40% 50% -40%;background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 40px,rgba(255,255,255,.35) 52px,rgba(255,255,255,0) 64px 110px);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);animation:kzsway 7s ease-in-out infinite alternate}
+.f-b-sea .kzfx-b{background:linear-gradient(transparent 55%,rgba(40,130,200,.35))}
+.f-b-sakura .kzfx-a,.f-b-momiji .kzfx-a{background:radial-gradient(60% 40% at 50% 30%,rgba(255,255,255,.65),transparent 100%)}
+.f-b-snow .kzfx-a{background:radial-gradient(50% 35% at 50% 40%,rgba(255,255,255,.8),transparent 100%)}
+.f-b-snow .kzfx-b{background:linear-gradient(transparent 70%,rgba(255,255,255,.75))}
+.f-b-stars .kzfx-a,.f-b-bzr4 .kzfx-a{background:radial-gradient(70% 30% at 30% 25%,rgba(255,255,255,.22),transparent 100%),radial-gradient(45% 30% at 50% 55%,rgba(255,240,200,.28),transparent 100%)}
+.f-b-stars .kzfx-b{background:linear-gradient(rgba(28,30,86,.62),rgba(40,36,110,.25) 60%,transparent)}
+.f-b-bz5 .kzfx-a{background:radial-gradient(30% 26% at 78% 16%,rgba(255,250,210,.95),rgba(255,240,180,.3) 60%,transparent 100%)}
+.f-b-bz5 .kzfx-b{background:linear-gradient(transparent 62%,rgba(255,255,255,.9))}
+@keyframes kzspin{to{transform:rotate(360deg)}}
+@keyframes kzbreath{50%{opacity:.55}}
+@keyframes kzsway{to{transform:translateX(18%)}}
+.ks-stage .ks-me.kzpop{animation:kzpop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes kzpop{0%{transform:scale(.86) translateY(10px)}60%{transform:scale(1.06) translateY(-6px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.kzfx>i{animation:none!important}.ks-stage .ks-me.kzpop{animation:none}}
 </style>
 <script src="data/questions.js?v=4b6cb4e6"></script>
 <script src="data/config.js?v=493aa644"></script>
@@ -4542,7 +4574,8 @@ function renderHome(){
   const on=COLOK&&colMode()==="on", S=on?colTouch():null, stars=starTotal();
   const mus=ghMath(), okU=mus.filter(u=>uBattleOk(u.id,b)), nUd=okU.length, tan=udBossOff()&&COLOK, nTan=tan?okU.filter(u=>tanUnitOk(u.id,b)).length:0;
   const udAny=okU.some(u=>udStars(u.id,b).some(v=>v>0));
-  const me=on&&S.sb&&S.sb.c?sbDress(S.sb.c,256,COL.kzOf(S,"sb")):"", meS=on&&S.sb&&S.sb.c?sbDress(S.sb.c,128,COL.kzOf(S,"sb")):"";
+  /* はいけいは 四角で なく、まなびっこの まわりの エフェクトに（2026-12-04） */
+  const meq=on&&S.sb&&S.sb.c?COL.kzOf(S,"sb"):null, me=meq?kzFxHtml(meq.b&&kzC(meq.b),"aura")+sbDress(S.sb.c,256,{h:meq.h,p:meq.p}):"", meS=on&&S.sb&&S.sb.c?sbDress(S.sb.c,128,COL.kzOf(S,"sb")):"";
   /* 2026-12-02 ユーザー：クラスに 入って いる 子は、学年の ところに クラスの 名前（入って いるか わかるように） */
   const ghClsName=g=>{ const c=CL&&clsOn()?clsMine():null, gt=g?T("gh.grade",g):T("gh.nograde");
     return c&&c.title?`<small class="gh-cg">${gt}</small><b class="gh-cn">🏫 ${esc(c.title)}</b>`:`<b>${gt}</b>`; };
@@ -4580,7 +4613,7 @@ function renderHome(){
     </div></div>`;     // 先生・ICT向けのリンクは、1〜2年には出さない
   const $i=id=>document.getElementById(id), onc=(id,f)=>{ const e=$i(id); if(e) e.onclick=f; };
   onc("hDojo",openDojoSheet); if(window.GH_AUTO){ window.GH_AUTO=0; setTimeout(()=>{ if(params().path==="home"||!params().path) openDojoSheet(); },0); } onc("hUde",()=>go("#ude")); onc("hTan",()=>go(colTanken()?"#tanken":"#hiroba"));
-  onc("ghProf",openGradeSheet); ghDockWire(app,{ghHome:()=>window.scrollTo({top:0,behavior:"smooth"})});
+  onc("ghProf",openGradeSheet); ghDockWire(app,{ghHome:()=>window.scrollTo({top:0,behavior:"smooth"})}); KZFX.scan(app);
   $("#hJoin2").onclick=()=>go("#join"); $("#hTeach2").onclick=()=>go("#teacher");
 }
 /* ===== きせかえの へや（#kisekae）：2026-12-01 ユーザー「着せ替えの画面を ちゃんと 作ってほしい」 =====
@@ -4607,7 +4640,7 @@ function renderKisekae(){
   setLG(ui.grade);
   const S=colTouch();
   if(!S.sb.c){ HS.pane=null; return go("#hiroba"); }      // はじめの 1たいは ひろばで きまる
-  KS.sel=null; KS.msg=""; ksDraw();
+  KS.sel=null; KS.msg=""; KS.bg=undefined; ksDraw();
 }
 /* もらう きせかえの 手に入れかた：{ tag カードの 札, txt せつめい, v/need いまの 数, gl/go すぐ 行く ボタン }。ことばは 子どもに 見える しるし（★・ボス・なかま）だけ */
 function ksHow(S,k){
@@ -4628,12 +4661,12 @@ function ksDraw(keep){
   const nm=x=>x.sb?sbNm(x.id):kzNm(x.id), price=x=>x.sb?COL.SB_PRICE:x.price;
   const items=list(tab), cur=items.find(x=>x.id===KS.sel&&!has(x))||null; if(!cur) KS.sel=null;
   const pid=cur&&cur.sb?cur.id:S.sb.c, peq={...eq}; if(cur&&!cur.sb) peq[tab]=cur.id;
-  const bg=peq.b&&kzC(peq.b), ttl=peq.t&&kzC(peq.t);
+  const bg=peq.b&&kzC(peq.b), ttl=peq.t&&kzC(peq.t), bgPop=!!bg&&KS.bg!==undefined&&KS.bg!==bg.id; KS.bg=bg?bg.id:null;      // はいけいを かえた 時だけ まなびっこが「ぽん」
   const worn=COL.KZ_SLOT.map(sl=>peq[sl]&&kzC(peq[sl])).filter(Boolean), rsum=r=>{ const l=items.filter(x=>ksRare(x)===r); return [l.filter(has).length,l.length]; };
   const stage=`<div class="ks-stage${bg?" hasbg":""}"${bg?` style="${kzBgCss(bg)}"`:""}>
-      ${bg?`<span class="ks-deco" aria-hidden="true"><i>${bg.ch}</i><i>${bg.ch}</i><i>${bg.ch}</i></span>`:""}
+      ${kzFxHtml(bg,"",bgPop)}
       ${cur?`<span class="ks-try">${T("ks.try")}</span>`:""}
-      <div class="ks-me">${sbDress(pid,256,{h:peq.h,p:peq.p})}</div><span class="ks-floor" aria-hidden="true"></span>
+      <div class="ks-me${bgPop?" kzpop":""}">${sbDress(pid,256,{h:peq.h,p:peq.p})}</div><span class="ks-floor" aria-hidden="true"></span>
       <div class="ks-plate"><b>${sbNm(pid)}</b>${ttl?`<span class="kzt"><i class="kze">${ttl.ch}</i> ${kzNm(ttl.id)}</span>`:""}
         ${worn.length?`<span class="ks-worn" role="group" aria-label="${esc(rbp(T("ks.worn")))}">${worn.map(k=>`<span class="ks-w r${ksRare(k)}"><i aria-hidden="true">${kzCh(k)}</i>${ksRb(ksRare(k))}</span>`).join("")}</span>`:""}</div></div>`;
   const tabs=KS_TABS.map(t=>{ const l=list(t), n=l.filter(has).length; return `<button type="button" class="ks-tab${t===tab?" on":""}" role="tab" aria-selected="${t===tab}" data-kstab="${t}"><span class="ks-ti" aria-hidden="true">${KS_ICO[t]}</span><b>${t==="sb"?T("ks.tab.sb"):T("col.kz.s."+t)}</b><small${n>=l.length?' class="all"':""}>${n} / ${l.length}</small></button>`; }).join("");
@@ -4665,6 +4698,7 @@ function ksDraw(keep){
     KS.msg=T("ks.bought",rbp(nm(cur))); KS.sel=null; ksDraw({id:cur.id}); };
   const gb=$("#ksGo"); if(gb&&how) gb.onclick=()=>{ KS.sel=null; how.go(); };
   const no=$("#ksNo"); if(no) no.onclick=()=>{ const id=KS.sel; KS.sel=null; ksDraw({id}); };
+  KZFX.scan(app);
   if(keep){ const f=keep.id?app.querySelector(`[data-ks="${keep.id}"]`):app.querySelector(`[data-kstab="${keep.tab}"]`); if(f) f.focus({preventScroll:true}); }
 }
 /* 右上の学年：押すと選び直し */
@@ -7565,6 +7599,125 @@ const SGFX={ok:false,px:false,p:null,app:null,sc:null,layer:null,TX:null,
     if(r.rage) setTimeout(()=>{ if($("#sbart")===bo){ const b2=SGFX.R(bo); SGFX.num("＋"+r.rage,b2.x-b2.w*.3,b2.y-b2.h*.1,"heal"); } },450); },
   puff(){ const bo=$("#sbart"), X=SGFX.TX; if(!SGFX.ok||!bo||!SGFX.stage()||!X) return; const b=SGFX.R(bo); SGFX.em({x:b.x,y:b.y+b.h*.35,tex:X.CartoonSmoke,life:[.5,.9],wave:12,dur:.1,speed:[240,20],scale:[.5,1.4],alpha:[.9,0],spin:90}); },
   gauge(i){ const g=$("#sgsp")&&$("#sgsp").children[i], X=SGFX.TX; if(!SGFX.ok||!g) return; gsap.fromTo(g,{scale:1.8},{scale:1,duration:.4,ease:"back.out(3)"}); if(SGFX.stage()&&X){ const r=SGFX.R(g); SGFX.em({x:r.x,y:r.y,tex:X.star,life:[.3,.5],wave:6,dur:.05,speed:[160,0],scale:[.4,.1],color:["ffe066","ff9f1a"],spin:300}); } }
+};
+/* ===== はいけいの エフェクト（2026-12-04 ユーザー「はいけいを えらんだ ときの まなびっこの 演出が、背景が 固定で ダサい。背景に 合わせた エフェクトを」）=====
+   はいけいごとに「空（CSS の 光・にじ・こうせん）」と「つぶ（PixiJS＋@pixi/particle-emitter。バトルと 同じ 同梱の 部品）」を かさねる。
+   つぶの 形（花びら・もみじ・はっぱ・ゆき・ほし など）は ここで 図形から 作る（絵文字は 使わない）。あわ・光の つぶは vendor/img/fx/。
+   1まいの キャンバスを 使いまわす（きせかえの へやは おすたびに 画面を 作り直すので、同じ はいけいなら つぶを つづける）。はいけいが かわった ときだけ「ぱっ」と 出る。
+   キャンバスが 画面から 消えたら 自分で 止まる。WebGL が 使えない・読みこめない 時は 空（CSS）だけ。動きを へらす 設定では つぶを 止めた 1まいの 絵に する。 */
+const kzFxHtml=(k,cls,pop)=>k&&k.s==="b"?`<span class="kzfx f-${k.id}${cls?" "+cls:""}" data-kzfx="${k.id}"${pop?' data-pop="1"':""} aria-hidden="true" style="${kzBgCss(k)}"><i class="kzfx-a"></i><i class="kzfx-b"></i></span>`:"";
+const KZFX={app:null,id:null,es:[],tm:[],TX:null,p:null,
+  load(){ return KZFX.p||(KZFX.p=loadScript(SGV.px,()=>typeof PIXI!=="undefined").then(()=>loadScript(SGV.pe,()=>!!(window.PIXI&&PIXI.particles))).catch(()=>{})); },
+  /* root の 中の [data-kzfx] に つける（1つ だけ） */
+  scan(root){ const el=(root||document).querySelector("[data-kzfx]"); if(!el) return; const id=el.dataset.kzfx;
+    KZFX.load().then(()=>{ if(document.contains(el)) KZFX.mount(el,id); }); },
+  kill(){ KZFX.clear(); if(KZFX.app){ try{ KZFX.app.destroy(true,{children:true}); }catch(e){} } KZFX.app=null; KZFX.id=null; KZFX.TX=null; },
+  clear(){ KZFX.tm.forEach(clearInterval); KZFX.tm=[]; for(const e of KZFX.es){ try{ e.emit=false; e.cleanup(); e.destroy(); }catch(x){} } KZFX.es=[]; },
+  mount(el,id){
+    if(!(window.PIXI&&PIXI.particles)) return;
+    const W=Math.round(el.clientWidth), H=Math.round(el.clientHeight); if(W<40||H<40) return;
+    let app=KZFX.app, fresh=false;
+    try{
+      if(!app){ app=KZFX.app=new PIXI.Application({width:W,height:H,backgroundAlpha:0,antialias:true,resolution:Math.min(2,window.devicePixelRatio||1),autoDensity:true});
+        app.view.className="kzfx-c"; KZFX.mkTex(app); fresh=true;
+        app.ticker.add(()=>{ if(!document.contains(app.view)) setTimeout(()=>{ if(KZFX.app===app&&!document.contains(app.view)) KZFX.kill(); },0); }); }
+    }catch(e){ KZFX.kill(); return; }
+    const same=!fresh&&KZFX.id===id&&Math.abs(app.screen.width-W)<3&&Math.abs(app.screen.height-H)<3;
+    el.appendChild(app.view);
+    if(same) return;
+    const pop=el.dataset.pop==="1";      // はいけいを えらんだ 時だけ「ぱっ」（きせかえの へや）
+    app.renderer.resize(W,H); KZFX.clear(); KZFX.id=id;
+    const th=KZFX_T[id]; if(!th) return;
+    const still=reduceMotion(), aura=el.classList.contains("aura"), k=Math.max(.45,Math.min(1.3,Math.min(W,H)/(aura?380:520)));      // ホーム（aura）は 小さいので つぶを 大きめ・多め
+    KZFX.fq=aura?.6:1;
+    th.loop(KZFX.ctx(W,H,k,still));
+    const warm=(e,n)=>{ e.autoUpdate=false; for(let i=0;i<n;i++) e.update(.1); };      // autoUpdate の 間は update が 秒で なく コマの 数を とるので、先に 切る
+    if(still){ for(const e of KZFX.es){ warm(e,60); e.emit=false; } KZFX.tm.forEach(clearInterval); KZFX.tm=[]; app.render(); app.ticker.stop(); return; }
+    app.ticker.start(); for(const e of KZFX.es) if(e._pre){ warm(e,e._pre); e.autoUpdate=true; }      // はじめから 画面に つぶが ある ように
+    if(pop&&th.pop) th.pop(KZFX.ctx(W,H,k,false));
+  },
+  /* つぶの 出し口。o.path＝ゆれながら すすむ（sin の 式）、o.dir＝すすむ 向き（度。90＝下） */
+  ctx(W,H,k,still){
+    const L=a=>({list:a.map((v,i)=>({value:v,time:i/(a.length-1)})).concat([{value:a[a.length-1],time:9}])});
+    const em=o=>{ const sp=(o.speed||[40,40]).map(v=>v*k*(still?1:1)), sz=(o.scale||[1,1]).map(v=>v*k), d=o.dir==null?[0,360]:Array.isArray(o.dir)?o.dir:[o.dir-8,o.dir+8];
+      const beh=[{type:"alpha",config:{alpha:L(o.alpha||[1,1])}},{type:"scale",config:{scale:L(sz),minMult:o.minMult||.6}}];
+      if(o.path) beh.push({type:"movePath",config:{path:o.path,speed:L(sp),minMult:.6}},{type:"rotationStatic",config:{min:d[0],max:d[1]}});
+      else { beh.push(o.grav?{type:"moveAcceleration",config:{accel:{x:0,y:o.grav*k},minStart:sp[0]*.4,maxStart:sp[0],rotate:false}}:{type:"moveSpeed",config:{speed:L(sp),minMult:.5}});
+        beh.push(o.spin!=null?{type:"rotation",config:{accel:0,minSpeed:-o.spin,maxSpeed:o.spin,minStart:d[0],maxStart:d[1]}}:{type:"rotationStatic",config:{min:d[0],max:d[1]}});
+        if(o.face) beh.push({type:"noRotation",config:{rotation:0}}); }
+      beh.push(o.rect?{type:"spawnShape",config:{type:"rect",data:{x:o.rect[0]*W,y:o.rect[1]*H,w:o.rect[2]*W,h:o.rect[3]*H}}}:o.ring?{type:"spawnShape",config:{type:"torus",data:{x:0,y:0,radius:o.ring*k,innerRadius:o.ring*k*.7,affectRotation:false}}}:{type:"spawnPoint",config:{}});
+      beh.push(Array.isArray(o.tex)?{type:"textureRandom",config:{textures:o.tex}}:{type:"textureSingle",config:{texture:o.tex}});
+      if(o.tint) beh.push({type:"colorStatic",config:{color:o.tint}});
+      if(o.add) beh.push({type:"blendMode",config:{blendMode:"add"}});
+      try{ const e=new PIXI.particles.Emitter(KZFX.app.stage,{lifetime:{min:o.life[0],max:o.life[1]},frequency:o.once?.01:(o.freq||.1)*(KZFX.fq||1),particlesPerWave:o.wave||1,emitterLifetime:o.once?.015:-1,maxParticles:o.max||60,pos:{x:(o.x==null?0:o.x)*W,y:(o.y==null?0:o.y)*H},addAtBack:!!o.back,behaviors:beh});
+        e._pre=o.once?0:(o.pre==null?60:o.pre); e.autoUpdate=true;
+        if(o.once){ e.playOnceAndDestroy(()=>{ const i=KZFX.es.indexOf(e); if(i>=0) KZFX.es.splice(i,1); }); } else e.emit=true;
+        KZFX.es.push(e); return e; }catch(err){ return null; } };
+    return {W,H,k,X:KZFX.TX,em,every:(ms,f)=>{ f(); KZFX.tm.push(setInterval(()=>{ if(!document.hidden) f(); },ms)); }};
+  },
+  /* つぶの 形を 図形から 作る（白か 色つき）。tint で 色を かえる 物は 白で */
+  mkTex(app){
+    const Q={}, G=()=>new PIXI.Graphics(), tx=(g,r)=>{ const t=app.renderer.generateTexture(g,{resolution:r||2}); g.destroy(); return t; };
+    for(const n of ["particle","Bubbles99","CartoonSmoke"]) Q[n]=PIXI.Texture.from(SGV.img+n+".png");
+    const petal=(c,v)=>{ const g=G(); g.beginFill(c); g.moveTo(0,13); g.bezierCurveTo(-13,5,-11,-10,-3.5,-12.5); g.lineTo(0,-8.5); g.lineTo(3.5,-12.5); g.bezierCurveTo(11,-10,13,5,0,13); g.endFill();
+      g.beginFill(v,.55); g.moveTo(0,11); g.bezierCurveTo(-4,4,-3,-4,0,-6); g.bezierCurveTo(3,-4,4,4,0,11); g.endFill(); return tx(g); };
+    Q.petal=[petal(0xffc2d6,0xff9ebd),petal(0xffd6e4,0xffb3cb),petal(0xfff0f5,0xffc9da)];
+    const maple=(c,v)=>{ const g=G(), p=[], N=180;      // もみじ：5つの とがった 葉先（下の 2つは みじかい）＋ぎざぎざ＋えだ
+      for(let i=0;i<N;i++){ const t=i/N*Math.PI*2, a=t-Math.PI/2, lob=Math.pow(Math.abs(Math.cos(2.5*t)),1.6), r=(4+12*lob)*(Math.cos(t)<-.55?.62:1)+(i%6<3?.9:-.2);
+        p.push(Math.cos(a)*r,Math.sin(a)*r); }
+      g.beginFill(c); g.drawPolygon(p); g.endFill(); g.lineStyle(1.2,v,.75); for(let i=0;i<5;i++){ const a=-Math.PI/2+i*2*Math.PI/5; g.moveTo(0,1); g.lineTo(Math.cos(a)*10,Math.sin(a)*10); } g.lineStyle(1.6,v,.9); g.moveTo(0,1); g.lineTo(0,17); return tx(g); };
+    Q.maple=[maple(0xe8452c,0xa82814),maple(0xf47b20,0xb8500c),maple(0xf9b233,0xc07a10),maple(0xd93a2b,0x9a2010)];
+    const leaf=(c,v)=>{ const g=G(); g.beginFill(c); g.moveTo(0,-14); g.bezierCurveTo(9,-8,9,6,0,14); g.bezierCurveTo(-9,6,-9,-8,0,-14); g.endFill(); g.lineStyle(1.3,v,.9); g.moveTo(0,-11); g.lineTo(0,13);
+      for(const y of [-5,0,5]){ g.moveTo(0,y+2); g.lineTo(5,y-2); g.moveTo(0,y+2); g.lineTo(-5,y-2); } return tx(g); };
+    Q.leaf=[leaf(0x7cc35a,0x4a8a33),leaf(0xa5d66b,0x6a9e36),leaf(0x5aae5e,0x2f7a3a)];
+    { const g=G(); g.lineStyle(2.4,0xffffff,1); for(let i=0;i<6;i++){ const a=i*Math.PI/3, c=Math.cos(a), s=Math.sin(a); g.moveTo(0,0); g.lineTo(c*12,s*12);
+        for(const [r,l] of [[6,4],[9,3]]){ const bx=c*r, by=s*r; for(const sg of [1,-1]){ const b=a+sg*.8; g.moveTo(bx,by); g.lineTo(bx+Math.cos(b)*l,by+Math.sin(b)*l); } } } Q.flake=tx(g); }
+    { const g=G(); g.beginFill(0xffffff); g.moveTo(0,-14); g.quadraticCurveTo(1.6,-1.6,14,0); g.quadraticCurveTo(1.6,1.6,0,14); g.quadraticCurveTo(-1.6,1.6,-14,0); g.quadraticCurveTo(-1.6,-1.6,0,-14); g.endFill(); Q.twk=tx(g); }
+    { const g=G(), n=10; for(let i=0;i<n;i++){ g.beginFill(0xffffff,(i+1)/n*.9); g.drawCircle(i*6,0,1+i*.28); g.endFill(); } g.beginFill(0xffffff); g.drawCircle(n*6,0,4.2); g.endFill(); Q.streak=tx(g); }
+    { const g=G(); g.beginFill(0xffffff); for(const [x,y,r] of [[-22,6,13],[-6,-4,17],[13,0,14],[27,8,10],[0,10,13]]) g.drawCircle(x,y,r); g.endFill(); Q.cloud=tx(g); }
+    KZFX.TX=Q;
+  }
+};
+/* はいけいごとの つぶ。loop＝ずっと 出る 物（はじめから 画面に ある ように 先に すすめる）、pop＝えらんだ 時の「ぱっ」（まなびっこの まわりから） */
+const KZFX_POP=(c,tex,o)=>{ const {em,k}=c; o=o||{};
+  em({x:.5,y:.52,tex:c.X.particle,life:[.35,.45],once:1,wave:1,speed:[1,0],scale:[1,9],alpha:[.85,0],tint:o.glow||"ffffff",add:1,max:2});
+  em({x:.5,y:.55,tex,life:[1.1,1.7],once:1,wave:o.n||26,ring:60,speed:[o.sp||420,30],scale:o.sc||[1.3,.9],alpha:[1,1,0],spin:o.spin==null?260:o.spin,dir:[0,360],max:80,tint:o.tint}); };
+const KZFX_FALL=(c,tex,o)=>c.em(Object.assign({rect:[-.1,-.1,1.2,.04],life:[9,12],freq:.35,path:"sin(x/38)*16",dir:[78,102],speed:[62,62],scale:[1.3,1.3],minMult:.45,alpha:[0,1,1,1,1,.6],tex,max:44,pre:120},o));
+const KZFX_BOKEH=(c,tint,a)=>c.em({rect:[-.05,.05,1.1,.9],tex:c.X.particle,life:[6,9],freq:.9,speed:[8,8],scale:[1.6,1.6],minMult:.4,alpha:[0,a||.35,0],tint,add:1,max:9,back:1,pre:90});      // 手前に ぼけた 光の 玉（おくゆき）
+const KZFX_T={
+  "b-sakura":{loop(c){ KZFX_BOKEH(c,"fff0f6"); KZFX_FALL(c,c.X.petal,{freq:.28}); c.em({rect:[0,.15,1,.75],tex:c.X.twk,life:[1.4,2.2],freq:.5,speed:[3,3],scale:[.55,.55],alpha:[0,.9,0],tint:"fff6fa",add:1,max:8}); },
+    pop(c){ KZFX_POP(c,c.X.petal,{glow:"ffd6e4"}); }},
+  "b-momiji":{loop(c){ KZFX_BOKEH(c,"fff0c8"); KZFX_FALL(c,c.X.maple,{freq:.42,path:"sin(x/46)*22",scale:[1.5,1.5]}); },
+    pop(c){ KZFX_POP(c,c.X.maple,{glow:"ffd29a",n:20}); }},
+  "b-forest":{loop(c){ KZFX_BOKEH(c,"f4ffd0"); KZFX_FALL(c,c.X.leaf,{freq:.5,scale:[1.25,1.25]}); c.em({rect:[.05,.3,.9,.65],tex:c.X.particle,life:[3,5],freq:.25,dir:[255,285],speed:[14,14],scale:[.22,.22],alpha:[0,.8,0],tint:"fff8c8",add:1,max:16}); },
+    pop(c){ KZFX_POP(c,c.X.leaf,{glow:"e8ffd0",n:22}); }},
+  "b-sea":{loop(c){ KZFX_BOKEH(c,"ffffff"); c.em({rect:[.02,1.02,.96,.02],tex:c.X.Bubbles99,life:[5,8],freq:.32,path:"sin(x/26)*9",dir:[262,278],speed:[46,46],scale:[.32,.32],minMult:.35,alpha:[0,.95,.95,0],max:30});
+      c.em({rect:[0,.05,1,.55],tex:c.X.twk,life:[1,1.6],freq:.45,speed:[2,2],scale:[.45,.45],alpha:[0,1,0],tint:"ffffff",add:1,max:8}); },
+    pop(c){ KZFX_POP(c,c.X.Bubbles99,{glow:"d6f2ff",sc:[.45,.3],spin:0}); }},
+  "b-sunrise":{loop(c){ KZFX_BOKEH(c,"fff3c0"); c.em({rect:[0,.55,1,.45],tex:c.X.particle,life:[4,6],freq:.2,dir:[255,285],speed:[22,22],scale:[.3,.3],alpha:[0,.9,0],tint:"fff0b0",add:1,max:24});
+      c.em({rect:[.1,.05,.8,.5],tex:c.X.twk,life:[1.2,2],freq:.6,speed:[2,2],scale:[.5,.5],alpha:[0,1,0],tint:"fffbe0",add:1,max:6}); },
+    pop(c){ KZFX_POP(c,c.X.twk,{glow:"ffcf70",tint:"ff9d3c",sc:[1.1,.5],spin:180}); KZFX_POP(c,c.X.twk,{tint:"ffd36b",n:14,sp:300,sc:[.8,.4]}); }},
+  "b-rainbow":{loop(c){ KZFX_BOKEH(c,"ffffff"); for(const t of ["ff9aa8","ffd36b","8fe08a","8cc8ff","c9a2ff"]) c.em({rect:[.02,.05,.96,.85],tex:c.X.twk,life:[1.4,2.4],freq:1.1,speed:[3,3],scale:[.6,.6],alpha:[0,1,0],tint:t,max:5}); },
+    pop(c){ for(const t of ["ff7b8f","ffc23d","5fd35a","5aaeff","a97bff"]) KZFX_POP(c,c.X.twk,{tint:t,n:8,sc:[1,.55]}); }},
+  "b-snow":{loop(c){ KZFX_FALL(c,c.X.flake,{freq:.3,speed:[44,44],life:[13,15],scale:[.95,.95],path:"sin(x/52)*14",max:50,pre:150}); c.em({rect:[-.1,-.1,1.2,.05],tex:c.X.particle,life:[14,17],freq:.16,dir:[84,96],speed:[38,38],scale:[.16,.16],alpha:[0,1,1,.6],max:110,pre:160}); KZFX_BOKEH(c,"ffffff"); },
+    pop(c){ KZFX_POP(c,c.X.flake,{glow:"e8f4ff",sc:[1,.7],spin:120}); }},
+  "b-stars":{loop(c){ c.em({rect:[.02,.02,.96,.7],tex:c.X.twk,life:[1.6,3],freq:.12,speed:[1,1],scale:[.75,.75],minMult:.35,alpha:[0,1,.4,1,0],tint:"fffbe6",add:1,max:28});
+      c.em({rect:[0,0,1,.8],tex:c.X.particle,life:[5,8],freq:.12,speed:[1,1],scale:[.09,.09],minMult:.5,alpha:[0,.9,.9,0],max:60,pre:90});
+      c.every(3600,()=>c.em({rect:[.25,0,.75,.25],tex:c.X.streak,life:[.7,.9],once:1,wave:1,dir:[150,158],speed:[560,560],scale:[1,1],alpha:[0,1,1,0],add:1,max:1})); },
+    pop(c){ KZFX_POP(c,c.X.twk,{tint:"fff6c8",glow:"c9c2ff",sc:[.8,.4]}); }},
+  "b-bz5":{loop(c){ KZFX_BOKEH(c,"ffffff"); c.em({rect:[-.4,.08,1.2,.7],tex:c.X.cloud,life:[16,22],freq:2.2,dir:[0,0],speed:[22,22],scale:[1.6,1.6],minMult:.5,alpha:[0,.9,.9,.9,0],max:8,back:1,pre:120});
+      c.em({rect:[0,.1,1,.8],tex:c.X.twk,life:[1.2,2],freq:.7,speed:[2,2],scale:[.5,.5],alpha:[0,1,0],tint:"ffffff",add:1,max:6}); },
+    pop(c){ KZFX_POP(c,c.X.cloud,{sc:[.9,.6],spin:0,n:14,sp:300}); }},
+  "b-bzr1":{loop(c){ c.em({rect:[0,.2,1,.8],tex:c.X.particle,life:[3.5,6],freq:.2,speed:[16,16],scale:[.45,.45],alpha:[0,1,.25,1,.2,0],tint:"d8ff7a",add:1,max:26});
+      c.em({rect:[-.1,-.1,1.2,.05],tex:c.X.leaf,life:[9,12],freq:1.6,path:"sin(x/40)*18",dir:[82,98],speed:[26,26],scale:[.8,.8],alpha:[0,.55,.55,0],max:8}); },
+    pop(c){ KZFX_POP(c,c.X.particle,{tint:"e6ff8a",glow:"d8ff7a",sc:[.5,.2],spin:0,n:30}); }},
+  "b-bzr4":{loop(c){ c.em({rect:[.02,.02,.96,.5],tex:c.X.twk,life:[1.6,3],freq:.3,speed:[1,1],scale:[.35,.35],alpha:[0,.9,0],tint:"fffbe6",add:1,max:10});
+      const C=["ff6b8b","ffd36b","7ee0ff","b78bff","8ff0a4","ffa25c"]; let n=0;
+      c.every(1500,()=>{ const t=C[n++%C.length], t2=C[(n+2)%C.length], x=.18+Math.random()*.64, y=.12+Math.random()*.28;
+        c.em({x,y,tex:c.X.particle,life:[1.1,1.6],once:1,wave:56,speed:[300,10],grav:70,scale:[.6,.2],minMult:.7,alpha:[1,1,0],tint:t,add:1,max:60});
+        c.em({x,y,tex:c.X.twk,life:[1,1.4],once:1,wave:14,speed:[200,6],grav:60,scale:[.75,.3],alpha:[1,0],tint:t2,add:1,spin:200,max:16});
+        c.em({x,y,tex:c.X.particle,life:[.3,.35],once:1,wave:1,speed:[1,0],scale:[1,5],alpha:[.9,0],tint:t,add:1,max:1}); }); },
+    pop(c){ KZFX_POP(c,c.X.twk,{tint:"ffe9a8",glow:"b78bff",sc:[.8,.3]}); }}
 };
 const sgTrickMs=()=>SGFX.ok?1900:300;
 function sbAns(right){
