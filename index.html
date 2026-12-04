@@ -3153,6 +3153,23 @@ body[data-v="home"] #hRec{display:none}
 .ks-ab b .ks-r{font-size:12px;margin-left:4px}
 @media (max-width:760px){.ks-stage{height:236px}.ks-me{height:128px}.ks-worn{margin:1px 0}.ks-w .ks-r{font-size:10px;padding:0 6px}.ks-leg{gap:4px 8px;margin-bottom:10px}.ks-lg{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.ks-it.r4 .ks-pic{animation:none}}
+/* 5 まぼろし（2026-12-04 案）：ほしふる とうの 夜空。紺の 地＋金の 二重わく＋四すみの 星。ふだは 星の しるし つき。色だけで なく 形（二重わく・すみの 星）で 分ける */
+.ks-r.r5{background:#1d2456;color:#ffe9a8;border-color:#e8c25a;padding-left:20px;position:relative;background-image:radial-gradient(circle at 30% 40%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 78% 65%,#fff8 0 1px,transparent 1.5px)}
+.ks-r.r5::before{content:"";position:absolute;left:4px;top:50%;width:13px;height:13px;margin-top:-6.5px;background:#ffd55a;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.ks-it.r5:not(.on):not(.sel){border-color:#e8c25a;box-shadow:0 5px 0 #8a6510,inset 0 0 0 3px #1d2456,inset 0 0 0 5px #e8c25a;color:#fff3cf;
+  background:radial-gradient(circle at 18% 22%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 74% 14%,#fffc 0 1.2px,transparent 1.8px),radial-gradient(circle at 86% 58%,#fff9 0 1px,transparent 1.6px),radial-gradient(circle at 30% 76%,#fffa 0 .8px,transparent 1.4px),radial-gradient(120% 90% at 50% 0,#3a3f8f,#1b1f4d 70%,#141737)}
+.ks-it.r5 .ks-nm{color:#fff3cf}
+.ks-it.r5::before{content:"";position:absolute;inset:3px;pointer-events:none;border-radius:inherit;
+  background:conic-gradient(from 0deg,transparent 0 0) ,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z' fill='%23ffd55a'/%3E%3C/svg%3E") left 4px bottom 4px/12px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z' fill='%23ffd55a'/%3E%3C/svg%3E") right 4px bottom 4px/12px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z' fill='%23ffd55a'/%3E%3C/svg%3E") right 4px top 4px/12px no-repeat}
+.ks-it.r5.no:not(.sel) .ks-pic{filter:grayscale(.2) brightness(.55) drop-shadow(0 0 6px #8fa0ff);opacity:.85}
+.ks-it.r5 .ks-f.lk.tg{background:#e8c25a;color:#1d2456}
+.ks-it.r5:not(.no) .ks-pic{animation:ksyoru 3.2s ease-in-out infinite}
+@keyframes ksyoru{50%{filter:drop-shadow(0 0 9px #9fb4ff) drop-shadow(0 0 3px #ffe58a) brightness(1.1)}}
+.ks-w.r5{border-color:#e8c25a;background:#1d2456}
+@media (prefers-reduced-motion:reduce){.ks-it.r5 .ks-pic{animation:none}}
 /* ---------- 押した 手ごたえ（2026-12-01 ユーザー「クリック感が 前みたいに ほしい」）：どの ふだも おすと しずむ・かげが へる ---------- */
 /* ===== ひろば：ホームと 同じ 部品の 見た目に そろえる（2026-12-01。島が 画面いっぱい・上に うく 部品・下の タブ という 配置は そのまま） ===== */
 .hb .acn,.tnk .acn{background:rgba(48,28,4,.82);color:#fff;border:2px solid #ffd76a;box-shadow:0 4px 10px rgba(0,0,0,.25);font-family:var(--gf);font-size:19px;min-height:40px}
@@ -3659,7 +3676,7 @@ const TX={
  "gh.say0":["まずは どうじょうで とっくん しよう！"],"gh.say1":["★が ふえたね！ うでだめしに いってみよう"],"gh.say2":["きょうも とっくん しよう！"],"gh.say3":["たんけんで ボスに ちょうせん しよう！"],
  "gh.sheet":["どうじょうを えらぼう"],"gh.sheet.d":["とっくんで ★3を とると、その 単元《たんげん》で うでだめしが できるよ"],"gh.close":["とじる"],"gh.menu":["メニュー"],
  "ks.t":["きせかえの へや"],"ks.tab.sb":["すがた"],"ks.on":["つけてるよ"],"ks.try":["ためしに つけてるよ"],"ks.buy":[n=>`${n}こで かう`],"ks.canbuy":["どんぐりで かえるよ"],"ks.short":[n=>`どんぐりが あと ${n}こ たりないよ`],
- "ks.r.1":["ノーマル"],"ks.r.2":["レア"],"ks.r.3":["スーパーレア"],"ks.r.4":["でんせつ"],"ks.rs.1":["ノーマル"],"ks.rs.2":["レア"],"ks.rs.3":["Sレア"],"ks.rs.4":["でんせつ"],"ks.leg":["レアど"],"ks.worn":["いま つけている もの"],
+ "ks.r.1":["ノーマル"],"ks.r.2":["レア"],"ks.r.3":["スーパーレア"],"ks.r.4":["でんせつ"],"ks.rs.1":["ノーマル"],"ks.rs.2":["レア"],"ks.rs.3":["Sレア"],"ks.rs.4":["でんせつ"],"ks.r.5":["まぼろし"],"ks.rs.5":["まぼろし"],"ks.leg":["レアど"],"ks.worn":["いま つけている もの"],
  "ks.how.st":[n=>`どうじょうで ★を ぜんぶで ${n}こ あつめると もらえるよ`],
  "ks.how.boss":[(nm,st)=>`たんけんの ステージ${st}で ボス「${nm}」を たおすと もらえるよ`],
  "ks.how.rare":[(nm,st,d)=>`たんけんの ステージ${st}の レアボス「${nm}」を たおすと もらえるよ。どれかの 単元《たんげん》で その ステージの おうかんを 3つ あつめると、どんぐり ${d}こで ちょうせん できるよ`],
@@ -4639,6 +4656,7 @@ const KS={tab:"h",sel:null,msg:""}, KS_TABS=["sb","h","p","b","t"], KS_ICO={sb:"
    どんぐりの 物：5こ まで＝1、6〜9こ＝2、10こ から＝3。すがた＝2。まなびで もらう 物：はじめの いっぽ＝1／できた1・3、なかよし＝2／できた10、マスター1・3、いっしょに まなぶ なかま＝3／マスター5、やりこみの じっせき＝4（でんせつは まなびでしか 手に 入らない） */
 function ksRare(x){
   if(x.sb) return 2;
+  if(x.r) return x.r;      // 2026-12-04：レア度を 決めて ある 物（5＝まぼろし は ここだけ）
   if(x.price) return x.price>=10?3:x.price>=6?2:1;
   const [c,n]=x.un||[];
   if(c==="ach") return 4;
@@ -4700,7 +4718,7 @@ function ksDraw(keep){
     <div class="topbar"><button type="button" class="back" id="ksBk">${BK()}</button><h2 class="th2 ks-ttl">${T("ks.t")}</h2><button type="button" class="gh-cur ks-bal dgb" data-dg="1" aria-label="${esc(rbp(T("col.door.d",bal)+"・"+T("dg.t")))}">${fl("chestnut")}${bal}<i class="dgq" aria-hidden="true">?</i></button></div>
     <div class="ks">${stage}
       <div class="ks-shelf"><div class="ks-tabs" role="tablist" aria-label="${esc(rbp(T("ks.t")))}">${tabs}</div>
-        <div class="ks-leg" role="group" aria-label="${esc(rbp(T("ks.leg")))}">${[1,2,3,4].map(r=>{ const [a,n]=rsum(r); return n?`<span class="ks-lg">${ksRb(r,true)}<b>${a} / ${n}</b></span>`:""; }).join("")}</div>
+        <div class="ks-leg" role="group" aria-label="${esc(rbp(T("ks.leg")))}">${[1,2,3,4,5].map(r=>{ const [a,n]=rsum(r); return n?`<span class="ks-lg">${ksRb(r,true)}<b>${a} / ${n}</b></span>`:""; }).join("")}</div>
         <div class="ks-grid${tab==="t"?" tt":""}" role="group">${items.map(card).join("")}</div>${act}</div></div></div>`;
   $("#ksBk").onclick=()=>go(KS.back||"#home");
   app.querySelectorAll("[data-kstab]").forEach(b=>b.onclick=()=>{ KS.tab=b.dataset.kstab; KS.sel=null; KS.msg=""; ksDraw({tab:KS.tab}); });
