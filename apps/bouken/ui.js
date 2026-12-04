@@ -32,7 +32,7 @@
   addEventListener("resize", fit); fit();
 
   /* ---------- 音（本体の「おと」の 設定に 合わせる。はじめは 切） ---------- */
-  const SFX = { tap: [.5, 0, 420, 0, .02, .04, 0, 1.4], card: [.6, 0, 300, .01, .03, .09, 1, 1.6, 9], ok: [.7, 0, 660, .01, .06, .18, 0, 1.2, 0, 0, 280, .05], ng: [.5, 0, 220, .02, .06, .16, 0, 1.1, -2], hit: [.8, 0, 190, 0, .02, .1, 4, 2.2, -6], hurt: [.7, 0, 130, 0, .04, .16, 4, 1.6, -3], block: [.5, 0, 520, 0, .02, .1, 1, .6], win: [.7, 0, 523, .02, .2, .4, 0, 1.3, 0, 0, 262, .08, .08], lose: [.5, 0, 330, .05, .25, .5, 0, 1.2, -1.5], gone: [.6, 0, 880, .01, .1, .3, 0, 1, 0, 0, 440, .06], turn: [.4, 0, 500, .01, .03, .08, 0, 1.5] };
+  const SFX = { tap: [.5, 0, 420, 0, .02, .04, 0, 1.4], card: [.6, 0, 300, .01, .03, .09, 1, 1.6, 9], ok: [.7, 0, 660, .01, .06, .18, 0, 1.2, 0, 0, 280, .05], ng: [.5, 0, 220, .02, .06, .16, 0, 1.1, -2], hit: [.8, 0, 190, 0, .02, .1, 4, 2.2, -6], hurt: [.7, 0, 130, 0, .04, .16, 4, 1.6, -3], block: [.5, 0, 520, 0, .02, .1, 1, .6], swish: [.4, 0, 700, .01, .02, .07, 4, 1.8, -24], charge: [.4, 0, 160, .12, .2, .1, 2, 1.4, 9], heavy: [.9, 0, 85, 0, .05, .28, 4, 2.6, -2], buff: [.5, 0, 280, .03, .1, .2, 0, 1.3, 7], curse: [.45, 0, 420, .04, .14, .24, 2, 1.2, -7], win: [.7, 0, 523, .02, .2, .4, 0, 1.3, 0, 0, 262, .08, .08], lose: [.5, 0, 330, .05, .25, .5, 0, 1.2, -1.5], gone: [.6, 0, 880, .01, .1, .3, 0, 1, 0, 0, 440, .06], turn: [.4, 0, 500, .01, .03, .08, 0, 1.5] };
   let zzLoad = null;
   function sfx(k) {
     if (!G.snd) return;
@@ -608,6 +608,57 @@
       sfx("card"); await runEvents(BK.choose(G.run, G.b, uid ? [uid] : []));
     }
   }
+  /* ---------- てきの わざの 演出 ----------
+     わざごとに 動きを かえる。enemyAct で かまえ・とびこみ、つづく hurt 1回ごとに あたる 絵を 出す。fast の 時は 何も しない。 */
+  const FXL = { "つつく": "peck", "はばたき": "feather", "はねの あめ": "feather", "ながれぼし": "starfall", "にらむ": "glare", "ほしの まなざし": "glare", "ねむたい うた": "song", "かぞえうた": "chant", "はねを さかだてる": "block" };
+  const fxKind = x => FXL[x.label] || (x.k === "atk" ? (x.times > 1 ? "multi" : x.n >= 10 ? "heavy" : "tackle") : x.k === "weak" ? "droop" : x.k === "vuln" ? "glare" : x.k);
+  const HP = () => ({ x: HERO.cx + 10, y: HERO.feet - 130 });
+  function fxp(icon, x, y, size, cls, hue) { const p = el(`<div class="fxp ${cls || ""}" style="left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px${hue ? `;filter:hue-rotate(${hue}deg)` : ""}">${ART(icon)}</div>`); stage.append(p); return p; }
+  const fxGo = (p, v) => new Promise(r => gsap.to(p, Object.assign({ onComplete: () => { p.remove(); r(); } }, v)));
+  function shake(n) { const s = $("#bt"); if (s) gsap.fromTo(s, { x: -n, y: n * .4 }, { x: 0, y: 0, duration: .34, ease: "elastic.out(1,.25)", clearProps: "transform" }); }
+  function heroFlash() { const h = $(".unit.hero"); if (!h) return; h.classList.remove("hitfl"); void h.offsetWidth; h.classList.add("hitfl"); setTimeout(() => h.classList.remove("hitfl"), 320); }
+  function impact(big, icon) {
+    const h = HP(), p = fxp(icon || "burst", h.x + (Math.random() * 40 - 20), h.y + (Math.random() * 40 - 20), big ? 250 : 130, "imp");
+    gsap.fromTo(p, { scale: .3, rotation: Math.random() * 60 - 30, opacity: 1 }, { scale: 1, duration: .13, ease: "back.out(3)", onComplete: () => gsap.to(p, { scale: 1.25, opacity: 0, duration: .2, onComplete: () => p.remove() }) });
+    if (big) { const w = el(`<div class="fxwhite"></div>`); stage.append(w); gsap.to(w, { opacity: 0, duration: .3, onComplete: () => w.remove() }); for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283, s = fxp("spark", h.x, h.y, 54); fxGo(s, { x: Math.cos(a) * 170, y: Math.sin(a) * 120, rotation: 200, opacity: 0, duration: .45, ease: "power2.out" }); } }
+    heroFlash(); shake(big ? 22 : 9);
+  }
+  /* てきの 番の はじめ：かまえて、あたる ところまで 動く */
+  async function enemyFx(x, en) {
+    const L = G.lay[x.who], k = fxKind(x), img = $("img", en), hue = (D.ENEMIES[G.b.enemies[x.who].key] || {}).hue || 0, reach = -(L.cx - HERO.cx - (L.boss ? 250 : 170)), c = ePos(x.who);
+    G.efx = { k, who: x.who, i: 0, hue };
+    const home = d => gsap.to(en, { x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1, duration: d || .3, delay: .2, ease: "back.out(1.6)", overwrite: "auto" });
+    if (k === "tackle") { sfx("swish"); await tw(en, { x: 26, scaleX: .86, scaleY: 1.1, duration: .14, ease: "power2.out" }); await tw(en, { x: reach, scaleX: 1.12, scaleY: .92, duration: .13, ease: "power3.in" }); home(); }
+    else if (k === "heavy") { sfx("charge"); gsap.fromTo(img, { x: -5 }, { x: 5, duration: .05, repeat: 8, yoyo: true, clearProps: "x" }); for (let i = 0; i < 4; i++) { const p = fxp("spark", c.x + (i - 1.5) * 60, L.feet - 10, 46); fxGo(p, { y: -L.h * .9, opacity: 0, duration: .45, delay: i * .05 }); } await tw(en, { x: 40, y: -70, scaleX: 1.22, scaleY: 1.22, duration: .46, ease: "power2.out" }); sfx("swish"); await tw(en, { x: reach, y: 0, scaleX: 1.3, scaleY: .84, duration: .12, ease: "power4.in" }); home(.45); }
+    else if (k === "peck") { sfx("swish"); await tw(en, { x: reach * .45, y: -130, rotation: -10, duration: .24, ease: "power2.out" }); await tw(en, { x: reach, y: 10, rotation: -24, duration: .11, ease: "power4.in" }); home(.45); }
+    else if (k === "steal") { sfx("swish"); await tw(en, { x: 22, scaleX: .88, duration: .12 }); await tw(en, { x: reach - 60, duration: .14, ease: "power3.in" }); const h = HP(); for (let i = 0; i < 5; i++) { const p = fxp("i_star", h.x, h.y - 20, 44); fxGo(p, { x: (L.cx - h.x) + i * 14 - 28, y: -40 - i * 16, rotation: 360, scale: .5, duration: .5, delay: i * .05, ease: "power1.inOut" }); } home(.4); }
+    else if (k === "multi" || k === "feather" || k === "starfall") { await tw(en, k === "feather" ? { y: -34, scaleX: 1.08, duration: .16 } : { x: 14, scaleX: .92, duration: .1 }); }
+    else if (k === "block") { sfx("block"); for (const j of (x.all ? G.b.enemies.map((e, i) => e.dead ? -1 : i).filter(i => i >= 0) : [x.who])) { const q = ePos(j), p = fxp("bigshield", q.x - G.lay[j].w * .45, q.y + 10, 150); gsap.fromTo(p, { scale: .2, y: 40, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: .22, ease: "back.out(2.6)", onComplete: () => gsap.to(p, { opacity: 0, scale: 1.15, duration: .3, delay: .25, onComplete: () => p.remove() }) }); }
+      if (x.thorns) for (let i = 0; i < 7; i++) { const a = (i / 6 - .5) * 3.4 - 1.57, p = fxp("thorn", c.x, c.y, 62); gsap.set(p, { rotation: a * 57.3 + 90 }); fxGo(p, { x: Math.cos(a) * L.w * .7, y: Math.sin(a) * L.h * .6, duration: .22, ease: "back.out(3)", delay: .12 }).then(() => 0); }
+      gsap.fromTo(en, { scaleX: .9, scaleY: 1.12 }, { scaleX: 1, scaleY: 1, duration: .4, ease: "elastic.out(1,.4)" }); await sleep(380); }
+    else if (k === "str" || k === "chant") { sfx("buff"); const glow = el(`<div class="fxglow" style="left:${c.x - L.w * .7}px;top:${L.feet - L.h * 1.15}px;width:${L.w * 1.4}px;height:${L.h * 1.25}px"></div>`); stage.insertBefore(glow, stage.querySelector("#bt").nextSibling); gsap.fromTo(glow, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .25, yoyo: true, repeat: 1, repeatDelay: .2, onComplete: () => glow.remove() });
+      for (let i = 0; i < 5; i++) { const p = fxp(k === "chant" ? "voice" : "i_up", c.x + (i - 2) * L.w * .28, L.feet - 30 - (i % 2) * 40, k === "chant" ? 56 : 50); gsap.fromTo(p, { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .12, delay: i * .06 }); fxGo(p, { y: -L.h * .85, opacity: 0, duration: .6, delay: .12 + i * .06, ease: "power1.out" }); }
+      gsap.fromTo(en, { scaleX: 1, scaleY: 1 }, { scaleX: 1.2, scaleY: 1.2, duration: .22, yoyo: true, repeat: 1, ease: "power2.out" }); await sleep(560); }
+    else if (k === "droop" || k === "song") { sfx("curse"); const h = HP(); gsap.fromTo(en, { scaleY: 1 }, { scaleY: 1.14, scaleX: .93, duration: .18, yoyo: true, repeat: 1 });
+      for (let i = 0; i < 4; i++) { const p = fxp(k === "song" ? "voice" : "wind", c.x - 40, c.y, 76, "curse", k === "song" ? 0 : hue); gsap.to(p, { y: i % 2 ? 46 : -46, duration: .14, yoyo: true, repeat: 3, ease: "sine.inOut", delay: i * .09 }); fxGo(p, { x: h.x - c.x + 40, rotation: -200, scale: .7, duration: .5, delay: i * .09, ease: "power1.in" }); }
+      await sleep(600); const he = $(".unit.hero"); if (he) gsap.fromTo(he, { scaleY: .86, rotation: -5, transformOrigin: "50% 100%" }, { scaleY: 1, rotation: 0, duration: .6, ease: "elastic.out(1,.35)", clearProps: "transform" }); }
+    else if (k === "glare") { sfx("curse"); const h = HP(), e1 = fxp("eye", c.x, c.y - L.h * .2, 170, "imp"); gsap.fromTo(e1, { scaleY: 0, scaleX: 1.2 }, { scaleY: 1, scaleX: 1, duration: .16, ease: "back.out(3)" }); gsap.fromTo(img, { filter: "brightness(.45)" }, { filter: "brightness(1)", duration: .5 }); await sleep(260);
+      const bm = el(`<div class="fxbeam" style="left:${h.x}px;top:${c.y - L.h * .2}px;width:${c.x - h.x}px"></div>`); stage.append(bm); gsap.fromTo(bm, { scaleX: 0, transformOrigin: "100% 50%", opacity: 1 }, { scaleX: 1, duration: .12, onComplete: () => gsap.to(bm, { opacity: 0, duration: .25, onComplete: () => bm.remove() }) });
+      fxGo(e1, { opacity: 0, scale: 1.3, duration: .3, delay: .1 }); const t = fxp("i_vuln", h.x, h.y, 150, "imp"); gsap.fromTo(t, { scale: 2.6, opacity: 0, rotation: 90 }, { scale: 1, opacity: 1, rotation: 0, duration: .26, delay: .1, ease: "power2.in", onComplete: () => { heroFlash(); gsap.to(t, { opacity: 0, duration: .3, delay: .15, onComplete: () => t.remove() }); } }); await sleep(520); }
+    else if (k === "sleep") { for (let i = 0; i < 3; i++) { const p = fxp("i_sleep", c.x + 30 + i * 26, c.y - L.h * .3, 40 + i * 14); gsap.fromTo(p, { opacity: 0, y: 20 }, { opacity: 1, y: -10 - i * 34, duration: .3, delay: i * .14 }); fxGo(p, { opacity: 0, y: -70 - i * 34, duration: .35, delay: .5 + i * .14 }); } gsap.fromTo(en, { scaleY: 1 }, { scaleY: .93, scaleX: 1.05, duration: .4, yoyo: true, repeat: 1, ease: "sine.inOut" }); await sleep(620); }
+    else await sleep(160);
+  }
+  /* あたる 1回ごと（hurt の 前） */
+  async function hitFx() {
+    const f = G.efx, en = f && $(`.unit.enemy[data-e="${f.who}"]`); if (!f || !en) return;
+    const c = ePos(f.who), h = HP(), i = f.i++;
+    if (f.k === "multi") { sfx("swish"); gsap.fromTo(en, { x: 14 }, { x: -46, duration: .07, yoyo: true, repeat: 1, ease: "power2.out" }); const p = fxp("moya", c.x - 50, c.y + (i % 2 ? 30 : -30), 116, "", f.hue); gsap.set(p, { scale: .6 }); await fxGo(p, { x: h.x - c.x + 50, y: (i % 2 ? -30 : 30) + (i % 3) * 12, scale: 1, rotation: -160, duration: .17, ease: "power1.in" }); return impact(false, "spark"); }
+    if (f.k === "feather") { sfx("swish"); gsap.fromTo(en, { scaleX: 1.12, scaleY: .94 }, { scaleX: .9, scaleY: 1.06, duration: .08, yoyo: true, repeat: 1 }); const ps = [-1, 0, 1].map(j => { const p = fxp("feather", c.x - 90, c.y - 40 + j * 70, 78); gsap.set(p, { rotation: 200 + j * 14 }); return fxGo(p, { x: h.x - c.x + 90 + j * 18, y: 40 - j * 60 + (i % 2) * 20, rotation: 250, duration: .18 + (j + 1) * .03, ease: "power1.in" }); }); await ps[0]; return impact(false, "spark"); }
+    if (f.k === "starfall") { sfx("swish"); const p = fxp("comet", h.x + 360 + i * 30, h.y - 420, 150); gsap.set(p, { rotation: -40 }); await fxGo(p, { x: -360 - i * 30, y: 420, duration: .2, ease: "power2.in" }); return impact(i % 2 === 1, "stars"); }
+    if (f.k === "heavy") { sfx("heavy"); return impact(true); }
+    if (f.k === "peck") { sfx("heavy"); return impact(i === 0 && G.lay[f.who].boss, "crack"); }
+    impact(false);
+  }
   const ePos = i => { const L = G.lay[i]; return { x: L.cx, y: L.feet - L.h * .62 }; };
   async function runEvents(ev) {
     const b = G.b, V = G.V, hero = $(".unit.hero"); let lunged = false, drew = false;
@@ -624,16 +675,18 @@
         if (!G.lay[x.who].boss) { img.src = IMG + "moya-sukkiri.webp"; img.style.filter = "none"; }
         await sleep(260); await tw(en, { y: -90, opacity: 0, duration: .5, ease: "power1.in" }); en.classList.add("hide");
       } else if (x.t === "hurt") {
+        if (!x.self && G.efx && window.gsap && !G.fast) await hitFx();
         V.php = Math.max(0, V.php - x.n); V.pblk = Math.max(0, V.pblk - x.blocked); bars(); sfx(x.n ? "hurt" : "block");
         pop(x.n ? "-" + x.n : "ガード", HERO.cx, HERO.feet - 190, x.n ? "hurt" : "blk");
-        if (hero && x.n && window.gsap && !G.fast) gsap.fromTo(hero, { x: -18 }, { x: 0, duration: .36, ease: "elastic.out(1,.3)" });
-        await sleep(300);
+        if (hero && x.n && window.gsap && !G.fast) gsap.fromTo(hero, { x: G.efx && G.efx.k === "heavy" ? -46 : -18 }, { x: 0, duration: .36, ease: "elastic.out(1,.3)" });
+        await sleep(G.efx && /multi|feather|starfall/.test(G.efx.k) ? 150 : 300);
       } else if (x.t === "block") {
         if (x.who === "p") { V.pblk += x.n; pop("たて +" + x.n, HERO.cx, HERO.feet - 150, "blk"); } else { V.e[x.who].blk += x.n; const p = ePos(x.who); pop((x.count ? "かぞえた！ " : "") + "たて +" + x.n, p.x, p.y, "blk"); }
         bars(); sfx("block"); await sleep(240);
       } else if (x.t === "heal") { V.php = Math.min(G.run.maxHp, V.php + x.n); bars(); pop("+" + x.n, HERO.cx, HERO.feet - 190, "good"); await sleep(220); }
       else if (x.t === "status") { const nm = { str: "こうげき アップ", weak: "へなへな", vuln: "すきだらけ", poison: "じわじわ", thorns: "とげ", renkama: "かまえた", metal: "まいばん たて", drawPlus: "多く 引く", moyabarai: "もやばらい", choke: "のどもとの おどし", mark: "やさしい てのひら", artifactUse: "ふせいだ！" }[x.k] || POWNAME[x.k] || POWNAME2[x.k] || "じゅんび"; syncTags(); const p = x.who === "p" ? { x: HERO.cx, y: HERO.feet - 230 } : ePos(x.who); pop(nm, p.x, p.y - 40, "sm"); await sleep(260); }
-      else if (x.t === "enemyAct") { if (en && window.gsap && !G.fast && (x.k === "atk" || x.k === "steal")) { gsap.fromTo(en, { x: 0 }, { x: -80, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }); await sleep(110); } else await sleep(160); }
+      else if (x.t === "enemyAct") { if (G.efx && G.efx.who !== x.who) await sleep(220); G.efx = null; if (en && window.gsap && !G.fast) await enemyFx(x, en); else await sleep(160); }
+      else if (x.t === "turn" && (G.efx = null)) {}
       else if (x.t === "stance") { const nm = { wrath: "もえる かまえ！", calm: "しずかな かまえ", divine: "ほしの かまえ！", none: "かまえを やめた" }[x.s]; sfx(x.s === "wrath" ? "turn" : "block"); pop(nm, HERO.cx, HERO.feet - 250, x.s === "wrath" ? "hurt" : "good"); if (hero) hero.dataset.stance = x.s; syncTags(); await sleep(320); }
       else if (x.t === "make" || x.t === "discard" || x.t === "exhaust" || x.t === "toTop") { syncHandView(); if (x.t === "make" && x.to !== "hand") { pop(BK.CARD[x.id].name + (x.to === "disc" ? " → すて山" : " → 山ふだ"), 683, 330, "sm"); await sleep(260); } else await sleep(90); }
       else if (x.t === "maxHp") { bars(); pop("げんきの 上 +" + x.n, HERO.cx, HERO.feet - 220, "good"); await sleep(320); }
@@ -766,6 +819,7 @@
     if (key === "map") { const a = r.map.find(n => n.f === 1); r.cleared.push(a.id); r.at = a.id; const b2 = BK.nodeOf(r, a.next[0]); r.cleared.push(b2.id); r.at = b2.id; r.floor = 2; r.kakera = 31; BK.gainRelic(r, "shizuku"); return map(), true; }
     if (key === "wrong") setTimeout(() => { const q = Object.values(G.cardQ)[0], s = $(".sheet.q"); if (s) $$(".ch", s)[q.choices.findIndex(c => c !== (G.cardQ[+$(".qcard .card", s).dataset.uid] || q).a)].click(); }, 2000);
     if (key === "vuln" || key === "pick") setTimeout(() => { G.b.enemies[0].st.vuln = 2; syncBattle(); if (key === "pick") { const c = G.b.hand.find(x => BK.def(x).target === "one" && BK.canPlay(G.b, x.uid)); G.busy = false; onCard(c.uid); } }, 1900);
+    if (key === "efx") { const n = walk(r.map.find(x => x.f === 1)); r.lastEnc = ""; r.maxHp = r.hp = 200; D.ENCOUNTERS.easy = [P.efx.split(",")]; battle(n); setTimeout(() => { G.b.enemies.forEach(e => { e.mi = +P.mi || 0; e.first = null; }); syncBattle(); }, 1500); return true; }
     if (key === "pick") { const n = walk(r.map.find(x => x.f === 1)); r.lastEnc = "moyacchi"; D.ENCOUNTERS.easy = [["moyacchi", "chibi"]]; battle(n); return true; }
     if (key === "battle" || key === "q" || key === "vuln" || key === "wrong" || key === "yama" || key === "sute") {
       const n = walk(r.map.find(x => x.f === 4 && x.type === "battle") || r.map.find(x => x.f >= 4 && x.type === "battle")); r.kakera = 46; BK.gainRelic(r, "shizuku"); BK.gainRelic(r, "enpitsu"); BK.addCard(r, "c014"); BK.addCard(r, "c133"); r.hp = 38;

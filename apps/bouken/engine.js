@@ -931,7 +931,7 @@
       const idx = b.enemies.indexOf(e); e.block = 0; e.st.thorns = 0; e.st.choke = 0; e.st.chokeNew = 0;
       if (e.st.poison > 0) { hitEnemy(run, b, e, e.st.poison, ev, true); e.st.poison--; if (e.dead) continue; }
       const m = moveOf(e), s = n => Math.max(1, Math.round(n * b.sc));
-      ev.push({ t: "enemyAct", who: idx, k: m.k });
+      ev.push({ t: "enemyAct", who: idx, k: m.k, n: m.n || m.atk || 0, times: m.times || 1, label: m.label || "", thorns: m.thorns || 0, all: !!m.all });
       const strike = (n, times) => { for (let k = 0; k < (times || 1) && run.hp > 0 && !e.dead; k++) { const bb = b.block; hurtPlayer(run, b, enemyDmg(b, e, s(n)), ev); if (b.reflect && bb > b.block) hitEnemy(run, b, e, bb - b.block, ev, true); if (b.pow.thorns) hitEnemy(run, b, e, b.pow.thorns, ev, true); } };
       if (m.k === "atk") strike(m.n, m.times);
       if (m.k === "steal") { const n = Math.min(m.n, run.kakera); run.kakera -= n; e.stolen += n; ev.push({ t: "steal", who: idx, n }); strike(m.atk, 1); }

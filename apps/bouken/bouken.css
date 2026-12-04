@@ -380,3 +380,11 @@ svg { display: block; width: 100%; height: 100%; }
 .ucard:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--ink); }
 .tryg { position: absolute; right: 12px; bottom: 12px; z-index: 19; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink); background: rgba(255,255,255,.7); border: 2px dashed var(--ink); border-radius: 8px; padding: 4px 8px; }
 .tryg button { width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; font-size: 18px; color: var(--ink); } .tryg button.on { background: var(--gold); }
+/* てきの わざの 演出 */
+.fxp { position: absolute; z-index: 14; pointer-events: none; } .fxp svg { display: block; width: 100%; height: 100%; overflow: visible; } .fxp.imp { z-index: 16; }
+.fxp.curse svg { filter: drop-shadow(0 0 6px #b06cff) hue-rotate(240deg) saturate(1.6); }
+.fxwhite { position: absolute; inset: 0; z-index: 17; background: #fff; opacity: .55; pointer-events: none; }
+.fxglow { position: absolute; z-index: 3; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,90,60,.75), rgba(255,170,60,.35) 55%, rgba(255,170,60,0)); }
+.fxbeam { position: absolute; z-index: 15; height: 14px; margin-top: -7px; pointer-events: none; border-radius: 7px; background: linear-gradient(90deg, rgba(255,242,160,0), #fff2a0 30%, #fff); box-shadow: 0 0 14px #ffe36b; transform-origin: 100% 50%; }
+.unit.hero.hitfl img { animation: hitfl .3s linear; }
+@keyframes hitfl { 0% { filter: brightness(2.4) saturate(.2); } 35% { filter: brightness(1.1) sepia(1) saturate(6) hue-rotate(-35deg); } 100% { filter: none; } }
