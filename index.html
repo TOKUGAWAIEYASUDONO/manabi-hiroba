@@ -1914,6 +1914,27 @@ button.gh-cur{color:#fff}
 .rk-hd{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:800;margin:4px 0 8px}
 .rk-kg{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--edge);border-radius:14px;padding:6px 12px;font-size:16px;font-weight:700;margin-bottom:10px}
 .rk-kg b{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+/* てきとう連打の直し（2026-12-04）：まちがいで ねんりょうが もれる・ボスが とりもどす・ねんりょう ぶそく */
+.rk-kg{position:relative}.rk-kg .rk-hbar{position:relative;overflow:visible}
+.rk-drip{position:absolute;top:50%;width:22px;height:30px;margin-left:-11px;pointer-events:none;animation:rkdrip .7s cubic-bezier(.5,0,1,.6) forwards}
+.rk-drip svg{width:100%;height:100%;display:block}
+@keyframes rkdrip{0%{transform:translateY(-6px) scale(.4);opacity:0}18%{transform:translateY(0) scale(1.15,.9);opacity:1}100%{transform:translateY(46px) scale(.8,1.2);opacity:0}}
+.rk-hbar.leak{animation:rkleak .45s ease-out}
+@keyframes rkleak{0%,40%{border-color:#ff8a3d;box-shadow:0 0 12px #ff8a3d}100%{}}
+.rkh-gauge{overflow:visible}.rkh-gauge.leak>svg{animation:rkleakh .5s ease-out}
+@keyframes rkleakh{0%,35%{filter:drop-shadow(0 0 10px #ff8a3d)}100%{filter:none}}
+.rkh-gauge .rk-drip{top:366px;width:30px;height:40px;margin-left:-15px;z-index:0;animation-duration:.9s}.rkh-gauge .rk-drip svg{width:100%;height:100%;margin:0}.rkh-gauge .gp{position:relative;z-index:1}
+.rkh-rocket.sputter>svg{animation:rksput 1.1s ease-in-out infinite;transform-origin:50% 60%}.rkh-rocket.sputter .fl1,.rkh-rocket.sputter .fl2{display:none}
+@keyframes rksput{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(10px) rotate(-3deg)}40%{transform:translateY(4px) rotate(2deg)}60%{transform:translateY(12px) rotate(-2deg)}80%{transform:translateY(6px) rotate(1deg)}}
+.rks.sputter{animation:rksput 1.1s ease-in-out infinite}
+.rkm-short{font-size:54px;font-weight:900;color:#ffb36b;text-shadow:3px 3px 0 var(--edge);animation:rkgo .35s cubic-bezier(.3,1.6,.6,1)}
+.rk-tries{display:flex;justify-content:center;gap:10px;margin:8px 0 2px}.rk-tries .rks{width:40px;height:50px}.rk-tries .rks.used{opacity:.25;filter:grayscale(1)}
+.rk-px .rk-tries .rks{width:64px;height:80px}
+.bs-hp.heal i,.bsh-hp.heal i{animation:bsheal .6s ease-out}
+@keyframes bsheal{0%,45%{background:#7ee08a;box-shadow:0 0 14px #7ee08a}100%{}}
+.bs-st.heal .bs-mini,.bsh-boss.heal svg{animation:bssmug .5s cubic-bezier(.3,1.6,.6,1)}
+@keyframes bssmug{0%{transform:scale(1)}40%{transform:scale(1.14,.9)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.rk-drip{animation:none;opacity:0}.rkh-rocket.sputter>svg,.rks.sputter,.rkm-short,.bs-st.heal .bs-mini,.bsh-boss.heal svg{animation:none}.rk-hbar.leak,.rkh-gauge.leak>svg,.bs-hp.heal i,.bsh-hp.heal i{animation-duration:.01s}}
 .rk-hbar{flex:1;height:22px;background:#e4ece6;border:3px solid var(--edge);border-radius:14px;overflow:hidden}
 .rk-hbar i{display:block;height:100%;width:0;background:var(--sun);border-radius:10px;transition:width .6s ease}
 .rk-hbar.big{height:30px;margin:6px 0}
@@ -1990,20 +2011,202 @@ button.gh-cur{color:#fff}
   .rk-hbar i,.rkm-bar i,#rkfill{transition:none}.rkh-row [data-pid].hop{animation:none}}
 
 
-/* ロケット はっしゃ：児童の画面（宇宙の色） */
-.rkk{--space:#10163a;--energy:#42d4ff;background:#10163a;color:#fff;border:3px solid #42d4ff;border-radius:20px;box-shadow:inset 0 0 18px #42d4ff;padding:14px;min-height:65vh;background-image:linear-gradient(#10163acc,#10163acc),var(--rk-scene);background-size:cover;background-position:center}
-.rkk .rk-hd,.rkk .rk-kg,.rkk .q,.rkk .rk-qh,.rkk .rk-sc,.rkk .rk-rd,.rkk .rk-got{color:#fff}
-.rkk .rk-hd,.rkk .rk-kg,.rkk .q{background:#10163ae8;border:2px solid #42d4ff;border-radius:14px;padding:9px}
-.rkk .rk-kg{border:2px solid #42d4ff}.rkk .rk-hbar{background:#10163a;border-color:#42d4ff;box-shadow:0 0 9px #42d4ff}.rkk .rk-hbar i{background:#42d4ff;box-shadow:0 0 12px #42d4ff}
-.rkk .rk-boost{background:#ffd84a;color:#10163a}.rkk .rk-press{background:#c7281f;color:#fff}.rkk .rk-press:disabled{background:#c4cdc8;color:#2a3a33}.rkk .fb.ok{color:#8dffb8}.rkk .fb.ng{color:#ffb4a8}
-.rkk .rk-sky{background-image:linear-gradient(#10163a55,#10163a55),url('vendor/img/space/bg-star-sea-norocket-v2.webp');background-size:cover}
-.rk-px .rkh{border:4px solid #42d4ff;box-shadow:inset 0 0 22px #42d4ff;background:#10163a}
-.rk-px .rkh-bg{background-image:var(--rk-scene);background-size:cover;background-position:center}
-.rk-px .rkh-top>span,.rk-px .rkh-gauge .gl,.rk-px .rkh-gauge .gp,.rk-px .rkm-card,.rk-px .rkh-n{background:#10163af0;border-color:#42d4ff;color:#fff;box-shadow:0 0 9px #42d4ff}
-.rk-px .rkh-bg use{display:none}
-.rk-px #rkfill{fill:#42d4ff}
-.rk-px .rkh-pad{display:none}.rkk .rk-beat{color:#fff}.rkk .rk-beat.go{color:#ffd84a}.rkk .rk-hit{color:#8dffb8}.rkk .rk-hit.soft{color:#cfe3ff}.res:has(.rks.big) .num{line-height:1.3}
-@media (max-width:599px){.rkk{margin:0 -7px;padding:10px 4px}.rkk .rk-hd,.rkk .rk-kg,.rkk .q{padding:6px 9px}.rkk .rk-sc{font-size:16px}.rkk .rk-qh{line-height:1.3}}
+/* ロケット はっしゃ：作り直し（2026-12-04、見本 docs/design/mock/rocket.html）。
+   子ども：全面の ステージ（その ステージの 空）／左に 行き先の 道と 発射台（タンク→パイプ→ロケット）／右に クリームの 計器パネル。
+   大画面：木の ふだ・行き先の 道・円の 時計・大きな タンク・リボン。ネオンの 光・半とうめいの 板は 使わない */
+.rkp{position:relative;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);border-radius:10px;box-shadow:0 5px 0 var(--edge);padding:6px 20px;font-family:var(--gf);font-weight:400;color:var(--ink);white-space:nowrap}
+.rkp::before,.rkp::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#c79a5b;border:2px solid var(--edge)}
+.rkp::before{left:5px}.rkp::after{right:5px}
+.rkui-route{display:flex;align-items:center}
+.rkui-route .md{position:relative;width:54px;height:54px;border-radius:50%;background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);display:grid;place-items:center;flex:none}
+.rkui-route .md>svg:first-child{width:34px;height:34px}
+.rkui-route .md.done{background:linear-gradient(#fff36b,#ffb300)}
+.rkui-route .md.done::after{content:"";position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border:2.5px solid var(--edge)}
+.rkui-route .md.cur{transform:scale(1.18);box-shadow:0 4px 0 var(--edge),0 0 0 5px rgba(255,148,34,.6)}
+.rkui-route .md.todo{filter:saturate(.35) brightness(.96)}
+.rkui-route .rope{width:24px;height:6px;flex:none;background:repeating-linear-gradient(90deg,var(--edge) 0 7px,transparent 7px 12px);opacity:.8}
+.rkui-route .mk{position:absolute;left:50%;top:-40px;width:26px;height:36px;margin-left:-13px;animation:rkmk 1.6s ease-in-out infinite}
+@keyframes rkmk{50%{transform:translateY(-4px)}}
+.rkui-tank .lq{transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.rkui-tank .wave{animation:rkwave 2.4s linear infinite}
+@keyframes rkwave{to{transform:translateX(60px)}}
+.rkui-tank .bub{animation:rkbub 2.2s ease-in infinite;opacity:0}
+@keyframes rkbub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+.rkui-sig{display:flex;gap:16px;padding:14px 20px;background:linear-gradient(#5b3a1c,#3b2410);border:4px solid var(--edge);border-radius:20px;box-shadow:0 6px 0 var(--edge)}
+.rkui-sig .l{width:78px;height:78px;border-radius:50%;background:#5c4a38;border:4px solid #1e1206;display:grid;place-items:center;font-family:var(--gf);font-style:normal;font-size:40px;color:#2a1a0c;transition:background .12s}
+.rkui-sig .l.on{background:radial-gradient(circle at 35% 35%,#fff7b0,#ffb300 55%,#e07800);color:var(--ink);box-shadow:0 0 22px #ffc24a}
+.rkui-sig .l.go{background:radial-gradient(circle at 35% 35%,#c9ffd2,#46c46a 55%,#1b7a4b);color:#fff;box-shadow:0 0 26px #7ee08a;transform:scale(1.1)}
+.rkw-dots{display:flex;gap:4px}
+.rkw-dots i{width:20px;height:20px;border-radius:50%;background:#fff;border:2.5px solid var(--edge);transition:background .3s}
+.rkw-dots i.on{background:#ffd34a}
+/* --- 子ども --- */
+body[data-rk] .foot{display:none}
+body[data-rk] #app.wrap{max-width:none;padding:0}
+body[data-rk] header{position:fixed;top:10px;right:14px;z-index:30;padding:0;background:none;border:0;gap:8px}
+body[data-rk] header h1,body[data-rk] header .sp,body[data-rk] header .hx{display:none!important}
+body[data-rk] header .hbtn{border-radius:12px;box-shadow:0 4px 0 var(--edge)}
+.rkw{position:fixed;inset:0;z-index:1;display:grid;grid-template-columns:44% 56%;padding:14px 26px 20px;background:#9fd9f2 var(--rk-scene) center/cover no-repeat;color:var(--ink);overflow:hidden;font-family:var(--gf)}
+.rkw rt{font-family:'BIZ UDPGothic',sans-serif}
+.rkw button{font-family:var(--gf);font-weight:400}
+.rkw-l{position:relative;min-height:0}
+.rkw-l .rkui-route{position:absolute;left:4px;top:46px;z-index:2}
+.rkw-scn{position:absolute;left:50%;bottom:1%;height:82%;max-width:100%;aspect-ratio:420/470;transform:translateX(-50%)}
+.rkw-scn>svg{display:block;width:100%;height:100%;overflow:visible}
+.rkw-scn .ship .fl{display:none}
+.rkw-scn.fly .ship{animation:rkbob 1.8s ease-in-out infinite}.rkw-scn.fly .ship .fl{display:inline}
+.rkw-scn .fl2{animation:rkfl .3s steps(1,end) infinite}.rkw-scn .fl1{animation:rkfl .3s steps(1,end) infinite reverse}
+@keyframes rkbob{50%{transform:translateY(-8px)}}
+.rkw-scn.sputter .ship{animation:rksput 1.1s ease-in-out infinite;transform-origin:66% 70%}.rkw-scn.sputter .ship .fl{display:none}
+.rkw-scn.leak .rkui-tank .glass{animation:rkleakt .5s ease-out}
+@keyframes rkleakt{0%,40%{stroke:#ff6a1a}100%{}}
+.rkw-scn .rk-drip{top:88%;width:26px;height:34px;margin-left:-13px}
+.rkw-pct{position:absolute;left:16.4%;top:24%;transform:translateX(-50%);font-size:20px;padding:2px 18px;font-variant-numeric:tabular-nums}
+.rkw-r{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding-top:50px}
+.rkc{position:relative;width:100%;max-width:680px;background:linear-gradient(var(--cream1),var(--cream2));border:4px solid var(--edge);border-radius:22px;box-shadow:0 8px 0 var(--edge),0 18px 30px rgba(20,40,60,.25);padding:0 20px 18px}
+.rkc::before,.rkc::after{content:"";position:absolute;bottom:10px;width:10px;height:10px;border-radius:50%;background:#c79a5b;border:2px solid var(--edge)}
+.rkc::before{left:10px}.rkc::after{right:10px}
+.rkc-bar{margin:0 -20px 14px;padding:7px 20px;background:linear-gradient(#9a5f2a,#7a4518);border-bottom:4px solid var(--edge);border-radius:17px 17px 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff8e6;font-size:20px}
+.rkc-bar small{font-family:'BIZ UDPGothic',sans-serif;font-size:15px;font-weight:700;opacity:.9}
+.rkw #rkq{display:flex;flex-direction:column}
+.rkw #rkq .q{margin:0;padding:12px 14px 16px;border:4px solid var(--edge);border-radius:16px;outline:0;background:radial-gradient(120% 90% at 30% 20%,#167089,#0f5266);box-shadow:inset 0 4px 0 rgba(0,0,0,.25);color:#fff;text-align:center}
+.rkw #rkq .q::after{content:"";position:absolute;right:10px;top:8px;width:12px;height:12px;border-radius:50%;background:#7ee08a;border:2px solid #0a3240;box-shadow:0 0 6px #7ee08a}
+.rkw #rkq .q .qh{font-size:15px;color:#cdeef6;line-height:1.5}
+.rkw #rkq .q .big{font-family:var(--gf);font-weight:400;font-size:clamp(38px,9.5vh,80px);line-height:1.15;margin:2px 0}
+.rkw #rkq .q .big.long{font-size:clamp(22px,4.2vh,34px);line-height:1.5}.rkw #rkq .q .big.xlong{font-size:clamp(18px,3.4vh,26px);line-height:1.55}
+.rkw #rkq .q .small{font-family:'BIZ UDPGothic',sans-serif;font-size:17px;color:#cdeef6;margin-top:2px}
+.rkw #rkq .q .small:empty{display:none}
+.rkw #rkq .fb{order:1;align-self:center;position:relative;z-index:2;margin:-18px 0 -12px;padding:2px 18px;min-height:0;background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);border-radius:10px;box-shadow:0 4px 0 var(--edge);font-size:20px;font-weight:400;line-height:1.5;animation:none}
+.rkw #rkq .fb:empty{visibility:hidden}
+.rkw #rkq .fb.ok{color:var(--go);animation:rkfbp .3s cubic-bezier(.3,1.6,.6,1)}.rkw #rkq .fb.ng{color:#b3261e}
+.rkw #rkq .fb svg{width:22px;height:22px;vertical-align:-4px;margin-right:4px}
+@keyframes rkfbp{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.rkw #rkq .choices{order:2;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.rkw #rkq .choice{min-height:clamp(58px,10.5vh,84px);padding:8px 10px 8px 44px;border:4px solid var(--edge);outline:0;border-radius:16px;box-shadow:0 7px 0 var(--edge);font-family:var(--gf);font-weight:400;font-size:clamp(20px,4vh,32px);line-height:1.25;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);overflow:hidden}
+.rkw #rkq .choice::after{content:"";position:absolute;inset:6px 10px auto 46px;height:9px;border-radius:8px;background:rgba(255,255,255,.28);pointer-events:none}
+.rkw #rkq .choice .kh{left:9px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--cream1);border:2.5px solid var(--edge);color:var(--ink);font-family:var(--gf);font-weight:400;font-size:15px;line-height:23px;text-align:center;opacity:1;text-shadow:none}
+.rkw #rkq .ca{background:linear-gradient(#e25a47,var(--math))}.rkw #rkq .cb{background:linear-gradient(#4a86e6,var(--jp))}.rkw #rkq .cc{background:linear-gradient(#ffd85a,var(--soc));color:var(--ink);text-shadow:none}.rkw #rkq .cd{background:linear-gradient(#2f9a64,#1b7a4b)}
+.rkw #rkq .choice:active:not(.right):not(.wrong){transform:translateY(5px);box-shadow:0 2px 0 var(--edge)}
+.rkw #rkq .choice.wrong{opacity:.4;filter:saturate(.3);transform:translateY(5px);box-shadow:0 2px 0 var(--edge)}
+.rkw #rkq .choice.right{outline:5px solid #fff;outline-offset:-9px;filter:none}
+.rkw #rkq .choice.right .kh{background:var(--go);color:#fff}
+.rkc-boost{display:flex;align-items:center;gap:14px;margin-top:16px}
+.rkw-lamps{display:flex;gap:8px;padding:8px 10px;background:#3b2410;border:3px solid var(--edge);border-radius:12px}
+.rkw-lamps i{width:26px;height:26px;border-radius:50%;background:#6b5a48;border:2.5px solid #1e1206;transition:background .2s}
+.rkw-lamps i.on{background:radial-gradient(circle at 35% 35%,#fff7b0,#ffb300 60%,#e07800);box-shadow:0 0 10px #ffc24a;animation:rkfbp .3s cubic-bezier(.3,1.6,.6,1)}
+.rkw .rk-boost2{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;margin:0;border:4px solid var(--edge);border-radius:14px;box-shadow:0 6px 0 var(--edge);background:linear-gradient(#ffe27a,#ffb300);font-size:22px;color:var(--ink);cursor:pointer}
+.rkw .rk-boost2 .rks{width:34px;height:34px}
+.rkw .rk-boost2:not(:disabled){animation:rkready 1.2s ease-in-out infinite}
+@keyframes rkready{50%{box-shadow:0 6px 0 var(--edge),0 0 0 6px rgba(255,211,52,.6)}}
+.rkw .rk-boost2:disabled{background:linear-gradient(#e9e1cd,#d6cbb1);color:#6e5f49;cursor:default;opacity:1}
+.rkw .rk-boost2:disabled .rks{opacity:.45}
+.rkw .rk-boost2:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--edge)}
+/* 文字だけの 場面（はじまる・ぶそく・もういちど・クリア） */
+.rkw-card{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:0 26px 26px;max-width:600px}
+.rkw-card .rkc-bar{align-self:stretch;margin:0 -26px 12px}
+.rkw-big{font-size:clamp(30px,6vh,48px);line-height:1.3;color:var(--ink)}
+.rkw-card.bad .rkw-big{color:#b3500b}
+.rkw-sub{font-size:22px;line-height:1.5}
+.rkw-sub2{font-family:'BIZ UDPGothic',sans-serif;font-weight:700;font-size:17px;color:#6b5846}
+.rkw-cd{width:150px;height:150px;border-radius:50%;border:5px solid var(--edge);box-shadow:0 7px 0 var(--edge);background:linear-gradient(var(--cream1),var(--cream2));display:grid;place-items:center;font-size:84px;color:var(--ink);font-variant-numeric:tabular-nums}
+.rkw-medal{width:120px;height:120px;border-radius:50%;background:linear-gradient(#fff36b,#ffb300);border:4px solid var(--edge);box-shadow:0 6px 0 var(--edge);display:grid;place-items:center;animation:rkfbp .5s cubic-bezier(.3,1.6,.6,1)}
+.rkw-medal svg{width:76px;height:76px}
+.rkw .rk-tries .rks{width:44px;height:55px}
+/* せーので */
+.rkw-sy{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vh,22px)}
+.rkw-ttl{font-size:26px;padding:6px 30px}
+.rkw-hint{font-size:18px;color:#fff}
+.rkw-hint,.rkw .rk-hit,.rkw-tog,.rkh-sub,.rkh-bar>span{-webkit-text-stroke:5px var(--edge);paint-order:stroke fill;text-shadow:0 3px 0 var(--edge)}
+.rkw-rd{font-size:15px;padding:2px 20px}
+.rkw .rkw-big2{position:relative;width:clamp(170px,32vh,240px);height:clamp(170px,32vh,240px);border-radius:50%;padding:0;margin:0;cursor:pointer;background:radial-gradient(circle,#b8c4cc 0 62%,#7d8a92 63% 70%,#5d6a72 71%);border:5px solid var(--edge);box-shadow:0 9px 0 var(--edge);display:grid;place-items:center;touch-action:manipulation}
+.rkw .rkw-big2 i{width:70%;height:70%;border-radius:50%;background:radial-gradient(circle at 40% 32%,#ff8a74,#e2412b 55%,#a82414);border:5px solid var(--edge);box-shadow:0 9px 0 #6a1408,inset 0 -6px 0 rgba(0,0,0,.18);display:grid;place-items:center;font-style:normal;font-size:clamp(28px,5.4vh,40px);color:#fff;text-shadow:0 3px 0 var(--edge);transition:transform .06s,box-shadow .06s}
+.rkw .rkw-big2:active:not(:disabled) i{transform:translateY(7px);box-shadow:0 2px 0 #6a1408}
+.rkw .rkw-big2:disabled{cursor:default;opacity:1}
+.rkw .rkw-big2:disabled i{background:radial-gradient(circle at 40% 32%,#d9cfc0,#a99a86 60%,#857560);transform:translateY(7px);box-shadow:0 2px 0 #4a3a28}
+.rkw .rk-hit{min-height:36px;font-size:28px;color:#fff;text-shadow:0 3px 0 var(--edge),0 0 8px var(--edge)}
+.rkw .rk-hit.soft{font-size:20px;color:#fff}
+.rkw-tog{display:flex;align-items:center;gap:12px;font-size:18px;color:#fff;text-shadow:0 2px 0 var(--edge),0 0 6px var(--edge)}
+/* ほしを あつめよう */
+.rkw-st{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:680px;height:100%}
+.rkw .rkw-sky{position:relative;flex:1;width:100%;min-height:220px;overflow:hidden;border:4px solid var(--edge);border-radius:20px;box-shadow:0 7px 0 var(--edge);background:linear-gradient(rgba(14,16,52,.62),rgba(14,16,52,.62)),#1a1250 url('vendor/img/space/bg-star-sea-norocket-v2.webp') center/cover;touch-action:manipulation}
+.rkw-cd2{position:absolute;inset:0;display:grid;place-items:center;font-size:84px;color:#fff;text-shadow:0 4px 0 var(--edge);pointer-events:none}
+.rkw-cd2:empty{display:none}.rkw-cd2.cap{font-size:22px;padding:0 20px;text-align:center;line-height:1.5}
+.rkw-strow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;width:100%}.rkw-tog>span:first-child{white-space:nowrap}
+.rkw-got{font-size:22px;padding:4px 20px}.rkw-got .rks{width:30px;height:30px}
+/* おわり */
+.rkw-end{display:flex;align-items:center;justify-content:center;padding:60px 16px 24px;overflow:auto}
+.rkw-endc{width:min(100%,640px);max-height:100%;overflow:auto;padding:0 22px 20px;text-align:center;font-family:'BIZ UDPGothic',sans-serif}
+.rkw-endc .res{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;border-radius:0;padding:4px 0 0}
+.rkw-endc .num{font-family:var(--gf);font-weight:400;font-size:clamp(26px,4.6vh,38px);line-height:1.3;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}.rkw-endc .num.rk-an{font-size:clamp(20px,3.2vh,26px);color:#6b5846}
+.rkw-endc .note{font-family:var(--gf);font-size:18px}.rkw-endc .rkc-bar{font-family:var(--gf)}.rkw-endc .privacy{font-family:'BIZ UDPGothic',sans-serif;font-size:13px;color:#6b5846}.rkw-endc .rk-me{width:100%}.rkw-endc .actions{width:100%}
+.rkw-endc .rk-me{background:#fff;border:3px solid var(--edge);border-radius:14px;box-shadow:none;color:var(--ink);padding:10px;margin:10px 0}
+.rkw-endc .rk-me .small{color:#6b5846}.rkw-endc .rk-me .big2{font-family:var(--gf);font-weight:400;font-size:20px}
+.rkw-endc .rkui-route{justify-content:center;margin:12px 0 4px}
+@media (max-width:699px),(max-aspect-ratio:1/1){
+  .rkw{display:flex;flex-direction:column;padding:0}
+  .rkw-l{flex:1;min-height:170px}
+  .rkw-l .rkui-route{left:10px;top:40px;transform:scale(.62);transform-origin:0 0}
+  .rkw-scn{height:100%;bottom:0}
+  .rkw-pct{font-size:15px;padding:1px 16px;top:24%}.rkw-pct::before{left:3px}.rkw-pct::after{right:3px}.rkw-pct::before,.rkw-pct::after{width:5px;height:5px;margin-top:-2.5px;border-width:1.5px}
+  .rkw-r{flex:none;padding:0 8px 10px;justify-content:flex-end}
+  .rkc{padding:0 12px 12px;border-radius:18px}.rkc-bar{margin:0 -12px 10px;padding:5px 14px;font-size:16px;border-radius:13px 13px 0 0}
+  .rkw #rkq .q{padding:8px 10px 12px}.rkw #rkq .q .big{font-size:clamp(34px,7vh,56px)}
+  .rkw #rkq .choices{gap:10px;margin-top:14px}.rkw #rkq .choice{min-height:62px;padding:6px 6px 6px 34px;font-size:clamp(16px,5vw,22px);word-break:keep-all;overflow-wrap:anywhere}
+  .rkw #rkq .choice .kh{left:6px;width:24px;height:24px;margin-top:-12px;font-size:13px;line-height:19px}.rkw #rkq .choice::after{left:36px}
+  .rkw #rkq .q .qh{font-size:13px}
+  .rkc-boost{margin-top:12px;gap:10px}.rkw-lamps i{width:20px;height:20px}.rkw .rk-boost2{min-height:50px;font-size:18px}
+  .rkw-card{padding:0 14px 16px}.rkw-card .rkc-bar{margin:0 -14px 10px}
+  .rkw-r:has(.rkw-sy){padding-top:8px}.rkw-sy{gap:8px}.rkw .rkw-big2{width:clamp(150px,22vh,240px);height:clamp(150px,22vh,240px)}.rkw .rkw-big2 i{font-size:28px;white-space:nowrap}.rkw-ttl{font-size:21px}.rkui-sig{gap:10px;padding:10px 14px}.rkui-sig .l{width:60px;height:60px;font-size:30px}
+  .rkw[data-ph=st] .rkw-l{flex:0 0 92px;min-height:0}.rkw-strow{justify-content:center}.rkw-st{gap:10px}.rkw[data-ph=st] .rkw-scn{display:none}.rkw[data-ph=st] .rkw-r{flex:1}
+  .rkw-end{padding:56px 8px 12px}
+}
+@media (prefers-reduced-motion:reduce){.rkui-route .mk,.rkui-tank .wave,.rkui-tank .bub,.rkw-scn .ship,.rkw-scn .fl1,.rkw-scn .fl2,.rkw .rk-boost2,.rkw-lamps i.on,.rkw-medal,.rkw #rkq .fb.ok{animation:none!important}.rkui-tank .bub{opacity:0}.rkw-scn .fl2{opacity:0}.rkui-tank .lq{transition:none}}
+.res:has(.rks.big) .num{line-height:1.3}
+/* --- 大画面 --- */
+.rk-px .rkh{background:#9fd9f2 var(--rk-scene) center/cover no-repeat;color:var(--ink);font-family:var(--gf)}
+.rk-px .rkh rt{font-family:'BIZ UDPGothic',sans-serif}
+.rk-px .rkh-bg{display:none}
+.rkh-tl{position:absolute;left:22px;top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:46px;z-index:3}
+.rkh-tl .rkp{font-size:24px;padding:8px 26px}.rkh-tl .rkp .rks{width:26px;height:32px}
+.rkh-tl .rkui-route{margin-left:8px}
+.rkh-tl .rkui-route .md{width:64px;height:64px}.rkh-tl .rkui-route .md>svg:first-child{width:40px;height:40px}.rkh-tl .rkui-route .rope{width:30px}
+.rkh-dial{position:absolute;right:220px;top:150px;width:96px;height:96px;border-radius:50%;border:4px solid var(--edge);box-shadow:0 5px 0 var(--edge);background:conic-gradient(var(--sun) 0 var(--a,100%),var(--cream1) var(--a,100%) 100%);display:grid;place-items:center;z-index:3}
+.rkh-dial b{width:62px;height:62px;border-radius:50%;background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);display:grid;place-items:center;font-weight:400;font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.rkh-dial.warn b{color:#b3261e}
+.rkh-dial[hidden]{display:none}
+body:has(.rk-px) .px-menu summary{background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);font-family:var(--gf);font-weight:400;color:var(--ink)}
+.rk-px .rkh-gauge{right:46px;top:150px;width:auto;display:flex;flex-direction:column;align-items:center}
+.rk-px .rkh-gauge .rkui-tank{width:auto;height:min(420px,52vh);display:block;margin:0}
+.rk-px .rkh-gauge .gl{position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:20px;padding:4px 18px;margin:0;color:var(--ink);background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge)}
+.rk-px .rkh-gauge .gp{width:auto;margin:10px 0 0;font-size:34px;padding:2px 24px;color:var(--ink);background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);font-weight:400;font-variant-numeric:tabular-nums}
+.rk-px .rkh-gauge .rk-drip{top:auto;bottom:70px;left:50%}
+.rk-px .rkh-gauge.leak>svg{animation:rkleakh .5s ease-out}
+.rk-px .rkh-rocket{left:21%;width:200px;height:400px}
+.rk-px .rkh-pad{left:calc(21% - 110px);width:420px;height:70px;bottom:calc(5.5% + 96px)}
+.rk-px .rkh-mid{left:31%;right:170px;top:16px;width:auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.rkh-rib{position:relative;display:inline-block;margin:0 40px;padding:10px 36px 12px;white-space:nowrap;background:linear-gradient(#fff6dc,#ffe7a8);border:4px solid var(--edge);box-shadow:0 6px 0 var(--edge);font-size:clamp(22px,2vw,32px);line-height:1.35;color:var(--ink);text-align:center;isolation:isolate}
+.rkh-rib::before,.rkh-rib::after{content:"";position:absolute;top:12px;width:44px;height:100%;background:#f0a83a;border:4px solid var(--edge);z-index:-1}
+.rkh-rib::before{left:-32px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,28% 50%)}
+.rkh-rib::after{right:-32px;clip-path:polygon(0 0,100% 0,72% 50%,100% 100%,0 100%)}
+.rkh-rib.bad{background:linear-gradient(#ffe2c7,#ffbf8a)}.rkh-rib.bad::before,.rkh-rib.bad::after{background:#d9622b}
+.rkh-rib.gold{background:linear-gradient(#fff36b,#ffc21a)}
+.rkh-sub{font-size:26px;color:#fff;text-shadow:0 3px 0 var(--edge),0 0 8px var(--edge),0 0 2px var(--edge)}
+.rkh-cd{width:170px;height:170px;border-radius:50%;border:5px solid var(--edge);box-shadow:0 8px 0 var(--edge);background:linear-gradient(var(--cream1),var(--cream2));display:grid;place-items:center;font-size:100px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.rkh-cd:empty{display:none}
+.rkh-cd.go{color:var(--go);animation:rkgo .5s ease-out}
+.rkh-bar{display:flex;align-items:center;gap:12px;font-size:22px;color:#fff;text-shadow:0 2px 0 var(--edge),0 0 6px var(--edge)}
+.rkh-bar>div{width:min(420px,30vw);height:34px;background:var(--cream1);border:4px solid var(--edge);border-radius:12px;box-shadow:0 5px 0 var(--edge);overflow:hidden}
+.rkh-bar i{display:block;height:100%;width:0;background:linear-gradient(#ffc24a,#ff9422);transition:width .5s ease}
+.rkh-bar.star i{background:linear-gradient(#fff36b,#ffc21a)}
+.rk-px .rkui-sig .l{width:96px;height:96px;font-size:50px}
+.rkh-medal{width:130px;height:130px;border-radius:50%;background:linear-gradient(#fff36b,#ffb300);border:5px solid var(--edge);box-shadow:0 7px 0 var(--edge);display:grid;place-items:center;animation:rkfbp .5s cubic-bezier(.3,1.6,.6,1)}
+.rkh-medal svg{width:84px;height:84px}
+.rk-px .rkm-card.rkh-endc{max-width:600px;background:linear-gradient(var(--cream1),var(--cream2));border:5px solid var(--edge);border-radius:22px;box-shadow:0 8px 0 var(--edge);color:var(--ink);padding:14px 24px 18px}
+.rk-px .rkh-endc .rkm-end{font-family:var(--gf);font-weight:400;font-size:48px;color:var(--ink);text-shadow:none}
+.rk-px .rkh-endc h2{font-family:var(--gf);font-weight:400;font-size:30px;color:#6b5846}
+.rk-px .rkh-note span{font-family:var(--gf);font-weight:400;border-radius:10px;box-shadow:0 4px 0 var(--edge)}
+.rk-px .rkh-n{background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);color:var(--ink);font-weight:400}
+.rk-px .rkh-row [data-pid]{background:var(--cream1)}
+@media (prefers-reduced-motion:reduce){.rkh-cd.go,.rkh-medal{animation:none}.rkh-bar i{transition:none}}
 /* ===== ボスバトル・じんとりバトル（児童：スマホ 375px／先生：大画面 1024px〜） ===== */
 .bsk .q .big,.jnk .q .big{word-break:keep-all;overflow-wrap:anywhere}
 .bsart{width:100%;height:100%;display:block;overflow:visible}
@@ -3241,7 +3444,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/quizlib.js?v=b43d5f5f"></script>
 <script src="data/mathview.js?v=cdf1f036"></script>
 <script src="data/ngwords.js?v=8e481828"></script>
-<script src="data/cooplib.js?v=d79f8ece"></script>
+<script src="data/cooplib.js?v=57383e39"></script>
 <!-- 単元ごとの問題の型（単元から出題） -->
 <script src="data/gen/core.js?v=6d93eab5"></script>
 <script>window.RIKA_PUBLIC=true;</script>
@@ -3262,7 +3465,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/nekko.js?v=626823b1"></script><!-- ねっこの たんげん（もとに なる 単元へ あんない。表と えらびかた） --><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
 <script src="data/classlib.js?v=567d06c8"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=d31c3d00"></script>
+<script src="data/collection.js?v=130496b6"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -3772,7 +3975,7 @@ const TX={
  "dg.mas":["もっと じょうずに なった！"],"dg.mas.d":["+2を もらった 単元《たんげん》を、べつの 日《ひ》に 9わり 正解《せいかい》","+2を もらった たんげんを、べつの ひに 9わり せいかい"],
  "dg.rv":["わすれない ための ふくしゅう"],"dg.rv.d":["+3を もらった 単元《たんげん》を、べつの 日《ひ》に 9わり 正解《せいかい》（1日《にち》 2回《かい》まで）","+3を もらった たんげんを、べつの ひに 9わり せいかい（1にち 2かいまで）"],
  "dg.m100":["100マス 計算《けいさん》","100マス けいさん"],"dg.m100.d":["1日《にち》 3こまで","1にち 3こまで"],
- "dg.quiz":["先生《せんせい》の クイズや ゲームに さんか","せんせいの クイズや ゲームに さんか"],"dg.quiz.d":["3問《もん》 いじょう こたえると（1日《にち》 1回《かい》）","3もん いじょう こたえると（1にち 1かい）"],
+ "dg.quiz":["先生《せんせい》の クイズや ゲームに さんか","せんせいの クイズや ゲームに さんか"],"dg.quiz.d":["3問《もん》 いじょう せいかいすると（1日《にち》 1回《かい》）","3もん いじょう せいかいすると（1にち 1かい）"],
  "dg.note":[()=>`単元《たんげん》の どんぐりは「いつもの」と「タイムアタック」で もらえるよ。2学年《がくねん》 いじょう 下《した》の 単元《たんげん》は +1。`,()=>`たんげんの どんぐりは「いつもの」と「タイムアタック」で もらえるよ。`],
  "dg.n.first":["5問《もん》 いじょう こたえると +1","5もん いじょう こたえると +1"],"dg.n.can":[t=>`「${t}」を もういちど 7わり 正解《せいかい》で +2`,t=>`「${t}」を もういちど 7わり せいかいで +2`],"dg.n.mas":[t=>`「${t}」を 9わり 正解《せいかい》で +3`,t=>`「${t}」を 9わり せいかいで +3`],
  "dg.n.tmr":[t=>`あした「${t}」を もういちど 7わり 正解《せいかい》で +2`,t=>`あした「${t}」を もういちど 7わり せいかいで +2`],"dg.n.rv":[t=>`「${t}」の ふくしゅう 9わりで +1`],"dg.n.new":["ほかの 単元《たんげん》を 7わり 正解《せいかい》すると、べつの 日《ひ》に +2の チャンス","ほかの たんげんを 7わり せいかいすると、べつの ひに +2の チャンス"],
@@ -3919,8 +4122,9 @@ const TX={
  "rk.dest":[i=>["くも","そら","うちゅう","つき","ほし"][i]||""],
  "rk.q":["問題《もんだい》に 答《こた》えて ねんりょうを ためよう！","もんだいに こたえて ねんりょうを ためよう！"],
  "rk.fuel":["みんなの エネルギー"],
- "rk.right":["⭕ せいかい！ ねんりょう ＋5"],
- "rk.wrong":[a=>`ちょうせん ＋1！ こたえは ${a}`],
+ "rk.right":["せいかい！ ねんりょう ＋5"],
+ "rk.wrong":[a=>`こたえは ${a}`],"rk.leak":[a=>`ねんりょうが もれた！ こたえは ${a}`],
+ "rk.short":["ねんりょう ぶそく！"],"rk.short.h":["よく よんで こたえよう"],"rk.short.again":["おなじ ステージを もういちど"],"rk.short.last":["ここまで！"],
  "rk.cap":["みんなの ばん！ ほかの 人《ひと》を おうえんしよう","みんなの ばん！ ほかの ひとを おうえんしよう"],
  "rk.boost":["ブースト！"],"rk.boosted":["ブースト ありがとう！"],
  "rk.boost.h":["3もん せいかいで ブースト！","3もん せいかいで ブースト！"],
@@ -3976,7 +4180,7 @@ const TX={
  "bs.tdl":["みんなの くすぐりパワー"],
  "bs.dn":[n=>`おいはらった ${n}ひき`],"bs.dnl":["おいはらった"],"bs.dnk":[n=>`${n}ひき`],
  "bs.hit":[n=>`⭕ せいかい！ くすぐり ＋${n}`],
- "bs.wrong":[a=>`ちょうせん ＋1！ こたえは ${a}`],
+ "bs.wrong":[a=>`こたえは ${a}`],"bs.heal":[a=>`ボスが げんきを とりもどした！ こたえは ${a}`],
  "bs.ko":["⭕ さいごの ひとくすぐり！ ボスが わらって にげだした！"],
  "bs.run":["わらいすぎて にげていった！"],
  "bs.next":["つぎの ボスが くるよ…"],
@@ -8418,6 +8622,7 @@ function renderLobby(){
   listen(NET.code,s=>{
     LRETRY=0;
     if(typeof s.rd==="number"){ if(LRD&&LRD.rd!==s.rd) kidRoundReset(); LRD={code:NET.code,rd:s.rd}; }
+    if(s.mode!=="rocket"||s.status==="lobby") delete document.body.dataset.rk;      // ロケットの 全面の 画面は ロケットの あいだだけ
     if(s.mode==="rocket"&&s.status!=="lobby"){ if(typeof s.me!=="string") return kickedView(); return rkKidState(s); }
     if(isCoB(s.mode)&&s.status!=="lobby"){ if(typeof s.me!=="string") return kickedView(); return ckKidState(s); }      // ボスバトル・じんとり：同じく対戦中は一覧が来ない      // 協力モード：対戦中は人の一覧が来ない。自分の名前（me）が無ければ、へやから出された
     if(!s.players.some(p=>p.pid===NET.pid)) return kickedView();       // 先生が へやから だした
@@ -8895,7 +9100,7 @@ function renderHost(){
 const COOP=window.MH_COOP;
 const RKMODE={id:"rocket",ico:"🚀"}; tget(RKMODE,"t","m.rocket.t"); tget(RKMODE,"d","m.rocket.d");
 let RK=null, RKH=null;
-const rkArt=()=>loadScript("data/rocket-art.js?v=652f36a6",()=>!!document.getElementById("rocket-art"));
+const rkArt=()=>loadScript("data/rocket-art.js?v=8824043c",()=>!!document.getElementById("rocket-art"));
 const rkSvg=(id,vb,c)=>`<svg class="${c||"rks"}" viewBox="${vb}" aria-hidden="true" focusable="false"><use href="#${id}"/></svg>`;
 const RK_SCENES=["bg-launch-norocket.webp","bg-clouds-norocket.webp","bg-upper-sky-norocket.webp","bg-space-norocket.webp","bg-moon-norocket.webp","bg-star-sea-norocket-v2.webp"];
 const rkSceneUrl=i=>`url("vendor/img/space/${RK_SCENES[Math.max(0,Math.min(5,i))]}")`;
@@ -8914,46 +9119,73 @@ function rkKidState(s){
   const key=co.ph+":"+co.sg+":"+(co.mg?co.mg.k+co.mg.a:"");
   if(K.key!==key){ if(K.co.ph==="play"&&K.boostSg!==K.co.sg){ K.boostSg=K.co.sg; K.stageOk=0; K.boostUsed=0; } K.key=key; rkKidDraw(); } else rkKidLive();
 }
-function rkHead(){
-  const K=RK, co=K.co;
-  return `<div class="rk-hd"><span>🚀 ${T("rk.stage",co.sg+1,co.ns)}</span><span class="note">${T("l.room")} ${esc(K.s.code)}</span></div>`;
+/* ねんりょうが もれる しずく（まちがいの あと。小さな 反応：音は ふやさない・ゆれない・0.7秒で きえる） */
+const RK_DROP=`<svg viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path d="M12 2C9 9 3 14 3 21a9 9 0 0 0 18 0c0-7-6-12-9-19z" fill="#ffb36b" stroke="#16372a" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 20a4.5 4.5 0 0 0 3 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg>`;
+function rkDrip(host,leftPct,n){
+  if(!host||reduceMotion()) return;
+  for(let i=0;i<(n||1);i++){ const d=document.createElement("span"); d.className="rk-drip"; d.innerHTML=RK_DROP;
+    d.style.left=`calc(${Math.max(2,Math.min(98,leftPct))}% + ${i*14-((n||1)-1)*7}px)`; d.style.animationDelay=i*90+"ms";
+    host.appendChild(d); setTimeout(()=>d.remove(),1100+i*90); }
 }
-const rkGaugeK=co=>`<div class="rk-kg"><span>${T("rk.fuel")}</span><div class="rk-hbar"><i id="rkg" style="width:${co.p}%"></i></div><b id="rkgp">${co.p}％</b></div>`;
+function rkFlash(el,cls){ if(!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el._ft); el._ft=setTimeout(()=>el.classList.remove(cls),700); }
+const RK_OK=`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>`;
+const rkTries=tl=>`<div class="rk-tries" aria-label="のこり ${tl}">${[0,1,2].map(i=>rkSvg("rk-rocket","0 0 120 150","rks"+(i<tl?"":" used"))).join("")}</div>`;
+function rkHead(){      // 計器パネルの 木の 帯：ステージと へやの 番号
+  const K=RK, co=K.co;
+  return `<div class="rkc-bar"><span>${T("rk.stage",Math.min(co.sg+1,co.ns),co.ns)}</span><small>${T("l.room")} ${esc(K.s.code)}</small></div>`;
+}
+const rkFuel=co=>co.ph==="play"||co.ph==="short"?co.p:co.ph==="mini"||co.ph==="clear"?100:0;
+/* 左：行き先の 道と 発射台の 場面（タンクの 液＝クラスの ねんりょう）。2つめの ステージからは 空の 上を とぶ */
+function rkLeft(){
+  const co=RK.co, sc=rkScn(co,co.ph==="clear"?co.st:co.sg), f=rkFuel(co), fly=co.ph==="clear"||(sc>0&&co.ph!=="short");
+  return `<div class="rkw-l">${RKUI.route(co.ns,co.st,co.sg,false)}
+    <div class="rkw-scn${fly?" fly":""}${co.ph==="short"?" sputter":""}" id="rkscn">${RKUI.scene(f/100,sc>0)}<span class="rkp rkw-pct" id="rkgp">${f}％</span></div></div>`;
+}
+const rkWrap=(ph,right)=>`<div class="rkw" data-ph="${ph}">${rkLeft()}<div class="rkw-r">${right}</div></div>`;
+const rkDots=(p,id)=>`<span class="rkw-dots"${id?` id="${id}"`:""} aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<Math.round(p/10)?"on":""}"></i>`).join("")}</span>`;
+function rkLamps(){      // ブースト：正解 1つで ランプが 1つ つく。3つで ボタンが 光る
+  const K=RK; if(!K) return; const n=Math.max(0,Math.min(3,K.stageOk-K.boostUsed*3)), ready=n>=3;
+  document.querySelectorAll("#rklamps i").forEach((l,i)=>l.classList.toggle("on",i<n));
+  const b=$("#rkb"); if(b){ b.disabled=!ready; const s=b.querySelector("span"), t=T(ready||!K.boostUsed?"rk.boost":"rk.boosted"); if(s.textContent!==t) s.textContent=t; }
+}
 function rkKidDraw(){
   const K=RK, co=K.co, m=co.mg; rkKidStop();
+  document.body.dataset.rk="1";      // ヘッダーの ロゴ・下の リンクを 出さない（ふりがな・音の ボタンだけ 右上に のこす）
   app.style.setProperty("--rk-scene",rkSceneUrl(rkScn(co,co.ph==="clear"?co.st:co.sg)));
   if(co.ph==="count"){
-    app.innerHTML=`<div class="play rkk">${rkHead()}<div class="q"><div>${T("n.soon")}</div><div class="countdown" id="rkcd"></div></div></div>`;
+    app.innerHTML=rkWrap("count",`<div class="rkc rkw-card">${rkHead()}<div class="rkw-big">${T("n.soon")}</div><div class="rkw-cd" id="rkcd"></div></div>`);
     const tick=()=>{ const c=$("#rkcd"); if(c){ const n=Math.max(0,Math.ceil((K.co.ae-rkNow())/1000)); if(c.textContent!==String(n)){ if(n>0) sfx("tick"); c.textContent=n; } } };
     tick(); timerId=setInterval(tick,100);
   } else if(co.ph==="play"){
-    const ready=K.stageOk-K.boostUsed*3>=3;
-    app.innerHTML=`<div class="play rkk">${rkHead()}${rkGaugeK(co)}<div class="rk-qh">${T("rk.q")}</div><div id="rkq"></div>
-      <button type="button" class="btn rk-boost" id="rkb"${ready?"":" disabled"}>${rkSvg("rk-bolt","0 0 64 64","rks sm")}<span>${T(ready?"rk.boost":"rk.boosted")}</span></button><div class="rk-sc">${T("rk.boost.h")}</div></div>`;
-    $("#rkb").onclick=rkBoost; rkShowQ();
+    app.innerHTML=rkWrap("play",`<div class="rkc">${rkHead()}<div id="rkq"></div>
+      <div class="rkc-boost"><span class="rkw-lamps" id="rklamps" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="rk-boost2" id="rkb" disabled aria-label="${T("rk.boost.h")}">${rkSvg("rk-bolt","0 0 64 64")}<span>${T("rk.boost")}</span></button></div></div>`);
+    $("#rkb").onclick=rkBoost; rkLamps(); rkShowQ();
   } else if(co.ph==="mini"&&m.k==="sy"){
-    app.innerHTML=`<div class="play rkk rkm">${rkHead()}<div class="q"><div class="big">${T("rk.sy")}</div><div class="small">${T("rk.sy.h")}</div></div>
-      <div class="rk-rd" id="rkrd"></div><div class="rk-beat" id="rkbeat" aria-hidden="true"></div><div class="rk-hit" id="rkhit" aria-live="polite"></div>
-      <button type="button" class="rk-press" id="rkpress">${rkSvg("rk-ring","0 0 64 64")}<span>${T("rk.press")}</span></button>
-      <div class="rk-sc">${T("rk.class")}</div><div class="rk-hbar big"><i id="rkmp" style="width:${m.p}%"></i></div></div>`;
+    app.innerHTML=rkWrap("sy",`<div class="rkw-sy"><span class="rkp rkw-ttl">${T("rk.sy")}</span>${RKUI.sig()}<div class="rkw-hint">${T("rk.sy.h")}</div>
+      <span class="rkp rkw-rd" id="rkrd"></span><span class="rk-beat" id="rkbeat" hidden></span>
+      <button type="button" class="rkw-big2" id="rkpress" aria-label="${T("rk.press")}"><i>${T("rk.press")}</i></button>
+      <div class="rk-hit" id="rkhit" aria-live="polite"></div><div class="rkw-tog"><span>${T("rk.class")}</span>${rkDots(m.p,"rkmp")}</div></div>`);
     $("#rkpress").onclick=rkPress; rkSyTick(); timerId=setInterval(rkSyTick,60);
   } else if(co.ph==="mini"){
     K.nextStar=0; K.gotMini=0;
-    app.innerHTML=`<div class="play rkk rkm">${rkHead()}<div class="q"><div class="big">${T("rk.st")}</div><div class="small">${T("rk.st.h")}</div></div>
-      <div class="rk-sc" id="rkcd2"></div><div class="rk-sky" id="rksky"></div><div class="rk-got">${rkSvg("rk-gem","0 0 48 48")}<span id="rkgot">${T("rk.got",0)}</span></div>
-      <div class="rk-sc">${T("rk.class")}</div><div class="rk-hbar big star"><i id="rkmp" style="width:${m.p}%"></i></div></div>`;
+    app.innerHTML=rkWrap("st",`<div class="rkw-st"><span class="rkp rkw-ttl">${T("rk.st")}</span>
+      <div class="rk-sky rkw-sky" id="rksky"><div class="rkw-cd2" id="rkcd2"></div></div>
+      <div class="rkw-strow"><span class="rkp rkw-got">${rkSvg("rk-gem","0 0 48 48")}<span id="rkgot">${T("rk.got",0)}</span></span><div class="rkw-tog"><span>${T("rk.class")}</span>${rkDots(m.p,"rkmp")}</div></div></div>`);
     timerId=setInterval(rkStTick,100); K.fl=setInterval(rkFlush,400);
+  } else if(co.ph==="short"){      // ねんりょう ぶそく：ロケットが ぷすぷす。ためた ねんりょうは そのままで、同じ ステージを もういちど（のこりは ロケットの 数）
+    app.innerHTML=rkWrap("short",`<div class="rkc rkw-card bad">${rkHead()}<div class="rkw-big">${T("rk.short")}</div><div class="rkw-sub">${T(co.tl>0?"rk.short.again":"rk.short.last")}</div>${rkTries(co.tl)}<div class="rkw-sub2">${T("rk.short.h")}</div></div>`);
   } else if(co.ph==="again"){
-    app.innerHTML=`<div class="play rkk">${rkHead()}<div class="q">${rkSvg("rk-rocket","0 0 120 150","rks big")}<div class="big">${T("rk.again")}</div><div class="small">${T("rk.again.h")}</div></div></div>`;
+    app.innerHTML=rkWrap("again",`<div class="rkc rkw-card">${rkHead()}<div class="rkw-big">${T("rk.again")}</div><div class="rkw-sub">${T("rk.again.h")}</div></div>`);
   } else if(co.ph==="clear"){
     rkAudio("clear"); party();
-    app.innerHTML=`<div class="play rkk">${rkHead()}<div class="q">${rkSvg("rk-rocket","0 0 120 150","rks big")}<div class="big">${T("rk.clear",co.st)}</div><div class="small">${T("rk.reach",T("rk.dest",rkDest(co,co.st-1)))}</div></div></div>`;
+    app.innerHTML=rkWrap("clear",`<div class="rkc rkw-card">${rkHead()}<div class="rkw-medal">${RKUI.ICON[rkDest(co,co.st-1)]}</div><div class="rkw-big">${T("rk.clear",co.st)}</div><div class="rkw-sub">${T("rk.reach",T("rk.dest",rkDest(co,co.st-1)))}</div></div>`);
   }
 }
 function rkKidLive(){
-  const K=RK, co=K.co, g=$("#rkg"), p=$("#rkmp");
-  if(g){ g.style.width=co.p+"%"; const t=$("#rkgp"); if(t) t.textContent=co.p+"％"; }
-  if(p&&co.mg) p.style.width=co.mg.p+"%";
+  const K=RK, co=K.co, f=rkFuel(co), sc=$("#rkscn");
+  if(sc){ RKUI.fill(sc,f/100); const t=$("#rkgp"); if(t&&t.textContent!==f+"％") t.textContent=f+"％"; }
+  const d=$("#rkmp"); if(d&&co.mg){ const n=Math.round(co.mg.p/10); [...d.children].forEach((x,i)=>x.classList.toggle("on",i<n)); }
 }
 /* --- 問題タイム --- */
 function rkLoadMine(){
@@ -8971,10 +9203,10 @@ function rkShowQ(){
   if(s.game==="mine"&&!MINE) return rkLoadMine();
   const q=K.cur=(s.game==="mine"?genMine():genChoice(s.game,s.g)); K.lock=false;
   const cls=["ca","cb","cc","cd"];
-  box.innerHTML=`<div class="q"><div class="big${qLong(q.q)}">${q.rich?"":esc(q.q)}${spkBtn(s.game,q.q)}</div><div class="small">${esc(q.small||"")}</div></div>
+  box.innerHTML=`<div class="q"><div class="qh">${T("rk.q")}</div><div class="big${qLong(q.q)}">${q.rich?"":esc(q.q)}${spkBtn(s.game,q.q)}</div><div class="small">${esc(q.small||"")}</div></div>
     <div class="fb" id="fb" aria-live="polite"></div>
     <div class="choices">${q.ch.map((c,i)=>`<button class="choice ${cls[i]}" data-c="${esc(c)}"><span class="kh" aria-hidden="true">${i+1}</span>${q.rich?"":chLabel(c,q)}</button>`).join("")}</div>`;
-  if(q.rich){ box.querySelector(".big").prepend(rubyNode(q.q)); box.querySelectorAll(".choice").forEach((b,i)=>b.append(rubyNode(q.ch[i]))); }
+  if(q.rich){ box.querySelector(".big").prepend(rubyNode(q.q)); box.querySelectorAll("#rkq .choice").forEach((b,i)=>b.append(rubyNode(q.ch[i]))); }
   box.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>rkPick(b));
 }
 function rkPick(b){
@@ -8984,17 +9216,19 @@ function rkPick(b){
   K.ans++; if(right){ K.ok++; K.stageOk++; }
   sfx(right?"ok":"ng");
   const fb=$("#fb"), ans=q.rich?QZ.plain(q.a):q.a;
-  if(fb){ fb.className="fb "+(right?"ok":"ng"); fb.textContent=right?T("rk.right"):T("rk.wrong",ans); }
+  if(fb){ fb.className="fb "+(right?"ok":"ng"); if(right) fb.innerHTML=RK_OK+T("rk.right"); else fb.textContent=T("rk.wrong",ans); }
   api("act",{...NET,op:"cans",ok:right,k:++K.k}).then(r=>{
-    if(RK===K&&r&&r.cap){ const f=$("#fb"); if(f){ f.className="fb ok"; f.textContent=T("rk.cap"); } }      // 1人の上限：数字は見せず「みんなの ばん！」
+    if(RK!==K||!r) return;
+    if(r.cap){ const f=$("#fb"); if(f){ f.className="fb ok"; f.textContent=T("rk.cap"); } }      // 1人の上限：数字は見せず「みんなの ばん！」
+    if(r.leak>0){ const f=$("#fb"); if(f&&!right) f.textContent=T("rk.leak",ans); const sc=$("#rkscn"); if(sc){ rkFlash(sc,"leak"); rkDrip(sc,16.4,1); } }      // まちがい：自分の ねんりょうが もれた（ほかの子の 分は へらない）
   }).catch(()=>{});
-  const boostBtn=$("#rkb"); if(boostBtn&&K.stageOk-K.boostUsed*3>=3){ boostBtn.disabled=false; boostBtn.querySelector("span").textContent=T("rk.boost"); }
+  rkLamps();
   setTimeout(()=>{ if(RK===K&&K.co.ph==="play") rkShowQ(); },right?1300:2600);      // 答えのあとは 1.3秒（まちがいは 2.6秒）あける
 }
 function rkBoost(){
   const K=RK; if(!K||K.co.ph!=="play"||K.stageOk-K.boostUsed*3<3) return;
   K.boostUsed++; K.boo++; sfx("ok");
-  const b=$("#rkb"); if(b){ b.disabled=true; b.querySelector("span").textContent=T("rk.boosted"); }
+  rkLamps();
   api("act",{...NET,op:"boost"}).catch(()=>{});
 }
 /* --- せーので はっしゃ：3・2・1 の「1」を先生の時計で合わせる --- */
@@ -9009,7 +9243,7 @@ function rkSyTick(){
   const el=$("#rkbeat"); if(!el) return;
   let txt="", go=false;
   if(d>2000) txt="・・・"; else if(d>1000) txt="3"; else if(d>0) txt="2"; else if(d>-800){ txt="1"; go=true; }
-  if(el.textContent!==txt) el.textContent=txt;
+  if(el.textContent!==txt){ el.textContent=txt; RKUI.sigSet(document.querySelector(".rkw .rkui-sig"),txt); }
   el.classList.toggle("go",go);
   const rd=$("#rkrd"); if(rd) rd.textContent=(i+1)+" / "+SY.ROUNDS;
   const pb=$("#rkpress"); if(pb) pb.disabled=!!K.pressed[m.s+":"+i];
@@ -9029,7 +9263,7 @@ function rkStTick(){
   const K=RK; if(!K||K.co.ph!=="mini"||K.co.mg.k!=="st") return;
   const m=K.co.mg, now=rkNow(), t1=m.s+COOP.ST.LEAD, cd=$("#rkcd2");
   if(now<t1){ if(cd) cd.textContent=Math.max(0,Math.ceil((t1-now)/1000)); return; }
-  if(cd&&K.capShown!==m.s) cd.textContent="";
+  if(cd&&K.capShown!==m.s&&cd.textContent) cd.textContent="";
   if(now>=m.e) return;
   if(now>=K.nextStar){ rkSpawn(); K.nextStar=now+600+rnd(500); }
 }
@@ -9045,38 +9279,33 @@ function rkSpawn(){
 function rkFlush(){
   const K=RK; if(!K||K.pend<=0||K.flushing) return;
   const n=Math.min(5,K.pend); K.pend-=n; K.flushing=true;
-  api("act",{...NET,op:"mini",n}).then(r=>{ K.flushing=false; if(RK===K&&r&&r.cap&&K.co.mg){ K.capShown=K.co.mg.s; const c=$("#rkcd2"); if(c) c.textContent=T("rk.cap"); } }).catch(()=>{ K.flushing=false; K.pend+=n; });
+  api("act",{...NET,op:"mini",n}).then(r=>{ K.flushing=false; if(RK===K&&r&&r.cap&&K.co.mg){ K.capShown=K.co.mg.s; const c=$("#rkcd2"); if(c){ c.classList.add("cap"); c.innerHTML=T("rk.cap"); } } }).catch(()=>{ K.flushing=false; K.pend+=n; });
 }
 function rkKidEnd(){
   const K=RK; if(K.ended) return; K.ended=true; rkKidStop();
   const st=K.co.res?K.co.res.st:K.co.st, an=K.co.res?K.co.res.an:0;
   sfx("medal"); party();
-  const colHtml=COLOK?colRun({units:[],answered:K.ans,correct:K.ok,quiz:true,rocket:true,quiet:K.s.nh!==0}):"";      // 部屋の「ひろばを出さない」（初期値）のときは、どんぐりの行も「ひろばを みる」も出さない      // どんぐり：3問以上こたえた子に +2（1日1回）。成功しても ふえない
+  const colHtml=COLOK?colRun({units:[],answered:K.ans,correct:K.ok,quiz:true,rocket:true,quiet:K.s.nh!==0}):"";      // 部屋の「ひろばを出さない」（初期値）のときは、どんぐりの行も「ひろばを みる」も出さない      // どんぐり：3問以上 正解した子に +2（1日1回）。成功しても ふえない
   const mine=[K.ok?T("rk.me.ok",K.ok):"",K.boo?T("rk.me.bo",K.boo):"",K.hit?T("rk.me.hit",K.hit):"",K.got?T("rk.me.st",K.got):""].filter(Boolean);
-  app.innerHTML=`<div class="play"><div class="res">${rkSvg("rk-rocket","0 0 120 150","rks big")}<div class="num">${st>0?T("rk.end",st):T("rk.end0")}</div><div class="note">${T(st>0?"rk.end.h":"rk.end.h0")}</div>${an>0?`<div class="num rk-an">${T("rk.an",an)}</div>`:""}
+  document.body.dataset.rk="1"; app.style.setProperty("--rk-scene",rkSceneUrl(rkScn(K.co,st)));
+  app.innerHTML=`<div class="rkw rkw-end" data-ph="end"><div class="rkc rkw-endc"><div class="rkc-bar"><span>${T("rk.name")}</span><small>${T("l.room")} ${esc(K.s.code)}</small></div>${RKUI.route(K.co.ns,st,-1,true)}<div class="res"><div class="num">${st>0?T("rk.end",st):T("rk.end0")}</div><div class="note">${T(st>0?"rk.end.h":"rk.end.h0")}</div>${an>0?`<div class="num rk-an">${T("rk.an",an)}</div>`:""}
     <div class="q rk-me"><div class="small">${T("rk.me")}</div>${(mine.length?mine:[T("rk.me.none")]).map(x=>`<div class="big2">${esc(x)}</div>`).join("")}</div>
-    ${colHtml}<div class="actions"><button class="btn again" onclick="go('#home')">${T("n.home")}</button></div></div>${privacy()}</div>`;
+    ${colHtml}<div class="actions"><button class="btn again" onclick="go('#home')">${T("n.home")}</button></div></div>${privacy()}</div></div>`;
 }
 
 /* --- 先生の大画面 --- */
-const rkGaugeSvg=()=>`<svg viewBox="0 0 104 360" aria-hidden="true" focusable="false"><defs><clipPath id="rkclip"><rect x="10" y="8" width="84" height="344" rx="34"/></clipPath></defs>
-  <rect x="6" y="4" width="92" height="352" rx="40" fill="#fff" stroke="var(--edge)" stroke-width="4"/>
-  <g clip-path="url(#rkclip)"><rect id="rkfill" x="10" y="8" width="84" height="344" fill="var(--sun)"/>
-  ${[1,2,3,4].map(i=>`<path d="M10 ${8+344*i/5}h84" stroke="var(--edge)" stroke-width="3" stroke-dasharray="6 6" opacity=".55"/>`).join("")}</g>
-  <rect x="6" y="4" width="92" height="352" rx="40" fill="none" stroke="var(--edge)" stroke-width="4"/></svg>`;
 function rkHostBuild(px,s){
   popInit(); M=null;
   const R=RKH={s,co:null,off:0,row:[],bbi:0,key:"",iv:0,bn:0,bt:0,scene:-1,evSeen:-1};
   px.className="px rk-px";
   px.innerHTML=`<div class="rkh" id="rkh">
-    <svg class="rkh-bg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use id="rkbg" href="#rk-bg0"/></svg>
-    <div class="rkh-top"><span>🚀 ${T("rk.name")}</span><span id="rkst"></span><span class="rkh-t3" id="rkt"></span></div>
-    <div class="rkh-dots" id="rkdots">${[0,1,2,3,4].map(i=>`<i></i>`).join("")}</div>
+    <div class="rkh-tl"><span class="rkp">${rkSvg("rk-rocket","0 0 120 150")}${T("rk.name")}</span><div id="rkroute"></div></div>
+    <div class="rkh-dial" id="rkdial" hidden><b id="rkt"></b></div>
     <div class="rkh-note" id="rknote"></div>
     <svg class="rkh-pad" id="rkpad" viewBox="0 0 360 60" aria-hidden="true" focusable="false"><use href="#rk-pad"/></svg>
     <div class="rkh-rocket" id="rkr"><svg viewBox="0 0 120 240" aria-hidden="true" focusable="false"><use id="rkside" href="#rk-side" x="0" y="0" width="120" height="150" style="display:none"/><use href="#rk-rocket" x="0" y="0" width="120" height="150"/>
       <use class="fl1" href="#rk-fl1" x="33" y="134" width="54" height="81"/><use class="fl2" href="#rk-fl2" x="33" y="134" width="54" height="81"/></svg></div>
-    <div class="rkh-gauge"><div class="gl">${T("rk.fuel")}</div>${rkGaugeSvg()}<div class="gp" id="rkgp"></div></div>
+    <div class="rkh-gauge" id="rkgauge"><span class="rkp gl">${T("rk.fuel")}</span>${RKUI.tank(150,420,0)}<span class="rkp gp" id="rkgp"></span></div>
     <div class="rkh-mid" id="rkmid"></div>
     <div class="rkh-n" id="rkn"></div><div class="rkh-row" id="rkrow"></div></div>`;
   R.iv=setInterval(rkHostFrame,100);
@@ -9105,15 +9334,17 @@ function rkHostUpd(s){
   R.s=s; R.co=co; R.off=s.now-Date.now();
   const $$=id=>document.getElementById(id), fin=co.ph==="clear"||co.ph==="end";
   const scene=fin?co.st:co.sg;
-  if(scene!==R.scene){ R.scene=scene; $$("rkh").style.setProperty("--rk-scene",rkSceneUrl(rkScn(co,scene))); $$("rkbg").setAttribute("href","#rk-bg"+rkScn(co,scene)); $$("rkpad").style.display=scene===0?"":"none"; }
-  const k5=5/co.ns, alt=(fin?co.st:co.sg+(co.ph==="play"?co.p/100*.6:.8))*k5;
+  if(scene!==R.scene){ R.scene=scene; $$("rkh").style.setProperty("--rk-scene",rkSceneUrl(rkScn(co,scene))); $$("rkpad").style.display=scene===0?"":"none"; }
+  const k5=5/co.ns, alt=(fin?co.st:co.st===0?0:co.sg+(co.ph==="play"?co.p/100*.6:.8))*k5;      // 1つめの ステージが おわるまでは 発射台の 上
   const r=$$("rkr"); r.style.bottom=(5.5+alt/5*34.5)+"%"; r.style.transform=`scale(${(.8+.05*co.st*k5).toFixed(2)})`;
   r.classList.toggle("shake",co.ph==="count"||co.ph==="clear");
-  r.classList.toggle("idle",co.st===0&&(co.ph==="count"||(co.ph==="play"&&co.p<10)));      // 発射台にいるあいだは炎を出さない
+  r.classList.toggle("sputter",co.ph==="short");
+  r.classList.toggle("idle",co.st===0&&co.ph!=="clear"&&co.ph!=="end");      // 発射台にいるあいだは炎を出さない
   $$("rkside").style.display=co.st*k5>=2?"":"none";
-  $$("rkst").textContent=co.ph==="end"?"おわり":`${Math.min(co.sg+1,co.ns)} / ${co.ns}`;
-  [...$$("rkdots").children].forEach((d,i)=>{ d.style.display=i<co.ns?"":"none"; d.className=i<co.st?"done":(i===co.sg&&co.ph!=="end"?"cur":""); });
-  const p=co.ph==="mini"||fin?100:co.p; if(co.ph==="play"&&co.p>=100&&R.lastP<100) rkAudio("energy-full"); R.lastP=co.p; $$("rkfill").style.transform=`scaleY(${p/100})`; $$("rkgp").textContent=p+"％";
+  const rk=co.ns+":"+co.st+":"+co.sg+":"+(co.ph==="end"); if(R.rk!==rk){ R.rk=rk; $$("rkroute").innerHTML=RKUI.route(co.ns,co.st,co.sg,co.ph==="end"); }      // 行き先の 道
+  const p=co.ph==="mini"||fin?100:co.p; if(co.ph==="play"&&co.p>=100&&R.lastP<100) rkAudio("energy-full");
+  if(co.ph==="play"&&R.lastPh==="play"&&co.p<R.lastP&&Date.now()-(R.lastLeak||0)>600){ R.lastLeak=Date.now(); const gg=document.querySelector("#rkh .rkh-gauge"); rkFlash(gg,"leak"); rkDrip(gg,50,Math.min(3,R.lastP-co.p+1)); }      // まちがいで もれた：しずくが おちる（1〜3つ）
+  R.lastP=co.p; R.lastPh=co.ph; RKUI.fill($$("rkgauge"),p/100); $$("rkgp").textContent=p+"％";
   $$("rkn").textContent=T("rk.h.n",co.n);
   if(co.ev&&co.ev.t==="bo"&&co.ev.id!==R.evSeen){ R.bn=1; R.bt=Date.now()+3500; }
   R.evSeen=co.ev?co.ev.id:-1;
@@ -9121,13 +9352,15 @@ function rkHostUpd(s){
   if(key!==R.key){
     if((R.key.startsWith("count")&&co.ph==="play")||co.ph==="clear") sfx("launch");      // 3・2・1 のあとの はっしゃ／ステージクリアで上へ
     R.key=key; const mid=$$("rkmid");
-    if(co.ph==="count") mid.innerHTML=`<div class="rkm-card"><h2>${T("rk.h.soon")}</h2><div class="rkm-big" id="rkbig"></div></div>`;
-    else if(co.ph==="play") mid.innerHTML="";
-    else if(co.ph==="mini"&&co.mg.k==="sy") mid.innerHTML=`<div class="rkm-card"><h2>${T("rk.sy")}</h2><div class="hint">${T("rk.h.sy")}</div><div class="rkm-big" id="rkbig"></div><div class="hint">${T("rk.h.sy.p")}</div><div class="rkm-bar"><i id="rkmb"></i></div></div>`;
-    else if(co.ph==="mini") mid.innerHTML=`<div class="rkm-card"><h2>${T("rk.st")}</h2><div class="hint">${T("rk.h.st")}</div><div class="rkm-big" id="rkbig"></div><div class="hint">${T("rk.h.st.p")}</div><div class="rkm-bar star"><i id="rkmb"></i></div></div>`;
-    else if(co.ph==="again") mid.innerHTML=`<div class="rkm-card"><h2>${T("rk.again")}</h2><div class="hint">${T("rk.again.h")}</div></div>`;
-    else if(co.ph==="clear"){ mid.innerHTML=`<div class="rkm-card"><div class="rkm-clear">${T("rk.clear",co.st)}</div><h2>${T("rk.reach",T("rk.dest",rkDest(co,co.st-1)))}</h2></div>`; party(); }
-    else if(co.ph==="end"){ mid.innerHTML=`<div class="rkm-card"><div class="rkm-end">${(co.res?co.res.st:co.st)>0?T("rk.end",co.res?co.res.st:co.st):T("rk.end0")}</div>${co.res&&co.res.an>0?`<h2>${T("rk.an",co.res.an)}</h2>`:""}<div class="award-show">${hostAwardsHtml(s)}</div></div>`; party(); awardReveal(mid); }
+    const rib=(t,c)=>`<div class="rkh-rib${c?" "+c:""}">${t}</div>`, bar=(l,c)=>`<div class="rkh-bar${c?" "+c:""}"><span>${l}</span><div><i id="rkmb"></i></div></div>`;
+    if(co.ph==="count") mid.innerHTML=`${rib(T("rk.h.soon"))}<div class="rkh-cd" id="rkbig"></div>`;
+    else if(co.ph==="play") mid.innerHTML=rib(T("rk.h.q"));
+    else if(co.ph==="mini"&&co.mg.k==="sy") mid.innerHTML=`${rib(T("rk.sy"))}${RKUI.sig()}<div class="rkh-sub">${T("rk.h.sy")}</div>${bar(T("rk.h.sy.p"))}<span id="rkbig" hidden></span>`;
+    else if(co.ph==="mini") mid.innerHTML=`${rib(T("rk.st"))}<div class="rkh-sub">${T("rk.h.st")}</div><div class="rkh-cd" id="rkbig"></div>${bar(T("rk.h.st.p"),"star")}`;
+    else if(co.ph==="again") mid.innerHTML=`${rib(T("rk.again"))}<div class="rkh-sub">${T("rk.again.h")}</div>`;
+    else if(co.ph==="short"){ sfx("ng"); mid.innerHTML=`${rib(T("rk.short"),"bad")}<div class="rkh-sub">${T(co.tl>0?"rk.short.again":"rk.short.last")}・${T("rk.short.h")}</div>${rkTries(co.tl)}`; }      // ゲームの 場面の 失敗なので 下がる音で よい（12/3 ユーザー）
+    else if(co.ph==="clear"){ mid.innerHTML=`${rib(T("rk.clear",co.st),"gold")}<div class="rkh-medal">${RKUI.ICON[rkDest(co,co.st-1)]}</div><div class="rkh-sub">${T("rk.reach",T("rk.dest",rkDest(co,co.st-1)))}</div>`; party(); }
+    else if(co.ph==="end"){ mid.innerHTML=`<div class="rkm-card rkh-endc"><div class="rkm-end">${(co.res?co.res.st:co.st)>0?T("rk.end",co.res?co.res.st:co.st):T("rk.end0")}</div>${co.res&&co.res.an>0?`<h2>${T("rk.an",co.res.an)}</h2>`:""}<div class="award-show">${hostAwardsHtml(s)}</div></div>`; party(); awardReveal(mid); }
   }
   const mb=$$("rkmb"); if(mb&&co.mg) mb.style.width=co.mg.p+"%";
   rkRowDraw(); rkHostFrame();
@@ -9136,10 +9369,10 @@ function rkHostFrame(){
   const R=RKH; if(!R||params().path!=="host"){ if(R) clearInterval(R.iv); return; }
   const co=R.co; if(!co) return;
   const now=Date.now()+R.off, $$=id=>document.getElementById(id);
-  const t=$$("rkt"); let tt="";
-  if(co.ph==="play"&&co.ae) tt=T("rk.h.left")+" "+T("rk.h.sec",Math.max(0,Math.ceil((co.ae-now)/1000)));
-  else if(co.ph==="mini"&&co.mg) tt=T("rk.h.left")+" "+T("rk.h.sec",Math.max(0,Math.ceil((co.mg.e-now)/1000)));
-  if(t&&t.textContent!==tt) t.textContent=tt;
+  const t=$$("rkt"), dl=$$("rkdial"); let tt="", a=0;      // 円の 時計：のこりの 秒と、のこりの 量
+  if(co.ph==="play"&&co.ae){ tt=Math.max(0,Math.ceil((co.ae-now)/1000)); a=co.as&&co.ae>co.as?(co.ae-now)/(co.ae-co.as):1; }
+  else if(co.ph==="mini"&&co.mg){ tt=Math.max(0,Math.ceil((co.mg.e-now)/1000)); a=(co.mg.e-now)/Math.max(1,co.mg.e-co.mg.s); }
+  if(dl){ dl.hidden=tt===""; if(t&&t.textContent!==String(tt)){ t.textContent=tt; dl.style.setProperty("--a",Math.round(Math.max(0,Math.min(1,a))*100)+"%"); dl.classList.toggle("warn",tt!==""&&tt<=10); dl.setAttribute("aria-label",T("rk.h.left")+" "+T("rk.h.sec",tt)); } }
   const big=$$("rkbig");
   if(big){
     let txt="", go=false;
@@ -9148,7 +9381,7 @@ function rkHostFrame(){
       const m=co.mg, SY=COOP.SY, i=rkSyRound(m,now), d=m.s+SY.LEAD+i*SY.GAP-now;
       if(d>2000) txt="・・・"; else if(d>1000) txt="3"; else if(d>0) txt="2"; else if(d>-800){ txt="1"; go=true; }
     } else if(co.ph==="mini"){ const t1=co.mg.s+COOP.ST.LEAD; txt=now<t1?String(Math.max(0,Math.ceil((t1-now)/1000))):""; }
-    if(big.textContent!==txt){ if(co.ph==="count"&&+txt>0) sfx("tick"); big.textContent=txt; }
+    if(big.textContent!==txt){ if(co.ph==="count"&&+txt>0) sfx("tick"); big.textContent=txt; if(co.ph==="mini") RKUI.sigSet(document.querySelector("#rkmid .rkui-sig"),txt); }
     big.classList.toggle("go",go);
   }
   const note=$$("rknote");
@@ -9275,6 +9508,7 @@ function ckPick(b){
   say(right?"ok":"ng",right?T("rk.right0"):T(bs?"bs.wrong":"jn.ng",esc(ans)));
   api("act",{...NET,op:"cans",ok:right,k:++K.k}).then(r=>{
     if(CB!==K||!r||r.late) return;
+    if(bs&&r.heal>0){ K.d=Math.max(0,K.d-r.heal); say("ng",T("bs.heal",esc(ans))); const st=$("#bsst"); rkFlash(st,"heal"); rkFlash(st&&st.querySelector(".bs-hp"),"heal"); return; }      // まちがい：ボスが げんきを とりもどした（自分が くすぐった 分まで）
     if(bs){ K.d+=r.dm|0; if(r.ko){ K.ko++; say("ok",T("bs.ko")); } else if(r.cap) say("ok",T("rk.cap")); else if(right) say("ok",T("bs.hit",r.dm|0)); }
     else if(right){ K.cells+=r.pt|0; say("ok",(r.pt|0)>0?T("jn.ok",r.pt):T("jn.ok0")); }
   }).catch(()=>{});
@@ -9284,7 +9518,7 @@ function ckKidEnd(){
   const K=CB; if(K.ended) return; K.ended=true; ckStop();
   const co=K.co, bs=co.k==="bs", r=co.res||{};
   sfx("medal"); party();
-  const colHtml=COLOK?colRun({units:[],answered:K.ans,correct:K.ok,quiz:true,quiet:K.s.nh!==0}):"";      // どんぐり：ロケットと同じ（3問以上こたえた子に +2・1日1回。勝ち負けでは ふえない）
+  const colHtml=COLOK?colRun({units:[],answered:K.ans,correct:K.ok,quiz:true,quiet:K.s.nh!==0}):"";      // どんぐり：ロケットと同じ（3問以上 正解した子に +2・1日1回。勝ち負けでは ふえない）
   let head;
   if(bs) head=`<div class="bs-runa">${coArt(Math.max(0,co.lv),r.dn>0?2:0)}</div><div class="num">${r.dn>0?T("bs.end",r.dn):T("bs.end0")}</div><div class="note">${T(r.dn>0?"bs.end.h":"bs.end.h0")}</div><div class="big2 bs-tdk">${T("bs.td",r.td|0)}</div>`;
   else { const w=r.w, mine=K.mt, diff=Math.abs(r.sc[0]-r.sc[1]);
@@ -9333,6 +9567,8 @@ function coHostUpd(s){
     bx.style.transform=co.ph==="run"?"":`scale(${(.55+.45*co.hp/100).toFixed(3)})`;
     stg.className="bsh-stage"+(co.ph==="run"?" run":"")+(co.tr?" tr"+co.tr.k:"");
     { const tr=$$("bstr"), tt=co.tr?T("bs.tr"+co.tr.k):""; if(tr.dataset.t!==tt){ tr.dataset.t=tt; tr.innerHTML=tt; } }
+    if(co.ph==="play"&&R.hpLv===co.lv&&co.d>R.hpD&&Date.now()-(R.hpAt||0)>500){ R.hpAt=Date.now(); rkFlash($$("bshp").parentNode,"heal"); rkFlash(bx,"heal"); }      // まちがいで ボスが とりもどした：げんきの 棒が みどりに 光り、ボスが むねを はる
+    R.hpLv=co.lv; R.hpD=co.d;
     $$("bshp").style.width=(co.ph==="run"?0:co.hp)+"%"; $$("bstd").textContent=co.td; $$("bsn").textContent=T("bs.h.n",co.n);
     const sig=s.players.map(p=>p.pid+p.emoji+(p.mk||"")).join(); if(sig!==R.sig){ R.sig=sig; $$("corow").innerHTML=coRowHtml(s.players); }
     if(fresh){ msg.classList.remove("low");
@@ -12083,7 +12319,7 @@ function route(){
   if(CLS_LAST&&(!path||path==="home")) setTimeout(clsLastShow,600);
   if(CLS_TROS&&(!path||path==="home")) setTimeout(clsTrophyShow,700);      // はじめての 1位の きせかえ（2026-12-03）      // せんしゅうの けっか（2026-12-03）      // クラスの きまり（学校の 時間の ひろば おやすみ など）
   const lg=$("#logo"); if(lg) lg.disabled=lesson;          // 授業モードではロゴからホームへ行けない
-  delete document.body.dataset.sg; delete document.body.dataset.bw; if(typeof SGFX!=="undefined") SGFX.kill();
+  delete document.body.dataset.sg; delete document.body.dataset.bw; delete document.body.dataset.rk; if(typeof SGFX!=="undefined") SGFX.kill();
   window.scrollTo(0,0);
   if(!DATA_OK&&path!=="check"&&path!=="teacher"&&path!=="make"&&path!=="qlink"&&path!=="feedback"){
     app.innerHTML=`<div class="q">問題《もんだい》データ（data フォルダ）を読《よ》み込《こ》めませんでした。<br>index.html と同《おな》じ場所《ばしょ》に data フォルダがあるか確認《かくにん》してください。</div>`; return;

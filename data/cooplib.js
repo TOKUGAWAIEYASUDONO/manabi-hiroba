@@ -3,7 +3,11 @@
    いまの中身：「ロケット はっしゃ」の進行（engine）。
    流れ：問題タイム（正解で燃料）→ 目標に届いたらミニゲーム（全員同時・1回12秒いない）→ クリアで次のステージ。ふつう5ステージ／みじかい3ステージ（先生がえらぶ）。
    ミニゲームは「せーので はっしゃ」（3・2・1 に合わせて押す）と「ほしを あつめよう」（流れ星をタップ）。
-   失敗しても もういちど は1回だけ。2回目は条件をゆるめて、必ず次へ進む（責めない・止めない）。
+   ミニゲームは 失敗しても もういちど は1回だけ。2回目は条件をゆるめて、必ず次へ進む（答えと 関係ない 部分なので 責めない・止めない）。
+   2026-12-04 ユーザー「てきとうに やっても どうにかなるのを やめて」：
+   ・まちがえると、その子が このステージで 入れた ねんりょうが LEAK もれる（自分の 分まで。ほかの子の 分は へらない。0 より 下は DEBT まで かりに なる）
+   ・時間内に ねんりょうが 目標に 届かないと「ねんりょう ぶそく」（ph:"short"）→ ためた ねんりょうは そのままで、同じ ステージを もう一度。
+     1ステージ RETRY 回まで。それでも 届かないと そこで おわり（res.st＝クリアした ステージ）
    時刻はすべて引数の now（先生の端末の Date.now()）で渡す。部品の中で時計は読まない（検査しやすくするため）。 */
 (function(root){
 "use strict";
@@ -12,15 +16,16 @@ const KINDS=["sy","st","sy","st","sy"];            // ステージごとのミ�
 const OPS=["cans","boost","mini"];                  // 児童が送ってよい操作
 const SY={LEAD:2500,GAP:3000,ROUNDS:3,TAIL:1500};   // せーので：最初の「3」まで／ラウンドの間／ラウンド数／さいごの余韻（ミリ秒）。全部で 10秒
 const ST={LEAD:2000,DUR:9000,MIN:5000};             // ほし：はじまるまで／あつめる時間／早く終われる最短。全部で 11秒
-const C={COUNT:3000,PLAY:[50000,55000],CAP:[60000,65000],CLEAR:2500,AGAIN:2000,MAXALL:14*60000};   // [ふつう,やさしい]
+const C={COUNT:3000,PLAY:[50000,55000],CAP:[60000,65000],CLEAR:2500,AGAIN:2000,SHORT:3000,RETRY:2,LEAK:2,DEBT:-10,MAXALL:14*60000};   // [ふつう,やさしい]／SHORT＝「ねんりょう ぶそく」を見せる時間／RETRY＝1ステージの やり直しの回数／LEAK＝まちがいで もれる量／DEBT＝1人の ねんりょうの 下の はし
 const intIn=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
 const bad=(c,msg)=>[c,{error:msg}];
 
 /* ---------- 目標の式（plan/spec-coop-modes.md 2-1 を、1ステージぶんに） ----------
-   1人が1分に答える数 p：1〜2年 4／3〜4年 5.5／5〜6年 6.5。1問の期待燃料 f＝5×正答率＋1×(1−正答率)（正答率 0.7、1〜2年は 0.75）。
+   1人が1分に答える数 p：1〜2年 4／3〜4年 5.5／5〜6年 6.5。1問の期待燃料 f＝5×正答率−LEAK×(1−正答率)（正答率 0.7、1〜2年は 0.75）。
+   4択を あてずっぽうで おす（正答率 0.25）と f は 0 より 小さく なり、ねんりょうは たまらない。
    参加率 r＝0.85。期待値 E＝人数×p×時間(分)×f×r。目標＝E×むずかしさ（ふつう 0.7／やさしい 0.55）。最小 10。 */
 function stageTarget(n,g,easy){
-  const p=g<=2?4:g<=4?5.5:6.5, acc=g<=2?.75:.7, f=5*acc+(1-acc), r=.85, min=(easy?C.PLAY[1]:C.PLAY[0])/60000;
+  const p=g<=2?4:g<=4?5.5:6.5, acc=g<=2?.75:.7, f=5*acc-C.LEAK*(1-acc), r=.85, min=(easy?C.PLAY[1]:C.PLAY[0])/60000;
   const E=Math.max(1,n|0)*p*min*f*r;
   return Math.max(10,Math.round(E*(easy?.55:.7)/5)*5);
 }
@@ -30,7 +35,7 @@ function engine(o){
   o=o||{};
   const easy=!!o.easy, g=intIn(o.g,1,6)?o.g:3, NS=o.stages===SHORT?SHORT:STAGES, sc=o.scale>0&&o.scale<=1?o.scale:1;     // scale：検査で時間をちぢめるときだけ使う
   const rand=typeof o.rand==="function"?o.rand:Math.random;
-  const T=ms=>Math.round(ms*sc), E={OPS,easy,g,sc,ns:NS,an:0,ph:"lobby",sg:0,st:0,fp:0,G:0,capF:8,wind:0,bonus:0,boN:0,ps:0,pe:0,m:null,evid:0,ev:null,
+  const T=ms=>Math.round(ms*sc), E={OPS,easy,g,sc,ns:NS,an:0,ph:"lobby",sg:0,st:0,fp:0,tries:0,G:0,capF:8,wind:0,bonus:0,boN:0,ps:0,pe:0,m:null,evid:0,ev:null,
     P:new Map(),seq:0,Q:[],bb:null,bbAt:0,lastPick:0,t0:0,res:null,bbN:0};
 
   E.add=pid=>{ if(!E.P.has(pid)) E.P.set(pid,{ix:E.seq++,lastK:0,lastAt:0,lastOk:true,ts:[],f:0,bo:0,ok:0,ng:0,mh:false,rd:0,ms:0,lastStar:0,shown:0,shownAt:-1e12,tot:{ok:0,ans:0,bo:0,hit:0,st:0}}); };
@@ -39,8 +44,10 @@ function engine(o){
   const ev=t=>{ E.ev={id:++E.evid,t}; };
 
   /* ----- 段階の切りかえ ----- */
-  function startPlay(now){
-    E.ph="play"; E.ps=now; E.pe=now+T(C.CAP[easy?1:0]); E.fp=0; E.wind=0; E.bonus=0; E.boN=0;
+  function startPlay(now,keep){      // keep：「ねんりょう ぶそく」の あとの やり直し。ためた ねんりょう・ブースト・おいかぜは そのまま
+    E.ph="play"; E.ps=now; E.pe=now+T(C.CAP[easy?1:0]);
+    if(keep) return;
+    E.fp=0; E.wind=0; E.bonus=0; E.boN=0; E.tries=0;
     for(const p of E.P.values()){ p.f=0; p.bo=0; p.ok=0; }
   }
   function toMini(now,att){
@@ -95,9 +102,17 @@ function engine(o){
       p.ts=p.ts.filter(t=>now-t<T(60000));
       if(p.ts.length>=12||now-p.lastAt<T(p.lastOk?1100:2400)) return bad(429,"少しゆっくり送ってね");   // 1分に12回まで／正解のあと1.1秒・まちがいのあと2.4秒はあける
       p.lastK=b.k; p.lastAt=now; p.lastOk=b.ok; p.ts.push(now); p.tot.ans++; E.an++;
-      const want=b.ok?5:1, give=Math.max(0,Math.min(want,E.capF-p.f));
-      if(b.ok){ p.ok++; p.tot.ok++; } else p.ng++;
-      if(give>0){ p.f+=give; E.fp+=give*(E.wind?1.25:1); if(b.ok) queue(pid,1); }
+      const wm=E.wind?1.25:1;
+      /* p.f＝その子の このステージの ねんりょう。まちがいで LEAK へり、0 より 下（DEBT まで）にも なる。クラスの ねんりょうに 入るのは 0 より 上の 分だけ
+         （ほかの子の 分は へらない。あてずっぽうで おしつづけると 下に たまって、たまに 当たっても ねんりょうに ならない） */
+      const pos=v=>Math.max(0,v), f0=p.f;
+      if(!b.ok){
+        p.ng++; p.f=Math.max(C.DEBT,p.f-C.LEAK); const lk=pos(f0)-pos(p.f); E.fp=Math.max(0,E.fp-lk*wm);
+        return [200,{ok:true,fp:0,leak:lk},false];
+      }
+      p.ok++; p.tot.ok++;
+      p.f=Math.min(E.capF,p.f+5); const give=pos(p.f)-pos(f0);
+      if(give>0){ E.fp+=give*wm; queue(pid,1); }
       if(E.fp>=E.G){ toMini(now,1); changed=true; }
       pick(now);
       return [200,{ok:true,fp:give,cap:give<=0},changed];
@@ -140,7 +155,8 @@ function engine(o){
     if(now-E.t0>T(C.MAXALL)){ finish(now); return true; }
     if(E.ph==="count"){ if(now>=E.pe){ startPlay(now); ch=true; } }
     else if(E.ph==="play"){
-      if(E.fp>=E.G||now>=E.pe){ toMini(now,1); ch=true; }
+      if(E.fp>=E.G){ toMini(now,1); ch=true; }
+      else if(now>=E.pe){ E.tries++; E.ph="short"; E.pe=now+T(C.SHORT); ev("sh"); ch=true; }      // ねんりょう ぶそく
       else if(!E.wind&&now-E.ps>=T(C.PLAY[easy?1:0]*.6)&&E.fp<E.G*.45) E.wind=1;       // おいかぜ：時間の6割で燃料が45%未満なら、以後 1.25倍（全員同じ・理由は出さない）
     }
     else if(E.ph==="mini"){
@@ -154,6 +170,7 @@ function engine(o){
       }
     }
     else if(E.ph==="again"){ if(now>=E.pe){ toMini(now,2); ch=true; } }
+    else if(E.ph==="short"){ if(now>=E.pe){ if(E.tries>C.RETRY) finish(now); else startPlay(now,true); ch=true; } }
     else if(E.ph==="clear"){ if(now>=E.pe){ if(E.st>=NS) finish(now); else { E.sg++; startPlay(now); } ch=true; } }
     if(pick(now)) ch=true;
     return ch;
@@ -164,6 +181,7 @@ function engine(o){
     const o={k:"rk",ph:E.ph,sg:E.sg,st:E.st,n:N(),ns:NS};
     if(E.ph==="play"){ o.p=Math.min(100,Math.floor(100*E.fp/E.G)); o.as=E.ps; o.ae=E.pe; if(E.wind) o.wd=1; o.bo=Math.min(100,Math.floor(100*E.boN/Math.max(1,Math.ceil(.6*N())))); }
     else if(E.ph==="count"||E.ph==="again"||E.ph==="clear") o.ae=E.pe;
+    else if(E.ph==="short"){ o.ae=E.pe; o.p=Math.min(99,Math.floor(100*E.fp/E.G)); o.tl=Math.max(0,C.RETRY+1-E.tries); }      // tl＝のこりの ちょうせん（0 なら ここで おわり）
     else if(E.ph==="mini"){ o.p=100; o.mg={k:E.m.k,a:E.m.a,s:E.m.s,e:E.m.e,p:progress()}; }
     if(E.ev) o.ev=E.ev;
     if(E.ph==="end") o.res=E.res;
@@ -179,10 +197,10 @@ function clean(co){
   if(co&&typeof co==="object"&&co.k==="bs") return cleanBs(co);
   if(co&&typeof co==="object"&&co.k==="jn") return cleanJn(co);
   if(!co||typeof co!=="object"||co.k!=="rk") return null;
-  const PH=["lobby","count","play","mini","again","clear","end"];
+  const PH=["lobby","count","play","mini","again","short","clear","end"];
   if(!PH.includes(co.ph)||!intIn(co.sg,0,STAGES-1)||!intIn(co.st,0,STAGES)) return null;
   const o={k:"rk",ns:co.ns===SHORT?SHORT:STAGES,ph:co.ph,sg:co.sg,st:co.st,n:intIn(co.n,0,1000)?co.n:0,p:intIn(co.p,0,100)?co.p:0,wd:co.wd?1:0,bo:intIn(co.bo,0,100)?co.bo:0,
-    as:Number.isFinite(co.as)?co.as:0,ae:Number.isFinite(co.ae)?co.ae:0,ev:null,mg:null,res:null,bb:null};
+    as:Number.isFinite(co.as)?co.as:0,ae:Number.isFinite(co.ae)?co.ae:0,tl:intIn(co.tl,0,9)?co.tl:0,ev:null,mg:null,res:null,bb:null};
   if(co.ev&&intIn(co.ev.id,0,1e6)&&typeof co.ev.t==="string") o.ev={id:co.ev.id,t:co.ev.t.slice(0,8)};
   const m=co.mg;
   if(co.ph==="mini"&&m&&(m.k==="sy"||m.k==="st")&&intIn(m.a,1,2)&&Number.isFinite(m.s)&&Number.isFinite(m.e)) o.mg={k:m.k,a:m.a,s:m.s,e:m.e,p:intIn(m.p,0,100)?m.p:0};
@@ -236,12 +254,13 @@ const num=(v,a,b,d)=>intIn(v,a,b)?v:d;
 /* ---------- ボスバトル（協力・k:"bs"） ----------
    ボス＝いたずらモンスター。正解するとボスの「げんき」がへり、0 になると ボスは小さくなって にげていく（たおす・やっつける とは言わない）。
    つぎのボスは少しだけ げんきが多い。時間（先生がえらぶ 2〜5分）の間に、クラスで何ひき おいはらえるか。
-   ダメージ：正解 10＋れんぞく正解 1回ごとに +2（最大 +10）。まちがいでも答えたら 1（ちょうせん）。
+   ダメージ：正解 10＋れんぞく正解 1回ごとに +2（最大 +10）。まちがえると ボスが げんきを BS.HEAL とりもどす
+   （その子が いまの ボスに 与えた 分まで。ほかの子の 分は へらない。2026-12-04「てきとうでも どうにかなる」の直し）。
    1人の上限：そのボスの げんきの（÷人数）×2.2 まで（強い子ひとりで背負わない）。
    いたずら：20〜30秒おきに 3秒、ボスが あわ・くすぐり・かくれんぼ をする。画面の飾りだけで、点数・答えには何も起きない。 */
-const BS={COUNT:3000,RUN:2600,DMG:10,STEP:2,CMAX:5,TRICK:[20000,30000],TRICK_MS:3000,TRICKS:3};
+const BS={COUNT:3000,RUN:2600,DMG:10,STEP:2,CMAX:5,HEAL:3,TRICK:[20000,30000],TRICK_MS:3000,TRICKS:3};
 function bossHp(n,g,easy,lv){
-  const p=g<=2?4:g<=4?5.5:6.5, acc=g<=2?.75:.7, per=acc*(BS.DMG+4)+(1-acc), r=.85;
+  const p=g<=2?4:g<=4?5.5:6.5, acc=g<=2?.75:.7, per=acc*(BS.DMG+4)-BS.HEAL*(1-acc), r=.85;
   const E=Math.max(1,n|0)*p*(35/60)*per*r;                 // 35秒で おいはらえる見込み
   return Math.max(40,Math.round(E*(easy?.7:.9)*Math.pow(1.2,Math.min(lv|0,10))/10)*10);
 }
@@ -271,8 +290,9 @@ function bossEngine(o){
     if(E.ph!=="play") return [200,{ok:true,dm:0,late:true}];
     const rt=ansRate(p,now,T); if(rt) return rt;
     p.lastK=b.k; p.lastAt=now; p.lastOk=b.ok; p.ts.push(now); p.tot.ans++; E.an++;
-    if(b.ok){ p.cb++; p.tot.ok++; } else p.cb=0;
-    const want=b.ok?bossDmg(p.cb):1, room=E.cap-p.d, give=Math.max(0,Math.min(want,room,E.hp));
+    if(!b.ok){ p.cb=0; const h=Math.max(0,Math.min(BS.HEAL,p.d,E.H-E.hp)); p.d-=h; p.tot.d-=h; E.hp+=h; E.td-=h; return [200,{ok:true,dm:0,heal:h},h>0]; }
+    p.cb++; p.tot.ok++;
+    const want=bossDmg(p.cb), room=E.cap-p.d, give=Math.max(0,Math.min(want,room,E.hp));
     if(give>0){ p.d+=give; p.tot.d+=give; E.hp-=give; E.td+=give; if(b.ok) pop.q(pid,p.ix,1); }
     let ko=false;
     if(E.hp<=0){ ko=true; E.dn++; p.tot.ko++; pop.q(pid,p.ix,2,true); E.ph="run"; E.pe=now+T(BS.RUN); E.tr=null; ev("ko"); }

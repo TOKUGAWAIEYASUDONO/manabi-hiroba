@@ -65,3 +65,70 @@
   d.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" focusable="false">${svg}</svg>`;
   document.body.appendChild(d);
 })();
+
+/* 画面の部品（2026-12-04 作り直し。見本 docs/design/mock/rocket.html）：
+   タンク（ねんりょうが たまる ガラスの つつ）・発射台の場面（タンク→パイプ→ロケット）・行き先の道（メダル5つ）。
+   どれも HTML の 文字列を かえす。ねんりょうの 量は RKUI.fill(親, 0〜1) で かえる（液の かたまり .lq を 下に ずらす） */
+window.RKUI = (function () {
+  const E = "var(--edge)";
+  const L = `stroke="${E}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
+  const ICON = [
+    `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 34h24a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8 8 0 0 0-3 18z" fill="#fff" ${L}/></svg>`,
+    `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="#ffd34a" ${L}/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3.5 3.5M33.5 33.5 37 37M37 11l-3.5 3.5M14.5 33.5 11 37" fill="none" ${L}/></svg>`,
+    `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="#8fd0ff" ${L}/><ellipse cx="24" cy="25" rx="19" ry="6" fill="none" ${L} transform="rotate(-18 24 25)"/></svg>`,
+    `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8a16 16 0 1 0 10 26A13 13 0 0 1 30 8z" fill="#ffe98a" ${L}/></svg>`,
+    `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd34a" ${L}/></svg>`];
+  let uid = 0;
+  /* タンク w×h（SVG の 単位）。x・y は 場面の 中に 入れる 時の 位置 */
+  function tank(w, h, p, x, y) {
+    const k = "rkt" + (++uid), gx = 18, gy = 34, gw = w - 36, gh = h - 80, rx = gw / 2.6;
+    const ticks = [1, 2, 3, 4].map(i => `<path d="M${gx} ${gy + gh * i / 5}h14M${gx + gw - 14} ${gy + gh * i / 5}h14" stroke="${E}" stroke-width="3" stroke-linecap="round"/>`).join("");
+    const wv = Array.from({ length: Math.ceil(gw / 60) + 3 }, () => "q15 -8 30 0t30 0").join("");
+    const dy = gh * (1 - Math.max(0, Math.min(1, p)));
+    return `<svg class="rkui-tank" ${x != null ? `x="${x}" y="${y}"` : ""} viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" overflow="visible" aria-hidden="true" focusable="false">
+   <defs><clipPath id="${k}c"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="${rx}"/></clipPath>
+   <linearGradient id="${k}g" x1="0" x2="1"><stop offset="0" stop-color="#e9f8ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d3ecf7"/></linearGradient>
+   <linearGradient id="${k}f" x1="0" x2="1"><stop offset="0" stop-color="#ff8a12"/><stop offset=".45" stop-color="#ffc24a"/><stop offset="1" stop-color="#ff9422"/></linearGradient></defs>
+   <rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="${rx}" fill="url(#${k}g)"/>
+   <g clip-path="url(#${k}c)"><g class="lq" data-gh="${gh}" style="transform:translateY(${dy}px)">
+     <path class="wave" d="M${gx - 60} ${gy} ${wv} V${gy + gh + 10} H${gx - 60}z" fill="#ffd77a"/>
+     <rect x="${gx}" y="${gy + 6}" width="${gw}" height="${gh}" fill="url(#${k}f)"/>
+     ${[0, 1, 2].map(i => `<circle class="bub" style="animation-delay:${i * .7}s" cx="${gx + gw * (.3 + .2 * i)}" cy="${gy + gh - 10}" r="${4 + i}" fill="#fff6d0"/>`).join("")}
+   </g><rect x="${gx + gw * .18}" y="${gy + 10}" width="${gw * .12}" height="${gh - 20}" rx="6" fill="#fff" opacity=".7"/></g>
+   ${ticks}
+   <rect class="glass" x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="${rx}" fill="none" stroke="${E}" stroke-width="4"/>
+   <path d="M6 ${gy + 6}c0-18 12-28 ${w / 2 - 6}-28s${w / 2 - 6} 10 ${w / 2 - 6} 28z" fill="#c9d3d8" stroke="${E}" stroke-width="4" stroke-linejoin="round"/>
+   <rect x="${w / 2 - 14}" y="2" width="28" height="12" rx="4" fill="#9aa8b0" stroke="${E}" stroke-width="3.5"/>
+   <path d="M6 ${gy + gh - 6}h${w - 12}l-6 36H12z" fill="#c9d3d8" stroke="${E}" stroke-width="4" stroke-linejoin="round"/>
+   ${[0, 1, 2, 3].map(i => `<circle cx="${18 + i * (w - 36) / 3}" cy="${gy + gh + 14}" r="3.5" fill="${E}"/>`).join("")}
+  </svg>`;
+  }
+  function fill(root, p) {
+    if (!root) return;
+    root.querySelectorAll(".lq").forEach(g => { g.style.transform = `translateY(${(+g.dataset.gh) * (1 - Math.max(0, Math.min(1, p)))}px)`; });
+  }
+  /* 子どもの 画面の 場面（420×470）：地上は タンク→パイプ（赤い バルブ）→発射台の ロケット／空の 上では 台と パイプは なく、ロケットが とぶ */
+  function scene(p, up) {
+    return `<svg class="rkui-scn" viewBox="0 0 420 470" aria-hidden="true" focusable="false">
+    ${up ? "" : `<path d="M128 404H196V340H244" fill="none" stroke="${E}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M128 404H196V340H244" fill="none" stroke="#c9d3d8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="196" cy="404" r="15" fill="#e2412b" stroke="${E}" stroke-width="4"/><path d="M186 404h20M196 394v20" stroke="${E}" stroke-width="3.5" stroke-linecap="round"/>`}
+    ${tank(130, 300, p, 6, 150)}
+    ${up ? "" : `<use href="#rk-pad" x="150" y="402" width="260" height="43"/>`}
+    <g class="ship"><use href="#rk-rocket" x="184" y="${up ? 120 : 178}" width="192" height="240"/>
+    <g class="fl"><use class="fl1" href="#rk-fl1" x="244" y="${up ? 330 : 388}" width="72" height="108"/><use class="fl2" href="#rk-fl2" x="244" y="${up ? 330 : 388}" width="72" height="108"/></g></g>
+  </svg>`;
+  }
+  /* 行き先の 道。ns＝3 の 時は そら・つき・ほし の 3つ */
+  function route(ns, st, sg, end) {
+    const dest = ns === 3 ? [1, 3, 4] : [0, 1, 2, 3, 4];
+    return `<div class="rkui-route" role="img">${dest.map((d, i) => `${i ? '<i class="rope"></i>' : ""}<div class="md ${i < st ? "done" : i === sg && !end ? "cur" : "todo"}">${ICON[d]}${i === sg && !end && i >= st ? '<svg class="mk" viewBox="0 0 120 150" aria-hidden="true"><use href="#rk-rocket"/></svg>' : ""}</div>`).join("")}</div>`;
+  }
+  /* 3・2・1 の 信号 */
+  const sig = () => `<div class="rkui-sig" aria-hidden="true"><i class="l">3</i><i class="l">2</i><i class="l">1</i></div>`;
+  function sigSet(root, txt) {
+    if (!root) return;
+    root.querySelectorAll(".l").forEach(l => { const n = l.textContent; l.classList.toggle("on", n === txt && txt !== "1" || (txt === "2" && n === "3") || (txt === "1" && n !== "1")); l.classList.toggle("go", txt === "1" && n === "1"); });
+  }
+  return { tank, fill, scene, route, sig, sigSet, ICON };
+})();
