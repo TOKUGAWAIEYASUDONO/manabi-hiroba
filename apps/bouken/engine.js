@@ -136,7 +136,7 @@
     else if (k === "maxhp") { run.maxHp += 8; run.hp += 8; }
     else if (k === "relic") { out.relic = rollRelic(run, "gift"); if (out.relic) gainRelic(run, out.relic); }
     else if (k === "up") for (let j = 0; j < 2; j++) { const p = run.deck.filter(c => !c.up && CARD[c.id].up); if (p.length) r.pick(p).up = true; }
-    else if (k === "bin") for (let j = 0; j < 2; j++) gainPotion(run, rollPotion(r));
+    else if (k === "bin") for (let j = 0; j < 2; j++) gainPotion(run, rollPotion(r, run.cls));
     else if (k === "card") { const p = poolFor(run.cls).filter(x => x.rar === 2 && !locked(run, x.id)); out.card = r.pick(p).id; addCard(run, out.card); }
     return out;
   }
@@ -452,13 +452,13 @@
     else if (o.op === "havoc") {
       if (!b.draw.length && b.disc.length) { b.draw = b.r.shuffle(b.disc); b.disc = []; ev.push({ t: "reshuffle" }); }
       const k = b.draw.pop(); if (k) { const d2 = def(k), al = alive(b), x2 = { c: k, d: d2, target: b.enemies.indexOf(b.r.pick(al)), ok: x.ok, x: 0, last: b.last };
-        ev.push({ t: "make", uid: k.uid, id: k.id, to: "play" }); b.exh.push(k); if (d2.cost != null) b.q.unshift(...(d2.ops || []).map(p => ({ o: p, x: x2, always: true }))); onExhaust(run, b, ev, k); } }
+        ev.push({ t: "make", uid: k.uid, id: k.id, to: "play" }); if (o.keep && !d2.exhaust && d2.type !== "pow") b.disc.push(k); else b.exh.push(k); if (d2.cost != null) b.q.unshift(...(d2.ops || []).map(p => ({ o: p, x: x2, always: true }))); if (!(o.keep && !d2.exhaust && d2.type !== "pow")) onExhaust(run, b, ev, k); } }
     else if (o.op === "draw") drawCards(b, h(o.n, 0), ev);
     else if (o.op === "energy") { const n = h(o.n, 0); if (n) { b.energy += n; ev.push({ t: "energy", n }); } }
     else if (o.op === "heal") { const n = heal(run, o.frac ? Math.floor(run.maxHp / o.frac) : h(o.n)); ev.push({ t: "heal", n }); }
     else if (o.op === "tempDex") { b.st.dex += o.n; b.tempDex += o.n; ev.push({ t: "status", who: "p", k: "dex", n: o.n }); }
     else if (o.op === "upHand") { for (const y of b.hand) if (CARD[y.id] && CARD[y.id].up) y.up = true; ev.push({ t: "upAll" }); }
-    else if (o.op === "gainPotion") { const id = gainPotion(run, rollPotion(b.r)); if (id) ev.push({ t: "potion", id }); }
+    else if (o.op === "gainPotion") { const id = gainPotion(run, rollPotion(b.r, b.cls)); if (id) ev.push({ t: "potion", id }); }
     else if (o.op === "loseHp") loseHp(run, b, o.n, ev);
     else if (o.op === "maxHp") { run.maxHp += o.n; run.hp += o.n; ev.push({ t: "maxHp", n: o.n }); }
     else if (o.op === "str") { const n = h(o.n); b.st.str += n; ev.push({ t: "status", who: "p", k: "str", n }); }
@@ -511,7 +511,7 @@
     else if (o.op === "next") { b.next[o.k] += o.k === "dbl" ? 1 : h(o.n); ev.push({ t: "status", who: "p", k: "next_" + o.k, n: o.n }); }
     else if (o.op === "make") { for (let i = 0; i < h(o.n); i++) makeCard(b, o.id === "self" ? c.id : o.id, o.to, o.id === "self" ? c.up : !!o.up, ev, o.x ? (x.x || 0) + (o.xAdd || 0) : undefined); }
     else if (o.op === "stance") setStance(run, b, o.s, ev);
-    else if (o.op === "orb") { const n = o.n === "X" ? (x.x || 0) + (o.add || 0) : o.n === "enemies" ? alive(b).length : (o.n || 1); for (let i = 0; i < n; i++) channel(run, b, o.k === "R" ? b.r.pick(["L", "F", "D", "P"]) : o.k, ev); }
+    else if (o.op === "orb") { const n = o.n === "X" ? (x.x || 0) + (o.add || 0) : o.n === "enemies" ? alive(b).length : o.n === "slots" ? b.slots : (o.n || 1); for (let i = 0; i < n; i++) channel(run, b, o.k === "R" ? b.r.pick(["L", "F", "D", "P"]) : o.k, ev); }
     else if (o.op === "evoke") {
       if (o.all) { const n = b.orbs.length; if (o.fire) while (b.orbs.length) evoke(run, b, ev, 1); else { b.orbs = []; ev.push({ t: "orb" }); } if (n) { b.energy += n; ev.push({ t: "energy", n }); drawCards(b, n, ev); } }
       else { const n = o.n === "X" ? (x.x || 0) + (o.add || 0) : (o.n || 1), got = evoke(run, b, ev, n); if (got && o.re) channel(run, b, got.k, ev); }
@@ -537,6 +537,7 @@
     else if (o.op === "wave") b.wave += o.n;
     else if (o.op === "nextX") { b.next[o.k] += (x.x || 0) + (o.add || 0); }
     else if (o.op === "burst") b.burst += o.n;
+    else if (o.op === "dupNext") b.dupNext = (b.dupNext || 0) + o.n;
     else if (o.op === "amplify") b.amplify += o.n;
     else if (o.op === "collect") b.collect += (x.x || 0) + (o.add || 0);
     else if (o.op === "strip") { for (const e of tgt(o.to)) if (e.block) { e.block = 0; ev.push({ t: "strip", who: b.enemies.indexOf(e) }); } }
@@ -624,6 +625,7 @@
     const x = { c, d, target, ok, x: xv, last: b.last };
     let reps = 1; if (d.type === "atk" && b.pow.doubleTap > 0) { reps = 2; b.pow.doubleTap--; }
     if (d.type === "skl" && b.burst > 0) { reps = 2; b.burst--; }
+    if (reps === 1 && b.dupNext > 0) { reps = 2; b.dupNext--; }
     if (d.type === "pow" && b.amplify > 0) { reps = 2; b.amplify--; }
     if (b.pow.echo && b.played < b.pow.echo) reps = Math.max(reps, 2);
     for (let r = 0; r < reps; r++) for (const o of d.ops) b.q.push({ o, x });
@@ -633,7 +635,7 @@
   /* ---------- ほしの びん：3つまで 持てる。たたかいの 中で、問題なしで すぐ つかえる（1回で なくなる） ---------- */
   const POTION = {}; D.POTIONS.forEach(p => { POTION[p.id] = p; });
   const potionsOf = run => run.potions || (run.potions = []);
-  function rollPotion(r) { const rar = r.weighted([[1, 65], [2, 25], [3, 10]]); return r.pick(D.POTIONS.filter(p => p.rar === rar)).id; }
+  function rollPotion(r, cls) { const rar = r.weighted([[1, 65], [2, 25], [3, 10]]); return r.pick(D.POTIONS.filter(p => p.rar === rar && (!p.cls || p.cls === (cls || "kenshi")))).id; }
   function gainPotion(run, id) { const ps = potionsOf(run); if (!POTION[id] || ps.length >= 3) return null; ps.push(id); return id; }
   function dropPotion(run, i) { potionsOf(run).splice(i, 1); }
   function usePotion(run, b, i, target) {
@@ -700,6 +702,7 @@
   function finish(run, b, ev, ok) {
     if (b.over) return ev;
     if (ok && b.combo > 0 && b.combo % 3 === 0 && has(run, "suzu") && alive(b).length) { ev.push({ t: "relic", id: "suzu" }); drawCards(b, 1, ev); }
+    if (run.hp <= 0 && potionsOf(run).includes("b19")) { potionsOf(run).splice(potionsOf(run).indexOf("b19"), 1); run.hp = Math.floor(run.maxHp / 3); ev.push({ t: "potionUse", id: "b19" }); ev.push({ t: "heal", n: run.hp }); }
     if (run.hp <= 0 && has(run, "r081") && !run.tail) { run.tail = true; run.hp = Math.floor(run.maxHp / 2); ev.push({ t: "relic", id: "r081" }); ev.push({ t: "heal", n: run.hp }); }
     if (run.hp <= 0) { b.over = "lose"; run.over = "lose"; b.q = []; b.pend = null; ev.push({ t: "lose" }); }
     else if (!alive(b).length) { b.over = "win"; b.q = []; b.pend = null; ev.push({ t: "win" }); }
@@ -714,7 +717,8 @@
     if (b.pow.likeWater && b.stance === "calm") gainBlock(b, b.pow.likeWater, ev);
     for (const o of b.orbs.slice()) if (o.k !== "P") orbPassive(run, b, o, ev);
     if (!alive(b).length) { b.over = "win"; ev.push({ t: "win" }); return ev; }
-    b.wave = 0; b.burst = 0; b.amplify = 0; const skip = b.extraTurn; b.extraTurn = false;
+    b.wave = 0; b.burst = 0; b.amplify = 0; b.dupNext = 0;
+    if (b.pow.regen > 0) { const n = heal(run, b.pow.regen); if (n) ev.push({ t: "heal", n }); b.pow.regen--; } const skip = b.extraTurn; b.extraTurn = false;
     b.left = b.energy; b.sklPlayed = 0;
     if (b.rel.r005 && b.atkPlayed === 0) b.next.energy += 1;
     if (b.rel.r123 && b.played <= 3) b.next.draw += 3;
@@ -764,6 +768,7 @@
       if (e.tmpStr) { e.st.str += e.tmpStr; e.tmpStr = 0; }
       e.mi++;
     }
+    if (run.hp <= 0 && potionsOf(run).includes("b19")) { potionsOf(run).splice(potionsOf(run).indexOf("b19"), 1); run.hp = Math.floor(run.maxHp / 3); ev.push({ t: "potionUse", id: "b19" }); ev.push({ t: "heal", n: run.hp }); }
     if (run.hp <= 0 && has(run, "r081") && !run.tail) { run.tail = true; run.hp = Math.floor(run.maxHp / 2); ev.push({ t: "relic", id: "r081" }); ev.push({ t: "heal", n: run.hp }); }
     if (run.hp <= 0) { b.over = "lose"; run.over = "lose"; ev.push({ t: "lose" }); return ev; }
     if (!alive(b).length) { b.over = "win"; ev.push({ t: "win" }); return ev; }
@@ -791,7 +796,7 @@
     if (node.type !== "boss") out.cards = rollCards(run, node.id, node.type === "elite" ? "elite" : "normal", has(run, "r130") ? 4 : 3);
     if (node.type === "elite") { out.relic = rollRelic(run, node.id); if (out.relic) gainRelic(run, out.relic); }
     /* ほしの びん：10回の うち 4回 くらい おちる（もてる 数が いっぱいなら もらえない） */
-    if (node.type !== "boss" && (has(run, "r190") || rng(run.seed + "|bin|" + node.id).int(10) < 4)) out.potion = gainPotion(run, rollPotion(rng(run.seed + "|binid|" + node.id)));
+    if (node.type !== "boss" && (has(run, "r190") || rng(run.seed + "|bin|" + node.id).int(10) < 4)) out.potion = gainPotion(run, rollPotion(rng(run.seed + "|binid|" + node.id), run.cls));
     run.cleared.push(node.id);
     if (node.type === "boss") {
       if (souOf(run) >= SOU_MAX) run.over = "win";

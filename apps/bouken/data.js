@@ -139,6 +139,16 @@
   /* ほしの びん。たたかいの 中で すぐ つかえる（問題なし・1回で なくなる）。ops は ふだと 同じ しくみ。
      rar: 1 ふつう / 2 めずらしい / 3 とっておき。col: びんの 中の 色 */
   const POTIONS = [
+    { id: "b00", name: "かがやきの びん", rar: 3, target: "self", col: "#ffe680", text: "ほしの かまえに なる", ops: [{ op: "stance", s: "divine" }] },
+    { id: "b11", name: "みだれうちの びん", rar: 2, target: "self", col: "#e0a060", text: "山ふだの 上から 3まいを つづけて 出す", ops: [{ op: "havoc", keep: true }, { op: "havoc", keep: true }, { op: "havoc", keep: true }] },
+    { id: "b12", name: "ふたごの びん", rar: 2, target: "self", col: "#f0b0d0", text: "この 番、つぎの ふだを 2回 きかせる", ops: [{ op: "dupNext", n: 1 }] },
+    { id: "b16", name: "よるの びん", rar: 3, target: "self", cls: "mahou", col: "#5a4a9a", text: "ほしだまの わくの 数だけ よるだまを よぶ", ops: [{ op: "orb", k: "D", n: "slots" }] },
+    { id: "b19", name: "いのちびの びん", rar: 3, target: "self", col: "#ff9a6a", text: "げんきが 0に なると ふっかつ（上が 60なら 20）", ops: [{ op: "heal", frac: 3 }] },
+    { id: "b23", name: "ねんりきの びん", rar: 1, target: "self", cls: "mahou", col: "#8ac0ff", text: "まりょく +2", ops: [{ op: "focus", n: 2 }] },
+    { id: "b26", name: "ふわふわの びん", rar: 3, target: "self", col: "#e8f4ff", text: "すけすけ 1", ops: [{ op: "intang", n: 1 }] },
+    { id: "b31", name: "ひろがりの びん", rar: 2, target: "self", cls: "mahou", col: "#a0e0d0", text: "ほしだまの わく +2", ops: [{ op: "slots", n: 2 }] },
+    { id: "b33", name: "めぐみの びん", rar: 2, target: "self", col: "#b8f0a0", text: "いやし 5（番の おわりに げんきが もどり、1ずつ へる）", ops: [{ op: "pow", k: "regen", n: 5 }] },
+    { id: "b38", name: "かまえの びん", rar: 2, target: "self", cls: "mamorite", col: "#f0c090", text: "もえる かまえか しずかな かまえを えらぶ", ops: [{ op: "wish", ids: ["kamae1", "kamae2"] }] },
     { id: "b04", name: "かべの びん", rar: 1, target: "self", col: "#6fb7e6", text: "たて 12", ops: [{ op: "block", n: 12 }] },
     { id: "b05", name: "いのちの びん", rar: 1, target: "self", col: "#f08a8a", text: "げんきを もどす（上が 50なら 10）", ops: [{ op: "heal", frac: 5 }] },
     { id: "b14", name: "ひかりの びん", rar: 1, target: "self", col: "#ffd84a", text: "ほしの ちから +2", ops: [{ op: "energy", n: 2 }] },
