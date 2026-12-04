@@ -4707,7 +4707,7 @@ function ksDraw(keep){
       ${kzFxHtml(bg,"",bgPop)}
       ${cur?`<span class="ks-try">${T("ks.try")}</span>`:""}
       <div class="ks-me${bgPop?" kzpop":""}">${sbDress(pid,256,{h:peq.h,p:peq.p})}</div><span class="ks-floor" aria-hidden="true"></span>
-      <div class="ks-plate"><b>${sbNm(pid)}</b>${ttl?`<span class="kzt"><i class="kze">${ttl.ch}</i> ${kzNm(ttl.id)}</span>`:""}
+      <div class="ks-plate"><b>${sbNm(pid)}</b>${ttl?`<span class="kzt"><i class="kze">${kzCh(ttl)}</i> ${kzNm(ttl.id)}</span>`:""}
         ${worn.length?`<span class="ks-worn" role="group" aria-label="${esc(rbp(T("ks.worn")))}">${worn.map(k=>`<span class="ks-w r${ksRare(k)}"><i aria-hidden="true">${kzCh(k)}</i>${ksRb(ksRare(k))}</span>`).join("")}</span>`:""}</div></div>`;
   const tabs=KS_TABS.map(t=>{ const l=list(t), n=l.filter(has).length; return `<button type="button" class="ks-tab${t===tab?" on":""}" role="tab" aria-selected="${t===tab}" data-kstab="${t}"><span class="ks-ti" aria-hidden="true">${KS_ICO[t]}</span><b>${t==="sb"?T("ks.tab.sb"):T("col.kz.s."+t)}</b><small${n>=l.length?' class="all"':""}>${n} / ${l.length}</small></button>`; }).join("");
   const card=x=>{ const h=has(x), o=on(x), s=cur&&cur.id===x.id;
@@ -5982,7 +5982,7 @@ const kzNm=id=>T("col.kz.i."+id);
 const kzBgCss=k=>k&&k.bg?`background:linear-gradient(180deg,${k.bg.join(",")})`:"";
 const kzImg=(k,c)=>`<img${c?` class="${c}"`:""} src="vendor/img/kz/${k.im}-128.webp" alt="" width="128" height="128" decoding="async">`;      // 絵文字の ない きせかえ（im）の 絵
 const kzCh=k=>k.im?kzImg(k,"kzim"):k.ch;
-const kzIcon=k=>k.s==="b"?`<span class="kzi bg" style="${kzBgCss(k)}" aria-hidden="true">${k.ch}</span>`:`<span class="kzi" aria-hidden="true">${kzCh(k)}</span>`;
+const kzIcon=k=>k.s==="b"?`<span class="kzi bg" style="${kzBgCss(k)}" aria-hidden="true">${kzCh(k)}</span>`:`<span class="kzi" aria-hidden="true">${kzCh(k)}</span>`;
 /* もちもの（手）の SVG：(x,y)＝手の 位置、fs＝大きさ。im は 絵（くきの 下が 手に くる）、fx は 左右 はんてん（ぼうの はしが 手に くる） */
 /* ぼうし：絵（im）が あれば 絵を、なければ 絵文字。x,y＝頭の てっぺん、fs＝絵文字の 大きさ（2026-12-04：絵の ぼうしを 足した） */
 function kzHat(k,x,y,fs){
@@ -5994,13 +5994,15 @@ function kzHand(k,x,y,fs){
   if(k.fx) return `<text x="${x}" y="${y+fs*.4}" font-size="${fs}" text-anchor="middle" transform="translate(${2*x+fs*.42} ${-fs*.22}) scale(-1 1)">${k.ch}</text>`;
   return `<text x="${x}" y="${y+fs*.4}" font-size="${fs}" text-anchor="middle">${k.ch}</text>`;
 }
+/* はいけいの かざり（まなびっこの うしろ）：絵（im）が あれば 絵を */
+const kzBm=b=>b.im?`<image href="vendor/img/kz/${b.im}-128.webp" x="5" y="6" width="22" height="22" opacity=".7"/><image href="vendor/img/kz/${b.im}-128.webp" x="81" y="33" width="15" height="15" opacity=".5"/>`:`<text x="15" y="24" font-size="18" text-anchor="middle" opacity=".6">${b.ch}</text><text x="88" y="44" font-size="12" text-anchor="middle" opacity=".45">${b.ch}</text>`;
 const kzHatSvg=(k,y,fs)=>k.im?kzHat(k,50,y-fs*.375,fs):`<text x="50" y="${y}" font-size="${fs}" text-anchor="middle" transform="rotate(-8 50 ${y-10})">${k.ch}</text>`;
 function mkDress(c,st,px,eq,cls,kira){          // まなびっこの絵＋きせかえ。eq＝COL.kzOf の { h, p, b, t }。kira＝きらきらの すがた（やりこみ）
   if(kira&&c&&c.art) return mkDress(c,2,px,eq,cls).replace('<span class="mkw','<span class="mkw kira');
   const img=mkImg(c,st,px,cls); if(!c||!c.art) return img;
   const e=eq||{}, b=e.b&&kzC(e.b), h=e.h&&kzC(e.h), p=e.p&&kzC(e.p);
   const ov=h||p?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${h?kzHatSvg(h,26,30):""}${p?kzHand(p,83,84,26):""}</svg>`:"";
-  const bm=b?`<svg class="kzb" viewBox="0 0 100 100" aria-hidden="true"><text x="15" y="24" font-size="18" text-anchor="middle" opacity=".6">${b.ch}</text><text x="88" y="44" font-size="12" text-anchor="middle" opacity=".45">${b.ch}</text></svg>`:"";
+  const bm=b?`<svg class="kzb" viewBox="0 0 100 100" aria-hidden="true">${kzBm(b)}</svg>`:"";
   return `<span class="mkw${b?" kzbg":""}"${b?` style="${kzBgCss(b)}"`:""}>${bm}${img}${ov}</span>`;
 }
 /* ----- じぶんの まなびっこ（素体。2026-11-26。中身は data/collection.js の sb*）：16しゅるいの 絵に、きせかえを その子の 頭・右手の 位置に かさねる ----- */
@@ -6010,7 +6012,7 @@ function sbDress(id,px,eq){
   const img=`<img class="mki" src="vendor/img/soutai/${id}-${px}.webp" alt="" width="${px}" height="${px}" decoding="async" onerror="this.style.visibility='hidden'">`;
   const e=eq||{}, b=e.b&&kzC(e.b), h=e.h&&kzC(e.h), p=e.p&&kzC(e.p), [hx,hy]=b0.h, [px2,py]=b0.p;
   const ov=h||p?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${h?`${kzHat(h,hx,hy,24)}`:""}${p?kzHand(p,px2,py,20):""}</svg>`:"";
-  const bm=b?`<svg class="kzb" viewBox="0 0 100 100" aria-hidden="true"><text x="15" y="24" font-size="18" text-anchor="middle" opacity=".6">${b.ch}</text><text x="88" y="44" font-size="12" text-anchor="middle" opacity=".45">${b.ch}</text></svg>`:"";
+  const bm=b?`<svg class="kzb" viewBox="0 0 100 100" aria-hidden="true">${kzBm(b)}</svg>`:"";
   return `<span class="mkw${b?" kzbg":""}"${b?` style="${kzBgCss(b)}"`:""}>${bm}${img}${ov}</span>`;
 }
 /* ひろばの「じぶんの まなびっこ」：はじめて きまった ときの お知らせと、きせかえの へやへの ボタンだけ */
@@ -6045,7 +6047,7 @@ function sbBind(root,S){
     const sl=b.dataset.sbw, id=b.dataset.kzi; if(!COL.kzWear(S,"sb",sl,id)) return; colSave(); redraw();
     const f=app.querySelector(`[data-sbw="${sl}"][data-kzi="${id}"]`); if(f) f.focus({preventScroll:true}); });
 }
-const kzTitle=eq=>{ const k=eq&&eq.t&&kzC(eq.t); return k?`<span class="kzt"><i class="kze">${k.ch}</i> ${kzNm(k.id)}</span>`:""; };
+const kzTitle=eq=>{ const k=eq&&eq.t&&kzC(eq.t); return k?`<span class="kzt"><i class="kze">${kzCh(k)}</i> ${kzNm(k.id)}</span>`:""; };
 const YA_SJN={m:"さんすう",j:"こくご",s:"しゃかい",r:"りか",e:"えいご"};
 function yaName(id){
   let m;
@@ -6149,7 +6151,7 @@ function lbFit(box){
 function lbHat(p){ const b=COL.SB.find(x=>x.id===p.mk), h=p.mh&&kzC(p.mh); return b&&h?`<svg class="kzo" viewBox="0 0 100 100" aria-hidden="true">${kzHat(h,b.h[0],b.h[1],24)}</svg>`:""; }      // 待合室の じぶんの まなびっこの ぼうし
 const mkPubOf=p=>p&&p.mk?{mk:p.mk,ms:p.ms|0,...(p.mh?{mh:p.mh,mt:p.mt}:{}),...(p.mt?{mt:p.mt}:{})}:{};
 /* しょうごう（2026-12-01）：なまえの 前に 出す 札。表に ある しょうごうの ID の ときだけ（文字は 表から 出すので、ほかの 子の 画面に 出るのは きまった ことばだけ） */
-const nmT=p=>{ const k=p&&typeof p.mt==="string"&&kzC(p.mt); return k&&k.s==="t"?`<span class="nmt"><i class="kze">${k.ch}</i> ${kzNm(k.id)}</span>`:""; };     // 部屋の表から 送るとき（先生の端末で 調べた 値だけが 入っている）
+const nmT=p=>{ const k=p&&typeof p.mt==="string"&&kzC(p.mt); return k&&k.s==="t"?`<span class="nmt"><i class="kze">${kzCh(k)}</i> ${kzNm(k.id)}</span>`:""; };     // 部屋の表から 送るとき（先生の端末で 調べた 値だけが 入っている）
 function mkAvPicker(){          // 待合室：もっている子から えらぶ（もっていなければ 出さない）
   if(!mkAvOn()) return "";
   const S=colGet(), have=COL.MK.filter(c=>c.art&&S.mk.own[c.id]); if(!have.length&&!S.sb.c) return "";
