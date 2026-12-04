@@ -13,6 +13,7 @@
   const CLASSES = [
     { id: "kenshi", name: "ほしの けんし", text: "こうげきで おしきる", art: "bigsword" },
     { id: "mamorite", name: "ほしの まもりて", text: "たてを かさねて はねかえす", art: "bigshield" },
+    { id: "mahou", name: "ほしの まほうつかい", text: "ほしだまを よんで はなつ", art: "stars" },
   ];
 
   /* てき。img: もやの 絵（normal / boss）。hue・size で 見分ける。moves は 上から じゅんに くり返す（first は はじめだけ）。

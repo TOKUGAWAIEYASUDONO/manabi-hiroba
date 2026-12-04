@@ -15,7 +15,7 @@
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const BK_D = window.BK_DATA;
   /* どんぐりで ひらいた もの（ためし版は ためし用の どんぐり）。ひらいた ものは まけても きえない */
-  const META = "bk_meta", TYPE_PRICE = { mamorite: 30 }, BOX_PRICE = 5;
+  const META = "bk_meta", TYPE_PRICE = { mamorite: 30, mahou: 40 }, BOX_PRICE = 5;
   const M = Object.assign({ don: 60, types: ["kenshi"], own: [], bring: {} }, lsGet(META, {}));
   const saveM = () => lsSet(META, M);
   const isRel = id => !!BK.RELIC[id];
@@ -78,7 +78,7 @@
     "こがたな": "コスト 0・4 ダメージ・1回きりの 小さな ふだ", "とっておける": "番が おわっても 手もとに のこる", "その番だけ": "番の おわりに 手もとに あると、この たたかいの あいだ きえる",
     "さいしょから 手もとに": "たたかいの はじめに かならず 引く", "ふせぎ": "よわらせる こうかを その 数だけ ふせぐ", "ぼんやり": "出せない ふだ。番の おわりに きえる", "すてる": "手もとから すて山へ おくる",
     "X回": "X は、この ふだに つかった ほしの ちからの 数", "こうげき +": "こうげきの ダメージが その 数だけ ふえる", "ぜんいん": "いま いる てき みんな", "だれか": "てきの 中から くじで きまる", "よこく": "てきの 頭の 上に 出て いる、つぎに する こと",
-    "まもり +": "ふだで はる たてが その 数だけ ふえる", "きず": "出せない ふだ", "やりかえす": "たたいて きた てきに その 数の ダメージ", "かたい まもり": "コスト 1・たて 12・とっておける・1回きりの ふだ", "けす": "この たたかいの あいだ もどって こない", "のぞく": "山ふだの 上の ふだを 見て、いらなければ すてられる", "かけら": "ほしの かけら。みせで つかう", "つぼみ": "コスト 2。はなを 山ふだに 入れる ふだ", "ひとすじの ひらめき": "コスト 0・2まい 引く・とっておける ふだ" };
+    "まもり +": "ふだで はる たてが その 数だけ ふえる", "ほしだま": "まわりに うかぶ たま。番ごとに はたらき、はなつと 大きく はたらく。わくは 3つ", "かみなりだま": "番の おわりに 3 ダメージ。はなつと 8 ダメージ", "こおりだま": "番の おわりに たて 2。はなつと たて 5", "よるだま": "番の おわりに 6 そだつ。はなつと その 数の ダメージ", "ひかりだま": "番の はじめに ほしの ちから +1。はなつと +2", "はなつ": "いちばん 古い ほしだまを つかって なくす", "まりょく": "ほしだまの 数字が その 数だけ ふえる", "まと": "ほしだまの ダメージが ふえる（8なら 12）", "いのり": "10 たまると ほしの かまえ（ダメージ 3ばい・ほしの ちから +3）", "しるし": "たまった 数だけ げんきが へる", "しずかな かまえ": "ぬける 時に ほしの ちから +2", "きず": "出せない ふだ", "やりかえす": "たたいて きた てきに その 数の ダメージ", "かたい まもり": "コスト 1・たて 12・とっておける・1回きりの ふだ", "けす": "この たたかいの あいだ もどって こない", "のぞく": "山ふだの 上の ふだを 見て、いらなければ すてられる", "かけら": "ほしの かけら。みせで つかう", "つぼみ": "コスト 2。はなを 山ふだに 入れる ふだ", "ひとすじの ひらめき": "コスト 0・2まい 引く・とっておける ふだ" };
   const KWRE = new RegExp("(" + Object.keys(KW).map(k => k.replace(/[+]/g, "\\$&")).join("|") + ")", "g");
   const kwOf = c => [...new Set(BK.cardText(c).match(KWRE) || [])];
   stage.addEventListener("click", e => { const k = e.target.closest(".kw"); if (k) { e.stopPropagation(); sfx("tap"); const w = k.getAttribute("aria-label") || k.textContent; toast(`${w}：${KW[w]}`, 4200); } }, true);
@@ -374,6 +374,7 @@
       <div class="unit hero" style="left:${HERO.cx - HERO.w / 2}px;top:${HERO.feet - 282}px;width:${HERO.w}px;height:282px"><div class="shadow"></div><img src="${IMG}hero.webp" alt="ほしの けんし"></div>
       <div class="bar" id="p-bar" style="left:${HERO.cx - 120}px;top:${HERO.feet + 14}px;width:240px"><i></i><b></b></div>
       <div class="shieldn hide" id="p-blk" style="left:${HERO.cx - 158}px;top:${HERO.feet + 2}px">${ART("i_shield")}<span></span></div>
+      <div class="hdama" id="p-orbs" style="left:${HERO.cx - 150}px;top:${HERO.feet - 292}px"></div>
       <div class="tags" id="p-tags" style="left:${HERO.cx - 120}px;top:${HERO.feet + 50}px;width:330px"></div>
       ${b.enemies.map((e, i) => { const L = G.lay[i], d = D.ENEMIES[e.key]; return `
         <div class="unit enemy" data-e="${i}" style="left:${L.cx - L.w / 2}px;top:${L.feet - L.h}px;width:${L.w}px;height:${L.h}px"><div class="shadow"></div><img src="${IMG}${L.boss ? "boss" : "moya"}.webp" alt="${e.name}" style="${d.hue ? `filter:hue-rotate(${d.hue}deg)` : ""}"></div>
@@ -388,7 +389,7 @@
       <div class="hand" id="hand"></div></div>`);
     stage.append(sc);
     sc.addEventListener("click", e => {
-      const en = e.target.closest(".unit.enemy"), it = e.target.closest(".intent"), tg = e.target.closest(".tag[data-tip]"), cd = e.target.closest(".card");
+      const en = e.target.closest(".unit.enemy"), it = e.target.closest(".intent"), tg = e.target.closest(".tag[data-tip], .hd[data-tip]"), cd = e.target.closest(".card");
       if (cd && cd.parentNode.id === "hand") return onCard(+cd.dataset.uid);
       if (en && G.pick != null) { const uid = G.pick; clearPick(); return ask(uid, +en.dataset.e); }
       if (it) { return toast(intentTip(BK.intent(r, b, b.enemies[+it.dataset.i]))); }
@@ -409,11 +410,19 @@
   const TAGIC = { str: "i_str", weak: "i_weak", vuln: "i_vuln", poison: "i_poison", thorns: "i_thorns", renkama: "chain", metal: "moon", drawPlus: "gift", moyabarai: "broom", count: "i_count" };
   Object.assign(TIP, { demon: "番の はじめに こうげきが ふえる", doubleTap: "つぎの こうげきを 2回 おこなう", vigor: "つぎの こうげき 1回だけ ダメージが ふえる", accuracy: "こがたなの ダメージが ふえる", rupture: "ふだで じぶんの げんきが へると こうげきが ふえる", thousand: "ふだを 出すたび ぜんぶの てきに ダメージ", infBlades: "番の はじめに こがたなを 1まい もらう", rushdown: "もえる かまえに なると 2まい 引く", dex: "ふだで はる たてが ふえる", envenom: "こうげきが 通ると じわじわを あたえる", fumes: "番の はじめに ぜんぶの てきに じわじわ", hymn: "番の はじめに ひかりの いちげきを もらう", establishment: "とっておいた ふだの コストが へる", masterReality: "作られる ふだが きたえた 形に なる", study: "番の おわりに ひとすじの ひらめきを 山ふだに 入れる", magnetism: "番の はじめに きょうつうの ふだを もらう", panache: "ふだを 5まい 出すたび ぜんぶの てきに ダメージ", sadistic: "てきを よわらせるたび ダメージ", omega: "番の おわりに ぜんぶの てきに ダメージ", barricade: "たてが 番の はじめに 0に もどらない", feelNoPain: "ふだが きえるたび たてを はる", juggernaut: "たてを はるたび てきに ダメージ", afterImage: "ふだを 出すたび たて 1", buffer: "つぎに うける ダメージを ふせぐ", fortress: "かまえを かえるたび たてを はる", repair: "たたかいの あと げんきが もどる", rage: "この 番 こうげきを 出すたび たてを はる", bomb: "あと 何番かで ぜんぶの てきに ダメージ", noBlock: "ふだで たてを はれない", artifact: "ふせぎ：よわらせる こうかを ふせぐ", wrath: "もえる かまえ：あたえる ダメージも うける ダメージも 2ばい", calm: "しずかな かまえ：やめる 時に ほしの ちから +2", dbl: "この 番、こうげきの ダメージが 2ばい", choke: "ふだを 出すたび この てきの げんきが へる（この 番だけ）", mark: "この てきを こうげきするたび たてを はる" });
   Object.assign(TAGIC, { barricade: "wall", feelNoPain: "i_shield", juggernaut: "shieldbash", afterImage: "i_shield", buffer: "bigshield", fortress: "wall", repair: "heart", rage: "fire", dex: "i_shield", envenom: "i_poison", fumes: "i_poison", hymn: "spark", establishment: "moon", masterReality: "i_up", study: "gift", magnetism: "gift", panache: "burst", sadistic: "i_weak", omega: "burst", bomb: "i_count", noBlock: "i_weak", demon: "i_up", doubleTap: "twin", vigor: "fire", accuracy: "spark", rupture: "i_str", thousand: "burst", infBlades: "spark", rushdown: "cards", artifact: "i_shield", wrath: "fire", calm: "moon", dbl: "twin", choke: "i_weak", mark: "i_shield" });
+  Object.assign(TIP, { focus: "ほしだまの 数字が その 数だけ ふえる", mantra: "10 たまると ほしの かまえ（ダメージ 3ばい・ほしの ちから +3）", divine: "この 番 ダメージ 3ばい", mato: "ほしだまの ダメージが ふえる（8なら 12）", shirushi: "しるしの うちで この 数だけ げんきが へる",
+    energyPlus: "番の はじめに ほしの ちから +1", brutality: "番の はじめに げんき −1、1まい 引く", tools: "番の はじめに 1まい 引いて 1まい すてる", biased: "番の はじめに まりょく −1", creative: "番の はじめに ずっと きく ふだを もらう", echo: "番の さいしょの ふだが 2回 はたらく", electro: "かみなりだまが ぜんいんに あたる", heatsinks: "ずっと きく ふだを 出すたび 引く", hello: "番の はじめに ふつうの ふだを もらう", loop: "番の はじめに さいしょの ほしだまが はたらく", static: "ダメージを うけたら かみなりだま", storm: "ずっと きく ふだを 出すたび かみなりだま", deva: "番の はじめの ほしの ちからが ふえて いく", devotion: "番の はじめに いのり +", foresight: "番の はじめに 山を のぞく", likeWater: "番の おわりに しずかな かまえなら たて", nirvana: "山を のぞくたび たて",
+    orbL: "かみなりだま：番の おわりに だれかに 3 ダメージ。はなつと 8 ダメージ", orbF: "こおりだま：番の おわりに たて 2。はなつと たて 5", orbD: "よるだま：番の おわりに 6 そだつ。はなつと げんきの 少ない てきに その 数の ダメージ", orbP: "ひかりだま：番の はじめに ほしの ちから +1。はなつと +2" });
+  Object.assign(TAGIC, { focus: "stars", mantra: "i_star", divine: "i_star", mato: "eye", shirushi: "crack", energyPlus: "i_orb", brutality: "heart", tools: "cards", biased: "stars", creative: "gift", echo: "voice", electro: "orbL", heatsinks: "cards", hello: "gift", loop: "wind", static: "orbL", storm: "orbL", deva: "i_orb", devotion: "i_star", foresight: "eye", likeWater: "drop", nirvana: "i_shield" });
+  const POWNAME2 = { focus: "まりょく", mantra: "いのり", divine: "ほしの かまえ", mato: "まと", shirushi: "しるし", energyPlus: "ひっしの かまえ", brutality: "ちからの めざめ", tools: "したくの たしなみ", biased: "かたよる ひらめき", creative: "ひらめきの たね", echo: "こだまの すがた", electro: "ひろがる いなずま", heatsinks: "ねつ にがし", hello: "ごあいさつ ふだ", loop: "ぐるぐる めぐり", static: "せいでんき", storm: "あらしの まえぶれ", deva: "ほしあかりの すがた", devotion: "まいにちの いのり", foresight: "さきを よむ め", likeWater: "みずの ごとく", nirvana: "さとりの ひとみ" };
   const POWNAME = { demon: "ぐんぐん つよく", doubleTap: "にどうち", vigor: "ためぢから", accuracy: "するどい こがたな", rupture: "きずの ちから", thousand: "ちりぢりの かぜ", infBlades: "こがたなの たば", rushdown: "いきおいの かまえ", artifact: "ふせぎ", dex: "まもり +", envenom: "どくの はもの", fumes: "どくの けむり", hymn: "せんいの うた", establishment: "まちぼうけの わざ", masterReality: "つくる ほどの ちから", study: "まなびの ひ", magnetism: "ひきよせの ふえ", panache: "はなやかな ひとさし", sadistic: "いじわるの こころ", omega: "はな", bomb: "じかん ばくだん", barricade: "たての とりで", feelNoPain: "手ばなしの たて", juggernaut: "たての とつげき", afterImage: "のこりかげ", buffer: "みがわりの まく", bufferUse: "ふせいだ！", fortress: "こころの とりで", repair: "ねむりの なおし", rage: "いかりの たて", strDown: "こうげき −", maxEnergy: "ほしの ちから −", next_energy: "つぎの 番 ちから +", next_draw: "つぎの 番 多く 引く", next_dbl: "つぎの 番 2ばい", next_wrath: "つぎの 番 もえる かまえ" };
   function syncTags() {
     const b = G.b; if (!b) return;
     let t = ""; if (b.stance !== "none") t += tag(b.stance, ""); if (b.st.str) t += tag("str", (b.st.str > 0 ? "+" : "") + b.st.str); if (b.st.weak) t += tag("weak", b.st.weak); if (b.st.vuln) t += tag("vuln", b.st.vuln); if (b.dbl) t += tag("dbl", ""); if (b.st.dex) t += tag("dex", "+" + b.st.dex); if (b.rage) t += tag("rage", b.rage); if (b.noBlock > 0) t += tag("noBlock", b.noBlock); for (const bm of b.bombs) t += tag("bomb", bm.t);
     for (const k of ["thorns", "renkama", "metal", "drawPlus", "moyabarai", "demon", "doubleTap", "vigor", "accuracy", "rupture", "thousand", "infBlades", "rushdown", "artifact", "envenom", "fumes", "hymn", "establishment", "masterReality", "study", "magnetism", "panache", "sadistic", "omega", "barricade", "feelNoPain", "juggernaut", "afterImage", "buffer", "fortress", "repair"]) if (b.pow[k]) t += tag(k, k === "renkama" || k === "drawPlus" ? "" : b.pow[k]);
+    if (b.focus) t += tag("focus", (b.focus > 0 ? "+" : "") + b.focus); if (b.mantra) t += tag("mantra", b.mantra + "/10");
+    for (const k of ["energyPlus", "brutality", "tools", "biased", "creative", "echo", "electro", "heatsinks", "hello", "loop", "static", "storm", "deva", "devotion", "foresight", "likeWater", "nirvana"]) if (b.pow[k]) t += tag(k, ["electro", "echo", "creative", "hello", "tools"].includes(k) ? "" : b.pow[k]);
+    const ob = $("#p-orbs"); if (ob) ob.innerHTML = b.cls === "mahou" || b.orbs.length ? Array.from({ length: Math.max(b.slots, b.orbs.length) }, (_, i) => { const o = b.orbs[i]; return o ? `<button class="hd" data-tip="${TIP["orb" + o.k]}">${ART("orb" + o.k)}${o.k === "D" ? `<b>${o.v}</b>` : ""}</button>` : `<i class="hd none"></i>`; }).join("") : "";
     $("#p-tags").innerHTML = t; const hero = $(".unit.hero"); if (hero) hero.dataset.stance = b.stance;
   }
   const tag = (k, n) => `<button class="tag" data-tip="${TIP[k]}">${ic(TAGIC[k])}${n}</button>`;
@@ -431,7 +440,7 @@
       it.innerHTML = o.k === "atk" || o.k === "steal" ? `${ic("n_battle")}${o.n}${o.times > 1 ? `<small>×${o.times}</small>` : ""}` : o.k === "block" ? `${ic("i_shield")}<small>たて</small>` : o.k === "str" ? `${ic("i_up")}<small>ためる</small>` : o.k === "sleep" ? `${ic("i_sleep")}<small>ぐう…</small>` : `${ic("i_weak")}<small>よわらせる</small>`;
       it.setAttribute("aria-label", intentTip(o));
       let s = `<span class="tag name">${e.name}</span>`; if (d.count) s += tag("count", `${Math.min(e.cnt, d.count)}/${d.count}`);
-      if (e.st.str) s += tag("str", "+" + e.st.str); if (e.st.weak) s += tag("weak", e.st.weak); if (e.st.vuln) s += tag("vuln", e.st.vuln); if (e.st.poison) s += tag("poison", e.st.poison); if (e.st.thorns) s += tag("thorns", e.st.thorns); if (e.st.choke) s += tag("choke", e.st.choke); if (e.st.mark) s += tag("mark", e.st.mark);
+      if (e.st.str) s += tag("str", "+" + e.st.str); if (e.st.weak) s += tag("weak", e.st.weak); if (e.st.vuln) s += tag("vuln", e.st.vuln); if (e.st.poison) s += tag("poison", e.st.poison); if (e.st.thorns) s += tag("thorns", e.st.thorns); if (e.st.choke) s += tag("choke", e.st.choke); if (e.st.mark) s += tag("mark", e.st.mark); if (e.st.mato) s += tag("mato", e.st.mato); if (e.st.shirushi) s += tag("shirushi", e.st.shirushi);
       tg.innerHTML = s;
     });
     $("#orb .n").innerHTML = `${b.energy}<small>/${b.maxEnergy}</small>`; $("#orb").classList.toggle("zero", b.energy === 0);
@@ -526,7 +535,7 @@
     await runEvents(ev);
     while (G.b && G.b.pend) {
       const p = G.b.pend; syncBattle();
-      const title = { discard: "どの ふだを すてる？", top: "どの ふだを 山ふだの 上に おく？", exhaust: "どの ふだを けす？", toHand: "どの ふだを 手もとに 入れる？", bottomFree: "どの ふだを あとに まわす？", scry: "山ふだの 上の ふだ。いらない ふだを すてる？", gain: "どの ふだを もらう？" }[p.act];
+      const title = { discard: "どの ふだを すてる？", top: "どの ふだを 山ふだの 上に おく？", exhaust: "どの ふだを けす？", toHand: "どの ふだを 手もとに 入れる？", bottomFree: "どの ふだを あとに まわす？", scry: "山ふだの 上の ふだ。いらない ふだを すてる？", gain: "どの ふだを もらう？", nightmare: "どの ふだを ふやす？", recycle: "どの ふだを けす？", topFree: "どの ふだを 山ふだの 上に おく？", toHandRetain: "どの ふだを とっておく？" }[p.act];
       const uid = await new Promise(res => deckView(title, p.opt ? "skip" : "must", res, p.cards || (p.from === "hand" ? G.b.hand : G.b.disc)));
       sfx("card"); await runEvents(BK.choose(G.run, G.b, uid ? [uid] : []));
     }
@@ -555,9 +564,9 @@
         if (x.who === "p") { V.pblk += x.n; pop("たて +" + x.n, HERO.cx, HERO.feet - 150, "blk"); } else { V.e[x.who].blk += x.n; const p = ePos(x.who); pop((x.count ? "かぞえた！ " : "") + "たて +" + x.n, p.x, p.y, "blk"); }
         bars(); sfx("block"); await sleep(240);
       } else if (x.t === "heal") { V.php = Math.min(G.run.maxHp, V.php + x.n); bars(); pop("+" + x.n, HERO.cx, HERO.feet - 190, "good"); await sleep(220); }
-      else if (x.t === "status") { const nm = { str: "こうげき アップ", weak: "へなへな", vuln: "すきだらけ", poison: "じわじわ", thorns: "とげ", renkama: "かまえた", metal: "まいばん たて", drawPlus: "多く 引く", moyabarai: "もやばらい", choke: "のどもとの おどし", mark: "やさしい てのひら", artifactUse: "ふせいだ！" }[x.k] || POWNAME[x.k] || "じゅんび"; syncTags(); const p = x.who === "p" ? { x: HERO.cx, y: HERO.feet - 230 } : ePos(x.who); pop(nm, p.x, p.y - 40, "sm"); await sleep(260); }
+      else if (x.t === "status") { const nm = { str: "こうげき アップ", weak: "へなへな", vuln: "すきだらけ", poison: "じわじわ", thorns: "とげ", renkama: "かまえた", metal: "まいばん たて", drawPlus: "多く 引く", moyabarai: "もやばらい", choke: "のどもとの おどし", mark: "やさしい てのひら", artifactUse: "ふせいだ！" }[x.k] || POWNAME[x.k] || POWNAME2[x.k] || "じゅんび"; syncTags(); const p = x.who === "p" ? { x: HERO.cx, y: HERO.feet - 230 } : ePos(x.who); pop(nm, p.x, p.y - 40, "sm"); await sleep(260); }
       else if (x.t === "enemyAct") { if (en && window.gsap && !G.fast && (x.k === "atk" || x.k === "steal")) { gsap.fromTo(en, { x: 0 }, { x: -80, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }); await sleep(110); } else await sleep(160); }
-      else if (x.t === "stance") { const nm = { wrath: "もえる かまえ！", calm: "しずかな かまえ", none: "かまえを やめた" }[x.s]; sfx(x.s === "wrath" ? "turn" : "block"); pop(nm, HERO.cx, HERO.feet - 250, x.s === "wrath" ? "hurt" : "good"); if (hero) hero.dataset.stance = x.s; syncTags(); await sleep(320); }
+      else if (x.t === "stance") { const nm = { wrath: "もえる かまえ！", calm: "しずかな かまえ", divine: "ほしの かまえ！", none: "かまえを やめた" }[x.s]; sfx(x.s === "wrath" ? "turn" : "block"); pop(nm, HERO.cx, HERO.feet - 250, x.s === "wrath" ? "hurt" : "good"); if (hero) hero.dataset.stance = x.s; syncTags(); await sleep(320); }
       else if (x.t === "make" || x.t === "discard" || x.t === "exhaust" || x.t === "toTop") { syncHandView(); if (x.t === "make" && x.to !== "hand") { pop(BK.CARD[x.id].name + (x.to === "disc" ? " → すて山" : " → 山ふだ"), 683, 330, "sm"); await sleep(260); } else await sleep(90); }
       else if (x.t === "maxHp") { bars(); pop("げんきの 上 +" + x.n, HERO.cx, HERO.feet - 220, "good"); await sleep(320); }
       else if (x.t === "upDeck") { pop(BK.CARD[x.id].name + " を きたえた！", 683, 300, "good"); sfx("ok"); await sleep(420); }
@@ -569,6 +578,7 @@
       else if (x.t === "potionUse") { sfx("ok"); pop(BK.POTION[x.id].name, HERO.cx, HERO.feet - 250, "good sm"); syncBins(); await sleep(260); }
       else if (x.t === "potion") { pop(BK.POTION[x.id].name + "を もらった", 683, 300, "good"); syncBins(); await sleep(300); }
       else if (x.t === "noBlock") { pop("たてを はれない", HERO.cx, HERO.feet - 230, "sm"); await sleep(200); }
+      else if (x.t === "orb") { if (x.k) sfx(x.fire ? "hit" : "block"); syncTags(); await sleep(x.k ? 180 : 0); }
       else if (x.t === "energy") { pop("ちから " + (x.n > 0 ? "+" : "") + x.n, 78, 500, x.n > 0 ? "good sm" : "sm"); await sleep(160); }
       else if (x.t === "turn") { if (x.n > 1) { sfx("turn"); await banner("じぶんの 番", 520); } }
       else if (x.t === "phase2") { await banner("フクロウが ほんきを 出した！", 1000); }
@@ -688,7 +698,7 @@
     if (key === "event") return eventScr(walk(find("event"))), true;
     if (key === "treasure") return treasure(walk(find("treasure"))), true;
     if (key === "deck") { (P.ids || "c006,c022,c049,c081,c111,c140,c182,c233,c257,c277,c286,c292").split(",").forEach(x => BK.addCard(r, x)); map(); return deckView("手もちの ふだ"), true; }
-    if (key === "hand") { const n = walk(r.map.find(x => x.f === 1)); battle(n); setTimeout(() => { const ids = (P.ids || "c246,c085,c099,c073,c235").split(","); G.b.hand = ids.map((id, i) => ({ id, uid: 8000 + i, up: P.up === "1" })); G.b.energy = 3; $("#hand").innerHTML = ""; if (P.bins) P.bins.split(",").forEach(x => BK.gainPotion(G.run, x)); syncBattle(); syncBins(); G.busy = false; }, 1700); return true; }
+    if (key === "hand") { const n = walk(r.map.find(x => x.f === 1)); battle(n); setTimeout(() => { const ids = (P.ids || "c246,c085,c099,c073,c235").split(","); G.b.hand = ids.map((id, i) => ({ id, uid: 8000 + i, up: P.up === "1" })); G.b.energy = 3; $("#hand").innerHTML = ""; if (P.bins) P.bins.split(",").forEach(x => BK.gainPotion(G.run, x)); if (P.orbs) P.orbs.split("").forEach(k => G.b.orbs.push({ k, v: 12 })); syncBattle(); syncBins(); G.busy = false; }, 1700); return true; }
     if (key === "mochi" || key === "gift" || key === "title") { if (P.own) { M.own = P.own === "all" ? LOCKABLE.slice() : LOCKABLE.slice(0, +P.own); M.types = ["kenshi", "mamorite"]; M.bring = { kenshi: { cards: M.own.filter(id => !isRel(id)).slice(0, 2), relic: M.own.find(isRel) || null } }; }
       if (key === "gift") return gift(), true; G.run = null; if (key === "mochi") mochiView(); else ({ type: typeScr, unit: unitScr, bring: mochiScr }[P.title] || title)(); if (key === "mochi") { title(); mochiView(); } return true; }
     if (key === "win" || key === "lose") { r.floor = key === "win" ? 10 : 7; r.stats = { ok: 41, ng: 6, battles: 6, turns: 30, best: 9 }; return result(key === "win"), true; }

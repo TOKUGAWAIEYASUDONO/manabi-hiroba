@@ -23,6 +23,8 @@ function botTurn(run, b, R, acc) {
     const z = BK.zoneCount(b); for (const u in z) ok(z[u] === 1, 'ふだ ' + u + ' が ' + z[u] + ' つの 山に ある');
   }
 }
+/* 番の はじめに えらぶ もの（のぞく など）が あれば、えらんで から つづける */
+function endT(run, b) { const ev = BK.endTurn(run, b); for (let w = 0; b.pend && w < 20; w++) BK.choose(run, b, b.pend.opt ? [] : b.pend.opts.slice(0, b.pend.n)); return ev; }
 function botRun(seed, acc, opt) {
   const run = BK.newRun(seed, opt), R = BK.rng(seed + '|bot'); let guard = 0;
   while (!run.over && guard++ < 60) {
@@ -31,7 +33,7 @@ function botRun(seed, acc, opt) {
     const node = BK.enter(run, ch.slice().sort((a, b) => pref[BK.nodeOf(run, b).type] - pref[BK.nodeOf(run, a).type])[0]);
     if (['battle', 'elite', 'boss'].includes(node.type)) {
       const { b } = BK.startBattle(run, node); let t = 0;
-      while (!b.over && t++ < 80) { botTurn(run, b, R, acc); if (!b.over) BK.endTurn(run, b); }
+      while (!b.over && t++ < 80) { botTurn(run, b, R, acc); if (!b.over) endT(run, b); }
       ok(b.over, 'たたかいが おわらない ' + seed + ' ' + node.id);
       if (b.over === 'win') { const rw = BK.rewards(run, b); if (rw.cards.length && run.deck.length < 22) BK.addCard(run, rw.cards.slice().sort((x, y) => BK.CARD[y].rar - BK.CARD[x].rar)[0]); }
     } else if (node.type === 'rest') { if (run.hp < run.maxHp * 0.65) BK.restHeal(run); else { const c = run.deck.find(x => !x.up); if (c) BK.upgradeCard(run, c.uid); } }
@@ -76,7 +78,7 @@ for (const c of D.CARDS) for (const up of [false, true]) for (const okAns of [tr
   try {
     if (BK.canPlay(b, 7000)) { BK.play(run, b, 7000, 0, okAns); for (let w = 0; b.pend && w < 20; w++) BK.choose(run, b, b.pend.opts.slice(0, b.pend.n)); }
     else ok(c.cost == null, c.id + ' が 出せない');
-    if (!b.over) BK.endTurn(run, b);
+    if (!b.over) endT(run, b);
     const z = BK.zoneCount(b); for (const u in z) ok(z[u] === 1, c.id + '：ふだ ' + u + ' が ' + z[u] + ' つの 山に ある');
     ok(Number.isFinite(run.hp) && b.enemies.every(e => Number.isFinite(e.hp) && Number.isFinite(e.block)) && Number.isFinite(b.block) && Number.isFinite(b.energy), c.id + '：数が おかしい');
   } catch (e) { ok(false, c.id + ' で こわれた: ' + e.message); }
@@ -85,7 +87,7 @@ for (const c of D.CARDS) for (const up of [false, true]) for (const okAns of [tr
 for (const p of D.POTIONS) {
   const run = BK.newRun('bin' + p.id), node = run.map.find(n => n.f === 1); BK.enter(run, node.id); const { b } = BK.startBattle(run, node);
   ok(BK.gainPotion(run, p.id) === p.id, p.id + ' を もらえない');
-  try { BK.usePotion(run, b, 0, 0); for (let w = 0; b.pend && w < 20; w++) BK.choose(run, b, b.pend.opt && w > 1 ? [] : b.pend.opts.slice(0, 1)); ok(!b.pend && !b.q.length && BK.potionsOf(run).length === 0, p.id + ' が おわらない'); if (!b.over) BK.endTurn(run, b);
+  try { BK.usePotion(run, b, 0, 0); for (let w = 0; b.pend && w < 20; w++) BK.choose(run, b, b.pend.opt && w > 1 ? [] : b.pend.opts.slice(0, 1)); ok(!b.pend && !b.q.length && BK.potionsOf(run).length === 0, p.id + ' が おわらない'); if (!b.over) endT(run, b);
     const z = BK.zoneCount(b); for (const u in z) ok(z[u] === 1, p.id + '：ふだ ' + u + ' が ' + z[u] + ' つの 山に ある'); ok(Number.isFinite(run.hp) && Number.isFinite(b.block), p.id + '：数が おかしい');
   } catch (e) { ok(false, p.id + ' で こわれた: ' + e.message); }
 }
@@ -96,7 +98,7 @@ for (const rl of D.RELICS) {
   try {
     BK.restHeal(run); BK.shopStock(run, 'x'); BK.addCard(run, 'c316'); BK.gainPotion(run, 'b04');
     for (const f of [1, 2]) { const node = run.map.find(n => n.f === f && n.type === 'battle'); if (!node || run.over) break; run.at = null; if (f === 2) run.at = run.map.find(n => n.next.includes(node.id)).id; BK.enter(run, node.id);
-      const { b } = BK.startBattle(run, node); if (f === 1) BK.usePotion(run, b, 0, 0); let t2 = 0; while (!b.over && t2++ < 80) { botTurn(run, b, R, 0.8); if (!b.over) BK.endTurn(run, b); }
+      const { b } = BK.startBattle(run, node); if (f === 1) BK.usePotion(run, b, 0, 0); let t2 = 0; while (!b.over && t2++ < 80) { botTurn(run, b, R, 0.8); if (!b.over) endT(run, b); }
       ok(b.over, rl.id + '：たたかいが おわらない'); if (b.over === 'win') BK.rewards(run, b); ok(Number.isFinite(run.hp) && Number.isFinite(run.kakera), rl.id + '：数が おかしい'); }
   } catch (e) { ok(false, rl.id + ' で こわれた: ' + e.message); }
 }
