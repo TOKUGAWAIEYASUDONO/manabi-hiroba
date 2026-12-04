@@ -1752,7 +1752,21 @@ body[data-tan="1"]{background:#1d3b3a}
 button.rs-pill{font-family:inherit;cursor:pointer}
 .dgq{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#ffd76a;color:#5a3a00;border:2px solid #fff;font:800 13px/16px var(--gf);text-align:center;font-style:normal;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 button.gh-cur{color:#fff}
-.dg-sheet{width:min(640px,100%)}
+.dg-sheet{width:min(860px,100%)}
+.dg-sec{margin:0 0 14px}.dg-sec h4{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.dg-sec h4 span{display:inline-block;font:18px var(--gf);color:#fff;border-radius:99px;padding:3px 16px;border:3px solid #fff;outline:2px solid var(--edge)}
+.dg-sec h4 small{font-size:13px;color:var(--muted)}
+.dg-sec.now h4 span{background:linear-gradient(#f0642a,#d63220)}.dg-sec.later h4 span{background:linear-gradient(#4a9be0,#2b6fc0)}.dg-sec.done h4 span{background:linear-gradient(#5cb85c,#3a8f3a)}
+.dg-sec.now .dg-w{border-color:#d63220;box-shadow:0 3px 0 #a5281a;background:#fff8f2}
+.dg-sec.later .dg-w{box-shadow:0 2px 0 var(--edge)}
+.dg-sec.now .dg-b small{display:none}      /* いま：やることは 単元の ボタンで わかるので せつめいは 出さない */
+@media (max-width:599px){.dg-top{flex-wrap:nowrap}.dg-bal img{width:30px;height:30px}.dg-day{min-width:0}.dg-sec h4 small{display:none}}
+.dg-none{text-align:center;font:17px var(--gf);color:#2f7a33;margin:6px 0}
+.dg-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dg-chip{position:relative;display:inline-flex;align-items:center;gap:6px;background:#f1f9ec;border:2px solid #6aa84f;border-radius:99px;padding:4px 14px 4px 6px;font-size:14px}
+.dg-chip img{width:26px;height:26px}.dg-chip em{font-style:normal;display:inline-flex;align-items:center;color:#8a5520;font-family:var(--gf)}.dg-chip em .art{width:18px;height:18px}
+.dg-chip i{position:absolute;right:-6px;top:-8px;width:20px;height:20px;border-radius:50%;background:#4caf50;color:#fff;font:800 13px/20px var(--gf);text-align:center;font-style:normal}
+@media (min-width:760px){.dg-grid{display:grid!important;grid-template-columns:1fr 1fr}}
 .dg-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff7e0;border:3px solid #ffd76a;border-radius:16px;padding:10px 14px;margin:0 0 10px}
 .dg-bal{display:flex;align-items:center;gap:6px}.dg-bal img{width:40px;height:40px}.dg-bal b{font-size:30px;line-height:1}.dg-bal small{font-size:13px;color:var(--muted)}
 .dg-day{flex:1;min-width:190px;display:flex;flex-direction:column;gap:4px;font-size:14px}
@@ -3718,6 +3732,9 @@ const TX={
  "dg.n.tmr":[t=>`あした「${t}」を もういちど 7わり 正解《せいかい》で +2`,t=>`あした「${t}」を もういちど 7わり せいかいで +2`],"dg.n.rv":[t=>`「${t}」の ふくしゅう 9わりで +1`],"dg.n.new":["ほかの 単元《たんげん》を 7わり 正解《せいかい》すると、べつの 日《ひ》に +2の チャンス","ほかの たんげんを 7わり せいかいすると、べつの ひに +2の チャンス"],
  "ms.t":["きょうの ミッション"],"ms.first":["とっくんを 1回《かい》 する（5問《もん》 いじょう）","とっくんを 1かい する（5もん いじょう）"],"ms.can":[t=>`「${t}」を もういちど 7わり 正解《せいかい》`,t=>`「${t}」を もういちど 7わり せいかい`],"ms.mas":[t=>`「${t}」を 9わり 正解《せいかい》`,t=>`「${t}」を 9わり せいかい`],"ms.rv":[t=>`「${t}」を ふくしゅう（9わり）`],
  "ms.new":["あたらしい 単元《たんげん》を 7わり 正解《せいかい》","あたらしい たんげんを 7わり せいかい"],"ms.new.s":["どんぐりは べつの 日《ひ》に もういちどで もらえるよ","どんぐりは べつの ひに もういちどで もらえるよ"],"ms.days":[(n,m)=>`とっくんした 日《ひ》 ${n} / ${m}`,(n,m)=>`とっくんした ひ ${n} / ${m}`],"ms.days.s":["きょう とっくんすると 1つ ふえるよ"],"ms.all":["きょうの ミッション ぜんぶ クリア！"],"ms.tp":[t=>`「${t}」を 7わり 正解《せいかい》`,t=>`「${t}」を 7わり せいかい`],"ms.tp.b":["先生《せんせい》の おすすめ","せんせいの おすすめ"],
+ "dg.g.now":["いま やると もらえる"],"dg.g.now.d":["きょう まだ もらえるよ"],"dg.g.none":["きょうの ぶんは ぜんぶ もらったよ！ また あした"],
+ "dg.g.done":["きょう もらった"],"dg.g.later":["あした・つづけると もらえる"],"dg.g.later.d":["まいにちの とっくんで ふえるよ"],
+ "dg.c.pick":["先生《せんせい》の おすすめ","せんせいの おすすめ"],"dg.c.first":["はじめての とっくん"],"dg.c.days":["5日《にち》め","5にちめ"],"dg.c.rv":["ふくしゅう"],"dg.c.quiz":["クイズ"],
  "dg.r.how":["もらいかた"],"dg.short":[n=>`どんぐりが あと ${n}こ たりないよ`],"dg.r.next":["つぎは"],
  "col.s.0":["まだ"],"col.s.1":["みつけた"],"col.s.2":["できた"],"col.s.3":["マスター"],
  "col.zk.hint0":[t=>`「${t}」は、単元《たんげん》れんしゅうで ふえるよ。`,t=>`「${t}」は、たんげんれんしゅうで ふえるよ。`],
@@ -4544,7 +4561,7 @@ function renderHome(){
         <span class="gh-cur" role="img" aria-label="${esc(rbp(T("gh.star",stars)))}">${fl("star")}${stars}</span>
         ${on?`<button type="button" class="gh-cur dgb" data-dg="1" aria-label="${esc(rbp(T("col.door.d",COL.balance(S))+"・"+T("dg.t")))}">${fl("chestnut")}${COL.balance(S)}<i class="dgq" aria-hidden="true">?</i></button>`:""}
       </div>
-      ${on?(()=>{ const M=dgMissions(S,colToday()), n=M.filter(x=>x.ok).length; return `<button type="button" class="gh-ms${n<M.length?" left":""}" data-dg="ms"><span class="gh-msi">${fl("memo")}</span><span class="gh-mst"><b>${T("ms.t")}</b><span class="gh-msb" aria-hidden="true">${M.map(x=>`<i class="${x.ok?"on":""}"></i>`).join("")}</span><small>${n} / ${M.length}</small></span>${n<M.length?`<span class="gh-msdot" aria-hidden="true">!</span>`:""}</button>`; })():""}
+      ${on?(()=>{ const G=dgGroups(S,colToday()), M=G.done.map(()=>({ok:1})).concat(G.now.map(()=>({ok:0}))), n=G.done.length; return `<button type="button" class="gh-ms${n<M.length?" left":""}" data-dg="ms"><span class="gh-msi">${fl("memo")}</span><span class="gh-mst"><b>${T("ms.t")}</b><span class="gh-msb" aria-hidden="true">${M.map(x=>`<i class="${x.ok?"on":""}"></i>`).join("")}</span><small>${n} / ${M.length}</small></span>${n<M.length?`<span class="gh-msdot" aria-hidden="true">!</span>`:""}</button>`; })():""}
       <div class="gh-say" id="ghSay">${say}</div>
       <div class="gh-hero" aria-hidden="true">${me||mbs("h")}</div>
       <div class="gh-gates" data-n="${gates.length}">${gates.join("")}</div>
@@ -5724,6 +5741,23 @@ const dgShort=(n,lbl)=>`<button type="button" class="btn s dg-need" data-dg="1" 
 const msPickRaw=()=>{ try{ return typeof clsPickUnits==="function"?(clsPickUnits()||[]).filter(x=>x&&UBY[x.id]):[]; }catch(e){ return []; } };
 const msPick=()=>msPickRaw().map(x=>x.id);
 const msAim=()=>{ const L=msPickRaw(), a=L.find(x=>x.aim); return a?a.id:null; };      // きょうの ねらいめ（★が すくない 順の 先頭。まんべんなく）
+/* どんぐりの もらいかたを 3つに わける（2026-12-04 ユーザー「きょう もらえる・もらいおわった・まいにち が ぐちゃぐちゃ」）
+   now：いま やれば きょう もらえる（やる▶つき）／later：あした・つづけると・いつでも／done：きょう もらった */
+function dgGroups(S,today){
+  const now=[], later=[], done=[];
+  for(const w of dgWays(S,today)){
+    const U=w.units||[], uNow=U.filter(x=>x[1]), uTmr=U.filter(x=>!x[1]);
+    if(w.k==="pick"){ const n=typeof pkGot==="function"?pkGot().length:0;      // きょう もらった ぶんは「もらった」にも
+      if(!w.ok) now.push({...w,units:uNow.length?uNow:U}); if(n) done.push({...w,cn:n}); continue; }
+    if(w.k==="first"||w.k==="quiz"&&w.ok){ (w.ok?done:now).push(w); continue; }
+    if(w.k==="days"){ (w.ok?done:later).push(w); continue; }
+    if(w.k==="rv"&&w.ok){ done.push(w); continue; }
+    if(uNow.length) now.push({...w,units:uNow});
+    if(uTmr.length) later.push({...w,units:uTmr,tmr:1});
+    if(!U.length) later.push(w);
+  }
+  return {now,later,done};
+}
 function dgMissions(S,today){
   const d=S.day, u=S.u, ttl=id=>UBY[id]?UBY[id].title:"", w=dgWays(S,today), by=k=>w.find(x=>x.k===k);
   /* 先生が えらんだ 単元（clsPickUnits：先生の おすすめ [{id,kind,days}]。スレッド「先生がえらんだ単元にボーナス」で 作る。無い あいだは []）を 先に（2026-12-03 ユーザー） */
@@ -5747,17 +5781,18 @@ function openDgSheet(need,ms){      // need：かおうとして たりない �
   const row=w=>`<li class="dg-w${w.ok?" ok":""}${w.k==="pick"?" dg-pk":""}"><span class="dg-ic">${fl(w.ic)}</span><span class="dg-b"><b>${T("dg."+w.k,w.a)}</b><small>${w.k==="grp"?T("dg.grp.d",COL.GB_GOLD,COL.GB_NIJI):T("dg."+w.k+".d")}</small>
       ${w.dots?`<span class="dg-dots" aria-label="${esc(rbp(T("dg.days.now",w.dots[1],w.dots[0])))}">${Array.from({length:w.dots[0]},(_,i)=>`<i class="${i<w.dots[1]?"on":""}"></i>`).join("")}</span>`:""}
 </span>
-      <span class="dg-g"><span class="dg-gn">${acornSvg()}+${w.g}</span>${w.st?`<em class="dg-st">${w.ok?"✓ ":""}${w.st}</em>`:""}</span>
+      <span class="dg-g"><span class="dg-gn">${acornSvg()}+${w.g}</span>${w.st&&w.st!==T("dg.today")&&w.st!==T("dg.got")&&!(w.tmr&&w.st===T("dg.tmr"))?`<em class="dg-st">${w.st}</em>`:""}</span>
       ${w.units&&w.units.length?`<span class="dg-us">${w.units.slice(0,4).map(([id,now])=>`<button type="button" class="dg-u${now?"":" tmr"}" data-dgu="${esc(id)}"${now?"":" disabled"}>${esc(ttl(id))}<em>${now?T("dg.go"):T("dg.tmr.s")}</em></button>`).join("")}</span>`:""}</li>`;
   const el=document.createElement("div"); el.className="sheetbg gh-sbg"; el.id="dgsheet";
   el.innerHTML=`<div class="sheet gh-sheet dg-sheet${easy?" easy":""}" role="dialog" aria-modal="true" aria-label="${esc(rbp(T(ms?"ms.t":"dg.t")))}"><h3>${T(ms?"ms.t":"dg.t")}</h3><button type="button" class="gh-x" id="dgX" aria-label="${esc(rbp(T("gh.close")))}">✕</button>
     <div class="gh-scr">
       ${need>0?`<p class="dg-short" role="alert">${fl("chestnut")}<b>${T("dg.short",need)}</b></p>`:""}
-      ${ms?msHtml(S,today):""}
       <div class="dg-top"><span class="dg-bal">${fl("chestnut")}<b>${bal}</b><small>${T("dg.have")}</small></span>
         <span class="dg-day"><small>${T("dg.day",d.got,COL.CAP)}</small><span class="dg-bar" aria-hidden="true">${Array.from({length:COL.CAP},(_,i)=>`<i class="${i<d.got?"on":""}"></i>`).join("")}</span>${full?`<small class="dg-full">${T("dg.full")}</small>`:d.carry?`<small>${T("dg.carry",d.carry)}</small>`:""}</span></div>
-      ${ms?`<h4 class="ms-h4">${T("dg.t")}</h4>`:`<p class="dg-next">${fl("bulb")}<span>${T("dg.next")}<b>${esc(dgNext(S,today))}</b></span></p>`}
-      <ul class="dg-list">${dgWays(S,today).map(row).join("")}</ul>
+      ${(()=>{ const G=dgGroups(S,today);
+        return `<section class="dg-sec now"><h4><span>${T("dg.g.now")}</span><small>${T("dg.g.now.d")}</small></h4>${G.now.length?`<ul class="dg-list">${G.now.map(row).join("")}</ul>`:`<p class="dg-none">${T("dg.g.none")}</p>`}</section>
+        ${G.done.length?`<section class="dg-sec done"><h4><span>${T("dg.g.done")}</span></h4><div class="dg-chips">${G.done.map(w=>`<span class="dg-chip">${fl(w.ic)}<b>${T("dg.c."+w.k)}${w.cn>1?` ×${w.cn}`:""}</b>${w.k==="pick"?"":`<em>${acornSvg()}+${w.g}</em>`}<i aria-hidden="true">✓</i></span>`).join("")}</div></section>`:""}
+        <section class="dg-sec later"><h4><span>${T("dg.g.later")}</span><small>${T("dg.g.later.d")}</small></h4><ul class="dg-list dg-grid">${G.later.map(row).join("")}</ul></section>`; })()}
       <p class="dg-note">${T("dg.note",COL.CAP)}</p>
       <div class="dg-ft"><button type="button" class="btn" id="dgDojo">${fl("castle")}${T("dg.dojo")}</button></div>
     </div></div>`;
