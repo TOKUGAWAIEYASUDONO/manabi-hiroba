@@ -358,3 +358,13 @@ svg { display: block; width: 100%; height: 100%; }
 /* タイプが 5つ いじょうの 時 */
 .tcards.many { gap: 14px; } .tcards.many .tcard { width: 240px; padding: 18px 8px; } .tcards.many .tcard b { font-size: 22px; } .tcards.many .tcard small { font-size: 15px; white-space: nowrap; } .tcards.many .tcard .tart { width: 160px; height: 160px; padding: 20px; }
 .tag.kira { background: #fff3a8; }
+/* ポコ（おとも）と かぞえ */
+.poko { position: absolute; z-index: 6; width: 92px; height: 92px; padding: 0; border: 0; background: none; filter: drop-shadow(0 5px 0 rgba(74,44,23,.35)); animation: pokobob 2.4s ease-in-out infinite; }
+.poko svg { display: block; width: 100%; height: 100%; }
+.poko b { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 0 8px 0 3px; border: 3px solid var(--ink); border-radius: 8px; background: var(--paper); font-family: var(--head); font-weight: 400; font-size: 17px; white-space: nowrap; }
+.poko b .ic { width: 20px; height: 20px; }
+@keyframes pokobob { 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .poko { animation: none; } }
+.tag.doom { background: #e6dcff; }
+.tcards.n6 { gap: 12px; } .tcards.n6 .tcard { width: 208px; padding: 18px 4px; } .tcards.n6 .tcard b { font-size: 20px; } .tcards.n6 .tcard small { font-size: 13px; } .tcards.n6 .tcard .tart { width: 150px; height: 150px; }
+.tcards.n7 { gap: 10px; } .tcards.n7 .tcard { width: 178px; padding: 18px 4px; } .tcards.n7 .tcard b { font-size: 17px; } .tcards.n7 .tcard small { font-size: 12px; white-space: normal; text-align: center; } .tcards.n7 .tcard .tart { width: 130px; height: 130px; padding: 16px; } .tcards.n7 .tcard .tinfo { font-size: 15px; }

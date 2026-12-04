@@ -16,6 +16,7 @@
     { id: "mahou", name: "ほしの まほうつかい", text: "ほしだまを よんで はなつ", art: "stars" },
     { id: "tanken", name: "ほしの たんけんか", text: "ふだを けして 力に かえる", art: "lamp" },
     { id: "tsurugi", name: "ほしの つるぎつかい", text: "きらめきで つるぎを みがく", art: "sword" },
+    { id: "otomo", name: "ほしの おともつかい", text: "ポコと いっしょに たたかう", art: "poko" },
   ];
 
   /* てき。img: もやの 絵（normal / boss）。hue・size で 見分ける。moves は 上から じゅんに くり返す（first は はじめだけ）。

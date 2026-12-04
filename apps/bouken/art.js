@@ -12,6 +12,8 @@
   const cloud = c => `<path d="M18 46c-8 0-12-6-10-12 1-4 5-6 8-6 0-8 7-13 14-11 3-6 13-6 16 1 7-1 12 5 10 12 4 3 4 12-4 14-3 5-10 5-13 2-2 5-6 9-9 12 1-4 1-8-1-11-4 1-8 1-11-1z" fill="${c || "#b7a6e6"}"/>`;
   const A = {
     sword: S(sword() + star(47, 46, 8)),
+    /* ポコ（おとも）。かりの 絵 */
+    poko: S('<path d="M14 24 10 8l14 8M50 24l4-16-14 8" fill="#ffd9a0"/><ellipse cx="32" cy="38" rx="23" ry="20" fill="#ffe9c4"/><ellipse cx="32" cy="45" rx="12" ry="9" fill="#fff8ea" stroke="none"/><circle cx="23" cy="34" r="3" fill="#4a2c17" stroke="none"/><circle cx="41" cy="34" r="3" fill="#4a2c17" stroke="none"/><path d="M28 42q4 4 8 0" stroke-width="2.5"/><circle cx="17" cy="41" r="3.5" fill="#ffb3a8" stroke="none"/><circle cx="47" cy="41" r="3.5" fill="#ffb3a8" stroke="none"/>' + star(32, 20, 7)),
     bigsword: S(sword("translate(-6 -6) scale(1.2)", "#ffe9a8")),
     twin: S(sword("translate(-8 2)") + sword("translate(64 2) scale(-1 1) translate(-8 0)")),
     shield: S(shield() + star(32, 30, 11)),
