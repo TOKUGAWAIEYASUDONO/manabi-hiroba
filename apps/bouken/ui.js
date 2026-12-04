@@ -450,7 +450,7 @@
     G.V = { php: r.hp, pblk: b.block, e: b.enemies.map(x => ({ hp: x.hp, blk: x.block })) };
     b.enemies.forEach((x, i) => { if (x.dead) $(`.unit.enemy[data-e="${i}"]`).classList.add("dead", "hide"); });
     G.busy = true;
-    (async () => { syncBattle(true); idle(); if (!bt) await banner(node.type === "boss" ? "ばんにん かぞえフクロウ" : node.type === "elite" ? "大きな もやだ！" : "もやが あらわれた！", 900); if (bt) { syncBattle(); G.busy = false; return; } await runEvents(ev); syncBattle(); G.busy = false; save(); if (r.stats.battles === 1) toast("ふだを えらんで、問題に 答えよう", 3600); })();
+    (async () => { syncBattle(true); idle(); if (!bt) await banner(node.type === "boss" ? "ばんにん " + b.enemies[0].name : node.type === "elite" ? "大きな もやだ！" : "もやが あらわれた！", 900); if (bt) { syncBattle(); G.busy = false; return; } await runEvents(ev); syncBattle(); G.busy = false; save(); if (r.stats.battles === 1) toast("ふだを えらんで、問題に 答えよう", 3600); })();
   }
   function idle() { if (!window.gsap || G.fast) return; $$(".unit img").forEach((im, i) => gsap.to(im, { y: i ? -9 : -6, duration: 1.1 + i * .17, yoyo: true, repeat: -1, ease: "sine.inOut", delay: i * .2 })); }
   const TIP = { str: "こうげきが 強く なって いる", weak: "へなへな：あたえる ダメージが へる（8なら 6に）", vuln: "すきだらけ：うける ダメージが ふえる（6なら 9に）", poison: "じわじわ：番の はじめに へる", thorns: "たたくと やりかえされる", renkama: "せいかいが つづく ほど こうげきが 強く なる", metal: "番の おわりに たてが ふえる", drawPlus: "まいばん 1まい 多く 引く", moyabarai: "もやカードを けすと たてが ふえる", count: "ふだを 3まい 出すと たてを はる" };

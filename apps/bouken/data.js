@@ -30,6 +30,25 @@
     akubi: { name: "おおあくびもや", hp: [46, 46], hue: 20, size: 1.6, elite: true, moves: [{ k: "weak", n: 2, vuln: 1 }, { k: "atk", n: 12 }, { k: "atk", n: 6, times: 2 }] },
     kagami: { name: "かがみもや", hp: [40, 40], hue: 180, size: 1.5, elite: true, moves: [{ k: "block", n: 10, thorns: 2 }, { k: "atk", n: 10 }, { k: "atk", n: 5, times: 2 }] },
     dorobou: { name: "ほしどろぼう", hp: [15, 17], hue: 330, size: .85, elite: true, moves: [{ k: "atk", n: 4 }, { k: "steal", n: 8, atk: 3 }, { k: "atk", n: 6 }] },
+    /* 上の そうで 出て くる てき */
+    toge: { name: "とげもや", hp: [24, 24], hue: 120, size: 1.1, moves: [{ k: "block", n: 6, thorns: 2 }, { k: "atk", n: 8 }, { k: "atk", n: 8 }] },
+    awate: { name: "あわてもや", hp: [15, 17], hue: 15, size: .8, moves: [{ k: "atk", n: 2, times: 3 }, { k: "atk", n: 2, times: 3 }, { k: "str", n: 1 }] },
+    omoya: { name: "どっしりもや", hp: [34, 34], hue: 275, size: 1.35, moves: [{ k: "str", n: 3 }, { k: "atk", n: 10 }, { k: "atk", n: 5, block: 6 }] },
+    kiri: { name: "きりもや", hp: [20, 20], hue: 170, size: 1, moves: [{ k: "weak", n: 2, vuln: 1 }, { k: "atk", n: 6 }, { k: "atk", n: 6 }] },
+    arashi: { name: "あらしもや", hp: [52, 52], hue: 230, size: 1.6, elite: true, moves: [{ k: "atk", n: 3, times: 4 }, { k: "str", n: 2, block: 10 }, { k: "atk", n: 14 }] },
+    yamabiko: { name: "やまびこもや", hp: [44, 44], hue: 60, size: 1.5, elite: true, first: [{ k: "vuln", n: 2 }], moves: [{ k: "atk", n: 7, times: 2 }, { k: "block", n: 12, thorns: 3 }, { k: "atk", n: 16 }] },
+    fukurou2: { name: "ゆうやけフクロウ", hp: [94, 94], img: "boss", hue: 330, size: 2, boss: true, count: 3, countBlock: 14,
+      moves: [{ k: "vuln", n: 2, label: "にらむ" }, { k: "atk", n: 10, label: "つつく" }, { k: "atk", n: 4, times: 2, label: "はばたき" }, { k: "str", n: 2, block: 8, label: "かぞえうた" }],
+      moves2: [{ k: "atk", n: 13, label: "つつく" }, { k: "vuln", n: 2, label: "にらむ" }, { k: "atk", n: 5, times: 3, label: "はばたき" }, { k: "str", n: 2, block: 10, label: "かぞえうた" }] },
+    fukurou3: { name: "たそがれフクロウ", hp: [96, 96], img: "boss", hue: 260, size: 2, boss: true, count: 2, countBlock: 8,
+      moves: [{ k: "atk", n: 8, label: "つつく" }, { k: "weak", n: 2, label: "ねむたい うた" }, { k: "atk", n: 5, times: 2, label: "はばたき" }, { k: "str", n: 2, block: 6, label: "かぞえうた" }],
+      moves2: [{ k: "atk", n: 12, label: "つつく" }, { k: "atk", n: 5, times: 3, label: "はばたき" }, { k: "weak", n: 2, label: "ねむたい うた" }, { k: "str", n: 3, block: 8, label: "かぞえうた" }] },
+    fukurou4: { name: "つきよフクロウ", hp: [98, 98], img: "boss", hue: 200, size: 2, boss: true, count: 3, countBlock: 14,
+      moves: [{ k: "atk", n: 3, times: 4, label: "はねの あめ" }, { k: "block", n: 12, thorns: 2, label: "はねを さかだてる" }, { k: "atk", n: 11, label: "つつく" }, { k: "str", n: 2, block: 8, label: "かぞえうた" }],
+      moves2: [{ k: "atk", n: 4, times: 4, label: "はねの あめ" }, { k: "atk", n: 14, label: "つつく" }, { k: "block", n: 14, thorns: 3, label: "はねを さかだてる" }, { k: "str", n: 3, block: 8, label: "かぞえうた" }] },
+    fukurou5: { name: "ほしぞらフクロウ", hp: [104, 104], img: "boss", hue: 60, size: 2, boss: true, count: 2, countBlock: 10,
+      moves: [{ k: "weak", n: 2, vuln: 2, label: "ほしの まなざし" }, { k: "atk", n: 12, label: "つつく" }, { k: "atk", n: 4, times: 3, label: "はばたき" }, { k: "str", n: 3, block: 10, label: "かぞえうた" }],
+      moves2: [{ k: "atk", n: 15, label: "つつく" }, { k: "atk", n: 5, times: 4, label: "ながれぼし" }, { k: "weak", n: 2, vuln: 2, label: "ほしの まなざし" }, { k: "str", n: 3, block: 12, label: "かぞえうた" }] },
     fukurou: { name: "かぞえフクロウ", hp: [90, 90], img: "boss", size: 2, boss: true, count: 3, countBlock: 12,
       moves: [{ k: "atk", n: 9, label: "つつく" }, { k: "atk", n: 4, times: 2, label: "はばたき" }, { k: "str", n: 2, block: 8, label: "かぞえうた" }],
       moves2: [{ k: "atk", n: 13, label: "つつく" }, { k: "atk", n: 5, times: 3, label: "はばたき" }, { k: "str", n: 2, block: 10, label: "かぞえうた" }] },
@@ -40,6 +59,13 @@
     hard: [["kata"], ["nemu", "chibi"], ["futago", "futago"], ["uzu"], ["moyacchi", "hatena"], ["kata", "chibi"]],
     elite: [["akubi"], ["kagami"], ["dorobou", "dorobou", "dorobou"]],
     boss: [["fukurou"]],
+  };
+  /* そうごとの 組み合わせ（2そうめ から）。上の そうほど 新しい てきと 多い 組み合わせ */
+  const ENC_SOU = {
+    2: { easy: [["moyacchi", "chibi"], ["hatena"], ["awate", "awate"], ["toge"]], hard: [["kata"], ["toge", "chibi"], ["awate", "awate", "awate"], ["uzu"], ["nemu", "awate"], ["futago", "futago"]], elite: [["akubi"], ["kagami"], ["arashi"]], boss: [["fukurou2"]] },
+    3: { easy: [["toge"], ["kiri", "chibi"], ["awate", "awate"], ["hatena", "chibi"]], hard: [["omoya"], ["kiri", "toge"], ["uzu", "awate"], ["kata", "kiri"], ["nemu", "toge"], ["awate", "awate", "awate"]], elite: [["arashi"], ["yamabiko"], ["dorobou", "dorobou", "dorobou"]], boss: [["fukurou3"]] },
+    4: { easy: [["toge"], ["kiri", "chibi"], ["awate", "awate"], ["omoya"]], hard: [["omoya"], ["kiri", "toge"], ["uzu", "awate"], ["kata", "kiri"], ["nemu", "awate"], ["futago", "futago"]], elite: [["arashi"], ["yamabiko"], ["akubi"]], boss: [["fukurou4"]] },
+    5: { easy: [["omoya"], ["kiri", "awate"], ["toge", "chibi"], ["uzu"]], hard: [["omoya", "chibi"], ["kiri", "toge"], ["uzu", "awate"], ["kata", "kiri"], ["nemu", "toge"], ["awate", "awate", "awate"]], elite: [["arashi"], ["yamabiko"], ["kagami"]], boss: [["fukurou5"]] },
   };
 
   /* ほしの おまもり（ためし版は 10こ）。on: いつ きくか */
@@ -152,5 +178,5 @@
     { id: "ishi", name: "ふしぎな 石", art: "stone", a: { label: "ふだを あずける", text: "ふだを 1まい へらす", fx: { remove: 1 } }, b: { label: "さわる", text: "げんきの 上が +5", fx: { maxhp: 5 } } },
   ];
 
-  root.BK_DATA = { STARTERS, CLASSES, POTIONS, CARDS, STARTER, ENEMIES, ENCOUNTERS, RELICS, EVENTS };
+  root.BK_DATA = { STARTERS, CLASSES, POTIONS, CARDS, STARTER, ENEMIES, ENCOUNTERS, ENC_SOU, RELICS, EVENTS };
 })(typeof window !== "undefined" ? window : globalThis);

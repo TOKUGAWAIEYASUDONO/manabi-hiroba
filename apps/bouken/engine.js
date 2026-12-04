@@ -85,7 +85,11 @@
   /* そうの おくりもの／おたすけの ほし：おまもり 1つ・ふだ 1まいを きたえる・げんきの 上限 +5 */
   function souBonus(run, tag, up) {
     const id = rollRelic(run, tag), r = rng(run.seed + "|sb|" + tag); if (id) gainRelic(run, id);
-    if (up) { const c = r.pick(run.deck.filter(x => !x.up && CARD[x.id].up).concat([null])); if (c) c.up = true; }
+    if (up) { /* そうの おくりもの：ふだ 3まいを きたえる・はじめの ふだ 1まいを へらす・げんき +8 */
+      for (let i = 0; i < 3; i++) { const l = run.deck.filter(x => !x.up && CARD[x.id].up); if (l.length) r.pick(l).up = true; }
+      const k = run.deck.find(x => x.id === "tsuki" && !x.up) || run.deck.find(x => x.id === "mamori" && !x.up); if (k && run.deck.length > 8) run.deck.splice(run.deck.indexOf(k), 1);
+      run.maxHp += 3; run.hp += 3;
+    }
     run.maxHp += 5; run.hp += 5; return id;
   }
   const souPickCards = run => rollCards(run, "souPick" + run.souPick, "elite", 3);
@@ -106,7 +110,7 @@
     for (let g = 0; run.gift.length < 3 && g < 99; g++) { const k = gr.pick(keys); if (!run.gift.includes(k)) run.gift.push(k); }
     /* とちゅうの そうから 出発：とばした そうの 数だけ「そうの おくりもの」 */
     const sou = Math.max(1, Math.min(SOU_MAX, opt.sou | 0 || 1)); run.sou = 1; run.got = [];
-    if (sou > 1) { for (let i = 1; i < sou; i++) run.got.push(souBonus(run, "sou" + i, true)); run.souPick = sou - 1; setSou(run, sou); }
+    if (sou > 1) { for (let i = 1; i < sou; i++) run.got.push(souBonus(run, "sou" + i, true)); run.souPick = (sou - 1) * 3; setSou(run, sou); }
     /* おたすけの ほし：同じ そうで まけた 数（3つまで） */
     run.pity = Math.max(0, Math.min(3, opt.pity | 0)); for (let i = 0; i < run.pity; i++) run.got.push(souBonus(run, "pity" + i, false));
     run.got = run.got.filter(Boolean);
@@ -170,7 +174,7 @@
 
   /* ---------- たたかい ---------- */
   function encounter(run, node) {
-    const pool = node.type === "boss" ? D.ENCOUNTERS.boss : node.type === "elite" ? D.ENCOUNTERS.elite : node.f <= 3 ? D.ENCOUNTERS.easy : D.ENCOUNTERS.hard;
+    const E = (D.ENC_SOU && D.ENC_SOU[souOf(run)]) || D.ENCOUNTERS, pool = node.type === "boss" ? E.boss : node.type === "elite" ? E.elite : node.f <= 3 ? E.easy : E.hard;
     const r = rng(run.seed + "|enc|" + node.id); let e = r.pick(pool);
     for (let g = 0; g < 8 && pool.length > 1 && e.join() === run.lastEnc; g++) e = r.pick(pool);
     run.lastEnc = e.join(); return e;

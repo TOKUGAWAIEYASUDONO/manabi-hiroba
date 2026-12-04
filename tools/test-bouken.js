@@ -26,7 +26,7 @@ function botTurn(run, b, R, acc) {
 /* 番の はじめに えらぶ もの（のぞく など）が あれば、えらんで から つづける */
 function endT(run, b) { const ev = BK.endTurn(run, b); for (let w = 0; b.pend && w < 20; w++) BK.choose(run, b, b.pend.opt ? [] : b.pend.opts.slice(0, b.pend.n)); return ev; }
 function botRun(seed, acc, opt) {
-  const run = BK.newRun(seed, opt), R = BK.rng(seed + '|bot'); let guard = 0; if (run.gift) BK.takeGift(run, 0); while (run.souPick) BK.takeSouPick(run, BK.souPickCards(run)[0]);
+  const run = BK.newRun(seed, opt), R = BK.rng(seed + '|bot'); let guard = 0; if (run.gift) BK.takeGift(run, 0); while (run.souPick) BK.takeSouPick(run, BK.souPickCards(run).slice().sort((x, y) => BK.CARD[y].rar - BK.CARD[x].rar)[0]);
   while (!run.over && guard++ < 400) {
     const ch = BK.choices(run); if (!ch.length) break;
     const pref = { rest: run.hp < run.maxHp * 0.6 ? 9 : 3, treasure: 8, event: 5, battle: 4, shop: run.kakera >= 60 ? 6 : 2, elite: run.hp > run.maxHp * 0.7 ? 5 : 0, boss: 1 };
@@ -118,7 +118,7 @@ for (const cls of D.CLASSES.map(k => k.id)) for (let i = 0; i < 6; i++) {
 }
 // 7) そう：上の そうから 出発すると おくりものが あり、5そうまで つづけて のぼれる
 { const r3 = BK.newRun('sou3', { sou: 3 }), r1 = BK.newRun('sou3', {});
-  ok(r3.sou === 3 && r3.souPick === 2 && r3.relics.length === 2 && r3.maxHp === r1.maxHp + 10, 'そうの おくりものが おかしい');
+  ok(r3.sou === 3 && r3.souPick === 6 && r3.relics.length === 2 && r3.maxHp === r1.maxHp + 16, 'そうの おくりものが おかしい');
   const rp = BK.newRun('pity', { pity: 2 }); ok(rp.relics.length === 2 && rp.maxHp === 60, 'おたすけの ほしが おかしい');
   const n1 = BK.enter(r1, BK.choices(r1)[0]), b1 = BK.startBattle(r1, n1).b; const r5 = BK.newRun('sou3', { sou: 5 }); while (r5.souPick) BK.takeSouPick(r5, null); const n5 = BK.enter(r5, BK.choices(r5)[0]), b5 = BK.startBattle(r5, n5).b;
   ok(b5.enemies.every(e => Number.isInteger(e.max)) && b5.sc > b1.sc, '上の そうの てきが 強く ない');
