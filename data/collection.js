@@ -178,7 +178,7 @@
   /* mk：w はじめの1たいを もらった／q えらべる分（QCODE の字）／own { id: { d もらった日, p なかよし, ld なかよしが ふえた日, k きらきら(のちの段階), v 見せた段階 } }
      sh ひろばに だしている子／mg 古い記録から 計算した（はじめの 案内を出す） */
   /* bz（2026-11-25。ひとりで ボスバトルの ステージ）：o ひらいた ステージ（0〜5。その番号まで はじめられる）／s ずかんに のった モンスター（"z" ざこ・"b1"〜"b6" ステージボス・"r1"〜"r6" レアボス）
-     rd レアボスに ちょうせんした 日（1日 1回）。レアボスの ちょうせんは どんぐり BZ_RARE こ（ac.s に たす＝お店の 買い物と 同じ あつかい） */
+     rd さいごに レアボスに ちょうせんした 日（2026-12-04 ユーザー：「1日 1回」は なくした。記録だけ のこす）。レアボスの ちょうせんは どんぐり BZ_RARE こ（ac.s に たす＝お店の 買い物と 同じ あつかい） */
   const BZ_N = 6, BZ_RARE = 3;
   const BZ_IDS = ["z"].concat(Array.from({ length: BZ_N }, (_, i) => "b" + (i + 1)), Array.from({ length: BZ_N }, (_, i) => "r" + (i + 1)));
   const BZ_UMAX = 1000, BZ_UKEY = /^[ug]:[A-Za-z0-9_.-]{1,48}$/;      // u（2026-11-30）：単元ごとの おうかん。キー＝"u:<単元ID>"（単元 1つで たたかった とき）か "g:<ゲームID>"。値＝ステージ 6つ × 3ビット（ステージ st の おうかんは (v >> st*3) & 7）
@@ -212,7 +212,7 @@
   }
   /* その 単元の おうかん：ステージごとの ビット（長さ 6）。記録が なければ ぜんぶ 0 */
   function bzUnit(S, key) { const v = (S.bz.u && S.bz.u[key]) | 0; return Array.from({ length: BZ_N }, (_, st) => (v >> (st * 3)) & 7); }
-  const bzRareOk = (S, today) => S.bz.rd !== today && balance(S) >= BZ_RARE;
+  const bzRareOk = (S, today) => balance(S) >= BZ_RARE;      // 何回でも（どんぐりが あれば）。ごほうびは ずかん・きせかえ とも 1回きり なので、くり返しても ふえない
   function bzRarePay(S, today, st) { if (!bzRareOk(S, today) || !(st >= 0 && st <= S.bz.o)) return false; S.ac.s += BZ_RARE; S.bz.rd = today; S.bz.rp = st + 1; return true; }
   function bzRareDone(S) { S.bz.rp = 0; }      // レアボスの バトルが おわった（結果の 画面まで 行った）
   function mkFresh() { return { w: 0, q: [], own: {}, sh: [], mg: 0 }; }

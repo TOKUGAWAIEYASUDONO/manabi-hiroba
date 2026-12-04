@@ -2300,7 +2300,7 @@ body[data-gr="1"] #hGrade{display:inline-flex}
 .tn-vchs{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.tn-vch{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px 2px 5px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.45);font-size:12px;font-weight:800;white-space:nowrap}.tn-vch i{font-style:normal;font-size:14px}
 .tn-vkey{margin-left:auto;flex:none}.tn-vkey em{font-style:normal;display:inline-flex;align-items:center;gap:4px;border-radius:14px;padding:5px 10px;font-weight:800;white-space:nowrap}
 .tn-vkey .pay{background:linear-gradient(var(--gold1),var(--gold2));color:var(--edge);border:3px solid var(--edge);font-size:22px;font-family:var(--gf)}.tn-vkey .pay svg{width:26px;height:26px}.tn-vkey .pay b{font-weight:400}
-.tn-vkey .lock{background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.5);font-size:15px}.tn-vkey .lock>i{font-style:normal;font-size:22px}.tn-vkey .zz{background:rgba(0,0,0,.45);font-size:14px}
+.tn-vkey .lock{background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.5);font-size:15px}.tn-vkey .lock>i{font-style:normal;font-size:22px}
 .tn-vcr{display:inline-flex;gap:1px}.tn-vcr i{font-style:normal;filter:grayscale(1) brightness(1.6);opacity:.5}.tn-vcr i.on{filter:none;opacity:1}
 .tn-vk{position:absolute;right:-8px;top:-10px;width:30px;height:30px;border-radius:50%;background:#2e9b5b;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;border:3px solid #fff}.tn-vk:empty{display:none}
 .tn-uq{display:inline-grid;place-items:center;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:800;background:#e9e4da;color:#6b665c}.tn-uq.ok{background:#6a4bb0;color:#fff}
@@ -3202,7 +3202,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/nekko.js?v=626823b1"></script><!-- ねっこの たんげん（もとに なる 単元へ あんない。表と えらびかた） --><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
 <script src="data/classlib.js?v=567d06c8"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=9d900577"></script>
+<script src="data/collection.js?v=aed2075b"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -3589,7 +3589,7 @@ const TX={
  "ust.h.sd":[n=>`${n}問《もん》 れんぞくで せいかい`,n=>`${n}もん れんぞくで せいかい`],
  "ust.h.d":["○は 1回《かい》目《め》で せいかい（ずで かんがえた 問題《もんだい》は 入《はい》らない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ","○は 1かいめで せいかい（ずで かんがえた もんだいは はいらない）。3つ ぜんぶで ★3つ とると、うでだめしで この たんげんを えらべるよ"],
  "ust.lock":[n=>`あと ★${n}つで ひらくよ`],
- "tn.gate":[n=>`うでだめしで「${n}」に かつと ひらくよ`],"tn.gate.map":[n=>`まず うでだめしで「${n}」に かとう。かった たんげんで ボスに ちょうせんできるよ`],"tn.rr.need":[n=>`この たんげんで おうかんを 3つ とると、レアボスに ちょうせんできるよ（いま ${n}/3）`],"tn.rr.go":[n=>`レアボスに ちょうせん（どんぐり ${n}こ）`],"tn.rr.paid":["レアボスと たたかう！"],"tn.vs.h":["あいてを えらぼう"],"tn.vs.b":["ボス"],"tn.vs.r":["レアボス"],"tn.vs.c1":["×1.3"],"tn.vs.c2":["はやい"],"tn.vs.c3":["おこる"],"tn.vs.c4":["でんせつ"],"tn.vs.day":["また あした"],"tn.vs.uok":["レアボスに ちょうせん できる"],"tn.vs.go":["レアボスと たたかう！"],"tn.gate.to":["うでだめしへ"],"tn.gate.n":[n=>`下《した》の たんげんは、うでだめしの たからばこか すごろくで「${n}」に かつと、ボスに ちょうせんできるよ`],"ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
+ "tn.gate":[n=>`うでだめしで「${n}」に かつと ひらくよ`],"tn.gate.map":[n=>`まず うでだめしで「${n}」に かとう。かった たんげんで ボスに ちょうせんできるよ`],"tn.rr.need":[n=>`この たんげんで おうかんを 3つ とると、レアボスに ちょうせんできるよ（いま ${n}/3）`],"tn.rr.go":[n=>`レアボスに ちょうせん（どんぐり ${n}こ）`],"tn.rr.paid":["レアボスと たたかう！"],"tn.vs.h":["あいてを えらぼう"],"tn.vs.b":["ボス"],"tn.vs.r":["レアボス"],"tn.vs.c1":["×1.3"],"tn.vs.c2":["はやい"],"tn.vs.c3":["おこる"],"tn.vs.c4":["でんせつ"],"tn.vs.uok":["レアボスに ちょうせん できる"],"tn.vs.go":["レアボスと たたかう！"],"tn.gate.to":["うでだめしへ"],"tn.gate.n":[n=>`下《した》の たんげんは、うでだめしの たからばこか すごろくで「${n}」に かつと、ボスに ちょうせんできるよ`],"ust.lock.n":[n=>`🔒の たんげんは、どうじょうの とっくん 3つ（いつもの・タイムアタック・サドンデス）ぜんぶで ★3つ とると ひらくよ。おすと とっくんへ いけるよ（あと ${n}こ）`],
  "hd.dj":["どうじょう"],"hd.dojo":["① どうじょうで とっくん","どうじょうで とっくん"],"hd.dojo.s":["★を あつめよう"],
  "hd.ude":["② うでだめし","うでだめし"],"hd.ude.d":["とっくんの ちからを バトルで ためそう"],"hd.tan":["③ たんけん","たんけん"],"hd.tan.d":["ちずを すすんで ボスを おいはらおう"],
  "hd.st":[(a,k)=>k?`★ ${a}　ひらいた ${k}こ`:`★ ${a}`],
@@ -3934,10 +3934,10 @@ const TX={
  "sg.st0":["よるの もり"],"sg.st1":["おかしの くに"],"sg.st2":["つきよの たけばやし"],"sg.st3":["おまつり ひろば"],"sg.st4":["くもの うえ"],"sg.st5":["おもちゃの おうこく"],
  "sg.rare0":["ほたるん"],"sg.rare1":["ぷりんひめ"],"sg.rare2":["たけのこまる"],"sg.rare3":["はなびん"],"sg.rare4":["そらりゅう"],"sg.rare5":["びっくりん"],
  "sg.zako":["ちびもく"],"sg.stn":[n=>`ステージ${n}`],"sg.pick":["ステージを えらぼう"],"sg.new":["ちょうせん！"],"sg.seen":[n=>`${n}を おいはらった！`],"sg.lock":["まえの ボスを おいはらうと ひらくよ"],
- "sg.rp":["レアボスが まっているよ"],"sg.rare.t":["レアボスに ちょうせん"],"sg.rr.sub":[n=>`どんぐり ${n}こ・1にち 1かい`],"sg.rr.lock":["ステージが まだ ひらいて いないよ"],"sg.rr.unit":["たんげんを 1つ えらぶと ちょうせん できるよ"],"sg.rr.crown":[n=>`👑 おうかん ${n}/3`],"sg.rr.crown.d":[(u,s,n)=>`「${u}」で「${s}」の おうかんを 3つ あつめると ちょうせん できるよ（いま ${n}つ）`],"sg.rr.seen":["おいはらった！"],"sg.rr.go":["ちょうせん できる！"],
- "sg.rr.h":[(n,s)=>`${n}「${s}」の レアボス`],"sg.rr.i1":["げんきが ふつうの ボスの 1.3ばい"],"sg.rr.i2":["いたずらが 1もん はやく くる"],"sg.rr.i3":["げんきが はんぶんに なると おこる（げんきを とりもどして、いたずらが さらに はやく なる）"],"sg.rr.i4":["おいはらうと、でんせつの きせかえが もらえる"],"sg.rr.pay":[n=>`どんぐり ${n}こで ちょうせん！`],"sg.rare.d":[n=>`どんぐり ${n}こで、えらんだ ステージの ボスが レアボスに かわるよ（1にち 1かい）`],
+ "sg.rp":["レアボスが まっているよ"],"sg.rare.t":["レアボスに ちょうせん"],"sg.rr.sub":[n=>`どんぐり ${n}こ`],"sg.rr.lock":["ステージが まだ ひらいて いないよ"],"sg.rr.unit":["たんげんを 1つ えらぶと ちょうせん できるよ"],"sg.rr.crown":[n=>`👑 おうかん ${n}/3`],"sg.rr.crown.d":[(u,s,n)=>`「${u}」で「${s}」の おうかんを 3つ あつめると ちょうせん できるよ（いま ${n}つ）`],"sg.rr.seen":["おいはらった！"],"sg.rr.go":["ちょうせん できる！"],
+ "sg.rr.h":[(n,s)=>`${n}「${s}」の レアボス`],"sg.rr.i1":["げんきが ふつうの ボスの 1.3ばい"],"sg.rr.i2":["いたずらが 1もん はやく くる"],"sg.rr.i3":["げんきが はんぶんに なると おこる（げんきを とりもどして、いたずらが さらに はやく なる）"],"sg.rr.i4":["おいはらうと、でんせつの きせかえが もらえる"],"sg.rr.pay":[n=>`どんぐり ${n}こで ちょうせん！`],"sg.rare.d":[n=>`どんぐり ${n}こで、えらんだ ステージの ボスが レアボスに かわるよ`],
  "sg.rare.paid":["どんぐりは もう はらってあるよ"],"sg.rare.go":["レアボスの ステージへ"],"sg.rare.on":["つかう（ステージを えらんでね）"],"sg.rare.off":[n=>`どんぐり ${n}こ つかう`],
- "sg.rare.done":["きょうは もう ちょうせんしたよ。また あした！"],"sg.rare.short":[n=>`どんぐりが たりないよ（いま ${n}こ）`],"sg.rare.bal":[n=>`いま ${n}こ もっているよ`],
+ "sg.rare.short":[n=>`どんぐりが たりないよ（いま ${n}こ）`],"sg.rare.bal":[n=>`いま ${n}こ もっているよ`],
  "sg.zukan":["ボスずかん"],"sg.zukan.n":[(a,b)=>`${a} / ${b}`],"sg.zko":["⭕ ちびもくが にげだした！"],"sg.sp":["ひっさつ"],"sg.sphit":[n=>`⭕ ひっさつ くすぐり！ ＋${n}`],
  "sg.next":["つぎの ステージへ…"],"sg.leftz":[n=>`あと くすぐり ${n} で おいはらえた！`],"sg.newzk":["ずかんに のったよ！"],"sg.opened":[(n,t)=>`ステージ${n}「${t}」が ひらいた！`],
  "sg.sps":[n=>`ひっさつ ${n}かい`],"sg.spn":[n=>`${n}かい`],"sg.tosel":["ステージを えらぶ"],
@@ -6870,13 +6870,12 @@ function renderModeSetup(q){
     if(sel.length!==1) return {ok:false,why:"unit",msg:""};
     const n=[1,2,4].filter(v=>sgURec("u:"+sel[0])[tst]&v).length;
     if(sgRareWhy("u:"+sel[0],tst)) return {ok:false,why:"crown",msg:"🔒 👑 "+n+"/3"};
-    if(B.rd===today) return {ok:false,why:"day",msg:"💤 "+T("tn.vs.day")};
     if(!COL.bzRareOk(S,today)) return {ok:false,why:"short",msg:" "+COL.balance(S)+"/"+COL.BZ_RARE};
     return {ok:true,why:"",msg:""}; };
   /* 2026-12-03 ユーザー「説明が 多い。もっと 直観的に」：文では なく 絵・色・かぎ・しるしで 見せる。
      レアの カード：かぎ（🔒＋おうかん 3つの うち いくつ）→ そろうと ひらいて 光る。ちがいは 4つの しるし（げんき・はやい・おこる・ごほうび）。ねだんは どんぐりの 札 */
   const rrBest=()=>Math.max(0,...UREADY.map(u=>[1,2,4].filter(v=>sgURec("u:"+u.id)[tst]&v).length));
-  const vsBox=()=>{ const B=sgBz(), S=colGet(), bid="b"+(tst+1), rid="r"+(tst+1), bs=B.s.includes(bid), rs=B.s.includes(rid), best=rrBest(), open=best>=3, day=B.rd===colToday();
+  const vsBox=()=>{ const B=sgBz(), S=colGet(), bid="b"+(tst+1), rid="r"+(tst+1), bs=B.s.includes(bid), rs=B.s.includes(rid), best=rrBest(), open=best>=3;
     const crowns=n=>h("span",{class:"tn-vcr","aria-label":T0("sg.ucn",n,3)},...[0,1,2].map(i=>h("i",{class:i<n?"on":"",text:"👑"})));
     const chip=(ico,k)=>h("span",{class:"tn-vch"},h("i",{"aria-hidden":"true",text:ico}),T(k));
     const vc=rare=>h("button",{type:"button",class:"tn-vc"+(rare?" rr":"")+(rare&&!open?" lk":"")+(wr===rare?" on":""),role:"radio","aria-checked":wr===rare?"true":"false","data-vs":rare?"r":"b",onclick:()=>{ if(wr===rare) return; wr=rare;
@@ -6885,7 +6884,7 @@ function renderModeSetup(q){
       h("span",{class:"tn-vpic",innerHTML:sgImg(rare?rid:bid,0,(rare?rs:bs)?"":"sil")}),
       h("span",{class:"tn-vt"},h("small",{text:T(rare?"tn.vs.r":"tn.vs.b")}),h("b",{text:(rare?rs:bs)?sgName(rare?rid:bid):"？？？"}),
         rare?h("span",{class:"tn-vchs"},chip("❤️","tn.vs.c1"),chip("⚡","tn.vs.c2"),chip("💢","tn.vs.c3"),chip("🎁","tn.vs.c4")):null),
-      rare?h("span",{class:"tn-vkey"},open?(day?h("em",{class:"zz",text:"💤 "+T("tn.vs.day")}):h("em",{class:"pay",innerHTML:acornSvg()+"<b>"+COL.BZ_RARE+"</b>"})):h("em",{class:"lock"},h("i",{"aria-hidden":"true",text:"🔒"}),crowns(best))):null,
+      rare?h("span",{class:"tn-vkey"},open?h("em",{class:"pay",innerHTML:acornSvg()+"<b>"+COL.BZ_RARE+"</b>"}):h("em",{class:"lock"},h("i",{"aria-hidden":"true",text:"🔒"}),crowns(best))):null,
       h("i",{class:"tn-vk","aria-hidden":"true",text:wr===rare?"✓":""}));
     return h("section",{class:"tn-vs"},h("div",{class:"tn-vcs",role:"radiogroup","aria-label":T0("tn.vs.h")},vc(false),h("span",{class:"tn-vor","aria-hidden":"true",text:"VS"}),vc(true))); };
   function draw(){
@@ -7387,16 +7386,16 @@ function sgSelect(q,m,x,g){
   let rsel=B.rp>0?B.rp-1:-1; document.body.dataset.sg="s";      // rsel：えらんで いる レアボス（-1＝なし）
   const uids=(q.get("units")||"").split(",").filter(id=>UBY[id]), ukey=sgUKey(x,uids), urec=sgURec(ukey);
   const draw=()=>{
-    const bal=on?COL.balance(S):0, dayOk=on&&B.rd!==today, payOk=on&&COL.bzRareOk(S,today);
+    const bal=on?COL.balance(S):0, payOk=on&&COL.bzRareOk(S,today);
     const rcard=st=>{ const id="r"+(st+1), seen=B.s.includes(id), why=sgRareWhy(ukey,st,B), paid=B.rp===st+1, n=[1,2,4].filter(v=>urec[st]&v).length;
       const msg=paid?T("sg.rp"):why==="lock"?ic("lock")+T("sg.rr.lock"):why==="unit"?T("sg.rr.unit"):why==="crown"?T("sg.rr.crown",n):seen?T("sg.rr.seen"):T("sg.rr.go");
       return `<button type="button" class="sg-rc${why&&!paid?" lock":""}${rsel===st?" on":""}${paid?" rp":""}" data-rst="${st}" aria-pressed="${rsel===st}" ${B.rp&&!paid?"disabled":""}>
         ${sgImg(id,0,seen?"":"sil")}<b>${seen?esc(sgName(id)):"？？？"}</b><small>${T("sg.stn",st+1)}</small><span class="sg-rcm">${msg}</span></button>`; };
     const rpanel=()=>{ if(rsel<0) return ""; const why=sgRareWhy(ukey,rsel,B), paid=B.rp===rsel+1, n=[1,2,4].filter(v=>urec[rsel]&v).length;
-      const stop=paid?"":why==="lock"?T("sg.rr.lock"):why==="unit"?T("sg.rr.unit"):why==="crown"?T("sg.rr.crown.d",ukey?sgUName(x,uids):"",sgStName(rsel),n):!dayOk?T("sg.rare.done"):bal<COL.BZ_RARE?T("sg.rare.short",bal):"";
+      const stop=paid?"":why==="lock"?T("sg.rr.lock"):why==="unit"?T("sg.rr.unit"):why==="crown"?T("sg.rr.crown.d",ukey?sgUName(x,uids):"",sgStName(rsel),n):bal<COL.BZ_RARE?T("sg.rare.short",bal):"";
       return `<div class="sg-rp"><b>${T("sg.rr.h",T("sg.stn",rsel+1),sgStName(rsel))}</b>
         <ul><li>${T("sg.rr.i1")}</li><li>${T("sg.rr.i2")}</li><li>${T("sg.rr.i3")}</li><li>${T("sg.rr.i4")}</li></ul>
-        ${stop?`<p class="sg-rstop">${stop}</p>${!paid&&!why&&dayOk&&bal<COL.BZ_RARE?dgShort(COL.BZ_RARE-bal,T("dg.r.how")+" ▶"):""}`:`<button type="button" class="btn" id="sgRgo">${paid?T("sg.rare.go"):acornSvg()+" "+T("sg.rr.pay",COL.BZ_RARE)}</button><span class="note">${paid?T("sg.rare.paid"):T("sg.rare.bal",bal)}</span>`}</div>`; };
+        ${stop?`<p class="sg-rstop">${stop}</p>${!paid&&!why&&bal<COL.BZ_RARE?dgShort(COL.BZ_RARE-bal,T("dg.r.how")+" ▶"):""}`:`<button type="button" class="btn" id="sgRgo">${paid?T("sg.rare.go"):acornSvg()+" "+T("sg.rr.pay",COL.BZ_RARE)}</button><span class="note">${paid?T("sg.rare.paid"):T("sg.rare.bal",bal)}</span>`}</div>`; };
     app.innerHTML=`<div class="play sgsel">
       <div class="topbar"><button class="back" onclick="history.back()">${BK()}</button><b>${svgU(m.art,"ti")} ${m.t}</b><span></span></div>
       <h2>${T("sg.pick")}</h2>
