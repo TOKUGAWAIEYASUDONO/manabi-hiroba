@@ -195,7 +195,7 @@
   function startBattle(run, node) {
     const keys = encounter(run, node), r = rng(run.seed + "|battle|" + node.id), sh = shOf(run), dm = (1 + (souOf(run) - 1) / 10) * (1 + (sh >= 1 ? 0.1 : 0) + (sh >= 7 ? 0.1 : 0)), hm = (1 + (souOf(run) - 1) / 5) * (1 + (sh >= 2 ? 0.1 : 0) + (sh >= 8 ? 0.1 : 0)) * (sh >= 9 && node.type === "boss" ? 1.2 : 1), sc = (run.easy ? 0.7 : 1) * dm;
     const b = { cls: run.cls || "kenshi", node: node.id, kind: node.type, r, sc, turn: 0, energy: 0, maxEnergy: run.easy ? 2 : 3, handSize: run.easy ? 4 : 5, block: 0,
-      st: { str: has(run, "enpitsu") ? 1 : 0, weak: 0, vuln: 0, dex: 0 }, pow: {}, free: {}, cap1: {}, noBlock: 0, bombs: [], played: 0, atkPlayed: 0, discarded: 0, hpLost: 0, combo: 0, grow: {}, gGrow: {}, costD: {}, nextUid: 9000,
+      st: { str: has(run, "enpitsu") ? 1 : 0, weak: 0, vuln: 0, dex: 0, frail: 0, intang: 0 }, pow: {}, free: {}, cap1: {}, noBlock: 0, bombs: [], played: 0, atkPlayed: 0, discarded: 0, hpLost: 0, combo: 0, grow: {}, gGrow: {}, costD: {}, nextUid: 9000,
       stance: "none", tempStr: 0, tempDex: 0, tempThorns: 0, rage: 0, keepBlock: 0, retainAll: false, freeAtk: false, powPlayed: 0, next: { energy: 0, draw: 0, dbl: 0, wrath: 0, block: 0 }, dbl: false, last: null, rebound: 0, q: [], pend: null,
       orbs: [], slots: 3, focus: 0, orbN: { L: 0, F: 0 }, mantra: 0, mantraAll: 0, noDraw: false, wave: 0, burst: 0, amplify: 0, extraTurn: false, nightmare: [], devaN: 0, collect: 0, keepOnce: {},
       draw: r.shuffle(run.deck.map(c => c.g ? { id: c.id, uid: c.uid, up: c.up, g: c.g } : { id: c.id, uid: c.uid, up: c.up })), hand: [], disc: [], exh: [], used: [], over: null,
@@ -283,7 +283,7 @@
   }
   function startTurn(run, b, ev) {
     b.turn++; run.stats.turns++; b.energy = b.maxEnergy + b.next.energy + (b.turn === 1 && has(run, "hane") ? 1 : 0) + (b.turn === 1 && run.tea ? 2 : 0) + (b.rel && b.rel.r067 && b.turn % 3 === 0 ? 1 : 0) + (b.rel && b.rel.r072 ? b.left || 0 : 0); if (b.turn === 1) run.tea = false; b.played = 0; b.atkPlayed = 0; b.discarded = 0;
-    b.dbl = b.next.dbl > 0; b.noDraw = false;
+    b.dbl = b.next.dbl > 0; b.noDraw = false; if (b.turn > 1 && b.st.intang > 0) b.st.intang--;
     if (b.stance === "divine") setStance(run, b, "none", ev);
     if (b.pow.energyPlus) b.energy += b.pow.energyPlus;
     if (b.pow.deva) { b.devaN += b.pow.deva; b.energy += b.devaN; }
@@ -339,13 +339,14 @@
   }
   function canPlay(b, uid) {
     const c = b.hand.find(x => x.uid === uid); if (!c || b.over || b.pend) return false;
-    const k = costOf(b, c); return k != null && (k === "X" || k <= b.energy) && reqOk(b, c);
+    const k = costOf(b, c); if (b.played >= 3 && b.hand.some(y => def(y).limit3)) return false; return k != null && (k === "X" || k <= b.energy) && reqOk(b, c);
   }
   /* 出せない わけ（画面で 言う） */
   function whyNot(b, uid) {
     const c = b.hand.find(x => x.uid === uid); if (!c) return "";
     const k = costOf(b, c), d = def(c);
     if (k == null) return "この ふだは 出せないよ";
+    if (b.played >= 3 && b.hand.some(y => def(y).limit3)) return "この 番は 3まいまで";
     if (!reqOk(b, c)) return d.req === "drawEmpty" ? "山ふだが 0まいの 時だけ 出せるよ" : d.req === "allAtk" ? "手もとが ぜんぶ こうげきの 時だけ 出せるよ" : "ほかに こうげきの ふだが ない 時だけ 出せるよ";
     return "ほしの ちからが たりないよ";
   }
@@ -374,13 +375,14 @@
     ev.push({ t: "hit", who: b.enemies.indexOf(e), n: dmg - blocked, blocked, vuln: !raw && e.st.vuln > 0 });
     if (!raw && e.st.thorns > 0) hurtPlayer(run, b, e.st.thorns, ev, true);
     if (!raw && e.st.mark > 0) gainBlock(b, e.st.mark, ev);
-    if (e.hp <= 0) { e.hp = 0; e.dead = true; e.block = 0; ev.push({ t: "die", who: b.enemies.indexOf(e) }); if (b.rel && b.rel.r063 && alive(b).length) { b.energy++; ev.push({ t: "energy", n: 1 }); drawCards(b, 1, ev); } if (e.stolen) { run.kakera += e.stolen; ev.push({ t: "kakera", n: e.stolen }); e.stolen = 0; } }
+    if (e.hp <= 0) { e.hp = 0; e.dead = true; e.block = 0; ev.push({ t: "die", who: b.enemies.indexOf(e) }); if (e.st.corpse) { e.st.corpse = 0; for (const y of alive(b)) hitEnemy(run, b, y, Math.floor(e.max / 2), ev, true); } if (b.rel && b.rel.r063 && alive(b).length) { b.energy++; ev.push({ t: "energy", n: 1 }); drawCards(b, 1, ev); } if (e.stolen) { run.kakera += e.stolen; ev.push({ t: "kakera", n: e.stolen }); e.stolen = 0; } }
     else { const d = D.ENEMIES[e.key]; if (d.moves2 && !e.phase2 && e.hp <= e.max / 2) { e.phase2 = true; e.mi = 0; ev.push({ t: "phase2", who: b.enemies.indexOf(e) }); } }
     return dealt;
   }
   function hurtPlayer(run, b, dmg, ev, raw) {
     const blocked = raw ? 0 : Math.min(b.block, dmg); b.block -= blocked; let n = dmg - blocked;
     if (n > 0 && b.rel && b.rel.r178) n--;
+    if (n > 1 && b.st.intang > 0) n = 1;
     if (n > 0 && b.pow.buffer > 0) { b.pow.buffer--; n = 0; ev.push({ t: "status", who: "p", k: "bufferUse", n: 1 }); }
     if (n > 0 && b.rel && b.rel.r052 && !b.helix) { b.helix = true; n = 0; ev.push({ t: "relic", id: "r052" }); }
     run.hp = Math.max(0, run.hp - n);
@@ -391,6 +393,7 @@
   /* ふだの こうかで じぶんの げんきが へる */
   function loseHp(run, b, n, ev) {
     if (b.rel && b.rel.r178) n = Math.max(0, n - 1);
+    if (n > 1 && b.st.intang > 0) n = 1;
     run.hp = Math.max(0, run.hp - n); b.hpLost++; ev.push({ t: "hurt", n, blocked: 0, self: true });
     if (b.pow.rupture) { b.st.str += b.pow.rupture; ev.push({ t: "status", who: "p", k: "str", n: b.pow.rupture }); }
   }
@@ -432,7 +435,7 @@
       else {
         const base = (o.nFn === "disc" ? b.disc.length + (o.add || 0) : o.n) + (o.useGrow ? b.grow[c.uid] || 0 : 0) + (o.perm ? c.g || 0 : 0);
         const times = o.times === "X" ? (x.x || 0) : o.times === "hand" ? b.hand.length : 1;
-        for (let k = 0; k < times; k++) gainBlock(b, Math.max(0, h(base) + b.st.dex), ev);
+        for (let k = 0; k < times; k++) { const v = Math.max(0, h(base) + b.st.dex); gainBlock(b, b.st.frail > 0 ? Math.floor(v * 3 / 4) : v, ev); }
         if (o.grow) b.grow[c.uid] = (b.grow[c.uid] || 0) + o.grow;
         if (o.perm) { c.g = (c.g || 0) + o.perm; const k = run.deck.find(y => y.uid === c.uid); if (k) k.g = c.g; }
       }
@@ -494,6 +497,9 @@
       const cards = ids.map(id => ({ id, uid: b.nextUid++, up: !!b.pow.masterReality && !!CARD[id].up, temp: true }));
       b.pend = { from: "new", act: "gain", n: 1, opts: cards.map(k => k.uid), cards, free: o.free || null, rep: 1 }; ev.push({ t: "choose" }); return "wait";
     }
+    else if (o.op === "wish") { const cards = o.ids.map(id => ({ id, uid: b.nextUid++, up: !!c.up, temp: true })); b.pend = { from: "new", act: "wish", n: 1, opts: cards.map(k => k.uid), cards, rep: 1 }; ev.push({ t: "choose" }); return "wait"; }
+    else if (o.op === "intang") { b.st.intang = (b.st.intang || 0) + o.n; ev.push({ t: "status", who: "p", k: "intang", n: o.n }); }
+    else if (o.op === "corpse") { for (const e of tgt(o.to)) { e.st.corpse = 1; ev.push({ t: "status", who: b.enemies.indexOf(e), k: "corpse", n: 1 }); } }
     /* 山ふだの 上を n まい のぞいて、いらない ふだを すてる */
     else if (o.op === "scry") {
       for (const k of b.disc.filter(k => def(k).onScry === "return")) { if (b.hand.length >= 10) break; b.disc.splice(b.disc.indexOf(k), 1); toHand(b, k, ev); }
@@ -565,6 +571,10 @@
       else if (p.act === "recycle") { const i = b.hand.findIndex(k => k.uid === uid); if (i >= 0) { const k = b.hand[i], n = costOf(b, k); b.hand.splice(i, 1); b.exh.push(k); ev.push({ t: "exhaust", uid }); onExhaust(run, b, ev, k); const g = n === "X" ? b.energy : (n || 0); if (g) { b.energy += g; ev.push({ t: "energy", n: g }); } } }
       else if (p.act === "topFree") { const i = b.hand.findIndex(k => k.uid === uid); if (i >= 0) { b.draw.push(b.hand.splice(i, 1)[0]); b.free[uid] = "once"; ev.push({ t: "toTop", uid }); } }
       else if (p.act === "toHandRetain") { const i = b.disc.findIndex(k => k.uid === uid); if (i >= 0) { toHand(b, b.disc.splice(i, 1)[0], ev); b.keepOnce[uid] = true; } }
+      else if (p.act === "keep") b.keepOnce[uid] = true;
+      else if (p.act === "twice") { const i = b.draw.findIndex(k => k.uid === uid); if (i >= 0) { const k = b.draw.splice(i, 1)[0], d2 = def(k), al = alive(b), x2 = { c: k, d: d2, target: b.enemies.indexOf(al[0]), ok: true, x: b.energy, last: b.last };
+        ev.push({ t: "make", uid: k.uid, id: k.id, to: "play" }); b.exh.push(k); if (d2.cost != null) b.q.unshift(...(d2.ops || []).concat(d2.ops || []).map(o2 => ({ o: o2, x: x2, always: true }))); onExhaust(run, b, ev, k); } }
+      else if (p.act === "wish") { const k = p.cards.find(y => y.uid === uid); if (k) b.q.unshift(...def(k).ops.map(o2 => ({ o: o2, x: { c: k, d: def(k), target: 0, ok: true, x: 0, last: b.last }, always: true }))); }
       else if (p.act === "scry") { const i = b.draw.findIndex(k => k.uid === uid); if (i >= 0) { b.disc.push(b.draw.splice(i, 1)[0]); ev.push({ t: "discard", uid }); } }
       else if (p.act === "gain") { const k = p.cards.find(y => y.uid === uid); if (k) { toHand(b, k, ev); ev.push({ t: "make", uid, id: k.id, to: "hand" }); if (p.free) b.free[uid] = p.free; } }
     }
@@ -584,6 +594,7 @@
     const ev = [], p = b.pend; if (!p) return ev;
     uids = uids.filter(u => p.opts.includes(u)).slice(0, p.n); if (!p.opt && uids.length < Math.min(p.n, p.opts.length)) uids = p.opts.slice(0, p.n);
     b.pend = null; applyChoice(run, b, p, uids, ev);
+    if (p.endTurn) { b.keepAsked = true; return ev.concat(endTurn(run, b)); }
     /* 「何まいでも」「3まいまで」：えらんだ 時は のこりから もう 1回 えらべる（えらばなければ おわり） */
     const rest = p.opts.filter(u => !uids.includes(u));
     if (uids.length && p.rep > 1 && rest.length) { b.pend = Object.assign({}, p, { opts: rest, cards: p.cards.filter(k => rest.includes(k.uid)), rep: p.rep - 1 }); ev.push({ t: "choose" }); return ev; }
@@ -696,6 +707,8 @@
   }
   function endTurn(run, b) {
     const ev = []; if (b.over || b.pend) return ev;
+    if (b.pow.wellLaid && !b.keepAsked) { const cards = b.hand.filter(k => !def(k).retain && !def(k).ethereal && !b.keepOnce[k.uid]); if (cards.length) { b.pend = { from: "hand", act: "keep", n: b.pow.wellLaid, opts: cards.map(k => k.uid), cards, opt: true, rep: 1, endTurn: true }; ev.push({ t: "choose" }); return ev; } }
+    b.keepAsked = false;
     if (b.pow.metal) gainBlock(b, b.pow.metal, ev);
     if (b.pow.combust) { loseHp(run, b, 1, ev); for (const t of alive(b)) hitEnemy(run, b, t, b.pow.combust, ev); }
     if (b.pow.likeWater && b.stance === "calm") gainBlock(b, b.pow.likeWater, ev);
@@ -711,6 +724,7 @@
     for (const c of b.hand) {
       const d = def(c);
       if (d.onEnd) endFx.push(d.onEnd);
+      if (d.onEnd && d.onEnd.copyTop) b.draw.push({ id: c.id, uid: b.nextUid++, up: false, temp: true });
       if (d.ethereal) { b.exh.push(c); ev.push({ t: "exhaust", uid: c.uid }); onExhaust(run, b, ev, c); }
       else if (d.retain || b.retainAll || b.keepOnce[c.uid]) { keep.push(c); delete b.keepOnce[c.uid]; if (d.onRetain) { if (d.onRetain.cost) b.costD[c.uid] = (b.costD[c.uid] || 0) + d.onRetain.cost; if (d.onRetain.grow) b.grow[c.uid] = (b.grow[c.uid] || 0) + d.onRetain.grow; } if (b.pow.establishment) b.costD[c.uid] = (b.costD[c.uid] || 0) - b.pow.establishment; }
       else b.disc.push(c);
@@ -720,7 +734,8 @@
     if (b.tempDex) { b.st.dex -= b.tempDex; b.tempDex = 0; }
     b.rage = 0; b.retainAll = false;
     b.dbl = false; b.rebound = 0;
-    if (b.st.weak > 0) b.st.weak--; if (b.st.vuln > 0) b.st.vuln--;
+    if (b.st.weak > 0) b.st.weak--; if (b.st.vuln > 0) b.st.vuln--; if (b.st.frail > 0) b.st.frail--;
+    if (b.pow.wraith) { b.st.dex -= b.pow.wraith; ev.push({ t: "status", who: "p", k: "dex", n: -b.pow.wraith }); }
     for (const u in b.free) if (b.free[u] === "turn") delete b.free[u];
     for (const u in b.cap1) if (b.cap1[u] === "turn") delete b.cap1[u];
     if (b.noBlock > 0) b.noBlock--;
@@ -730,7 +745,7 @@
     for (const bm of b.bombs) if (--bm.t === 0) for (const e of alive(b)) hitEnemy(run, b, e, bm.n, ev);
     b.bombs = b.bombs.filter(bm => bm.t > 0);
     const debuff = (k, n) => { if (k === "weak" && b.rel.r058) return; if (b.pow.artifact > 0) { b.pow.artifact--; ev.push({ t: "status", who: "p", k: "artifactUse", n: 1 }); return; } b.st[k] += n; ev.push({ t: "status", who: "p", k, n }); };
-    for (const f of endFx) if (f.weak) debuff("weak", f.weak);
+    for (const f of endFx) { if (f.weak) debuff("weak", f.weak); if (f.frail) debuff("frail", f.frail); }
     for (const e of b.enemies) {
       if (e.dead || run.hp <= 0 || skip) continue;
       const idx = b.enemies.indexOf(e); e.block = 0; e.st.thorns = 0; e.st.choke = 0; e.st.chokeNew = 0;
