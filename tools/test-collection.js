@@ -104,7 +104,7 @@ t("6年生が1年の単元を全部回しても 1日 13こ（満額なら 25こ�
   const g1 = C.UNIT_IDS.filter(i => i[0] === "m" && i[1] === "1"), S = C.fresh(D);
   run(S, D, g1.map(U), { grade: 6 });
   const r = run(S, D + 1, g1.map(U), { grade: 6 });
-  assert.strictEqual(r.paid, Math.min(C.CAP, g1.length + 1)); assert.strictEqual(r.deferred, Math.max(0, g1.length + 1 - C.CAP));
+  assert.strictEqual(r.paid, g1.length + 1); assert.strictEqual(r.deferred, 0);      // 1日の 上限は なし（2026-12-04）
   const S2 = C.fresh(D); run(S2, D, g1.map(U), { grade: 1 }); const r2 = run(S2, D + 1, g1.map(U), { grade: 1 });
   assert.strictEqual(r2.paid + r2.deferred, g1.length * 2 + 1);
 });
@@ -155,13 +155,13 @@ t("あそんだ日：5問以上・6割の 日を 数え、5日に なるたび +
   const T = C.fresh(D); for (let d = 0; d < 4; d++) run(T, D + d, [], q);
   const r = run(T, D + 4, [], q); assert.deepStrictEqual(evs(r, "days").map(e => [e.n, e.gain]), [[5, 3]]); assert.strictEqual(gain(r), 1 + 3);
 });
-t("あそんだ日の +3 も 上限 10 の 中（あふれた分は 持ちこし）。バックアップの 文字には 入らない", () => {
+t("あそんだ日の +3（上限なし）。バックアップの 文字には 入らない", () => {
   const S = C.fresh(D), q = { answered: 10, correct: 6 }; for (let d = 0; d < 4; d++) run(S, D + d, [], q);
   C.sync(S, D + 4); S.day.got = 9;
-  const r = run(S, D + 4, [], q); assert.strictEqual(r.paid, 1); assert.strictEqual(r.deferred, 3); assert.strictEqual(S.day.got, 10);
+  const r = run(S, D + 4, [], q); assert.strictEqual(r.paid, 4); assert.strictEqual(r.deferred, 0); assert.strictEqual(S.day.got, 13);
   const L = C.fresh(D); C.hrMerge(L, C.hrParse(C.hrMake(S)), D + 4); assert.strictEqual(L.pd, 0);
 });
-t("100マス（m100Run）：どんぐりは 上限の 中・数える回で まなびっこの はじめの1たいと あそんだ日。0回なら なにも しない", () => {
+t("100マス（m100Run）：数える回で まなびっこの はじめの1たいと あそんだ日。0回なら なにも しない", () => {
   const S = C.fresh(D);
   let r = C.m100Run(S, D, 0, 0); assert.strictEqual(S.mk.w, 0); assert.strictEqual(S.pd, 0); assert.strictEqual(r.paid, 0);
   r = C.m100Run(S, D, 2, 2); assert.strictEqual(r.paid, 2); assert.strictEqual(S.mk.w, 1); assert.deepStrictEqual(S.mk.q, ["*"]); assert.strictEqual(r.mk.add, 1); assert.strictEqual(S.pd, 1);
@@ -170,7 +170,7 @@ t("100マス（m100Run）：どんぐりは 上限の 中・数える回で ま�
   run(S, D, [], { answered: 10, correct: 10 }); assert.strictEqual(S.pd, 1);                                  // 単元と 100マスの 同じ日は 1日
   for (let d = 1; d <= 4; d++) r = C.m100Run(S, D + d, 1, 1);
   assert.strictEqual(S.pd, 5); assert.deepStrictEqual(evs(r, "days").map(e => e.gain), [3]); assert.strictEqual(r.paid, 4);
-  S.day.got = 9; r = C.m100Run(S, D + 4, 3, 1); assert.strictEqual(r.paid, 1); assert.strictEqual(r.deferred, 2);
+  S.day.got = 9; r = C.m100Run(S, D + 4, 3, 1); assert.strictEqual(r.paid, 3); assert.strictEqual(r.deferred, 0);      // 上限なし
   r = C.m100Run(S, D + 2, 3, 3); assert(r.blocked); assert.strictEqual(r.paid, 0);                            // 時計もどし
 });
 t("きょうの1回め：1日1回・5問以上・6割以上で +1", () => {
@@ -188,26 +188,18 @@ t("先生のクイズ：3問以上で +2、1日1回", () => {
   assert.strictEqual(gain(run(S, D, [], { quiz: true, answered: 4, correct: 0 })), 0);
   assert.strictEqual(gain(run(S, D + 1, [], { quiz: true, answered: 5, correct: 0 })), 2);
 });
-t("1日の上限 10：あふれた分は あしたに持ちこす。「また あした」は1日1回だけ", () => {
+t("1日の上限なし（2026-12-04）：たくさん やった日は その日に ぜんぶ もらえる", () => {
   const S = C.fresh(D), ids = C.UNIT_IDS.filter(i => i[0] === "m" && (i[1] === "3" || i[1] === "4")).slice(0, 14);
   run(S, D, ids.map(U), { grade: 4 });
   const r = run(S, D + 1, ids.map(U), { grade: 4 });       // できた 14こ×2＝28 ＋ 1回め 1 ＝ 29
-  assert.strictEqual(C.CAP, 10);
-  assert.strictEqual(r.paid, 10); assert.strictEqual(r.deferred, 19); assert.strictEqual(S.day.carry, 19); assert(r.capFirst);
-  const r2 = run(S, D + 1, ids.map(U), { grade: 4 }); assert(!r2.capFirst); assert.strictEqual(r2.paid, 0);
-  const before = S.ac.e; assert.strictEqual(before, 1 + 10);       // 1日目の「1回め」1こ＋2日目の上限 10
-  C.sync(S, D + 2); assert.strictEqual(S.day.got, 10); assert.strictEqual(S.day.carry, 9); assert.strictEqual(S.ac.e, before + 10);
-  C.sync(S, D + 3); assert.strictEqual(S.day.got, 9); assert.strictEqual(S.day.carry, 0); assert.strictEqual(S.ac.e, before + 19);
+  assert.strictEqual(r.paid, 29); assert.strictEqual(r.deferred, 0); assert.strictEqual(S.day.carry, 0); assert(!r.capFirst);
+  assert.strictEqual(S.day.got, 29); assert.strictEqual(S.ac.e, 1 + 29);
 });
-t("持ち越しが 10 を超えるときは、翌日 10 まで・のこりはさらに翌日", () => {
+t("前の 上限で のこっていた 持ちこしは、つぎの sync で ぜんぶ わたす（二重に払わない）", () => {
   const S = C.fresh(D); S.day.carry = 28;
-  C.sync(S, D + 1); assert.strictEqual(S.day.got, 10); assert.strictEqual(S.day.carry, 18);
-  const ctx = { paid: 0, deferred: 0 }; C.give(S, 3, ctx); assert.strictEqual(ctx.paid, 0);      // 今日はもう上限
-  C.sync(S, D + 2); assert.strictEqual(S.day.got, 10); assert.strictEqual(S.day.carry, 11);      // 18 ＋ 上限で 持ちこした 3 − 10
-});
-t("同じ日に何度 sync しても持ちこしを二重に払わない", () => {
-  const S = C.fresh(D); S.day.carry = 5; C.sync(S, D + 1); C.sync(S, D + 1); C.sync(S, D + 1);
-  assert.strictEqual(S.ac.e, 5); assert.strictEqual(S.day.carry, 0);
+  C.sync(S, D + 1); assert.strictEqual(S.day.got, 28); assert.strictEqual(S.day.carry, 0); assert.strictEqual(S.ac.e, 28);
+  C.sync(S, D + 1); C.sync(S, D + 2); assert.strictEqual(S.ac.e, 28);
+  const T = C.fresh(D); T.day.carry = 5; C.sync(T, D); C.sync(T, D); assert.strictEqual(T.ac.e, 5); assert.strictEqual(T.day.carry, 0);      // 同じ日でも すぐ
 });
 t("日付の巻き戻し：最後に記録した日より前なら、どんぐりも段階も動かさない", () => {
   const S = C.fresh(D); run(S, D + 5, [U("m3-amari")]);
@@ -223,14 +215,14 @@ t("買う・置く・しまう：足りないと買えない／重ねて置け�
   assert(!C.place(S, "bench", 1)); assert(!C.place(S, "tree", 36)); assert(C.unplace(S, "tree")); assert(!C.unplace(S, "tree"));
   assert(C.place(S, "flower", 3));
 });
-t("完成：かざり7つそろえて全部置く。完成日を1回だけ記録。そのあと どんぐりは まだ買っていない きせかえが あるあいだだけ出る（v3.3）", () => {
+t("完成：かざり7つそろえて全部置く。完成日を1回だけ記録。そのあとも どんぐりは ふえつづける（2026-12-04）", () => {
   const S = C.fresh(D); S.ac.e = C.PRICE_TOTAL;
   C.DECOR.forEach((d, i) => { assert(C.buy(S, d.id)); assert(!C.checkDone(S, D + 9)); });
   C.DECOR.forEach((d, i) => C.place(S, d.id, i + 1));
   assert(C.checkDone(S, D + 9)); assert.strictEqual(S.done, D + 9); assert(!C.checkDone(S, D + 20)); assert.strictEqual(S.done, D + 9);
   assert.strictEqual(gain(run(S, D + 30, [], { answered: 10, correct: 10 })), 1);           // きせかえが のこっている
   S.kz.o = C.KZ.filter(k => k.price).map(k => k.id);
-  assert.strictEqual(gain(run(S, D + 31, [], { answered: 10, correct: 10 })), 0);           // ぜんぶ 買ったら 出ない
+  assert.strictEqual(gain(run(S, D + 31, [], { answered: 10, correct: 10 })), 1);           // ぜんぶ 買っても 出る
 });
 t("clean：壊れた保存を直す", () => {
   const S = C.clean({ v: 1, d0: D, last: D, u: { "m3-amari": [9, 5, 5], "zzz": [3, 0, 0], "m3-div1": "x" }, ac: { e: 10, s: 99 }, own: ["tree", "tree", "ghost"], pl: { tree: 5, ghost: 2, flower: 5 } }, D);
@@ -558,7 +550,7 @@ t("きせかえ：品の表（ぼうし16・もちもの15・はいけい11・�
   for (const k of C.KZ) {
     assert(/^[hpbt]-[a-z0-9]+$/.test(k.id) && k.id.length <= 16 && k.id[0] === k.s, k.id);
     assert(!!k.price !== !!k.un, k.id + "：買う物か もらう物の どちらか");
-    if (k.price) assert(Number.isInteger(k.price) && k.price >= 1 && k.price <= C.CAP * 2, k.id);
+    if (k.price) assert(Number.isInteger(k.price) && k.price >= 1 && k.price <= 20, k.id);
     if (k.un) assert((["can", "st", "nk", "cls"].includes(k.un[0]) && Number.isInteger(k.un[1])) || (k.un[0] === "bz" && C.BZ_IDS.includes(k.un[1])) || (k.un[0] === "ach" && C.YA_ACH.some(a => a.id === k.un[1])), k.id);
     if (k.s === "b") assert(Array.isArray(k.bg) && k.bg.length >= 2 && k.bg.every(c => /^#[0-9a-f]{6}$/.test(c)), k.id);
     for (const ch of k.ch) { const cp = ch.codePointAt(0); assert(cp < 0x1FA70 || cp === 0xFE0F, k.id + " " + cp.toString(16)); }   // 1FA70〜（Unicode 12 の後半〜）は つかわない
@@ -884,7 +876,7 @@ t("先生の おすすめ：★が すくない 小単元ほど 多い・同じ 
   let r = go([{ id: "m3-amari", n: 10, o: 6 }]); assert.ok(!r.events.some(e => e.t === "pick"), "6わりは まだ");
   r = go([{ id: "m3-amari", n: 4, o: 4 }]); assert.ok(!r.events.some(e => e.t === "pick"), "5問 いじょう");
   r = go([{ id: "m3-kuuran", n: 10, o: 10 }]); assert.ok(!r.events.some(e => e.t === "pick"), "おすすめで ない 単元");
-  S.day.got = C.CAP;      // 1日の 上限に とどいて いても もらえる
+  S.day.got = 10;      // 1日の 上限に とどいて いても もらえる
   const e0 = S.ac.e; r = go([{ id: "m3-amari", n: 10, o: 7 }]); const e = r.events.find(e => e.t === "pick");
   assert.ok(e && e.gain === 3 && e.id === "m3-amari"); assert.strictEqual(S.ac.e - e0 >= 3, true);
   r = go([{ id: "m3-amari", n: 10, o: 10 }]); assert.ok(!r.events.some(e => e.t === "pick"), "同じ 小単元は 1日1回");
@@ -899,7 +891,7 @@ console.log(`\n${n} 件のテストを実行${process.exitCode ? "（失敗あ�
 
 /* まとまり（大単元）の ごほうび（2026-12-03）：金 +3・虹 +10、1回ずつ、1日の 上限の 外、のこる */
 t("まとまりの ごほうび：金で +GB_GOLD・虹で +GB_NIJI・1回ずつ・上限の外", () => {
-  const S = C.fresh(D); S.day.got = C.CAP;                          // きょうの 上限 いっぱいでも もらえる
+  const S = C.fresh(D); S.day.got = 10;                          // きょうの 上限 いっぱいでも もらえる
   assert.strictEqual(C.grpBonus(S, "3kake", 1), C.GB_GOLD);
   assert.strictEqual(C.grpBonus(S, "3kake", 1), 0);                 // 2回目は なし
   assert.strictEqual(C.grpBonus(S, "3kake", 2), C.GB_NIJI);
