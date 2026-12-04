@@ -130,11 +130,13 @@
       <div class="stat" data-a="hp">${ic("i_heart")}<span class="num" id="t-hp">${r.hp}/${r.maxHp}</span></div>
       <div class="stat">${ic("i_star")}<span class="num" id="t-kk">${r.kakera}</span></div>
       <div class="relics">${r.relics.map(id => `<button class="relic" data-relic="${id}" aria-label="${BK.RELIC[id].name}">${ART(BK.RELIC[id].art)}</button>`).join("")}</div>
+      <div class="bins" id="t-bins">${binsHtml()}</div>
       <div class="sp floor">${label || ""}</div>
       <button class="tb" data-a="deck">${ic("i_deck")}手もち <span class="num">${r.deck.length}</span></button>
       <button class="sq" data-a="snd" aria-label="おと">${ART(G.snd ? "i_sound" : "i_mute")}</button></div>`);
     t.addEventListener("click", e => {
-      const b = e.target.closest("[data-a],[data-relic]"); if (!b) return;
+      const b = e.target.closest("[data-a],[data-relic],[data-bin]"); if (!b) return;
+      if (b.dataset.bin != null) { sfx("tap"); return binSheet(+b.dataset.bin); }
       if (b.dataset.relic) { const x = BK.RELIC[b.dataset.relic]; return toast(`${x.name}：${x.text}`, 3000); }
       const a = b.dataset.a; sfx("tap");
       if (a === "back") { if (G.busy) return; save(); title(); }
@@ -143,7 +145,29 @@
     });
     stage.append(t, el(`<div class="try">ためし版</div>`));
   }
-  function syncTop() { const r = G.run, V = G.V; const h = $("#t-hp"), k = $("#t-kk"); if (h) h.textContent = (V ? V.php : r.hp) + "/" + r.maxHp; if (k) k.textContent = r.kakera; }
+  /* ほしの びん（上の 板に 3つまで ならぶ）。押すと 中身が 出て、たたかいの 中なら つかえる */
+  const binIc = id => `<span class="binic" style="--bin:${BK.POTION[id].col}">${ART("bin")}</span>`;
+  function binsHtml() { const ps = BK.potionsOf(G.run); return [0, 1, 2].map(i => ps[i] ? `<button class="bin" data-bin="${i}" aria-label="${BK.POTION[ps[i]].name}">${binIc(ps[i])}</button>` : `<span class="bin none"></span>`).join(""); }
+  function binSheet(i) {
+    const r = G.run, id = BK.potionsOf(r)[i], d = BK.POTION[id]; if (!d || $(".sheet.binsh")) return;
+    const b = G.b, can = b && !b.over && !b.pend && !G.busy && !$(".sheet.q"), al = can ? BK.alive(b) : [];
+    const v = el(`<div class="veil" style="z-index:50"></div>`), s = el(`<div class="sheet paper binsh" style="z-index:51"><div class="binbig">${binIc(id)}</div><h2>${d.name}</h2><div class="sub">${d.text}</div>
+      <div class="acts">${can ? (d.target === "one" && al.length > 1 ? al.map(e => `<button class="btn green" data-use="${b.enemies.indexOf(e)}">${e.name}に つかう</button>`).join("") : `<button class="btn green" data-use="0">つかう</button>`) : `<p class="dnote">たたかいの 中で つかえるよ</p>`}
+      <button class="btn sm wd" data-a="drop">すてる</button><button class="btn sm wd" data-a="x">とじる</button></div></div>`);
+    const close = () => { v.remove(); s.remove(); };
+    s.addEventListener("click", async e => {
+      const u2 = e.target.closest("[data-use]"), a = e.target.closest("[data-a]");
+      if (a && a.dataset.a === "x") return close();
+      if (a && a.dataset.a === "drop") { BK.dropPotion(r, i); sfx("tap"); close(); syncBins(); return save(); }
+      if (!u2 || G.busy) return;
+      close(); G.busy = true; clearPick(); sfx("ok");
+      await settle(BK.usePotion(r, G.b, i, +u2.dataset.use)); syncBins();
+      syncBattle(); G.busy = false; afterAct();
+    });
+    stage.append(v, s);
+  }
+  function syncBins() { const t = $("#t-bins"); if (t) t.innerHTML = binsHtml(); }
+  function syncTop() { syncBins(); const r = G.run, V = G.V; const h = $("#t-hp"), k = $("#t-kk"); if (h) h.textContent = (V ? V.php : r.hp) + "/" + r.maxHp; if (k) k.textContent = r.kakera; }
   function save() { if (G.run && !G.run.over) lsSet(SAVE, { run: G.run, sky: G.sky, grade: G.grade }); else { try { localStorage.removeItem(SAVE); } catch (e) {} } }
   const floorLabel = () => `ほしくずの はら　<span class="num">${G.run.floor || 1}</span>かい`;
 
@@ -431,6 +455,9 @@
       else if (x.t === "draw" || x.t === "discardHand") { if (!drew || x.t === "discardHand") { drew = x.t === "draw"; syncHandView(); await sleep(x.t === "draw" ? 120 : 200); } }
       else if (x.t === "moyaAdd") { const m = cardEl({ id: "moya", uid: 0 }, { noUnit: true }); m.style.left = "595px"; m.style.top = "210px"; m.style.zIndex = 16; stage.append(m); if (window.gsap && !G.fast) { await tw(m, { scale: 1.05, duration: .35, ease: "back.out(2)" }); await tw(m, { x: 650, y: 400, scale: .2, rotation: 40, opacity: .4, duration: .4, ease: "power2.in" }); } m.remove(); }
       else if (x.t === "moyaGone") { pop("もやが はれた！", 683, 330, "good"); sfx("gone"); await sleep(380); }
+      else if (x.t === "potionUse") { sfx("ok"); pop(BK.POTION[x.id].name, HERO.cx, HERO.feet - 250, "good sm"); syncBins(); await sleep(260); }
+      else if (x.t === "potion") { pop(BK.POTION[x.id].name + "を もらった", 683, 300, "good"); syncBins(); await sleep(300); }
+      else if (x.t === "noBlock") { pop("たてを はれない", HERO.cx, HERO.feet - 230, "sm"); await sleep(200); }
       else if (x.t === "energy") { pop("ちから " + (x.n > 0 ? "+" : "") + x.n, 78, 500, x.n > 0 ? "good sm" : "sm"); await sleep(160); }
       else if (x.t === "turn") { if (x.n > 1) { sfx("turn"); await banner("じぶんの 番", 520); } }
       else if (x.t === "phase2") { await banner("フクロウが ほんきを 出した！", 1000); }
@@ -456,7 +483,7 @@
   function reward() {
     const r = G.run, b = G.b, rw = BK.rewards(r, b); G.b = null; G.V = null; G.busy = false; save(); syncTop();
     if (r.over === "win") return result(true);
-    const s = sheet("panel", "ごほうび", "gold", `<div><span class="got">${ic("i_star")}かけら +${rw.kakera}</span>${rw.heal ? `<span class="got">${ic("i_heart")}+${rw.heal}</span>` : ""}${rw.relic ? `<span class="got">${ic(BK.RELIC[rw.relic].art)}${BK.RELIC[rw.relic].name}</span>` : ""}</div>
+    const s = sheet("panel", "ごほうび", "gold", `<div><span class="got">${ic("i_star")}かけら +${rw.kakera}</span>${rw.heal ? `<span class="got">${ic("i_heart")}+${rw.heal}</span>` : ""}${rw.relic ? `<span class="got">${ic(BK.RELIC[rw.relic].art)}${BK.RELIC[rw.relic].name}</span>` : ""}${rw.potion ? `<span class="got">${binIc(rw.potion)}${BK.POTION[rw.potion].name}</span>` : ""}</div>
       ${rw.relic ? `<div class="sub">${BK.RELIC[rw.relic].text}</div>` : ""}<div class="sub">ふだを 1まい えらぼう</div><div class="row"></div><button class="btn sm wd" data-a="skip">えらばない</button>`);
     rw.cards.forEach(id => { const w = el(`<div class="pickc" data-id="${id}"></div>`); w.append(cardEl({ id, uid: 0 }, { static: true })); $(".row", s).append(w); });
     s.addEventListener("click", e => { const p = e.target.closest(".pickc"), k = e.target.closest("[data-a=skip]"); if (!p && !k) return; if (p) { BK.addCard(r, p.dataset.id); sfx("ok"); } else sfx("tap"); save(); map(); });
@@ -550,7 +577,7 @@
     if (key === "event") return eventScr(walk(find("event"))), true;
     if (key === "treasure") return treasure(walk(find("treasure"))), true;
     if (key === "deck") { (P.ids || "c006,c022,c049,c081,c111,c140,c182,c233,c257,c277,c286,c292").split(",").forEach(x => BK.addCard(r, x)); map(); return deckView("手もちの ふだ"), true; }
-    if (key === "hand") { const n = walk(r.map.find(x => x.f === 1)); battle(n); setTimeout(() => { const ids = (P.ids || "c246,c085,c099,c073,c235").split(","); G.b.hand = ids.map((id, i) => ({ id, uid: 8000 + i, up: P.up === "1" })); G.b.energy = 3; $("#hand").innerHTML = ""; syncBattle(); G.busy = false; }, 1700); return true; }
+    if (key === "hand") { const n = walk(r.map.find(x => x.f === 1)); battle(n); setTimeout(() => { const ids = (P.ids || "c246,c085,c099,c073,c235").split(","); G.b.hand = ids.map((id, i) => ({ id, uid: 8000 + i, up: P.up === "1" })); G.b.energy = 3; $("#hand").innerHTML = ""; if (P.bins) P.bins.split(",").forEach(x => BK.gainPotion(G.run, x)); syncBattle(); syncBins(); G.busy = false; }, 1700); return true; }
     if (key === "win" || key === "lose") { r.floor = key === "win" ? 10 : 7; r.stats = { ok: 41, ng: 6, battles: 6, turns: 30, best: 9 }; return result(key === "win"), true; }
     G.run = null; return false;
   }

@@ -31,7 +31,7 @@
   /* ごほうび・みせに 出る ふだ（ほしの けんしの ふだ＋きょうつうの ふだ） */
   const POOL = D.CARDS.filter(c => (c.cls === "kenshi" || c.cls === "common") && c.rar >= 1 && c.rar <= 3);
   /* たたかいの 中で 作られる ふだの えらび先。common＝きょうつう、atk・skl＝その しゅるい、any＝ぜんぶ */
-  const poolOf = k => k === "common" ? POOL.filter(c => c.cls === "common") : k === "atk" || k === "skl" ? POOL.filter(c => c.type === k) : POOL;
+  const poolOf = k => k === "common" ? POOL.filter(c => c.cls === "common") : k === "atk" || k === "skl" || k === "pow" ? POOL.filter(c => c.type === k) : POOL;
 
   /* ---------- 地図：10かい。よこに 4つの 道すじ。5かい＝たからばこ、9かい＝ひとやすみ、10かい＝ばんにん ---------- */
   const FLOORS = 10, LANES = 4;
@@ -116,7 +116,7 @@
     const keys = encounter(run, node), r = rng(run.seed + "|battle|" + node.id), sc = run.easy ? 0.7 : 1;
     const b = { node: node.id, kind: node.type, r, sc, turn: 0, energy: 0, maxEnergy: run.easy ? 2 : 3, handSize: run.easy ? 4 : 5, block: 0,
       st: { str: has(run, "enpitsu") ? 1 : 0, weak: 0, vuln: 0, dex: 0 }, pow: {}, free: {}, cap1: {}, noBlock: 0, bombs: [], played: 0, atkPlayed: 0, discarded: 0, hpLost: 0, combo: 0, grow: {}, gGrow: {}, costD: {}, nextUid: 9000,
-      stance: "none", tempStr: 0, next: { energy: 0, draw: 0, dbl: 0, wrath: 0 }, dbl: false, last: null, rebound: 0, q: [], pend: null,
+      stance: "none", tempStr: 0, tempDex: 0, next: { energy: 0, draw: 0, dbl: 0, wrath: 0 }, dbl: false, last: null, rebound: 0, q: [], pend: null,
       draw: r.shuffle(run.deck.map(c => ({ id: c.id, uid: c.uid, up: c.up }))), hand: [], disc: [], exh: [], used: [], over: null,
       enemies: keys.map((key, i) => {
         const d = D.ENEMIES[key], hp = Math.max(1, Math.round((d.hp[0] + r.int(d.hp[1] - d.hp[0] + 1)) * sc));
@@ -254,7 +254,7 @@
     if (o.op === "dmg") {
       let total = 0, killed = false; const times = timesOf(b, c, o, x.x), base = h(hitBase(run, b, c, o));
       for (let k = 0; k < times; k++) for (const e of tgt(o.to)) {
-        const dealt = hitEnemy(run, b, e, atkValue(run, b, base, e, o), ev); total += dealt; if (e.dead) killed = true;
+        const dealt = hitEnemy(run, b, e, o.fixed ? base : atkValue(run, b, base, e, o), ev); total += dealt; if (e.dead) killed = true;
         else if (dealt > 0 && b.pow.envenom) { e.st.poison += b.pow.envenom; ev.push({ t: "status", who: b.enemies.indexOf(e), k: "poison", n: b.pow.envenom }); }
       }
       if (o.healUnblocked && total > 0) { const n = heal(run, total); if (n) ev.push({ t: "heal", n }); }
@@ -266,7 +266,10 @@
     else if (o.op === "block") { if (b.noBlock > 0) ev.push({ t: "noBlock" }); else gainBlock(b, h(o.n) + b.st.dex, ev); }
     else if (o.op === "draw") drawCards(b, h(o.n, 0), ev);
     else if (o.op === "energy") { const n = h(o.n, 0); if (n) { b.energy += n; ev.push({ t: "energy", n }); } }
-    else if (o.op === "heal") { const n = heal(run, h(o.n)); ev.push({ t: "heal", n }); }
+    else if (o.op === "heal") { const n = heal(run, o.frac ? Math.floor(run.maxHp / o.frac) : h(o.n)); ev.push({ t: "heal", n }); }
+    else if (o.op === "tempDex") { b.st.dex += o.n; b.tempDex += o.n; ev.push({ t: "status", who: "p", k: "dex", n: o.n }); }
+    else if (o.op === "upHand") { for (const y of b.hand) if (CARD[y.id] && CARD[y.id].up) y.up = true; ev.push({ t: "upAll" }); }
+    else if (o.op === "gainPotion") { const id = gainPotion(run, rollPotion(b.r)); if (id) ev.push({ t: "potion", id }); }
     else if (o.op === "loseHp") loseHp(run, b, o.n, ev);
     else if (o.op === "maxHp") { run.maxHp += o.n; run.hp += o.n; ev.push({ t: "maxHp", n: o.n }); }
     else if (o.op === "str") { const n = h(o.n); b.st.str += n; ev.push({ t: "status", who: "p", k: "str", n }); }
@@ -329,15 +332,16 @@
       const cards = (o.from === "hand" ? b.hand : o.from === "draw" ? b.draw : b.disc).filter(k => !o.type || def(k).type === o.type), opts = cards.map(k => k.uid);
       if (!opts.length) return;
       if (!o.opt && opts.length <= o.n) return applyChoice(run, b, { from: o.from, act: o.act }, opts, ev);
-      b.pend = { from: o.from, act: o.act, n: o.n, opts, cards: cards.slice(), opt: !!o.opt, rep: o.rep || 1 }; ev.push({ t: "choose" }); return "wait";
+      b.pend = { from: o.from, act: o.act, n: o.n, opts, cards: cards.slice(), opt: !!o.opt, rep: o.rep || 1, free: o.free || null }; ev.push({ t: "choose" }); return "wait";
     }
   }
   function applyChoice(run, b, p, uids, ev) {
     for (const uid of uids) {
       if (p.act === "discard") { const c = b.hand.find(k => k.uid === uid); if (c) discardCard(b, c, ev); }
+      else if (p.act === "discardDraw") { const c = b.hand.find(k => k.uid === uid); if (c) { discardCard(b, c, ev); drawCards(b, 1, ev); } }
       else if (p.act === "top") { const z = p.from === "hand" ? b.hand : b.disc, i = z.findIndex(k => k.uid === uid); if (i >= 0) { b.draw.push(z.splice(i, 1)[0]); ev.push({ t: "toTop", uid }); } }
       else if (p.act === "exhaust") { const i = b.hand.findIndex(k => k.uid === uid); if (i >= 0) { b.exh.push(b.hand.splice(i, 1)[0]); ev.push({ t: "exhaust", uid }); } }
-      else if (p.act === "toHand") { const z = p.from === "draw" ? b.draw : b.disc, i = z.findIndex(k => k.uid === uid); if (i >= 0) toHand(b, z.splice(i, 1)[0], ev); }
+      else if (p.act === "toHand") { const z = p.from === "draw" ? b.draw : b.disc, i = z.findIndex(k => k.uid === uid); if (i >= 0) { toHand(b, z.splice(i, 1)[0], ev); if (p.free) b.free[uid] = p.free; } }
       else if (p.act === "bottomFree") { const i = b.hand.findIndex(k => k.uid === uid); if (i >= 0) { b.draw.unshift(b.hand.splice(i, 1)[0]); b.free[uid] = "once"; ev.push({ t: "toTop", uid }); } }
       else if (p.act === "scry") { const i = b.draw.findIndex(k => k.uid === uid); if (i >= 0) { b.disc.push(b.draw.splice(i, 1)[0]); ev.push({ t: "discard", uid }); } }
       else if (p.act === "gain") { const k = p.cards.find(y => y.uid === uid); if (k) { toHand(b, k, ev); ev.push({ t: "make", uid, id: k.id, to: "hand" }); if (p.free) b.free[uid] = p.free; } }
@@ -347,6 +351,7 @@
     while (b.q.length) {
       const it = b.q.shift();
       if (it.end) { endPlay(run, b, it.x, ev); continue; }
+      if (it.fin) { finish(run, b, ev, false); continue; }
       if (!alive(b).length || run.hp <= 0) continue;
       if (run1(run, b, it.x, it.o, ev) === "wait") return ev;
     }
@@ -389,6 +394,21 @@
     b.q.push({ end: true, x });
     return runQ(run, b, ev);
   }
+  /* ---------- ほしの びん：3つまで 持てる。たたかいの 中で、問題なしで すぐ つかえる（1回で なくなる） ---------- */
+  const POTION = {}; D.POTIONS.forEach(p => { POTION[p.id] = p; });
+  const potionsOf = run => run.potions || (run.potions = []);
+  function rollPotion(r) { const rar = r.weighted([[1, 65], [2, 25], [3, 10]]); return r.pick(D.POTIONS.filter(p => p.rar === rar)).id; }
+  function gainPotion(run, id) { const ps = potionsOf(run); if (!POTION[id] || ps.length >= 3) return null; ps.push(id); return id; }
+  function dropPotion(run, i) { potionsOf(run).splice(i, 1); }
+  function usePotion(run, b, i, target) {
+    const ps = potionsOf(run), d = POTION[ps[i]], ev = []; if (!d || !b || b.over || b.pend || b.q.length) return ev;
+    if (d.target === "one" && !(b.enemies[target] && !b.enemies[target].dead)) target = b.enemies.indexOf(alive(b)[0]);
+    ps.splice(i, 1); ev.push({ t: "potionUse", id: d.id });
+    const x = { c: { id: "_bin", uid: -1 }, d: { target: d.target, ops: d.ops, type: "bin" }, target, ok: true, last: b.last };
+    for (const o of d.ops) b.q.push({ o, x }); b.q.push({ fin: true });
+    return runQ(run, b, ev);
+  }
+
   /* ふだを 出し おわった あと：ふだの 行き先・もやカード・出すたびに きく もの */
   function endPlay(run, b, x, ev) {
     const c = x.c, d = x.d, uid = c.uid;
@@ -433,6 +453,7 @@
     }
     b.hand = keep; ev.push({ t: "discardHand" });
     if (b.tempStr) { b.st.str -= b.tempStr; b.tempStr = 0; }
+    if (b.tempDex) { b.st.dex -= b.tempDex; b.tempDex = 0; }
     b.dbl = false; b.rebound = 0;
     if (b.st.weak > 0) b.st.weak--; if (b.st.vuln > 0) b.st.vuln--;
     for (const u in b.free) if (b.free[u] === "turn") delete b.free[u];
@@ -479,11 +500,13 @@
   }
   /* かった あとの ごほうび */
   function rewards(run, b) {
-    const node = nodeOf(run, b.node), r = rng(run.seed + "|rew|" + node.id), out = { kakera: 0, cards: [], relic: null, heal: 0 };
+    const node = nodeOf(run, b.node), r = rng(run.seed + "|rew|" + node.id), out = { kakera: 0, cards: [], relic: null, heal: 0, potion: null };
     out.kakera = gainKakera(run, node.type === "boss" ? 60 : node.type === "elite" ? 28 + r.int(8) : 12 + r.int(8));
     if (has(run, "shizuku")) out.heal = heal(run, 4);
     if (node.type !== "boss") out.cards = rollCards(run, node.id, node.type === "elite" ? "elite" : "normal", 3);
     if (node.type === "elite") { out.relic = rollRelic(run, node.id); if (out.relic) gainRelic(run, out.relic); }
+    /* ほしの びん：10回の うち 4回 くらい おちる（もてる 数が いっぱいなら もらえない） */
+    if (node.type !== "boss" && rng(run.seed + "|bin|" + node.id).int(10) < 4) out.potion = gainPotion(run, rollPotion(rng(run.seed + "|binid|" + node.id)));
     run.cleared.push(node.id);
     if (node.type === "boss") run.over = "win";
     return out;
@@ -491,6 +514,6 @@
   /* しらべる ための 数（ふだは いつも 1つの 山に だけ ある） */
   function zoneCount(b) { const m = {}; for (const z of ["draw", "hand", "disc", "exh", "used"]) for (const c of b[z]) m[c.uid] = (m[c.uid] || 0) + 1; return m; }
 
-  root.BK = { rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
+  root.BK = { POTION, potionsOf, gainPotion, dropPotion, usePotion, rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
     rollRelic, rollCards, shopStock, restHeal, eventOf, startBattle, canPlay, whyNot, costOf, previewDmg, play, choose, endTurn, intent, rewards, alive, zoneCount, moveOf };
 })(typeof window !== "undefined" ? window : globalThis);

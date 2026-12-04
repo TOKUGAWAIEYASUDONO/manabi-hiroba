@@ -43,6 +43,7 @@
     broom: S('<path d="M50 6 30 34" stroke-width="6"/><path d="M50 6 30 34" stroke="#e9b874" stroke-width="2"/><path d="M22 30l14 10-8 18-22-12z" fill="#ffd34d"/><path d="M14 44l8 8M20 40l8 8" stroke-width="2"/>'),
     moya: S(cloud() + '<circle cx="24" cy="32" r="2.500" fill="#4a2c17" stroke="none"/><circle cx="38" cy="32" r="2.500" fill="#4a2c17" stroke="none"/><path d="M28 39c2 2 5 2 7 0" stroke-width="2.500"/>'),
     // おまもり
+    bin: S('<path d="M26 8h12v12l12 26a6 6 0 0 1-6 9H20a6 6 0 0 1-6-9l12-26z" fill="#fffdf2"/><path d="M20 36h24l6 11a5 5 0 0 1-5 7H19a5 5 0 0 1-5-7z" fill="var(--bin,#7fd9e6)"/><path d="M23 6h18" stroke-width="5"/>' + star(32, 45, 5, "#fff")),
     drop: S('<path d="M32 5c10 14 18 22 18 33a18 18 0 0 1-36 0C14 27 22 19 32 5z" fill="#7fd9e6"/>' + star(32, 40, 9, "#fff")),
     feather: S('<path d="M52 8C30 8 14 22 12 44l-4 12 12-4c22-2 34-20 32-44z" fill="#fff"/><path d="M10 54 44 18M22 42h12M28 34h12" stroke-width="2.500"/>'),
     acorn: S('<path d="M14 26c0 18 8 30 18 32 10-2 18-14 18-32z" fill="#c98a4b"/><path d="M10 26c0-10 10-16 22-16s22 6 22 16z" fill="#8a5226"/><path d="M32 10V4" stroke-width="4"/>'),

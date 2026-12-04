@@ -80,6 +80,15 @@ for (const c of D.CARDS) for (const up of [false, true]) for (const okAns of [tr
     ok(Number.isFinite(run.hp) && b.enemies.every(e => Number.isFinite(e.hp) && Number.isFinite(e.block)) && Number.isFinite(b.block) && Number.isFinite(b.energy), c.id + '：数が おかしい');
   } catch (e) { ok(false, c.id + ' で こわれた: ' + e.message); }
 }
+// 4c) ほしの びん：どれも つかえる・つかうと なくなる・3つまで
+for (const p of D.POTIONS) {
+  const run = BK.newRun('bin' + p.id), node = run.map.find(n => n.f === 1); BK.enter(run, node.id); const { b } = BK.startBattle(run, node);
+  ok(BK.gainPotion(run, p.id) === p.id, p.id + ' を もらえない');
+  try { BK.usePotion(run, b, 0, 0); for (let w = 0; b.pend && w < 20; w++) BK.choose(run, b, b.pend.opt && w > 1 ? [] : b.pend.opts.slice(0, 1)); ok(!b.pend && !b.q.length && BK.potionsOf(run).length === 0, p.id + ' が おわらない'); if (!b.over) BK.endTurn(run, b);
+    const z = BK.zoneCount(b); for (const u in z) ok(z[u] === 1, p.id + '：ふだ ' + u + ' が ' + z[u] + ' つの 山に ある'); ok(Number.isFinite(run.hp) && Number.isFinite(b.block), p.id + '：数が おかしい');
+  } catch (e) { ok(false, p.id + ' で こわれた: ' + e.message); }
+}
+{ const run = BK.newRun('bin3'); for (let i = 0; i < 5; i++) BK.gainPotion(run, 'b04'); ok(BK.potionsOf(run).length === 3, 'びんを 3つより 多く 持てる'); }
 // 5) まけたら おわり・せいかい 100% の ロボットは よく かつ／50% だと むずかしい
 { let w1 = 0, w5 = 0; for (let i = 0; i < 150; i++) { if (botRun('t' + i, 1).over === 'win') w1++; if (botRun('t' + i, 0.5).over === 'win') w5++; }
   console.log(`ロボット 150回：せいかい100% → クリア ${w1}、50% → クリア ${w5}`); ok(w1 > w5, '正しく 答えても とくに ならない'); }
