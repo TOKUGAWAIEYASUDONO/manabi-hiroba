@@ -62,10 +62,16 @@
     return (G.cardQ[uid] = { unit: G.run.units[0], q: "1 + 1", a: "2", choices: ["1", "2", "3", "4"] });
   }
 
+  /* ふだに 出て くる ことば。おすと 意味が 出る（ふだの 上でも、問題の 紙の よこでも） */
+  const KW = { "すきだらけ": "うける ダメージが 1.5ばいに なる。数字は つづく 番の 数", "へなへな": "あたえる ダメージが へる。数字は つづく 番の 数", "じわじわ": "番の はじめに その 数の ダメージ。まいばん 1ずつ へる", "たて": "うける ダメージを その 数だけ ふせぐ。じぶんの 番が 来ると 0に もどる", "1回きり": "つかうと、この たたかいの あいだは もどって こない", "ほしの ちから": "ふだを 出すのに つかう。まいばん もとに もどる" };
+  const KWRE = new RegExp("(" + Object.keys(KW).join("|") + ")", "g");
+  const kwOf = c => [...new Set(BK.cardText(c).match(KWRE) || [])];
+  stage.addEventListener("click", e => { const k = e.target.closest(".kw"); if (k) { e.stopPropagation(); sfx("tap"); toast(`${k.textContent}：${KW[k.textContent]}`, 4200); } }, true);
+
   /* ---------- 共通の 部品 ---------- */
   function cardEl(c, o) {
     o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど" }[d.type];
-    const tx = BK.cardText(c).replace(/(\d+)/g, "<b>$1</b>").split("。").filter(Boolean).map(x => `<div>${x}</div>`).join("");
+    const tx = BK.cardText(c).replace(KWRE, "\u0001$1\u0002").replace(/(\d+)(?![^\u0001]*\u0002)/g, "<b>$1</b>").replace(/\u0001/g, '<span class="kw">').replace(/\u0002/g, "</span>").split("。").filter(Boolean).map(x => `<div>${x}</div>`).join("");
     const e = el(`<div class="card ${d.type} ${c.up ? "up" : ""} ${o.static ? "static" : ""}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
       <div class="cost">${ART("i_cost")}<span>${d.cost}</span></div><div class="art">${ART(d.art)}</div>
       <div class="nm ${d.name.length > 9 ? "long" : ""}">${d.name}</div><div class="ty">${ty}</div>
@@ -75,7 +81,7 @@
   const plainLen = h => h.replace(/<[^>]+>/g, "").length;
   function toast(text, ms) {
     $$(".toast").forEach(x => x.remove());
-    const t = el(`<div class="toast paper" style="position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:40;padding:10px 20px;border-radius:10px;font-size:19px;font-weight:700;white-space:nowrap;box-shadow:0 5px 0 rgba(43,29,18,.5)">${text}</div>`);
+    const t = el(`<div class="toast paper" style="position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:60;padding:10px 20px;border-radius:10px;font-size:19px;font-weight:700;white-space:nowrap;box-shadow:0 5px 0 rgba(43,29,18,.5)">${text}</div>`);
     stage.append(t); setTimeout(() => t.remove(), ms || 2200);
   }
   function pop(text, x, y, cls) {
@@ -306,6 +312,7 @@
       <div class="qcard"></div><div class="unitname">${unitName(q.unit)}</div><div class="stem"></div><div class="text ${L > 44 ? "s" : L > 14 ? "m" : ""}"></div>
       <div class="choices"></div><div class="after"><button class="btn sm wd" data-a="cancel">${ic("i_back")}もどる</button></div></div>`);
     $(".qcard", s).append(cardEl(c, { static: true, noUnit: true }));
+    const kws = kwOf(c); if (kws.length) $(".qcard", s).append(el(`<div class="kwnote paper">${kws.map(k => `<div><b>${k}</b>${KW[k]}</div>`).join("")}</div>`));
     if (q.stem) $(".stem", s).append(rich(q.stem));
     const tx = $(".text", s);
     if (q.picture) { const pic = window.MH_MATHVIEW.pictureSVG(q.picture, document); if (pic) { const w = el(`<div style="width:340px;padding:10px 12px 4px;border-radius:10px;background:#5b4636;margin-bottom:10px"></div>`); w.append(pic); tx.append(w); } }

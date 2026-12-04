@@ -111,6 +111,9 @@ svg { display: block; width: 100%; height: 100%; }
 .card .tx b { font-family: var(--head); font-weight: 400; font-size: 19px; color: var(--red2); margin: 0 1px; }
 .card .un { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 26px; border: 2px solid var(--ink2); border-radius: 6px; background: var(--paper2); font-size: 13px; font-weight: 700; line-height: 22px; white-space: nowrap; overflow: hidden; }
 .card.up .nm { color: #2a8a2a; }
+.kw { border-bottom: 3px dotted var(--teal2); color: var(--teal2); cursor: help; padding: 2px 1px; }
+.kwnote { margin-top: 14px; width: 196px; margin-left: -10px; padding: 10px 12px; border-radius: 10px; border-width: 3px; font-size: 16px; font-weight: 700; line-height: 1.4; text-align: left; box-shadow: 0 5px 0 rgba(43,29,18,.5); }
+.kwnote div + div { margin-top: 8px; } .kwnote b { display: block; color: var(--teal2); font-family: var(--head); font-weight: 400; }
 .card.off { filter: grayscale(.75) brightness(.86); }
 .card.sel { box-shadow: 0 0 0 6px #fff, 0 10px 0 rgba(74,44,23,.55); }
 .card .rar { position: absolute; right: 12px; top: 12px; width: 22px; height: 22px; z-index: 1; }
@@ -122,7 +125,7 @@ svg { display: block; width: 100%; height: 100%; }
 .ribbon { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); height: 58px; padding: 0 44px; border: 4px solid var(--ink); border-radius: 10px; background: var(--red); color: #fff; font-family: var(--head); font-size: 26px; display: flex; align-items: center; white-space: nowrap; text-shadow: 0 2px 0 var(--ink); box-shadow: 0 5px 0 var(--ink); }
 .ribbon.teal { background: var(--teal); } .ribbon.gold { background: var(--gold); color: var(--ink); text-shadow: none; } .ribbon.moya { background: var(--moya); }
 .q { left: 318px; top: 96px; width: 860px; height: 560px; padding: 44px 36px 30px; display: flex; flex-direction: column; align-items: center; }
-.q .qcard { position: absolute; left: -210px; top: 60px; transform: rotate(-5deg); }
+.q .qcard { position: absolute; left: -214px; top: 30px; transform: rotate(-3deg); }
 .q .unitname { font-size: 17px; font-weight: 700; color: var(--ink2); height: 26px; }
 .q .stem { font-size: 20px; font-weight: 700; margin-top: 4px; min-height: 28px; text-align: center; }
 .q .text { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 46px; font-weight: 700; line-height: 1.5; text-align: center; overflow: hidden; }
