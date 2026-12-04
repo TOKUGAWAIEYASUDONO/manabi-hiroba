@@ -192,9 +192,9 @@
     /* 前の ためし版の つづき（今は ない ふだが 入って いる）は つかわない */
     const sv0 = lsGet(SAVE, null), sv = sv0 && sv0.run && sv0.run.deck && sv0.run.deck.every(c => BK.CARD[c.id]) ? sv0 : null, ui = lsGet("mh_ui", {});
     if (!G.units.length) { G.grade = (sv && sv.grade) || (ui.grade >= 1 && ui.grade <= 6 ? ui.grade : 3); G.units = defaultUnits(G.grade); }
-    base("bg-tou");
+    base("bg-title");
     stage.append(el(`<div class="screen tscr">
-      <div class="title"><small>ほしふる とうの</small><b>ぼうけんたい</b></div>
+      <h1 class="logo"><img src="${IMG}logo.webp" alt="ほしふる とうの ぼうけんたい"></h1>
       <div class="herobig"><div class="shadow"></div><img src="${IMG}hero.webp" alt="ほしの けんし"></div>
       <div class="tmenu">
         <button class="btn go" data-a="new">${sv && sv.run ? "はじめから" : "ぼうけんに 出る"}</button>
