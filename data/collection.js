@@ -154,21 +154,21 @@
     /* 2026-12-04 ユーザー「きせかえや ほうしゅうを もっと ふやして。たんけんの やりこみ用に もう一段 上の レア度を」：38こ。r＝レア度を 決めて おく（5＝まぼろし。どんぐりでは 買えない）。
        un の 新しい しゅるい：["pd",n] あそんだ 日（S.pd）が n／["nka",st] まなびっこ ぜんいんが なかよしの すがた st／["sb",n] じぶんの まなびっこ（すがた）を n たい／
        ["cr",n] たんけんの n ステージで おうかん 3つ／["ra",n] 1つの 単元で n ステージの レアボスを おいはらう／["bk",…] ぼうけんたい（まだ つないで いない。見せない） */
-    { id: "h-hachi", s: "h", ch: "🎗️", im: "h-hachi", price: 3 }, { id: "h-nekomimi", s: "h", ch: "🐱", im: "h-nekomimi", price: 4 }, { id: "h-beret", s: "h", ch: "🧶", im: "h-beret", price: 5 },
-    { id: "h-tanken", s: "h", ch: "🤠", im: "h-tanken", price: 7 }, { id: "h-kaizoku", s: "h", ch: "⚓", im: "h-kaizoku", price: 9 }, { id: "h-majo", s: "h", ch: "🧙", im: "h-majo", price: 12 }, { id: "h-knight", s: "h", ch: "🛡️", im: "h-knight", price: 20 },
+    { id: "h-hachi", s: "h", ch: "🎗️", im: "h-hachi", fit: [1.1, 0.5, 0, 0.93, 0.77], price: 3 }, { id: "h-nekomimi", s: "h", ch: "🐱", im: "h-nekomimi", fit: [1.0, 0.3, 0, 0.93, 0.85], price: 4 }, { id: "h-beret", s: "h", ch: "🧶", im: "h-beret", fit: [0.95, 0.2, -10, 0.93, 0.82], price: 5 },
+    { id: "h-tanken", s: "h", ch: "🤠", im: "h-tanken", fit: [1.15, 0.28, -4, 0.93, 0.8], price: 7 }, { id: "h-kaizoku", s: "h", ch: "⚓", im: "h-kaizoku", fit: [1.2, 0.25, -4, 0.93, 0.75], price: 9 }, { id: "h-majo", s: "h", ch: "🧙", im: "h-majo", fit: [1.3, 0.28, -6, 0.93, 0.86], price: 12 }, { id: "h-knight", s: "h", ch: "🛡️", im: "h-knight", fit: [1.05, 0.32, -4, 0.83, 0.96], price: 20 },
     { id: "p-jouro", s: "p", ch: "🚿", im: "p-jouro", price: 4 }, { id: "p-ami", s: "p", ch: "🦋", im: "p-ami", price: 5 }, { id: "p-fusen", s: "p", ch: "🎈", im: "p-fusen", price: 6 }, { id: "p-kasa", s: "p", ch: "☂️", im: "p-kasa", price: 6 },
     { id: "p-tsuri", s: "p", ch: "🎣", im: "p-tsuri", price: 8 }, { id: "p-lantern", s: "p", ch: "🏮", im: "p-lantern", price: 10 }, { id: "p-tsue", s: "p", ch: "✨", im: "p-tsue", price: 15 },
     { id: "b-tosho", s: "b", ch: "📚", im: "b-tosho", price: 8, bg: ["#fbf1df", "#d9b98a"] }, { id: "b-himawari", s: "b", ch: "🌻", im: "b-himawari", price: 10, bg: ["#d8f0ff", "#ffe27a"] },
     { id: "b-matsuri", s: "b", ch: "🏮", im: "b-matsuri", price: 12, bg: ["#2b2350", "#c4553f"] }, { id: "b-yukiyo", s: "b", ch: "❄️", im: "b-yukiyo", price: 12, bg: ["#3b4a7a", "#c9d6ee"] },
     { id: "b-hoshiumi", s: "b", ch: "🌌", im: "b-hoshiumi", price: 15, bg: ["#1f2d5c", "#3f8fb0"] }, { id: "t-oshare", s: "t", ch: "👗", im: "t-oshare", price: 8 },
     { id: "b-st200", s: "b", ch: "📖", im: "b-st200", un: ["st", 200], r: 4, bg: ["#fff3d6", "#c99a5b"] }, { id: "p-st300", s: "p", ch: "🖋️", im: "p-st300", un: ["st", 300], r: 4 },
-    { id: "h-st500", s: "h", ch: "🏵️", im: "h-st500", un: ["st", 500], r: 4 }, { id: "b-st1000", s: "b", ch: "🌌", im: "b-st1000", un: ["st", 1000], r: 5, bg: ["#141737", "#2f6f73", "#7b5fb0"] },
-    { id: "t-pd30", s: "t", ch: "📅", im: "t-pd30", un: ["pd", 30], r: 2 }, { id: "h-pd100", s: "h", ch: "🌰", im: "h-pd100", un: ["pd", 100], r: 3 }, { id: "t-pd200", s: "t", ch: "🏝️", im: "t-pd200", un: ["pd", 200], r: 4 },
+    { id: "h-st500", s: "h", ch: "🏵️", im: "h-st500", fit: [1.1, 0.2, 0, 0.93, 0.8], un: ["st", 500], r: 4 }, { id: "b-st1000", s: "b", ch: "🌌", im: "b-st1000", un: ["st", 1000], r: 5, bg: ["#141737", "#2f6f73", "#7b5fb0"] },
+    { id: "t-pd30", s: "t", ch: "📅", im: "t-pd30", un: ["pd", 30], r: 2 }, { id: "h-pd100", s: "h", ch: "🌰", im: "h-pd100", fit: [1.1, 0.27, -4, 0.93, 0.91], un: ["pd", 100], r: 3 }, { id: "t-pd200", s: "t", ch: "🏝️", im: "t-pd200", un: ["pd", 200], r: 4 },
     { id: "b-nka", s: "b", ch: "🌷", im: "b-nka", un: ["nka", 2], r: 4, bg: ["#fff2f6", "#bfe6b0"] }, { id: "t-sb5", s: "t", ch: "🐾", im: "t-sb5", un: ["sb", 5], r: 2 },
-    { id: "t-crown", s: "t", ch: "👑", im: "t-crown", un: ["cr", 6], r: 4 }, { id: "p-rk25", s: "p", ch: "🥚", im: "p-rk25", un: ["rk", 25], r: 4 }, { id: "h-rk30", s: "h", ch: "🐲", im: "h-rk30", un: ["rk", 30], r: 4 },
+    { id: "t-crown", s: "t", ch: "👑", im: "t-crown", un: ["cr", 6], r: 4 }, { id: "p-rk25", s: "p", ch: "🥚", im: "p-rk25", un: ["rk", 25], r: 4 }, { id: "h-rk30", s: "h", ch: "🐲", im: "h-rk30", fit: [1.25, 0.3, 0, 0.93, 0.91], un: ["rk", 30], r: 4 },
     { id: "p-rk50", s: "p", ch: "☄️", im: "p-rk50", un: ["rk", 50], r: 5 }, { id: "t-rall", s: "t", ch: "🗺️", im: "t-rall", un: ["ra", 6], r: 5 },
     { id: "p-bk10", s: "p", ch: "💠", im: "p-bk10", un: ["bk", "f10"], r: 3 }, { id: "b-bk30", s: "b", ch: "🌇", im: "b-bk30", un: ["bk", "f30"], r: 4, bg: ["#ffcf8a", "#c0556e"] },
-    { id: "h-bk50", s: "h", ch: "🌠", im: "h-bk50", un: ["bk", "f50"], r: 5 }, { id: "b-bkt3", s: "b", ch: "🌃", im: "b-bkt3", un: ["bk", "t3"], r: 5, bg: ["#0f1433", "#2a3a7a"] }
+    { id: "h-bk50", s: "h", ch: "🌠", im: "h-bk50", fit: [0.95, 0.2, -4, 0.93, 0.89], un: ["bk", "f50"], r: 5 }, { id: "b-bkt3", s: "b", ch: "🌃", im: "b-bkt3", un: ["bk", "t3"], r: 5, bg: ["#0f1433", "#2a3a7a"] }
   ];
   const KZ_IDS = KZ.map(k => k.id), KZ_SLOT = ["h", "p", "b", "t"];
   const KZ_BY = new Map(KZ.map(k => [k.id, k]));
@@ -176,15 +176,15 @@
   /* じぶんの まなびっこ（素体。2026-11-26 ユーザー決定）：16しゅるいの 中から、はじめの 1たいは ランダムで きまる（無料・1回だけ）。
      ほかの 子は どんぐりで「この子」と えらんで 買う（くじでは ない）。買った 子は なくならず、いつでも かえられる。きせかえは この子に つける（kz.e.sb）。
      教科の 4たい（MK）は 今までどおり なかま。SB_IDS は バックアップ（HR6）の 番号なので、追加だけ・順番を かえない。
-     絵は vendor/img/soutai/{id}-{256|128}.webp（元は art-src/kisekae/soutai-b*.png を 800×800 に 切りだした物）。h＝ぼうしを のせる 頭の てっぺん、p＝もちものを もつ 右手（どちらも 絵の 幅・高さを 100 と した 位置） */
+     絵は vendor/img/soutai/{id}-{256|128}.webp（元は art-src/kisekae/soutai-b*.png を 800×800 に 切りだした物）。h＝ぼうしを のせる 頭の てっぺん、hw＝頭の はば（耳を のぞく。hy＝絵の ぼうしだけ 上に ずらす（かえるは 目が 頭の 上に ある）。絵の ぼうしの 大きさを 合わせる。2026-12-04）、p＝もちものを もつ 右手（どちらも 絵の 幅・高さを 100 と した 位置） */
   const SB_PRICE = 10;
   const SB = [
-    { id: "neko", h: [49, 14], p: [81, 63] }, { id: "kuma", h: [51, 13], p: [82, 60] }, { id: "hiyoko", h: [51, 13], p: [82, 59] },
-    { id: "obake", h: [51, 12], p: [82, 63] }, { id: "kyoryu", h: [51, 13], p: [82, 61] }, { id: "robo", h: [51, 13], p: [81, 65] },
-    { id: "usagi", h: [51, 13], p: [81, 61] }, { id: "pengin", h: [51, 13], p: [82, 63] }, { id: "kaeru", h: [52, 18], p: [84, 63] },
-    { id: "panda", h: [51, 13], p: [80, 65] }, { id: "kitsune", h: [52, 14], p: [84, 62] }, { id: "hamster", h: [51, 13], p: [82, 57] },
-    { id: "hitsuji", h: [50, 13], p: [81, 62] }, { id: "tako", h: [51, 13], p: [82, 58] }, { id: "uchujin", h: [50, 19], p: [76, 61] },
-    { id: "slime", h: [49, 17], p: [87, 75] }
+    { id: "neko", h: [49, 14], p: [81, 63], hw: 52 }, { id: "kuma", h: [51, 13], p: [82, 60], hw: 54 }, { id: "hiyoko", h: [51, 13], p: [82, 59], hw: 44 },
+    { id: "obake", h: [51, 12], p: [82, 63], hw: 50 }, { id: "kyoryu", h: [51, 13], p: [82, 61], hw: 56 }, { id: "robo", h: [51, 13], p: [81, 65], hw: 56 },
+    { id: "usagi", h: [51, 13], p: [81, 61], hw: 52 }, { id: "pengin", h: [51, 13], p: [82, 63], hw: 47 }, { id: "kaeru", h: [52, 18], p: [84, 63], hw: 52, hy: -9 },
+    { id: "panda", h: [51, 13], p: [80, 65], hw: 56 }, { id: "kitsune", h: [52, 14], p: [84, 62], hw: 52 }, { id: "hamster", h: [51, 13], p: [82, 57], hw: 48 },
+    { id: "hitsuji", h: [50, 13], p: [81, 62], hw: 50 }, { id: "tako", h: [51, 13], p: [82, 58], hw: 45 }, { id: "uchujin", h: [50, 19], p: [76, 61], hw: 54 },
+    { id: "slime", h: [49, 17], p: [87, 75], hw: 54 }
   ];
   const SB_IDS = SB.map(b => b.id), SB_BY = new Map(SB.map(b => [b.id, b]));
 
