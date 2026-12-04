@@ -74,6 +74,23 @@
   }
 
   /* ---------- ぼうけん（1そう ぶん） ---------- */
+  /* そう：10かいで 1そう、ぜんぶで 5そう。上の そうほど てきの げんきが 2わり、こうげきが 1わり ずつ ふえる */
+  const SOU_MAX = 5, souOf = run => run.sou || 1;
+  function setSou(run, n) {
+    run.seed0 = run.seed0 || run.seed; run.sou = n; if (n > 1) run.seed = run.seed0 + "|a" + (n - 1);
+    run.map = genMap(run.seed); run.at = null; run.floor = 0; run.cleared = []; run.lastEnc = ""; delete run.souEnd; delete run.souCards;
+  }
+  const nextSou = run => { if (souOf(run) < SOU_MAX) setSou(run, souOf(run) + 1); };
+  const stopSou = run => { run.over = "rest"; };
+  /* そうの おくりもの／おたすけの ほし：おまもり 1つ・ふだ 1まいを きたえる・げんきの 上限 +5 */
+  function souBonus(run, tag, up) {
+    const id = rollRelic(run, tag), r = rng(run.seed + "|sb|" + tag); if (id) gainRelic(run, id);
+    if (up) { const c = r.pick(run.deck.filter(x => !x.up && CARD[x.id].up).concat([null])); if (c) c.up = true; }
+    run.maxHp += 5; run.hp += 5; return id;
+  }
+  const souPickCards = run => rollCards(run, "souPick" + run.souPick, "elite", 3);
+  function takeSouPick(run, id) { if (id) addCard(run, id); run.souPick = Math.max(0, (run.souPick || 0) - 1); }
+  function takeSouCard(run, id) { if (id && (run.souCards || []).includes(id)) addCard(run, id); delete run.souCards; }
   function newRun(seed, opt) {
     opt = opt || {}; seed = String(seed);
     const cls = D.STARTERS[opt.cls] ? opt.cls : "kenshi", st = D.STARTERS[cls];
@@ -87,6 +104,12 @@
     /* はじまりの おくりもの：3つから 1つ（どんぐりは いらない） */
     const gr = rng(seed + "|gift"), keys = Object.keys(GIFTS); run.gift = [];
     for (let g = 0; run.gift.length < 3 && g < 99; g++) { const k = gr.pick(keys); if (!run.gift.includes(k)) run.gift.push(k); }
+    /* とちゅうの そうから 出発：とばした そうの 数だけ「そうの おくりもの」 */
+    const sou = Math.max(1, Math.min(SOU_MAX, opt.sou | 0 || 1)); run.sou = 1; run.got = [];
+    if (sou > 1) { for (let i = 1; i < sou; i++) run.got.push(souBonus(run, "sou" + i, true)); run.souPick = sou - 1; setSou(run, sou); }
+    /* おたすけの ほし：同じ そうで まけた 数（3つまで） */
+    run.pity = Math.max(0, Math.min(3, opt.pity | 0)); for (let i = 0; i < run.pity; i++) run.got.push(souBonus(run, "pity" + i, false));
+    run.got = run.got.filter(Boolean);
     return run;
   }
   const GIFTS = {
@@ -157,14 +180,14 @@
     return e.mi < first.length ? first[e.mi] : ms[(e.mi - first.length) % ms.length];
   }
   function startBattle(run, node) {
-    const keys = encounter(run, node), r = rng(run.seed + "|battle|" + node.id), sc = run.easy ? 0.7 : 1;
+    const keys = encounter(run, node), r = rng(run.seed + "|battle|" + node.id), dm = 1 + (souOf(run) - 1) / 10, hm = 1 + (souOf(run) - 1) / 5, sc = (run.easy ? 0.7 : 1) * dm;
     const b = { cls: run.cls || "kenshi", node: node.id, kind: node.type, r, sc, turn: 0, energy: 0, maxEnergy: run.easy ? 2 : 3, handSize: run.easy ? 4 : 5, block: 0,
       st: { str: has(run, "enpitsu") ? 1 : 0, weak: 0, vuln: 0, dex: 0 }, pow: {}, free: {}, cap1: {}, noBlock: 0, bombs: [], played: 0, atkPlayed: 0, discarded: 0, hpLost: 0, combo: 0, grow: {}, gGrow: {}, costD: {}, nextUid: 9000,
       stance: "none", tempStr: 0, tempDex: 0, tempThorns: 0, rage: 0, keepBlock: 0, retainAll: false, freeAtk: false, powPlayed: 0, next: { energy: 0, draw: 0, dbl: 0, wrath: 0, block: 0 }, dbl: false, last: null, rebound: 0, q: [], pend: null,
       orbs: [], slots: 3, focus: 0, orbN: { L: 0, F: 0 }, mantra: 0, mantraAll: 0, noDraw: false, wave: 0, burst: 0, amplify: 0, extraTurn: false, nightmare: [], devaN: 0, collect: 0, keepOnce: {},
       draw: r.shuffle(run.deck.map(c => c.g ? { id: c.id, uid: c.uid, up: c.up, g: c.g } : { id: c.id, uid: c.uid, up: c.up })), hand: [], disc: [], exh: [], used: [], over: null,
       enemies: keys.map((key, i) => {
-        const d = D.ENEMIES[key], hp = Math.max(1, Math.round((d.hp[0] + r.int(d.hp[1] - d.hp[0] + 1)) * sc * (d.elite && has(run, "r127") ? 0.75 : 1)));
+        const d = D.ENEMIES[key], hp = Math.max(1, Math.round((d.hp[0] + r.int(d.hp[1] - d.hp[0] + 1)) * sc / dm * hm * (d.elite && has(run, "r127") ? 0.75 : 1)));
         return { key, name: d.name, hp, max: hp, block: 0, st: { str: 0, weak: 0, vuln: has(run, "rupe") ? 1 : 0, poison: 0, thorns: 0, choke: 0, chokeNew: 0, mark: 0, mato: 0, shirushi: 0 }, mi: d.first ? 0 : i % d.moves.length, stolen: 0, phase2: false, cnt: 0, dead: false };
       }) };
     /* 「さいしょから 手もとに」の ふだは 山ふだの いちばん 上へ */
@@ -741,7 +764,13 @@
     /* ほしの びん：10回の うち 4回 くらい おちる（もてる 数が いっぱいなら もらえない） */
     if (node.type !== "boss" && (has(run, "r190") || rng(run.seed + "|bin|" + node.id).int(10) < 4)) out.potion = gainPotion(run, rollPotion(rng(run.seed + "|binid|" + node.id)));
     run.cleared.push(node.id);
-    if (node.type === "boss") run.over = "win";
+    if (node.type === "boss") {
+      if (souOf(run) >= SOU_MAX) run.over = "win";
+      else { /* ばんにんを たおした：げんき ぜんぶ もどる＋めずらしい ふだ 3まいから 1まい */
+        out.heal += heal(run, run.maxHp); out.sou = souOf(run); run.souEnd = true;
+        const r2 = rng(run.seed + "|souc"), p = poolFor(run.cls || "kenshi").filter(x => x.rar === 2 && !locked(run, x.id)); run.souCards = r2.shuffle(p).slice(0, 3).map(x => x.id);
+      }
+    }
     return out;
   }
   /* たたかいの とちゅうを しまう・もどす（開き直しても 同じ 場面から） */
@@ -754,6 +783,6 @@
   /* しらべる ための 数（ふだは いつも 1つの 山に だけ ある） */
   function zoneCount(b) { const m = {}; for (const z of ["draw", "hand", "disc", "exh", "used"]) for (const c of b[z]) m[c.uid] = (m[c.uid] || 0) + 1; return m; }
 
-  root.BK = { GIFTS, takeGift, POTION, potionsOf, gainPotion, dropPotion, usePotion, rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
+  root.BK = { SOU_MAX, souOf, nextSou, stopSou, souPickCards, takeSouPick, takeSouCard, GIFTS, takeGift, POTION, potionsOf, gainPotion, dropPotion, usePotion, rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
     rollRelic, rollCards, shopStock, restHeal, eventOf, startBattle, saveBattle, loadBattle, canPlay, whyNot, costOf, previewDmg, play, choose, endTurn, intent, rewards, alive, zoneCount, moveOf };
 })(typeof window !== "undefined" ? window : globalThis);

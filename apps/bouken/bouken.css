@@ -337,3 +337,12 @@ svg { display: block; width: 100%; height: 100%; }
 .tscr .tmenu { left: 86px; top: 426px; width: 430px; gap: 14px; } .tscr .tmenu .go { min-height: 86px; font-size: 34px; } .tscr .tmenu .zukan { min-height: 62px; font-size: 22px; }
 .tscr .herobig { left: 640px; top: 392px; width: 270px; }
 .tscr .skytry { left: auto; right: 22px; bottom: 18px; transform: scale(.8); transform-origin: 100% 100%; }
+
+/* そうえらび */
+.tcards.sous { gap: 16px; top: 212px; } .tcard.sou { width: 244px; height: 330px; padding: 18px 10px; } .tcard.sou b { font-size: 23px; }
+.tart.yuu, .tart.yoru, .tcard.sou .tart, .opt .tart { position: relative; display: block; background-size: 330% auto; background-position: 50% 60%; overflow: hidden; }
+.tcard.sou .tart { width: 170px; height: 170px; padding: 0; } .opt .tart { width: 120px; height: 120px; border: 4px solid var(--ink); border-radius: 50%; }
+.tart.yuu::before, .tart.yoru::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#ff7a3de6, #ffb34dcc); mix-blend-mode: multiply; } .tart.yoru::before { background: linear-gradient(#27306fd9, #4a56a8a6); }
+.tart i { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-family: var(--head); font-style: normal; font-size: 84px; color: #fff; text-shadow: 0 5px 0 var(--ink), 0 -3px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 3px 4px 0 var(--ink), -3px 4px 0 var(--ink); } .opt .tart i { font-size: 60px; }
+.tcard.sou .tinfo { font-size: 20px; } .tcard.sou .pk.done { display: block; }
+.tcard.sou .pity { position: absolute; left: 50%; top: -22px; transform: translateX(-50%); display: flex; gap: 2px; filter: drop-shadow(0 0 8px #ffe36b) drop-shadow(0 0 3px #fff); } .tcard.sou .pity .ic { width: 40px; height: 40px; }

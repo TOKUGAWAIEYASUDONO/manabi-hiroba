@@ -26,8 +26,8 @@ function botTurn(run, b, R, acc) {
 /* 番の はじめに えらぶ もの（のぞく など）が あれば、えらんで から つづける */
 function endT(run, b) { const ev = BK.endTurn(run, b); for (let w = 0; b.pend && w < 20; w++) BK.choose(run, b, b.pend.opt ? [] : b.pend.opts.slice(0, b.pend.n)); return ev; }
 function botRun(seed, acc, opt) {
-  const run = BK.newRun(seed, opt), R = BK.rng(seed + '|bot'); let guard = 0;
-  while (!run.over && guard++ < 60) {
+  const run = BK.newRun(seed, opt), R = BK.rng(seed + '|bot'); let guard = 0; if (run.gift) BK.takeGift(run, 0); while (run.souPick) BK.takeSouPick(run, BK.souPickCards(run)[0]);
+  while (!run.over && guard++ < 400) {
     const ch = BK.choices(run); if (!ch.length) break;
     const pref = { rest: run.hp < run.maxHp * 0.6 ? 9 : 3, treasure: 8, event: 5, battle: 4, shop: run.kakera >= 60 ? 6 : 2, elite: run.hp > run.maxHp * 0.7 ? 5 : 0, boss: 1 };
     const node = BK.enter(run, ch.slice().sort((a, b) => pref[BK.nodeOf(run, b).type] - pref[BK.nodeOf(run, a).type])[0]);
@@ -35,7 +35,7 @@ function botRun(seed, acc, opt) {
       const { b } = BK.startBattle(run, node); let t = 0;
       while (!b.over && t++ < 80) { botTurn(run, b, R, acc); if (!b.over) endT(run, b); }
       ok(b.over, 'たたかいが おわらない ' + seed + ' ' + node.id);
-      if (b.over === 'win') { const rw = BK.rewards(run, b); if (rw.cards.length && run.deck.length < 22) BK.addCard(run, rw.cards.slice().sort((x, y) => BK.CARD[y].rar - BK.CARD[x].rar)[0]); }
+      if (b.over === 'win') { const rw = BK.rewards(run, b); if (run.souEnd) { BK.takeSouCard(run, run.souCards[0]); if (opt && opt.all) BK.nextSou(run); else run.over = 'win'; } if (rw.cards.length && run.deck.length < 22) BK.addCard(run, rw.cards.slice().sort((x, y) => BK.CARD[y].rar - BK.CARD[x].rar)[0]); }
     } else if (node.type === 'rest') { if (run.hp < run.maxHp * 0.65) BK.restHeal(run); else { const c = run.deck.find(x => !x.up); if (c) BK.upgradeCard(run, c.uid); } }
     else if (node.type === 'treasure') { const id = BK.rollRelic(run, node.id); if (id) BK.gainRelic(run, id); }
     else if (node.type === 'event') { const e = BK.eventOf(run, node.id); if (e.a.fx.heal) BK.heal(run, e.a.fx.heal); else if (e.a.fx.kakera) BK.gainKakera(run, e.a.fx.kakera); else BK.removeCard(run, (run.deck.find(c => c.id === 'tsuki') || run.deck[0]).uid); }
@@ -116,5 +116,13 @@ for (const cls of D.CLASSES.map(k => k.id)) for (let i = 0; i < 6; i++) {
   for (let t = 0; t < 80 && !A.b.over; t++) { botTurn(A.run, A.b, RA, 0.8); if (!A.b.over) endT(A.run, A.b); botTurn(B.run, B.b, RB, 0.8); if (!B.b.over) endT(B.run, B.b); }
   ok(A.b.over === B.b.over && A.run.hp === B.run.hp && A.b.turn === B.b.turn, 'しまって もどすと つづきが かわる ' + cls + i);
 }
+// 7) そう：上の そうから 出発すると おくりものが あり、5そうまで つづけて のぼれる
+{ const r3 = BK.newRun('sou3', { sou: 3 }), r1 = BK.newRun('sou3', {});
+  ok(r3.sou === 3 && r3.souPick === 2 && r3.relics.length === 2 && r3.maxHp === r1.maxHp + 10, 'そうの おくりものが おかしい');
+  const rp = BK.newRun('pity', { pity: 2 }); ok(rp.relics.length === 2 && rp.maxHp === 60, 'おたすけの ほしが おかしい');
+  const n1 = BK.enter(r1, BK.choices(r1)[0]), b1 = BK.startBattle(r1, n1).b; const r5 = BK.newRun('sou3', { sou: 5 }); while (r5.souPick) BK.takeSouPick(r5, null); const n5 = BK.enter(r5, BK.choices(r5)[0]), b5 = BK.startBattle(r5, n5).b;
+  ok(b5.enemies.every(e => Number.isInteger(e.max)) && b5.sc > b1.sc, '上の そうの てきが 強く ない');
+  let far = 0; for (let i = 0; i < 40; i++) { const r = botRun('all' + i, 1, { all: true }); ok(r.over, 'とおしの ぼうけんが おわらない'); far = Math.max(far, r.sou || 1); }
+  console.log('せいかい100% の ロボット 40回：いちばん 上は ' + far + 'そうめ'); }
 console.log(bad ? `✗ ${bad} けん` : '✓ ぼうけんたいの しくみ：ぜんぶ 合格');
 process.exit(bad ? 1 : 0);
