@@ -7621,25 +7621,25 @@ const KZFX={app:null,id:null,es:[],tm:[],TX:null,p:null,
   },
   /* つぶの 形を 図形から 作る（白か 色つき）。tint で 色を かえる 物は 白で */
   mkTex(app){
-    const T={}, G=()=>new PIXI.Graphics(), tx=(g,r)=>{ const t=app.renderer.generateTexture(g,{resolution:r||2}); g.destroy(); return t; };
-    for(const n of ["particle","Bubbles99","CartoonSmoke"]) T[n]=PIXI.Texture.from(SGV.img+n+".png");
+    const Q={}, G=()=>new PIXI.Graphics(), tx=(g,r)=>{ const t=app.renderer.generateTexture(g,{resolution:r||2}); g.destroy(); return t; };
+    for(const n of ["particle","Bubbles99","CartoonSmoke"]) Q[n]=PIXI.Texture.from(SGV.img+n+".png");
     const petal=(c,v)=>{ const g=G(); g.beginFill(c); g.moveTo(0,13); g.bezierCurveTo(-13,5,-11,-10,-3.5,-12.5); g.lineTo(0,-8.5); g.lineTo(3.5,-12.5); g.bezierCurveTo(11,-10,13,5,0,13); g.endFill();
       g.beginFill(v,.55); g.moveTo(0,11); g.bezierCurveTo(-4,4,-3,-4,0,-6); g.bezierCurveTo(3,-4,4,4,0,11); g.endFill(); return tx(g); };
-    T.petal=[petal(0xffc2d6,0xff9ebd),petal(0xffd6e4,0xffb3cb),petal(0xfff0f5,0xffc9da)];
+    Q.petal=[petal(0xffc2d6,0xff9ebd),petal(0xffd6e4,0xffb3cb),petal(0xfff0f5,0xffc9da)];
     const maple=(c,v)=>{ const g=G(), p=[], N=180;      // もみじ：5つの とがった 葉先（下の 2つは みじかい）＋ぎざぎざ＋えだ
       for(let i=0;i<N;i++){ const t=i/N*Math.PI*2, a=t-Math.PI/2, lob=Math.pow(Math.abs(Math.cos(2.5*t)),1.6), r=(4+12*lob)*(Math.cos(t)<-.55?.62:1)+(i%6<3?.9:-.2);
         p.push(Math.cos(a)*r,Math.sin(a)*r); }
       g.beginFill(c); g.drawPolygon(p); g.endFill(); g.lineStyle(1.2,v,.75); for(let i=0;i<5;i++){ const a=-Math.PI/2+i*2*Math.PI/5; g.moveTo(0,1); g.lineTo(Math.cos(a)*10,Math.sin(a)*10); } g.lineStyle(1.6,v,.9); g.moveTo(0,1); g.lineTo(0,17); return tx(g); };
-    T.maple=[maple(0xe8452c,0xa82814),maple(0xf47b20,0xb8500c),maple(0xf9b233,0xc07a10),maple(0xd93a2b,0x9a2010)];
+    Q.maple=[maple(0xe8452c,0xa82814),maple(0xf47b20,0xb8500c),maple(0xf9b233,0xc07a10),maple(0xd93a2b,0x9a2010)];
     const leaf=(c,v)=>{ const g=G(); g.beginFill(c); g.moveTo(0,-14); g.bezierCurveTo(9,-8,9,6,0,14); g.bezierCurveTo(-9,6,-9,-8,0,-14); g.endFill(); g.lineStyle(1.3,v,.9); g.moveTo(0,-11); g.lineTo(0,13);
       for(const y of [-5,0,5]){ g.moveTo(0,y+2); g.lineTo(5,y-2); g.moveTo(0,y+2); g.lineTo(-5,y-2); } return tx(g); };
-    T.leaf=[leaf(0x7cc35a,0x4a8a33),leaf(0xa5d66b,0x6a9e36),leaf(0x5aae5e,0x2f7a3a)];
+    Q.leaf=[leaf(0x7cc35a,0x4a8a33),leaf(0xa5d66b,0x6a9e36),leaf(0x5aae5e,0x2f7a3a)];
     { const g=G(); g.lineStyle(2.4,0xffffff,1); for(let i=0;i<6;i++){ const a=i*Math.PI/3, c=Math.cos(a), s=Math.sin(a); g.moveTo(0,0); g.lineTo(c*12,s*12);
-        for(const [r,l] of [[6,4],[9,3]]){ const bx=c*r, by=s*r; for(const sg of [1,-1]){ const b=a+sg*.8; g.moveTo(bx,by); g.lineTo(bx+Math.cos(b)*l,by+Math.sin(b)*l); } } } T.flake=tx(g); }
-    { const g=G(); g.beginFill(0xffffff); g.moveTo(0,-14); g.quadraticCurveTo(1.6,-1.6,14,0); g.quadraticCurveTo(1.6,1.6,0,14); g.quadraticCurveTo(-1.6,1.6,-14,0); g.quadraticCurveTo(-1.6,-1.6,0,-14); g.endFill(); T.twk=tx(g); }
-    { const g=G(), n=10; for(let i=0;i<n;i++){ g.beginFill(0xffffff,(i+1)/n*.9); g.drawCircle(i*6,0,1+i*.28); g.endFill(); } g.beginFill(0xffffff); g.drawCircle(n*6,0,4.2); g.endFill(); T.streak=tx(g); }
-    { const g=G(); g.beginFill(0xffffff); for(const [x,y,r] of [[-22,6,13],[-6,-4,17],[13,0,14],[27,8,10],[0,10,13]]) g.drawCircle(x,y,r); g.endFill(); T.cloud=tx(g); }
-    KZFX.TX=T;
+        for(const [r,l] of [[6,4],[9,3]]){ const bx=c*r, by=s*r; for(const sg of [1,-1]){ const b=a+sg*.8; g.moveTo(bx,by); g.lineTo(bx+Math.cos(b)*l,by+Math.sin(b)*l); } } } Q.flake=tx(g); }
+    { const g=G(); g.beginFill(0xffffff); g.moveTo(0,-14); g.quadraticCurveTo(1.6,-1.6,14,0); g.quadraticCurveTo(1.6,1.6,0,14); g.quadraticCurveTo(-1.6,1.6,-14,0); g.quadraticCurveTo(-1.6,-1.6,0,-14); g.endFill(); Q.twk=tx(g); }
+    { const g=G(), n=10; for(let i=0;i<n;i++){ g.beginFill(0xffffff,(i+1)/n*.9); g.drawCircle(i*6,0,1+i*.28); g.endFill(); } g.beginFill(0xffffff); g.drawCircle(n*6,0,4.2); g.endFill(); Q.streak=tx(g); }
+    { const g=G(); g.beginFill(0xffffff); for(const [x,y,r] of [[-22,6,13],[-6,-4,17],[13,0,14],[27,8,10],[0,10,13]]) g.drawCircle(x,y,r); g.endFill(); Q.cloud=tx(g); }
+    KZFX.TX=Q;
   }
 };
 /* はいけいごとの つぶ。loop＝ずっと 出る 物（はじめから 画面に ある ように 先に すすめる）、pop＝えらんだ 時の「ぱっ」（まなびっこの まわりから） */
