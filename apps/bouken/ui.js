@@ -76,14 +76,18 @@
     const al = BK.alive(b); if (!al.length) return null;
     if (live !== "auto") return BK.previewDmg(G.run, b, c, b.enemies[live]);
     const ps = al.map(e => BK.previewDmg(G.run, b, c, e)); if (!ps[0]) return null;
-    return ps.every(p => p.val === ps[0].val) ? ps[0] : BK.previewDmg(G.run, b, c, null);
+    if (ps.every(p => p.val === ps[0].val)) return ps[0];
+    /* すきだらけの てきと そうで ない てきが いっしょに いる 時：ふつうの 数を 出して、下に「すきだらけには 9」と そえる */
+    const p0 = BK.previewDmg(G.run, b, c, null), hi = Math.max(...ps.map(p => p.val));
+    if (hi > p0.val) p0.alt = hi;
+    return p0;
   }
   function cardTx(c, live) {
     const p = liveDmg(c, live); let first = true;
     return BK.cardText(c).replace(KWRE, "\u0001$1\u0002").replace(/(\d+)(?![^\u0001]*\u0002)/g, (m, n) => {
       if (first && p && p.n != null && +n === p.n) { first = false; return p.val > p.n ? `<b class="upv">${p.val}</b>` : p.val < p.n ? `<b class="dnv">${p.val}</b>` : `<b>${n}</b>`; }
       first = false; return `<b>${n}</b>`;
-    }).replace(/\u0001/g, '<span class="kw">').replace(/\u0002/g, "</span>").split("。").filter(Boolean).map(x => `<div>${x}</div>`).join("");
+    }).replace(/\u0001/g, '<span class="kw">').replace(/\u0002/g, "</span>").split("。").filter(Boolean).map(x => `<div>${x}</div>`).join("") + (p && p.alt && p.n != null ? `<div class="altv">すきだらけには <b>${p.alt}</b></div>` : "");
   }
   function cardEl(c, o) {
     o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど" }[d.type];
