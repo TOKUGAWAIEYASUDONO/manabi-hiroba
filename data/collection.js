@@ -3,7 +3,8 @@
    決まり（plan/collection-plan.md 末尾の決定と plan/review-fable-collection.md を反映）
    ・「できた」＝その単元で 5問以上・○が7割以上の回が、べつの日にもう一度ある。「マスター」＝さらにべつの日に 5問以上・○が9割以上
    ・どんぐり：できた +2／マスター +3（項目ごと一生に1回）。2学年以上下の単元は +1。きょうの1回め +1。先生のクイズ +2。はじめの5こは1回だけ
-   ・1日にもらえるのは 10こまで（2026-11-25 に 20→10。docs/rewards-study.md の 案C）。あふれた分は あしたに持ちこす（なくならない）
+   ・1日の 上限は なし（2026-12-04 ユーザー決定。前は 10こで、あふれは 持ちこし。のこっていた 持ちこしは つぎの sync で ぜんぶ わたす）
+   ・ぜんぶ 買い終わっても どんぐりは ふえつづける（2026-12-04。前は 完成後・きせかえを 買い終わると 止まった）
    ・ふくしゅう（2026-11-25。案B）：マスターした 単元を、マスターした日より あとの日に もう一度 5問以上・9割で +1。1単元 1日1回・1日 2こまで（day.rv）
    ・あそんだ日（2026-11-25。案C）：「きょうの1回め」の 条件（5問以上・6割）か 100マスの 数える回が あった日を pd に 数え、5日に なるたび +3。
      れんぞくで なくて よい（休んでも へらない）。バックアップの 文字には 入れない（引きつぎでは 0 から）
@@ -31,10 +32,10 @@
   if (typeof module === "object" && module.exports) module.exports = M; else root.MH_COL = M;
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
-  const CAP = 10, GIFT = 5, CELLS = 35;      // CELLS：ひろばの島の「おける ばしょ」の数（2026-11-25 12→35。バックアップの1字＝36進数で 35 まで）
+  const GIFT = 5, CELLS = 35;      // CELLS：ひろばの島の「おける ばしょ」の数（2026-11-25 12→35。バックアップの1字＝36進数で 35 まで）
   const RV_MAX = 2, PD_EVERY = 5, PD_GIVE = 3;
   /* 先生の おすすめ（2026-12-03 ユーザー）：クラスの 先生が えらんだ 大単元の 小単元を とっくん（5問 いじょう・7わり）すると、
-     その 小単元の いつもの★が すくない ほど 多く（★0〜1：+3／★2：+2／★3：+1）。同じ 小単元は 1日1回、1日 PK_MAX こまで。1日の 上限（CAP）の 外。
+     その 小単元の いつもの★が すくない ほど 多く（★0〜1：+3／★2：+2／★3：+1）。同じ 小単元は 1日1回、1日 PK_MAX こまで。（1日の 上限は 2026-12-04 に なくなった）
      かんたんな 小単元だけを くりかえしても ふえない（まんべんなく やる ように） */
   const PK_MAX = 2, PK_ACC = 0.7;
   const pkGain = st => (st | 0) <= 1 ? 3 : st === 2 ? 2 : 1;
@@ -269,7 +270,7 @@
     }
     if (raw.ac) { S.ac.e = int(raw.ac.e, 0, 9e6, 0); S.ac.s = Math.min(S.ac.e, int(raw.ac.s, 0, 9e6, 0)); }
     const d = raw.day || {};
-    S.day = { n: int(d.n, 0, 9e6, today), got: int(d.got, 0, CAP, 0), carry: int(d.carry, 0, 9e6, 0), first: d.first ? 1 : 0, quiz: d.quiz ? 1 : 0, cap: d.cap ? 1 : 0, shown: d.shown ? 1 : 0,
+    S.day = { n: int(d.n, 0, 9e6, today), got: int(d.got, 0, 9e6, 0), carry: int(d.carry, 0, 9e6, 0), first: d.first ? 1 : 0, quiz: d.quiz ? 1 : 0, cap: d.cap ? 1 : 0, shown: d.shown ? 1 : 0,
       rv: uniq(d.rv, id => id in IDX).slice(0, RV_MAX), pd: d.pd ? 1 : 0, pk: uniq(d.pk, id => id in IDX).slice(0, PK_MAX) };      // rv・pd（2026-11-25）・pk（2026-12-03）：古い記録には無い（そのときは 0 から）
     S.pd = int(raw.pd, 0, 9e6, 0);
     S.own = (Array.isArray(raw.own) ? raw.own : []).filter((id, i, a) => id in DIDX && a.indexOf(id) === i);
@@ -304,23 +305,20 @@
     if (today < S.last) return true;
     S.last = today;
     if (S.day.n !== today) {
-      const pay = Math.min(S.day.carry, CAP);
-      S.day = { n: today, got: pay, carry: S.day.carry - pay, first: 0, quiz: 0, cap: 0, shown: 0, rv: [], pd: 0, pk: [] };
+      const pay = S.day.carry;      // 前の 上限で のこっていた 持ちこし：ぜんぶ わたす
+      S.day = { n: today, got: pay, carry: 0, first: 0, quiz: 0, cap: 0, shown: 0, rv: [], pd: 0, pk: [] };
       S.ac.e += pay;
-    }
+    } else if (S.day.carry > 0) { S.day.got += S.day.carry; S.ac.e += S.day.carry; S.day.carry = 0; }      // 同じ日でも のこりは すぐ わたす
     return false;
   }
-  /* どんぐりを渡す。1日 CAP まで。あふれた分は持ちこし。完成後は出さない。 */
+  /* どんぐりを渡す（上限なし・完成後も 出す。2026-12-04） */
   function give(S, n, ctx) {
-    if (n <= 0 || (S.done && !kzLeft(S))) return;          // 完成後は、まだ 買っていない きせかえが あるあいだだけ
-    const room = Math.max(0, CAP - S.day.got), pay = Math.min(room, n), rest = n - pay;
-    S.day.got += pay; S.ac.e += pay; S.day.carry += rest;
-    ctx.paid += pay; ctx.deferred += rest;
-    if (rest > 0 && !S.day.cap) { S.day.cap = 1; ctx.capFirst = true; }
+    if (n <= 0) return;
+    S.day.got = Math.min(9e6, S.day.got + n); S.ac.e += n; ctx.paid += n;      // ctx.deferred・capFirst は もう 0／false のまま（上限なし）
   }
   /* まとまり（大単元）の ごほうび（2026-12-03 ユーザー「大単元の単元を すべて虹にすると どんぐりが もらえるように」）
      gb = { "<学年><まとまりid>": 1 金（中の 単元が ぜんぶ 金か 虹）| 2 虹（ぜんぶ ★9） }。1つの まとまりで 金・虹 1回ずつ。
-     1日の 上限（CAP）とは べつに その場で わたす（持ちこしに しない）。金を とばして 虹に なったら 両方 わたす */
+     その場で わたす。金を とばして 虹に なったら 両方 わたす */
   const GB_GOLD = 3, GB_NIJI = 10, GB_KEY = /^[1-6][a-z]{2,16}$/;
   function gbClean(raw) {
     const o = {}; if (!raw || typeof raw !== "object") return o;
@@ -334,7 +332,6 @@
     if (lv <= was) return 0;
     G[key] = lv;
     const n = (was < 1 ? GB_GOLD : 0) + (lv >= 2 ? GB_NIJI : 0);
-    if (S.done && !kzLeft(S)) return 0;          // 完成後は give と 同じ
     S.ac.e += n;
     return n;
   }
@@ -773,7 +770,7 @@
     /* 先生の おすすめ：run.pick＝{小単元の id: その回の 前の いつもの★}（クラスに 入って いて、おすすめが ある ときだけ 画面が わたす） */
     if (run.pick && typeof run.pick === "object") for (const r of run.units || []) {
       if (!(r.id in IDX) || !Object.prototype.hasOwnProperty.call(run.pick, r.id) || !(r.n >= 5 && r.o / r.n >= PK_ACC)) continue;
-      if (S.day.pk.length >= PK_MAX || S.day.pk.includes(r.id) || (S.done && !kzLeft(S))) continue;
+      if (S.day.pk.length >= PK_MAX || S.day.pk.includes(r.id)) continue;
       const g = pkGain(run.pick[r.id]); S.day.pk.push(r.id); S.ac.e += g; ctx.paid += g; ctx.events.push({ t: "pick", id: r.id, gain: g });
     }
     tkRoll(S, today);
@@ -1165,7 +1162,7 @@
     for (const id of x.sh) if (M.sh.length < MK_SHOW && !M.sh.includes(id)) M.sh.push(id);
   }
 
-  return { GB_GOLD, GB_NIJI, grpBonus, BZ_N, BZ_RARE, BZ_IDS, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
+  return { GB_GOLD, GB_NIJI, grpBonus, BZ_N, BZ_RARE, BZ_IDS, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
     MK, MK_IDS, MK_SOON, MK_STAGE, MK_CAND, MK_SHOW, MK_ART, mkFresh,
     SB, SB_IDS, SB_PRICE, sbFresh, sbStart, sbBuy, sbSet,
     KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzGrant, kzWear, kzOf, kzHatOk, kzTtlOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
