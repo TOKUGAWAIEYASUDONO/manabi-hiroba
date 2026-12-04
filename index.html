@@ -1914,6 +1914,27 @@ button.gh-cur{color:#fff}
 .rk-hd{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:800;margin:4px 0 8px}
 .rk-kg{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--edge);border-radius:14px;padding:6px 12px;font-size:16px;font-weight:700;margin-bottom:10px}
 .rk-kg b{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+/* てきとう連打の直し（2026-12-04）：まちがいで ねんりょうが もれる・ボスが とりもどす・ねんりょう ぶそく */
+.rk-kg{position:relative}.rk-kg .rk-hbar{position:relative;overflow:visible}
+.rk-drip{position:absolute;top:50%;width:22px;height:30px;margin-left:-11px;pointer-events:none;animation:rkdrip .7s cubic-bezier(.5,0,1,.6) forwards}
+.rk-drip svg{width:100%;height:100%;display:block}
+@keyframes rkdrip{0%{transform:translateY(-6px) scale(.4);opacity:0}18%{transform:translateY(0) scale(1.15,.9);opacity:1}100%{transform:translateY(46px) scale(.8,1.2);opacity:0}}
+.rk-hbar.leak{animation:rkleak .45s ease-out}
+@keyframes rkleak{0%,40%{border-color:#ff8a3d;box-shadow:0 0 12px #ff8a3d}100%{}}
+.rkh-gauge{overflow:visible}.rkh-gauge.leak>svg{animation:rkleakh .5s ease-out}
+@keyframes rkleakh{0%,35%{filter:drop-shadow(0 0 10px #ff8a3d)}100%{filter:none}}
+.rkh-gauge .rk-drip{top:366px;width:30px;height:40px;margin-left:-15px;z-index:0;animation-duration:.9s}.rkh-gauge .rk-drip svg{width:100%;height:100%;margin:0}.rkh-gauge .gp{position:relative;z-index:1}
+.rkh-rocket.sputter>svg{animation:rksput 1.1s ease-in-out infinite;transform-origin:50% 60%}.rkh-rocket.sputter .fl1,.rkh-rocket.sputter .fl2{display:none}
+@keyframes rksput{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(10px) rotate(-3deg)}40%{transform:translateY(4px) rotate(2deg)}60%{transform:translateY(12px) rotate(-2deg)}80%{transform:translateY(6px) rotate(1deg)}}
+.rks.sputter{animation:rksput 1.1s ease-in-out infinite}
+.rkm-short{font-size:54px;font-weight:900;color:#ffb36b;text-shadow:3px 3px 0 var(--edge);animation:rkgo .35s cubic-bezier(.3,1.6,.6,1)}
+.rk-tries{display:flex;justify-content:center;gap:10px;margin:8px 0 2px}.rk-tries .rks{width:40px;height:50px}.rk-tries .rks.used{opacity:.25;filter:grayscale(1)}
+.rk-px .rk-tries .rks{width:64px;height:80px}
+.bs-hp.heal i,.bsh-hp.heal i{animation:bsheal .6s ease-out}
+@keyframes bsheal{0%,45%{background:#7ee08a;box-shadow:0 0 14px #7ee08a}100%{}}
+.bs-st.heal .bs-mini,.bsh-boss.heal svg{animation:bssmug .5s cubic-bezier(.3,1.6,.6,1)}
+@keyframes bssmug{0%{transform:scale(1)}40%{transform:scale(1.14,.9)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.rk-drip{animation:none;opacity:0}.rkh-rocket.sputter>svg,.rks.sputter,.rkm-short,.bs-st.heal .bs-mini,.bsh-boss.heal svg{animation:none}.rk-hbar.leak,.rkh-gauge.leak>svg,.bs-hp.heal i,.bsh-hp.heal i{animation-duration:.01s}}
 .rk-hbar{flex:1;height:22px;background:#e4ece6;border:3px solid var(--edge);border-radius:14px;overflow:hidden}
 .rk-hbar i{display:block;height:100%;width:0;background:var(--sun);border-radius:10px;transition:width .6s ease}
 .rk-hbar.big{height:30px;margin:6px 0}
@@ -3772,7 +3793,7 @@ const TX={
  "dg.mas":["もっと じょうずに なった！"],"dg.mas.d":["+2を もらった 単元《たんげん》を、べつの 日《ひ》に 9わり 正解《せいかい》","+2を もらった たんげんを、べつの ひに 9わり せいかい"],
  "dg.rv":["わすれない ための ふくしゅう"],"dg.rv.d":["+3を もらった 単元《たんげん》を、べつの 日《ひ》に 9わり 正解《せいかい》（1日《にち》 2回《かい》まで）","+3を もらった たんげんを、べつの ひに 9わり せいかい（1にち 2かいまで）"],
  "dg.m100":["100マス 計算《けいさん》","100マス けいさん"],"dg.m100.d":["1日《にち》 3こまで","1にち 3こまで"],
- "dg.quiz":["先生《せんせい》の クイズや ゲームに さんか","せんせいの クイズや ゲームに さんか"],"dg.quiz.d":["3問《もん》 いじょう こたえると（1日《にち》 1回《かい》）","3もん いじょう こたえると（1にち 1かい）"],
+ "dg.quiz":["先生《せんせい》の クイズや ゲームに さんか","せんせいの クイズや ゲームに さんか"],"dg.quiz.d":["3問《もん》 いじょう せいかいすると（1日《にち》 1回《かい》）","3もん いじょう せいかいすると（1にち 1かい）"],
  "dg.note":[()=>`単元《たんげん》の どんぐりは「いつもの」と「タイムアタック」で もらえるよ。2学年《がくねん》 いじょう 下《した》の 単元《たんげん》は +1。`,()=>`たんげんの どんぐりは「いつもの」と「タイムアタック」で もらえるよ。`],
  "dg.n.first":["5問《もん》 いじょう こたえると +1","5もん いじょう こたえると +1"],"dg.n.can":[t=>`「${t}」を もういちど 7わり 正解《せいかい》で +2`,t=>`「${t}」を もういちど 7わり せいかいで +2`],"dg.n.mas":[t=>`「${t}」を 9わり 正解《せいかい》で +3`,t=>`「${t}」を 9わり せいかいで +3`],
  "dg.n.tmr":[t=>`あした「${t}」を もういちど 7わり 正解《せいかい》で +2`,t=>`あした「${t}」を もういちど 7わり せいかいで +2`],"dg.n.rv":[t=>`「${t}」の ふくしゅう 9わりで +1`],"dg.n.new":["ほかの 単元《たんげん》を 7わり 正解《せいかい》すると、べつの 日《ひ》に +2の チャンス","ほかの たんげんを 7わり せいかいすると、べつの ひに +2の チャンス"],
@@ -3920,7 +3941,8 @@ const TX={
  "rk.q":["問題《もんだい》に 答《こた》えて ねんりょうを ためよう！","もんだいに こたえて ねんりょうを ためよう！"],
  "rk.fuel":["みんなの エネルギー"],
  "rk.right":["⭕ せいかい！ ねんりょう ＋5"],
- "rk.wrong":[a=>`ちょうせん ＋1！ こたえは ${a}`],
+ "rk.wrong":[a=>`こたえは ${a}`],"rk.leak":[a=>`ねんりょうが もれた！ こたえは ${a}`],
+ "rk.short":["ねんりょう ぶそく！"],"rk.short.h":["よく よんで こたえよう"],"rk.short.again":["おなじ ステージを もういちど"],"rk.short.last":["ここまで！"],
  "rk.cap":["みんなの ばん！ ほかの 人《ひと》を おうえんしよう","みんなの ばん！ ほかの ひとを おうえんしよう"],
  "rk.boost":["ブースト！"],"rk.boosted":["ブースト ありがとう！"],
  "rk.boost.h":["3もん せいかいで ブースト！","3もん せいかいで ブースト！"],
@@ -3976,7 +3998,7 @@ const TX={
  "bs.tdl":["みんなの くすぐりパワー"],
  "bs.dn":[n=>`おいはらった ${n}ひき`],"bs.dnl":["おいはらった"],"bs.dnk":[n=>`${n}ひき`],
  "bs.hit":[n=>`⭕ せいかい！ くすぐり ＋${n}`],
- "bs.wrong":[a=>`ちょうせん ＋1！ こたえは ${a}`],
+ "bs.wrong":[a=>`こたえは ${a}`],"bs.heal":[a=>`ボスが げんきを とりもどした！ こたえは ${a}`],
  "bs.ko":["⭕ さいごの ひとくすぐり！ ボスが わらって にげだした！"],
  "bs.run":["わらいすぎて にげていった！"],
  "bs.next":["つぎの ボスが くるよ…"],
@@ -8918,6 +8940,16 @@ function rkHead(){
   const K=RK, co=K.co;
   return `<div class="rk-hd"><span>🚀 ${T("rk.stage",co.sg+1,co.ns)}</span><span class="note">${T("l.room")} ${esc(K.s.code)}</span></div>`;
 }
+/* ねんりょうが もれる しずく（まちがいの あと。小さな 反応：音は ふやさない・ゆれない・0.7秒で きえる） */
+const RK_DROP=`<svg viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path d="M12 2C9 9 3 14 3 21a9 9 0 0 0 18 0c0-7-6-12-9-19z" fill="#ffb36b" stroke="#16372a" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 20a4.5 4.5 0 0 0 3 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg>`;
+function rkDrip(host,leftPct,n){
+  if(!host||reduceMotion()) return;
+  for(let i=0;i<(n||1);i++){ const d=document.createElement("span"); d.className="rk-drip"; d.innerHTML=RK_DROP;
+    d.style.left=`calc(${Math.max(2,Math.min(98,leftPct))}% + ${i*14-((n||1)-1)*7}px)`; d.style.animationDelay=i*90+"ms";
+    host.appendChild(d); setTimeout(()=>d.remove(),1100+i*90); }
+}
+function rkFlash(el,cls){ if(!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el._ft); el._ft=setTimeout(()=>el.classList.remove(cls),700); }
+const rkTries=tl=>`<div class="rk-tries" aria-label="のこり ${tl}">${[0,1,2].map(i=>rkSvg("rk-rocket","0 0 120 150","rks"+(i<tl?"":" used"))).join("")}</div>`;
 const rkGaugeK=co=>`<div class="rk-kg"><span>${T("rk.fuel")}</span><div class="rk-hbar"><i id="rkg" style="width:${co.p}%"></i></div><b id="rkgp">${co.p}％</b></div>`;
 function rkKidDraw(){
   const K=RK, co=K.co, m=co.mg; rkKidStop();
@@ -8943,6 +8975,8 @@ function rkKidDraw(){
       <div class="rk-sc" id="rkcd2"></div><div class="rk-sky" id="rksky"></div><div class="rk-got">${rkSvg("rk-gem","0 0 48 48")}<span id="rkgot">${T("rk.got",0)}</span></div>
       <div class="rk-sc">${T("rk.class")}</div><div class="rk-hbar big star"><i id="rkmp" style="width:${m.p}%"></i></div></div>`;
     timerId=setInterval(rkStTick,100); K.fl=setInterval(rkFlush,400);
+  } else if(co.ph==="short"){      // ねんりょう ぶそく：ロケットが ぷすぷす。ためた ねんりょうは そのままで、同じ ステージを もういちど（のこりは ロケットの 数）
+    app.innerHTML=`<div class="play rkk">${rkHead()}${rkGaugeK(co)}<div class="q">${rkSvg("rk-rocket","0 0 120 150","rks big sputter")}<div class="big">${T("rk.short")}</div><div class="small">${T(co.tl>0?"rk.short.again":"rk.short.last")}・${T("rk.short.h")}</div>${rkTries(co.tl)}</div></div>`;
   } else if(co.ph==="again"){
     app.innerHTML=`<div class="play rkk">${rkHead()}<div class="q">${rkSvg("rk-rocket","0 0 120 150","rks big")}<div class="big">${T("rk.again")}</div><div class="small">${T("rk.again.h")}</div></div></div>`;
   } else if(co.ph==="clear"){
@@ -8986,7 +9020,9 @@ function rkPick(b){
   const fb=$("#fb"), ans=q.rich?QZ.plain(q.a):q.a;
   if(fb){ fb.className="fb "+(right?"ok":"ng"); fb.textContent=right?T("rk.right"):T("rk.wrong",ans); }
   api("act",{...NET,op:"cans",ok:right,k:++K.k}).then(r=>{
-    if(RK===K&&r&&r.cap){ const f=$("#fb"); if(f){ f.className="fb ok"; f.textContent=T("rk.cap"); } }      // 1人の上限：数字は見せず「みんなの ばん！」
+    if(RK!==K||!r) return;
+    if(r.cap){ const f=$("#fb"); if(f){ f.className="fb ok"; f.textContent=T("rk.cap"); } }      // 1人の上限：数字は見せず「みんなの ばん！」
+    if(r.leak>0){ const f=$("#fb"); if(f&&!right) f.textContent=T("rk.leak",ans); const bar=$("#rkg"); if(bar){ rkFlash(bar.parentNode,"leak"); rkDrip(bar.parentNode,K.co.p,1); } }      // まちがい：自分の ねんりょうが もれた（ほかの子の 分は へらない）
   }).catch(()=>{});
   const boostBtn=$("#rkb"); if(boostBtn&&K.stageOk-K.boostUsed*3>=3){ boostBtn.disabled=false; boostBtn.querySelector("span").textContent=T("rk.boost"); }
   setTimeout(()=>{ if(RK===K&&K.co.ph==="play") rkShowQ(); },right?1300:2600);      // 答えのあとは 1.3秒（まちがいは 2.6秒）あける
@@ -9051,7 +9087,7 @@ function rkKidEnd(){
   const K=RK; if(K.ended) return; K.ended=true; rkKidStop();
   const st=K.co.res?K.co.res.st:K.co.st, an=K.co.res?K.co.res.an:0;
   sfx("medal"); party();
-  const colHtml=COLOK?colRun({units:[],answered:K.ans,correct:K.ok,quiz:true,rocket:true,quiet:K.s.nh!==0}):"";      // 部屋の「ひろばを出さない」（初期値）のときは、どんぐりの行も「ひろばを みる」も出さない      // どんぐり：3問以上こたえた子に +2（1日1回）。成功しても ふえない
+  const colHtml=COLOK?colRun({units:[],answered:K.ans,correct:K.ok,quiz:true,rocket:true,quiet:K.s.nh!==0}):"";      // 部屋の「ひろばを出さない」（初期値）のときは、どんぐりの行も「ひろばを みる」も出さない      // どんぐり：3問以上 正解した子に +2（1日1回）。成功しても ふえない
   const mine=[K.ok?T("rk.me.ok",K.ok):"",K.boo?T("rk.me.bo",K.boo):"",K.hit?T("rk.me.hit",K.hit):"",K.got?T("rk.me.st",K.got):""].filter(Boolean);
   app.innerHTML=`<div class="play"><div class="res">${rkSvg("rk-rocket","0 0 120 150","rks big")}<div class="num">${st>0?T("rk.end",st):T("rk.end0")}</div><div class="note">${T(st>0?"rk.end.h":"rk.end.h0")}</div>${an>0?`<div class="num rk-an">${T("rk.an",an)}</div>`:""}
     <div class="q rk-me"><div class="small">${T("rk.me")}</div>${(mine.length?mine:[T("rk.me.none")]).map(x=>`<div class="big2">${esc(x)}</div>`).join("")}</div>
@@ -9109,11 +9145,14 @@ function rkHostUpd(s){
   const k5=5/co.ns, alt=(fin?co.st:co.sg+(co.ph==="play"?co.p/100*.6:.8))*k5;
   const r=$$("rkr"); r.style.bottom=(5.5+alt/5*34.5)+"%"; r.style.transform=`scale(${(.8+.05*co.st*k5).toFixed(2)})`;
   r.classList.toggle("shake",co.ph==="count"||co.ph==="clear");
+  r.classList.toggle("sputter",co.ph==="short");
   r.classList.toggle("idle",co.st===0&&(co.ph==="count"||(co.ph==="play"&&co.p<10)));      // 発射台にいるあいだは炎を出さない
   $$("rkside").style.display=co.st*k5>=2?"":"none";
   $$("rkst").textContent=co.ph==="end"?"おわり":`${Math.min(co.sg+1,co.ns)} / ${co.ns}`;
   [...$$("rkdots").children].forEach((d,i)=>{ d.style.display=i<co.ns?"":"none"; d.className=i<co.st?"done":(i===co.sg&&co.ph!=="end"?"cur":""); });
-  const p=co.ph==="mini"||fin?100:co.p; if(co.ph==="play"&&co.p>=100&&R.lastP<100) rkAudio("energy-full"); R.lastP=co.p; $$("rkfill").style.transform=`scaleY(${p/100})`; $$("rkgp").textContent=p+"％";
+  const p=co.ph==="mini"||fin?100:co.p; if(co.ph==="play"&&co.p>=100&&R.lastP<100) rkAudio("energy-full");
+  if(co.ph==="play"&&R.lastPh==="play"&&co.p<R.lastP&&Date.now()-(R.lastLeak||0)>600){ R.lastLeak=Date.now(); const gg=document.querySelector("#rkh .rkh-gauge"); rkFlash(gg,"leak"); rkDrip(gg,50,Math.min(3,R.lastP-co.p+1)); }      // まちがいで もれた：しずくが おちる（1〜3つ）
+  R.lastP=co.p; R.lastPh=co.ph; $$("rkfill").style.transform=`scaleY(${p/100})`; $$("rkgp").textContent=p+"％";
   $$("rkn").textContent=T("rk.h.n",co.n);
   if(co.ev&&co.ev.t==="bo"&&co.ev.id!==R.evSeen){ R.bn=1; R.bt=Date.now()+3500; }
   R.evSeen=co.ev?co.ev.id:-1;
@@ -9126,6 +9165,7 @@ function rkHostUpd(s){
     else if(co.ph==="mini"&&co.mg.k==="sy") mid.innerHTML=`<div class="rkm-card"><h2>${T("rk.sy")}</h2><div class="hint">${T("rk.h.sy")}</div><div class="rkm-big" id="rkbig"></div><div class="hint">${T("rk.h.sy.p")}</div><div class="rkm-bar"><i id="rkmb"></i></div></div>`;
     else if(co.ph==="mini") mid.innerHTML=`<div class="rkm-card"><h2>${T("rk.st")}</h2><div class="hint">${T("rk.h.st")}</div><div class="rkm-big" id="rkbig"></div><div class="hint">${T("rk.h.st.p")}</div><div class="rkm-bar star"><i id="rkmb"></i></div></div>`;
     else if(co.ph==="again") mid.innerHTML=`<div class="rkm-card"><h2>${T("rk.again")}</h2><div class="hint">${T("rk.again.h")}</div></div>`;
+    else if(co.ph==="short"){ sfx("ng"); mid.innerHTML=`<div class="rkm-card"><div class="rkm-short">${T("rk.short")}</div><h2>${T(co.tl>0?"rk.short.again":"rk.short.last")}</h2><div class="hint">${T("rk.short.h")}</div>${rkTries(co.tl)}</div>`; }      // ゲームの 場面の 失敗なので 下がる音で よい（12/3 ユーザー）
     else if(co.ph==="clear"){ mid.innerHTML=`<div class="rkm-card"><div class="rkm-clear">${T("rk.clear",co.st)}</div><h2>${T("rk.reach",T("rk.dest",rkDest(co,co.st-1)))}</h2></div>`; party(); }
     else if(co.ph==="end"){ mid.innerHTML=`<div class="rkm-card"><div class="rkm-end">${(co.res?co.res.st:co.st)>0?T("rk.end",co.res?co.res.st:co.st):T("rk.end0")}</div>${co.res&&co.res.an>0?`<h2>${T("rk.an",co.res.an)}</h2>`:""}<div class="award-show">${hostAwardsHtml(s)}</div></div>`; party(); awardReveal(mid); }
   }
@@ -9275,6 +9315,7 @@ function ckPick(b){
   say(right?"ok":"ng",right?T("rk.right0"):T(bs?"bs.wrong":"jn.ng",esc(ans)));
   api("act",{...NET,op:"cans",ok:right,k:++K.k}).then(r=>{
     if(CB!==K||!r||r.late) return;
+    if(bs&&r.heal>0){ K.d=Math.max(0,K.d-r.heal); say("ng",T("bs.heal",esc(ans))); const st=$("#bsst"); rkFlash(st,"heal"); rkFlash(st&&st.querySelector(".bs-hp"),"heal"); return; }      // まちがい：ボスが げんきを とりもどした（自分が くすぐった 分まで）
     if(bs){ K.d+=r.dm|0; if(r.ko){ K.ko++; say("ok",T("bs.ko")); } else if(r.cap) say("ok",T("rk.cap")); else if(right) say("ok",T("bs.hit",r.dm|0)); }
     else if(right){ K.cells+=r.pt|0; say("ok",(r.pt|0)>0?T("jn.ok",r.pt):T("jn.ok0")); }
   }).catch(()=>{});
@@ -9284,7 +9325,7 @@ function ckKidEnd(){
   const K=CB; if(K.ended) return; K.ended=true; ckStop();
   const co=K.co, bs=co.k==="bs", r=co.res||{};
   sfx("medal"); party();
-  const colHtml=COLOK?colRun({units:[],answered:K.ans,correct:K.ok,quiz:true,quiet:K.s.nh!==0}):"";      // どんぐり：ロケットと同じ（3問以上こたえた子に +2・1日1回。勝ち負けでは ふえない）
+  const colHtml=COLOK?colRun({units:[],answered:K.ans,correct:K.ok,quiz:true,quiet:K.s.nh!==0}):"";      // どんぐり：ロケットと同じ（3問以上 正解した子に +2・1日1回。勝ち負けでは ふえない）
   let head;
   if(bs) head=`<div class="bs-runa">${coArt(Math.max(0,co.lv),r.dn>0?2:0)}</div><div class="num">${r.dn>0?T("bs.end",r.dn):T("bs.end0")}</div><div class="note">${T(r.dn>0?"bs.end.h":"bs.end.h0")}</div><div class="big2 bs-tdk">${T("bs.td",r.td|0)}</div>`;
   else { const w=r.w, mine=K.mt, diff=Math.abs(r.sc[0]-r.sc[1]);
@@ -9333,6 +9374,8 @@ function coHostUpd(s){
     bx.style.transform=co.ph==="run"?"":`scale(${(.55+.45*co.hp/100).toFixed(3)})`;
     stg.className="bsh-stage"+(co.ph==="run"?" run":"")+(co.tr?" tr"+co.tr.k:"");
     { const tr=$$("bstr"), tt=co.tr?T("bs.tr"+co.tr.k):""; if(tr.dataset.t!==tt){ tr.dataset.t=tt; tr.innerHTML=tt; } }
+    if(co.ph==="play"&&R.hpLv===co.lv&&co.d>R.hpD&&Date.now()-(R.hpAt||0)>500){ R.hpAt=Date.now(); rkFlash($$("bshp").parentNode,"heal"); rkFlash(bx,"heal"); }      // まちがいで ボスが とりもどした：げんきの 棒が みどりに 光り、ボスが むねを はる
+    R.hpLv=co.lv; R.hpD=co.d;
     $$("bshp").style.width=(co.ph==="run"?0:co.hp)+"%"; $$("bstd").textContent=co.td; $$("bsn").textContent=T("bs.h.n",co.n);
     const sig=s.players.map(p=>p.pid+p.emoji+(p.mk||"")).join(); if(sig!==R.sig){ R.sig=sig; $$("corow").innerHTML=coRowHtml(s.players); }
     if(fresh){ msg.classList.remove("low");
