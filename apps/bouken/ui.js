@@ -63,7 +63,7 @@
   }
 
   /* ふだに 出て くる ことば。おすと 意味が 出る（ふだの 上でも、問題の 紙の よこでも） */
-  const KW = { "すきだらけ": "うける ダメージが 1.5ばいに なる。数字は つづく 番の 数", "へなへな": "あたえる ダメージが へる。数字は つづく 番の 数", "じわじわ": "番の はじめに その 数の ダメージ。まいばん 1ずつ へる", "たて": "うける ダメージを その 数だけ ふせぐ。じぶんの 番が 来ると 0に もどる", "1回きり": "つかうと、この たたかいの あいだは もどって こない", "ほしの ちから": "ふだを 出すのに つかう。まいばん もとに もどる" };
+  const KW = { "すきだらけ": "うける ダメージが ふえる（6なら 9に）。数字は つづく 番の 数", "へなへな": "あたえる ダメージが へる（8なら 6に）。数字は つづく 番の 数", "じわじわ": "番の はじめに その 数の ダメージ。まいばん 1ずつ へる", "たて": "うける ダメージを その 数だけ ふせぐ。じぶんの 番が 来ると 0に もどる", "1回きり": "つかうと、この たたかいの あいだは もどって こない", "ほしの ちから": "ふだを 出すのに つかう。まいばん もとに もどる" };
   const KWRE = new RegExp("(" + Object.keys(KW).join("|") + ")", "g");
   const kwOf = c => [...new Set(BK.cardText(c).match(KWRE) || [])];
   stage.addEventListener("click", e => { const k = e.target.closest(".kw"); if (k) { e.stopPropagation(); sfx("tap"); toast(`${k.textContent}：${KW[k.textContent]}`, 4200); } }, true);
@@ -239,7 +239,7 @@
     (async () => { syncBattle(true); idle(); await banner(node.type === "boss" ? "ばんにん かぞえフクロウ" : node.type === "elite" ? "大きな もやだ！" : "もやが あらわれた！", 900); await runEvents(ev); syncBattle(); G.busy = false; if (r.stats.battles === 1) toast("ふだを えらんで、問題に 答えよう", 3600); })();
   }
   function idle() { if (!window.gsap || G.fast) return; $$(".unit img").forEach((im, i) => gsap.to(im, { y: i ? -9 : -6, duration: 1.1 + i * .17, yoyo: true, repeat: -1, ease: "sine.inOut", delay: i * .2 })); }
-  const TIP = { str: "こうげきが 強く なって いる", weak: "へなへな：こうげきが 弱く なる", vuln: "すきだらけ：うける こうげきが 大きく なる", poison: "じわじわ：番の はじめに へる", thorns: "たたくと やりかえされる", renkama: "せいかいが つづく ほど こうげきが 強く なる", metal: "番の おわりに たてが ふえる", drawPlus: "まいばん 1まい 多く 引く", moyabarai: "もやカードを けすと たてが ふえる", count: "ふだを 3まい 出すと たてを はる" };
+  const TIP = { str: "こうげきが 強く なって いる", weak: "へなへな：あたえる ダメージが へる（8なら 6に）", vuln: "すきだらけ：うける ダメージが ふえる（6なら 9に）", poison: "じわじわ：番の はじめに へる", thorns: "たたくと やりかえされる", renkama: "せいかいが つづく ほど こうげきが 強く なる", metal: "番の おわりに たてが ふえる", drawPlus: "まいばん 1まい 多く 引く", moyabarai: "もやカードを けすと たてが ふえる", count: "ふだを 3まい 出すと たてを はる" };
   const TAGIC = { str: "i_str", weak: "i_weak", vuln: "i_vuln", poison: "i_poison", thorns: "i_thorns", renkama: "chain", metal: "moon", drawPlus: "gift", moyabarai: "broom", count: "i_count" };
   const tag = (k, n) => `<button class="tag" data-tip="${TIP[k]}">${ic(TAGIC[k])}${n}</button>`;
   function intentTip(o) { return o.k === "atk" || o.k === "steal" ? `つぎに ${o.n}${o.times > 1 ? " を " + o.times + "かい" : ""} こうげきして くる` + (o.k === "steal" ? "（かけらも とる）" : "") : o.k === "block" ? "つぎに たてを はる" : o.k === "str" ? "つぎに ちからを ためる" : o.k === "sleep" ? "ねむって いる" : "つぎに こちらを よわらせる"; }
