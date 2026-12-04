@@ -5,7 +5,8 @@
   const INK = "#4a2c17";
   const S = (inner, sw) => `<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="${INK}" stroke-width="${sw || 3}" stroke-linejoin="round" stroke-linecap="round">${inner}</svg>`;
   const star = (cx, cy, r, fill, r2) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? (r2 || r * 0.46) : r; d += (i ? "L" : "M") + (cx + q * Math.cos(a)).toFixed(1) + " " + (cy + q * Math.sin(a)).toFixed(1); } return `<path d="${d}Z" fill="${fill || "#ffd34d"}"/>`; };
-  const sword = (t, c) => `<g transform="${t || ""}"><path d="M17 49 45 13l8-2-2 8-28 36z" fill="${c || "#f3f8ff"}"/><path d="M12 39l14 14" stroke-width="6" stroke="#8a5226"/><path d="M12 39l14 14" stroke-width="1.5" stroke="#e9b874"/><path d="M9 56l8-8" stroke-width="6"/></g>`;
+  /* 剣：まっすぐ 上むきに かいて から、ななめ（右上むき）に まわす。は・つば・にぎり・かしらが 1本の 線に のる */
+  const sword = (t, c) => `<g transform="${t || ""}"><g transform="rotate(45 32 32)"><path d="M32 2l6 9v29H26V11z" fill="${c || "#f3f8ff"}"/><path d="M32 11v27" stroke-width="1.5" opacity=".3"/><rect x="29" y="45" width="6" height="12" fill="#8a5226"/><rect x="18" y="39" width="28" height="7" rx="3.5" fill="#e8a920"/><circle cx="32" cy="59" r="3.6" fill="#e8a920"/></g></g>`;
   const shield = (t, c) => `<g transform="${t || ""}"><path d="M32 7 54 15v17c0 14-10 22-22 26C20 54 10 46 10 32V15z" fill="${c || "#7fd9e6"}"/><path d="M32 7v51" stroke-width="2" opacity=".35"/></g>`;
   const card = (x, y, rot, c) => `<rect x="${x}" y="${y}" width="24" height="34" rx="4" fill="${c || "#fff4d6"}" transform="rotate(${rot} ${x + 12} ${y + 17})"/>`;
   const cloud = c => `<path d="M18 46c-8 0-12-6-10-12 1-4 5-6 8-6 0-8 7-13 14-11 3-6 13-6 16 1 7-1 12 5 10 12 4 3 4 12-4 14-3 5-10 5-13 2-2 5-6 9-9 12 1-4 1-8-1-11-4 1-8 1-11-1z" fill="${c || "#b7a6e6"}"/>`;

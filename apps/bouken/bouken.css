@@ -223,3 +223,7 @@ svg { display: block; width: 100%; height: 100%; }
 .rotate svg { width: 120px; height: 120px; }
 @media (orientation: portrait) and (max-width: 700px) { .rotate { display: flex; } }
 @media (prefers-reduced-motion: reduce) { .node.go, .endturn.glow, .unit.enemy.pick::after { animation: none; } }
+
+.sheet.deck .dnote { margin: -4px 0 10px; text-align: center; font-size: 17px; color: #7a5a3a; }
+.sheet.deck .dnone { grid-column: 1 / -1; padding: 60px 0; text-align: center; font-family: var(--head); font-size: 24px; color: #a08a6a; }
+.pile { cursor: pointer; }

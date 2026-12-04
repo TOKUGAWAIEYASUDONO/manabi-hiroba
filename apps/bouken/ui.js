@@ -248,8 +248,8 @@
       if (it) { return toast(intentTip(BK.intent(r, b, b.enemies[+it.dataset.i]))); }
       if (tg) return toast(tg.dataset.tip, 3000);
       if (e.target.closest("#end")) return endTurn();
-      if (e.target.closest("#pdraw")) return toast(`山ふだ：のこり ${b.draw.length}まい`);
-      if (e.target.closest("#pdisc")) return toast(`すて山：${b.disc.length}まい。山ふだが なくなると まざって もどるよ`, 3200);
+      if (e.target.closest("#pdraw")) { sfx("tap"); return deckView(`山ふだ　${b.draw.length}まい`, null, null, b.draw, "これから 引く ふだ（引く 順は ひみつ）"); }
+      if (e.target.closest("#pdisc")) { sfx("tap"); return deckView(`すて山　${b.disc.length}まい`, null, null, b.disc, "つかった ふだ。山ふだが なくなると まざって もどるよ"); }
       if (e.target.closest("#orb")) return toast("ほしの ちから：ふだの 左上の 数だけ つかうよ", 3200);
       clearPick();
     });
@@ -427,9 +427,12 @@
     rw.cards.forEach(id => { const w = el(`<div class="pickc" data-id="${id}"></div>`); w.append(cardEl({ id, uid: 0 }, { static: true })); $(".row", s).append(w); });
     s.addEventListener("click", e => { const p = e.target.closest(".pickc"), k = e.target.closest("[data-a=skip]"); if (!p && !k) return; if (p) { BK.addCard(r, p.dataset.id); sfx("ok"); } else sfx("tap"); save(); map(); });
   }
-  function deckView(titleText, mode, cb) {
+  /* cards を わたすと、その ふだ（山ふだ・すて山）を ならべる。ならびは しゅるいの 順（引く 順は 見せない） */
+  function deckView(titleText, mode, cb, cards, note) {
     const r = G.run, v = el(`<div class="veil" style="z-index:50"></div>`), s = el(`<div class="sheet paper deck" style="z-index:51"><h2>${titleText}</h2><button class="btn sm wd x" data-a="x">とじる</button><div class="grid"></div></div>`);
-    const list = r.deck.slice().sort((a, b) => a.id < b.id ? -1 : 1);
+    const list = (cards || r.deck).slice().sort((a, b) => a.id < b.id ? -1 : 1);
+    if (note) $("h2", s).after(el(`<p class="dnote">${note}</p>`));
+    if (!list.length) $(".grid", s).append(el(`<p class="dnone">いまは 0まい</p>`));
     list.forEach(c => { const w = el(`<div class="pickc" data-uid="${c.uid}"></div>`); const ok = !mode || (mode === "up" ? !c.up : true); const ce = cardEl(mode === "up" ? { id: c.id, uid: c.uid, up: true } : c, { static: true, noUnit: true }); if (!ok) ce.classList.add("off"); w.append(ce); $(".grid", s).append(w); });
     s.addEventListener("click", e => { if (e.target.closest("[data-a=x]")) { v.remove(); s.remove(); return; } const p = e.target.closest(".pickc"); if (!p || !mode) return; const uid = +p.dataset.uid; if ($(".card", p).classList.contains("off")) return; v.remove(); s.remove(); cb(uid); });
     stage.append(v, s);
@@ -500,9 +503,10 @@
     if (key === "wrong") setTimeout(() => { const q = Object.values(G.cardQ)[0], s = $(".sheet.q"); if (s) $$(".ch", s)[q.choices.findIndex(c => c !== (G.cardQ[+$(".qcard .card", s).dataset.uid] || q).a)].click(); }, 2000);
     if (key === "vuln" || key === "pick") setTimeout(() => { G.b.enemies[0].st.vuln = 2; syncBattle(); if (key === "pick") { const c = G.b.hand.find(x => BK.def(x).target === "one" && BK.canPlay(G.b, x.uid)); G.busy = false; onCard(c.uid); } }, 1900);
     if (key === "pick") { const n = walk(r.map.find(x => x.f === 1)); r.lastEnc = "moyacchi"; D.ENCOUNTERS.easy = [["moyacchi", "chibi"]]; battle(n); return true; }
-    if (key === "battle" || key === "q" || key === "vuln" || key === "wrong") {
+    if (key === "battle" || key === "q" || key === "vuln" || key === "wrong" || key === "yama" || key === "sute") {
       const n = walk(r.map.find(x => x.f === 4 && x.type === "battle") || r.map.find(x => x.f >= 4 && x.type === "battle")); r.kakera = 46; BK.gainRelic(r, "shizuku"); BK.gainRelic(r, "enpitsu"); BK.addCard(r, "arashi"); BK.addCard(r, "hirameki"); r.hp = 38;
-      battle(n); setTimeout(() => { if (key === "q" || key === "wrong") { const c = G.b.hand.find(x => BK.canPlay(G.b, x.uid)); G.busy = false; ask(c.uid, 0); } }, 1500); return true;
+      battle(n); if (key === "yama" || key === "sute") setTimeout(() => { if (key === "sute") { G.b.disc.push(...G.b.draw.splice(0, 4)); syncBattle(); } $(key === "yama" ? "#pdraw" : "#pdisc").click(); }, 1800);
+      setTimeout(() => { if (key === "q" || key === "wrong") { const c = G.b.hand.find(x => BK.canPlay(G.b, x.uid)); G.busy = false; ask(c.uid, 0); } }, 1500); return true;
     }
     if (key === "boss") { r.kakera = 120; ["shizuku", "donguri", "suzu"].forEach(x => BK.gainRelic(r, x)); ["arashi", "yaruki", "katai", "nidan"].forEach(x => BK.addCard(r, x)); return battle(walk(find("boss"))), true; }
     if (key === "elite") return battle(walk(find("elite"))), true;
