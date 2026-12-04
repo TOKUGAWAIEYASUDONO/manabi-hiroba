@@ -15,7 +15,7 @@
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const BK_D = window.BK_DATA;
   /* どんぐりで ひらいた もの（ためし版は ためし用の どんぐり）。ひらいた ものは まけても きえない */
-  const META = "bk_meta", TYPE_PRICE = { mamorite: 30, mahou: 40 }, BOX_PRICE = 5;
+  const META = "bk_meta", TYPE_PRICE = { mamorite: 30, mahou: 40, tanken: 40 }, BOX_PRICE = 5;
   const M = Object.assign({ don: 60, types: ["kenshi"], own: [], bring: {} }, lsGet(META, {}));
   const saveM = () => lsSet(META, M);
   const isRel = id => !!BK.RELIC[id];
@@ -414,14 +414,16 @@
     energyPlus: "番の はじめに ほしの ちから +1", brutality: "番の はじめに げんき −1、1まい 引く", tools: "番の はじめに 1まい 引いて 1まい すてる", biased: "番の はじめに まりょく −1", creative: "番の はじめに ずっと きく ふだを もらう", echo: "番の さいしょの ふだが 2回 はたらく", electro: "かみなりだまが ぜんいんに あたる", heatsinks: "ずっと きく ふだを 出すたび 引く", hello: "番の はじめに ふつうの ふだを もらう", loop: "番の はじめに さいしょの ほしだまが はたらく", static: "ダメージを うけたら かみなりだま", storm: "ずっと きく ふだを 出すたび かみなりだま", deva: "番の はじめの ほしの ちからが ふえて いく", devotion: "番の はじめに いのり +", foresight: "番の はじめに 山を のぞく", likeWater: "番の おわりに しずかな かまえなら たて", nirvana: "山を のぞくたび たて",
     orbL: "かみなりだま：番の おわりに だれかに 3 ダメージ。はなつと 8 ダメージ", orbF: "こおりだま：番の おわりに たて 2。はなつと たて 5", orbD: "よるだま：番の おわりに 6 そだつ。はなつと げんきの 少ない てきに その 数の ダメージ", orbP: "ひかりだま：番の はじめに ほしの ちから +1。はなつと +2" });
   Object.assign(TAGIC, { focus: "stars", mantra: "i_star", divine: "i_star", mato: "eye", shirushi: "crack", energyPlus: "i_orb", brutality: "heart", tools: "cards", biased: "stars", creative: "gift", echo: "voice", electro: "orbL", heatsinks: "cards", hello: "gift", loop: "wind", static: "orbL", storm: "orbL", deva: "i_orb", devotion: "i_star", foresight: "eye", likeWater: "drop", nirvana: "i_shield" });
-  const POWNAME2 = { focus: "まりょく", mantra: "いのり", divine: "ほしの かまえ", mato: "まと", shirushi: "しるし", energyPlus: "ひっしの かまえ", brutality: "ちからの めざめ", tools: "したくの たしなみ", biased: "かたよる ひらめき", creative: "ひらめきの たね", echo: "こだまの すがた", electro: "ひろがる いなずま", heatsinks: "ねつ にがし", hello: "ごあいさつ ふだ", loop: "ぐるぐる めぐり", static: "せいでんき", storm: "あらしの まえぶれ", deva: "ほしあかりの すがた", devotion: "まいにちの いのり", foresight: "さきを よむ め", likeWater: "みずの ごとく", nirvana: "さとりの ひとみ" };
+  Object.assign(TIP, { combust: "番の おわりに げんき −1、ぜんいんに ダメージ", corruption: "まもり・くふうが コスト 0。出すと きえる", darkEmbrace: "ふだが きえるたび 1まい 引く", evolve: "もやふだを 引くたび 引く", fireBreath: "もやふだ・おもりふだを 引くたび ぜんいんに ダメージ" });
+  Object.assign(TAGIC, { combust: "fire", corruption: "moon", darkEmbrace: "cards", evolve: "moya", fireBreath: "flame" });
+  const POWNAME2 = { combust: "じばくの ほのお", corruption: "むりょうの くふう", darkEmbrace: "手ばなしの めぐみ", evolve: "もやの かて", fireBreath: "もやの ほのお", focus: "まりょく", mantra: "いのり", divine: "ほしの かまえ", mato: "まと", shirushi: "しるし", energyPlus: "ひっしの かまえ", brutality: "ちからの めざめ", tools: "したくの たしなみ", biased: "かたよる ひらめき", creative: "ひらめきの たね", echo: "こだまの すがた", electro: "ひろがる いなずま", heatsinks: "ねつ にがし", hello: "ごあいさつ ふだ", loop: "ぐるぐる めぐり", static: "せいでんき", storm: "あらしの まえぶれ", deva: "ほしあかりの すがた", devotion: "まいにちの いのり", foresight: "さきを よむ め", likeWater: "みずの ごとく", nirvana: "さとりの ひとみ" };
   const POWNAME = { demon: "ぐんぐん つよく", doubleTap: "にどうち", vigor: "ためぢから", accuracy: "するどい こがたな", rupture: "きずの ちから", thousand: "ちりぢりの かぜ", infBlades: "こがたなの たば", rushdown: "いきおいの かまえ", artifact: "ふせぎ", dex: "まもり +", envenom: "どくの はもの", fumes: "どくの けむり", hymn: "せんいの うた", establishment: "まちぼうけの わざ", masterReality: "つくる ほどの ちから", study: "まなびの ひ", magnetism: "ひきよせの ふえ", panache: "はなやかな ひとさし", sadistic: "いじわるの こころ", omega: "はな", bomb: "じかん ばくだん", barricade: "たての とりで", feelNoPain: "手ばなしの たて", juggernaut: "たての とつげき", afterImage: "のこりかげ", buffer: "みがわりの まく", bufferUse: "ふせいだ！", fortress: "こころの とりで", repair: "ねむりの なおし", rage: "いかりの たて", strDown: "こうげき −", maxEnergy: "ほしの ちから −", next_energy: "つぎの 番 ちから +", next_draw: "つぎの 番 多く 引く", next_dbl: "つぎの 番 2ばい", next_wrath: "つぎの 番 もえる かまえ" };
   function syncTags() {
     const b = G.b; if (!b) return;
     let t = ""; if (b.stance !== "none") t += tag(b.stance, ""); if (b.st.str) t += tag("str", (b.st.str > 0 ? "+" : "") + b.st.str); if (b.st.weak) t += tag("weak", b.st.weak); if (b.st.vuln) t += tag("vuln", b.st.vuln); if (b.dbl) t += tag("dbl", ""); if (b.st.dex) t += tag("dex", "+" + b.st.dex); if (b.rage) t += tag("rage", b.rage); if (b.noBlock > 0) t += tag("noBlock", b.noBlock); for (const bm of b.bombs) t += tag("bomb", bm.t);
     for (const k of ["thorns", "renkama", "metal", "drawPlus", "moyabarai", "demon", "doubleTap", "vigor", "accuracy", "rupture", "thousand", "infBlades", "rushdown", "artifact", "envenom", "fumes", "hymn", "establishment", "masterReality", "study", "magnetism", "panache", "sadistic", "omega", "barricade", "feelNoPain", "juggernaut", "afterImage", "buffer", "fortress", "repair"]) if (b.pow[k]) t += tag(k, k === "renkama" || k === "drawPlus" ? "" : b.pow[k]);
     if (b.focus) t += tag("focus", (b.focus > 0 ? "+" : "") + b.focus); if (b.mantra) t += tag("mantra", b.mantra + "/10");
-    for (const k of ["energyPlus", "brutality", "tools", "biased", "creative", "echo", "electro", "heatsinks", "hello", "loop", "static", "storm", "deva", "devotion", "foresight", "likeWater", "nirvana"]) if (b.pow[k]) t += tag(k, ["electro", "echo", "creative", "hello", "tools"].includes(k) ? "" : b.pow[k]);
+    for (const k of ["energyPlus", "brutality", "tools", "biased", "creative", "echo", "electro", "heatsinks", "hello", "loop", "static", "storm", "deva", "devotion", "foresight", "likeWater", "nirvana", "combust", "corruption", "darkEmbrace", "evolve", "fireBreath"]) if (b.pow[k]) t += tag(k, ["electro", "echo", "creative", "hello", "tools", "corruption", "darkEmbrace"].includes(k) ? "" : b.pow[k]);
     const ob = $("#p-orbs"); if (ob) ob.innerHTML = b.cls === "mahou" || b.orbs.length ? Array.from({ length: Math.max(b.slots, b.orbs.length) }, (_, i) => { const o = b.orbs[i]; return o ? `<button class="hd" data-tip="${TIP["orb" + o.k]}">${ART("orb" + o.k)}${o.k === "D" ? `<b>${o.v}</b>` : ""}</button>` : `<i class="hd none"></i>`; }).join("") : "";
     $("#p-tags").innerHTML = t; const hero = $(".unit.hero"); if (hero) hero.dataset.stance = b.stance;
   }
@@ -535,7 +537,7 @@
     await runEvents(ev);
     while (G.b && G.b.pend) {
       const p = G.b.pend; syncBattle();
-      const title = { discard: "どの ふだを すてる？", top: "どの ふだを 山ふだの 上に おく？", exhaust: "どの ふだを けす？", toHand: "どの ふだを 手もとに 入れる？", bottomFree: "どの ふだを あとに まわす？", scry: "山ふだの 上の ふだ。いらない ふだを すてる？", gain: "どの ふだを もらう？", nightmare: "どの ふだを ふやす？", recycle: "どの ふだを けす？", topFree: "どの ふだを 山ふだの 上に おく？", toHandRetain: "どの ふだを とっておく？" }[p.act];
+      const title = { discard: "どの ふだを すてる？", top: "どの ふだを 山ふだの 上に おく？", exhaust: "どの ふだを けす？", toHand: "どの ふだを 手もとに 入れる？", bottomFree: "どの ふだを あとに まわす？", scry: "山ふだの 上の ふだ。いらない ふだを すてる？", gain: "どの ふだを もらう？", nightmare: "どの ふだを ふやす？", recycle: "どの ふだを けす？", topFree: "どの ふだを 山ふだの 上に おく？", toHandRetain: "どの ふだを とっておく？", upOne: "どの ふだを きたえる？", copy: "どの ふだを ふやす？" }[p.act];
       const uid = await new Promise(res => deckView(title, p.opt ? "skip" : "must", res, p.cards || (p.from === "hand" ? G.b.hand : G.b.disc)));
       sfx("card"); await runEvents(BK.choose(G.run, G.b, uid ? [uid] : []));
     }

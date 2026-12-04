@@ -198,6 +198,8 @@
       if (b.hand.length >= 10) { b.disc.push(c); continue; }
       b.hand.push(c); ev.push({ t: "draw", uid: c.uid });
       if (def(c).onDraw === "copy") makeCard(b, c.id, "hand", c.up, ev);
+      const ty = def(c).type; if ((ty === "sts" || ty === "moya") && b.pow.evolve) drawCards(b, b.pow.evolve, ev);
+      if ((ty === "sts" || ty === "moya" || ty === "crs") && b.pow.fireBreath && b.run) for (const t of alive(b)) hitEnemy(b.run, b, t, b.pow.fireBreath, ev);
       if (def(c).onDraw === "miracle") { b.hand.splice(b.hand.indexOf(c), 1); b.exh.push(c); ev.push({ t: "exhaust", uid: c.uid }); for (let k = 0; k < def(c).onDrawN; k++) makeCard(b, "c331", "hand", false, ev); }
       if (def(c).onDraw === "energyMinus" && b.energy > 0) { b.energy--; ev.push({ t: "energy", n: -1 }); }
     }
@@ -281,6 +283,7 @@
     const d = def(c); if (d.cost == null || d.cost === "X") return d.cost;
     let v = d.cost + (b.costD[c.uid] || 0);
     if (d.type === "atk" && b.freeAtk) return 0;
+    if (d.type === "skl" && b.pow.corruption) return 0;
     if (d.costFn === "powMinus") v -= b.powPlayed;
     if (d.costFn === "hpLossMinus") v -= b.hpLost; else if (d.costFn === "hpLossPlus") v += b.hpLost; else if (d.costFn === "discMinus") v -= b.discarded;
     if (b.free[c.uid]) return 0;
@@ -400,7 +403,13 @@
     else if (o.op === "rage") { b.rage += h(o.n); ev.push({ t: "status", who: "p", k: "rage", n: h(o.n) }); }
     else if (o.op === "retainAll") b.retainAll = true;
     else if (o.op === "freeAtk") b.freeAtk = true;
-    else if (o.op === "exhaustNonAtk") { const list = b.hand.filter(k => def(k).type !== "atk"); for (const k of list) { b.hand.splice(b.hand.indexOf(k), 1); b.exh.push(k); ev.push({ t: "exhaust", uid: k.uid }); onExhaust(run, b, ev, k); gainBlock(b, h(o.n) + b.st.dex, ev); } }
+    else if (o.op === "exhaustNonAtk") { const list = b.hand.filter(k => def(k).type !== "atk"); for (const k of list) { b.hand.splice(b.hand.indexOf(k), 1); b.exh.push(k); ev.push({ t: "exhaust", uid: k.uid }); onExhaust(run, b, ev, k); if (!o.plain) gainBlock(b, h(o.n) + b.st.dex, ev); } }
+    else if (o.op === "exhaustRand") { const list = b.hand.filter(k => k.uid !== c.uid); if (list.length) { const k = b.r.pick(list); b.hand.splice(b.hand.indexOf(k), 1); b.exh.push(k); ev.push({ t: "exhaust", uid: k.uid }); onExhaust(run, b, ev, k); } }
+    else if (o.op === "fiend") { const list = b.hand.filter(k => k.uid !== c.uid); for (const k of list) { b.hand.splice(b.hand.indexOf(k), 1); b.exh.push(k); ev.push({ t: "exhaust", uid: k.uid }); onExhaust(run, b, ev, k); } front([{ op: "dmg", n: o.n, times: list.length }].filter(() => list.length)); }
+    else if (o.op === "havoc") {
+      if (!b.draw.length && b.disc.length) { b.draw = b.r.shuffle(b.disc); b.disc = []; ev.push({ t: "reshuffle" }); }
+      const k = b.draw.pop(); if (k) { const d2 = def(k), al = alive(b), x2 = { c: k, d: d2, target: b.enemies.indexOf(b.r.pick(al)), ok: x.ok, x: 0, last: b.last };
+        ev.push({ t: "make", uid: k.uid, id: k.id, to: "play" }); b.exh.push(k); if (d2.cost != null) b.q.unshift(...(d2.ops || []).map(p => ({ o: p, x: x2, always: true }))); onExhaust(run, b, ev, k); } }
     else if (o.op === "draw") drawCards(b, h(o.n, 0), ev);
     else if (o.op === "energy") { const n = h(o.n, 0); if (n) { b.energy += n; ev.push({ t: "energy", n }); } }
     else if (o.op === "heal") { const n = heal(run, o.frac ? Math.floor(run.maxHp / o.frac) : h(o.n)); ev.push({ t: "heal", n }); }
@@ -496,10 +505,10 @@
       if (o.makePer) for (let i = 0; i < list.length; i++) makeCard(b, o.makePer, "hand", !!o.upPer, ev);
     }
     else if (o.op === "choose") {
-      const cards = (o.from === "hand" ? b.hand : o.from === "draw" ? b.draw : b.disc).filter(k => !o.type || def(k).type === o.type), opts = cards.map(k => k.uid);
+      const cards = (o.from === "hand" ? b.hand : o.from === "draw" ? b.draw : o.from === "exh" ? b.exh.filter(k => def(k).type !== "moya") : b.disc).filter(k => (!o.type || def(k).type === o.type) && (!o.types || o.types.includes(def(k).type)) && !(o.from === "hand" && k.uid === c.uid)), opts = cards.map(k => k.uid);
       if (!opts.length) return;
-      if (!o.opt && opts.length <= o.n) return applyChoice(run, b, { from: o.from, act: o.act }, opts, ev);
-      b.pend = { from: o.from, act: o.act, n: o.n, opts, cards: cards.slice(), opt: !!o.opt, rep: o.rep || 1, free: o.free || null }; ev.push({ t: "choose" }); return "wait";
+      if (!o.opt && opts.length <= o.n) return applyChoice(run, b, { from: o.from, act: o.act, copies: o.copies || 1 }, opts, ev);
+      b.pend = { copies: o.copies || 1, from: o.from, act: o.act, n: o.n, opts, cards: cards.slice(), opt: !!o.opt, rep: o.rep || 1, free: o.free || null }; ev.push({ t: "choose" }); return "wait";
     }
   }
   function applyChoice(run, b, p, uids, ev) {
@@ -508,7 +517,9 @@
       else if (p.act === "discardDraw") { const c = b.hand.find(k => k.uid === uid); if (c) { discardCard(b, c, ev); drawCards(b, 1, ev); } }
       else if (p.act === "top") { const z = p.from === "hand" ? b.hand : b.disc, i = z.findIndex(k => k.uid === uid); if (i >= 0) { b.draw.push(z.splice(i, 1)[0]); ev.push({ t: "toTop", uid }); } }
       else if (p.act === "exhaust") { const i = b.hand.findIndex(k => k.uid === uid); if (i >= 0) { const k = b.hand.splice(i, 1)[0]; b.exh.push(k); ev.push({ t: "exhaust", uid }); onExhaust(run, b, ev, k); } }
-      else if (p.act === "toHand") { const z = p.from === "draw" ? b.draw : b.disc, i = z.findIndex(k => k.uid === uid); if (i >= 0) { toHand(b, z.splice(i, 1)[0], ev); if (p.free) b.free[uid] = p.free; } }
+      else if (p.act === "upOne") { const k = b.hand.find(y => y.uid === uid); if (k && CARD[k.id] && CARD[k.id].up) { k.up = true; ev.push({ t: "upAll" }); } }
+      else if (p.act === "copy") { const k = b.hand.find(y => y.uid === uid); if (k) for (let i = 0; i < (p.copies || 1); i++) makeCard(b, k.id, "hand", k.up, ev); }
+      else if (p.act === "toHand") { const z = p.from === "draw" ? b.draw : p.from === "exh" ? b.exh : b.disc, i = z.findIndex(k => k.uid === uid); if (i >= 0) { toHand(b, z.splice(i, 1)[0], ev); if (p.free) b.free[uid] = p.free; } }
       else if (p.act === "bottomFree") { const i = b.hand.findIndex(k => k.uid === uid); if (i >= 0) { b.draw.unshift(b.hand.splice(i, 1)[0]); b.free[uid] = "once"; ev.push({ t: "toTop", uid }); } }
       else if (p.act === "nightmare") { const k = b.hand.find(y => y.uid === uid); if (k) for (let i = 0; i < 3; i++) b.nightmare.push({ id: k.id, up: k.up }); }
       else if (p.act === "recycle") { const i = b.hand.findIndex(k => k.uid === uid); if (i >= 0) { const k = b.hand[i], n = costOf(b, k); b.hand.splice(i, 1); b.exh.push(k); ev.push({ t: "exhaust", uid }); onExhaust(run, b, ev, k); const g = n === "X" ? b.energy : (n || 0); if (g) { b.energy += g; ev.push({ t: "energy", n: g }); } } }
@@ -588,6 +599,7 @@
   function onExhaust(run, b, ev, c) {
     if (b.over) return;
     if (b.pow.feelNoPain) gainBlock(b, b.pow.feelNoPain, ev);
+    if (b.pow.darkEmbrace) drawCards(b, b.pow.darkEmbrace, ev);
     if (c && def(c) && def(c).onExh) { b.energy += def(c).onExh; ev.push({ t: "energy", n: def(c).onExh }); }
     if (!b.rel) return;
     if (b.rel.r029) for (const e of alive(b)) hitEnemy(run, b, e, 3, ev, true);
@@ -597,7 +609,7 @@
   function endPlay(run, b, x, ev) {
     const c = x.c, d = x.d, uid = c.uid;
     if (d.type === "pow") b.used.push(c);
-    else if (d.exhaust) { b.exh.push(c); ev.push({ t: "exhaust", uid }); onExhaust(run, b, ev, c); }
+    else if (d.exhaust || (d.type === "skl" && b.pow.corruption)) { b.exh.push(c); ev.push({ t: "exhaust", uid }); onExhaust(run, b, ev, c); }
     else if (b.rebound > 0) { b.rebound--; b.draw.push(c); ev.push({ t: "toTop", uid }); }
     else if (d.dest === "draw") b.draw.splice(b.r.int(b.draw.length + 1), 0, c);
     else b.disc.push(c);
@@ -645,6 +657,7 @@
   function endTurn(run, b) {
     const ev = []; if (b.over || b.pend) return ev;
     if (b.pow.metal) gainBlock(b, b.pow.metal, ev);
+    if (b.pow.combust) { loseHp(run, b, 1, ev); for (const t of alive(b)) hitEnemy(run, b, t, b.pow.combust, ev); }
     if (b.pow.likeWater && b.stance === "calm") gainBlock(b, b.pow.likeWater, ev);
     for (const o of b.orbs.slice()) if (o.k !== "P") orbPassive(run, b, o, ev);
     if (!alive(b).length) { b.over = "win"; ev.push({ t: "win" }); return ev; }
