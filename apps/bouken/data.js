@@ -6,42 +6,8 @@
   "use strict";
   /* type: atk こうげき / skl まもり・くふう / pow ずっと きく。 rar: 0 はじめの ふだ / 1 ふつう / 2 めずらしい / 3 とっておき
      target: one（てきを 1ぴき えらぶ）/ all / self / rand。 up: きたえた 時に 上書きする もの */
-  const CARDS = [
-    { id: "hitofuri", name: "ひかりの ひとふり", type: "atk", cost: 1, rar: 0, target: "one", art: "sword", ops: [{ op: "dmg", n: 6 }], up: { ops: [{ op: "dmg", n: 9 }] }, text: "{0} ダメージ" },
-    { id: "tate", name: "ほしの たて", type: "skl", cost: 1, rar: 0, target: "self", art: "shield", ops: [{ op: "block", n: 5 }], up: { ops: [{ op: "block", n: 8 }] }, text: "たてを {0} はる" },
-    { id: "miyaburu", name: "みやぶる", type: "atk", cost: 1, rar: 0, target: "one", art: "eye", ops: [{ op: "dmg", n: 4 }, { op: "vuln", n: 2 }], up: { ops: [{ op: "dmg", n: 6 }, { op: "vuln", n: 3 }] }, text: "{0} ダメージ。すきだらけ {1}" },
-
-    { id: "arashi", name: "ほしの あらし", type: "atk", cost: 2, rar: 1, target: "all", art: "burst", ops: [{ op: "dmg", n: 8 }], up: { ops: [{ op: "dmg", n: 11 }] }, text: "ぜんぶに {0} ダメージ" },
-    { id: "hirameki", name: "すばやい ひらめき", type: "atk", cost: 0, rar: 1, target: "one", art: "spark", ops: [{ op: "dmg", n: 3 }, { op: "draw", n: 1 }], up: { ops: [{ op: "dmg", n: 5 }, { op: "draw", n: 1 }] }, text: "{0} ダメージ。{1}まい 引く" },
-    { id: "nidan", name: "にだん ぎり", type: "atk", cost: 1, rar: 1, target: "one", art: "twin", ops: [{ op: "dmg", n: 4, times: 2 }], up: { ops: [{ op: "dmg", n: 5, times: 2 }] }, text: "{0} ダメージを 2かい" },
-    { id: "ookiku", name: "おおきな ひとふり", type: "atk", cost: 2, rar: 1, target: "one", art: "bigsword", ops: [{ op: "dmg", n: 14 }], up: { ops: [{ op: "dmg", n: 18 }] }, text: "{0} ダメージ" },
-    { id: "nagare", name: "ながれぼし", type: "atk", cost: 1, rar: 1, target: "rand", art: "comet", ops: [{ op: "dmg", n: 3, times: 3 }], up: { ops: [{ op: "dmg", n: 3, times: 4 }] }, text: "どれかに {0} ダメージを {t0}かい" },
-    { id: "sukitsuki", name: "すきを つく", type: "atk", cost: 1, rar: 1, target: "one", art: "arrow", ops: [{ op: "dmg", n: 6 }, { op: "ifVuln", draw: 1, energy: 1 }], up: { ops: [{ op: "dmg", n: 9 }, { op: "ifVuln", draw: 1, energy: 1 }] }, text: "{0} ダメージ。すきだらけなら 1まい 引き ちから+1" },
-    { id: "tategiri", name: "たてごと どーん", type: "atk", cost: 1, rar: 2, target: "one", art: "shieldbash", ops: [{ op: "dmgBlock" }], up: { cost: 0 }, text: "いまの たての 数だけ ダメージ" },
-    { id: "ikioi", name: "いきおいづけ", type: "atk", cost: 1, rar: 2, target: "one", art: "wind", ops: [{ op: "dmgGrow", n: 6, grow: 4 }], up: { ops: [{ op: "dmgGrow", n: 6, grow: 6 }] }, text: "{0} ダメージ。つかう たびに +{g0}" },
-    { id: "shiage", name: "しあげの いちげき", type: "atk", cost: 1, rar: 2, target: "one", art: "finish", ops: [{ op: "dmgPlayed", n: 4, per: 3 }], up: { ops: [{ op: "dmgPlayed", n: 4, per: 4 }] }, text: "{0} ダメージ。この番に 出した ふだ 1まいごとに +{p0}" },
-    { id: "hoshiwari", name: "ほしを わる", type: "atk", cost: 3, rar: 3, target: "one", art: "crack", ops: [{ op: "dmg", n: 28 }], up: { ops: [{ op: "dmg", n: 36 }] }, text: "{0} ダメージ" },
-    { id: "zenryoku", name: "ぜんりょく", type: "atk", cost: 0, rar: 2, target: "one", art: "fire", exhaust: true, ops: [{ op: "dmg", n: 10 }], up: { ops: [{ op: "dmg", n: 14 }] }, text: "{0} ダメージ。1回きり" },
-
-    { id: "junbi", name: "じゅんび うんどう", type: "skl", cost: 1, rar: 1, target: "self", art: "cards", ops: [{ op: "draw", n: 2 }], up: { ops: [{ op: "draw", n: 3 }] }, text: "{0}まい 引く" },
-    { id: "katai", name: "かたい たて", type: "skl", cost: 2, rar: 1, target: "self", art: "bigshield", ops: [{ op: "block", n: 12 }], up: { ops: [{ op: "block", n: 16 }] }, text: "たてを {0} はる" },
-    { id: "kamaete", name: "かまえて ひく", type: "skl", cost: 1, rar: 1, target: "self", art: "shieldcard", ops: [{ op: "block", n: 4 }, { op: "draw", n: 1 }], up: { ops: [{ op: "block", n: 7 }, { op: "draw", n: 1 }] }, text: "たてを {0}。{1}まい 引く" },
-    { id: "yowarase", name: "よわらせる こえ", type: "skl", cost: 1, rar: 1, target: "all", art: "voice", ops: [{ op: "weak", n: 2 }], up: { ops: [{ op: "weak", n: 3 }] }, text: "ぜんぶの もやを へなへな {0}" },
-    { id: "atsume", name: "ほし あつめ", type: "skl", cost: 0, rar: 2, target: "self", art: "stars", exhaust: true, ops: [{ op: "energy", n: 2 }], up: { ops: [{ op: "energy", n: 3 }] }, text: "ほしの ちから +{0}。1回きり" },
-    { id: "hitoiki", name: "ひといき", type: "skl", cost: 1, rar: 2, target: "self", art: "heart", exhaust: true, ops: [{ op: "heal", n: 5 }], up: { ops: [{ op: "heal", n: 8 }] }, text: "げんきを {0} もどす。1回きり" },
-    { id: "okawari", name: "たての おかわり", type: "skl", cost: 1, rar: 3, target: "self", art: "doubleshield", ops: [{ op: "dblBlock" }], up: { cost: 0 }, text: "いまの たてを 2ばいに する" },
-    { id: "jiwajiwa", name: "じわじわの こな", type: "skl", cost: 1, rar: 1, target: "one", art: "powder", ops: [{ op: "poison", n: 5 }], up: { ops: [{ op: "poison", n: 7 }] }, text: "じわじわ {0}" },
-    { id: "hikari", name: "ひらめきの ひかり", type: "skl", cost: 0, rar: 1, target: "self", art: "lamp", ops: [{ op: "draw", n: 1 }], up: { ops: [{ op: "draw", n: 2 }] }, text: "{0}まい 引く" },
-    { id: "mamorikiri", name: "まもりきる", type: "skl", cost: 2, rar: 2, target: "self", art: "wall", ops: [{ op: "block", n: 8 }, { op: "weak", n: 1, all: true }], up: { ops: [{ op: "block", n: 11 }, { op: "weak", n: 2, all: true }] }, text: "たてを {0}。ぜんぶ へなへな {1}" },
-
-    { id: "yaruki", name: "もえる やるき", type: "pow", cost: 1, rar: 2, target: "self", art: "flame", ops: [{ op: "str", n: 2 }], up: { ops: [{ op: "str", n: 3 }] }, text: "ずっと こうげき +{0}" },
-    { id: "renkama", name: "れんぞく せいかいの かまえ", type: "pow", cost: 2, rar: 3, target: "self", art: "chain", ops: [{ op: "pow", key: "renkama", n: 1 }], up: { cost: 1 }, text: "せいかいが つづく ほど こうげき +1（+5まで）" },
-    { id: "nokoru", name: "まいばんの たて", type: "pow", cost: 1, rar: 2, target: "self", art: "moon", ops: [{ op: "pow", key: "metal", n: 3 }], up: { ops: [{ op: "pow", key: "metal", n: 4 }] }, text: "番の おわりに たて +{0}" },
-    { id: "megumi", name: "ほしの めぐみ", type: "pow", cost: 2, rar: 3, target: "self", art: "gift", ops: [{ op: "pow", key: "drawPlus", n: 1 }], up: { cost: 1 }, text: "まいばん 1まい 多く 引く" },
-    { id: "toge", name: "とげの よろい", type: "pow", cost: 1, rar: 2, target: "self", art: "thorn", ops: [{ op: "pow", key: "thorns", n: 3 }], up: { ops: [{ op: "pow", key: "thorns", n: 5 }] }, text: "たたかれると {0} やりかえす" },
-    { id: "moyabarai", name: "もやばらい", type: "pow", cost: 1, rar: 2, target: "self", art: "broom", ops: [{ op: "pow", key: "moyabarai", n: 4 }], up: { ops: [{ op: "pow", key: "moyabarai", n: 6 }] }, text: "もやカードを けすと たて +{0}" },
-  ];
-  const STARTER = ["hitofuri", "hitofuri", "hitofuri", "hitofuri", "hitofuri", "tate", "tate", "tate", "tate", "miyaburu"];
+  /* ふだは cards.js（一覧表から 作った もの） */
+  const CARDS = root.BK_CARDS.list, STARTER = root.BK_CARDS.starter;
 
   /* てき。img: もやの 絵（normal / boss）。hue・size で 見分ける。moves は 上から じゅんに くり返す（first は はじめだけ）。
      atk こうげき（n × times）/ block たて / str ちからを ためる / weak・vuln こちらを よわらせる / sleep ねむる / steal かけらを とる */

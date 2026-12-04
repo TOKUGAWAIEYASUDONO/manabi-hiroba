@@ -63,7 +63,10 @@
   }
 
   /* ふだに 出て くる ことば。おすと 意味が 出る（ふだの 上でも、問題の 紙の よこでも） */
-  const KW = { "すきだらけ": "うける ダメージが ふえる（6なら 9に）。数字は つづく 番の 数", "へなへな": "あたえる ダメージが へる（8なら 6に）。数字は つづく 番の 数", "じわじわ": "番の はじめに その 数の ダメージ。まいばん 1ずつ へる", "たて": "うける ダメージを その 数だけ ふせぐ。じぶんの 番が 来ると 0に もどる", "1回きり": "つかうと、この たたかいの あいだは もどって こない", "ほしの ちから": "ふだを 出すのに つかう。まいばん もとに もどる" };
+  const KW = { "すきだらけ": "うける ダメージが ふえる（6なら 9に）。数字は つづく 番の 数", "へなへな": "あたえる ダメージが へる（8なら 6に）。数字は つづく 番の 数", "じわじわ": "番の はじめに その 数の ダメージ。まいばん 1ずつ へる", "たて": "うける ダメージを その 数だけ ふせぐ。じぶんの 番が 来ると 0に もどる", "1回きり": "つかうと、この たたかいの あいだは もどって こない", "ほしの ちから": "ふだを 出すのに つかう。まいばん もとに もどる",
+    "もえる かまえ": "あたえる ダメージが 2ばい。でも うける ダメージも 2ばいに なる", "しずかな かまえ": "この かまえを やめる 時、ほしの ちから +2", "かまえを ぬける": "もえる かまえ・しずかな かまえを やめる",
+    "こがたな": "コスト 0・4 ダメージ・1回きりの 小さな ふだ", "とっておける": "番が おわっても 手もとに のこる", "その番だけ": "番の おわりに 手もとに あると、この たたかいの あいだ きえる",
+    "さいしょから 手もとに": "たたかいの はじめに かならず 引く", "ふせぎ": "よわらせる こうかを その 数だけ ふせぐ", "ぼんやり": "出せない ふだ。番の おわりに きえる", "すてる": "手もとから すて山へ おくる" };
   const KWRE = new RegExp("(" + Object.keys(KW).join("|") + ")", "g");
   const kwOf = c => [...new Set(BK.cardText(c).match(KWRE) || [])];
   stage.addEventListener("click", e => { const k = e.target.closest(".kw"); if (k) { e.stopPropagation(); sfx("tap"); toast(`${k.textContent}：${KW[k.textContent]}`, 4200); } }, true);
@@ -83,19 +86,24 @@
     return p0;
   }
   function cardTx(c, live) {
-    const p = liveDmg(c, live); let first = true;
-    return BK.cardText(c).replace(KWRE, "\u0001$1\u0002").replace(/(\d+)(?![^\u0001]*\u0002)/g, (m, n) => {
-      if (first && p && p.n != null && +n === p.n) { first = false; return p.val > p.n ? `<b class="upv">${p.val}</b>` : p.val < p.n ? `<b class="dnv">${p.val}</b>` : `<b>${n}</b>`; }
-      first = false; return `<b>${n}</b>`;
+    const p = liveDmg(c, live); let done = false;
+    return BK.cardText(c).replace(KWRE, "\u0001$1\u0002").replace(/(\d+)(?![^\u0001]*\u0002)/g, (m, n, off, str) => {
+      if (!done && p && p.n != null && +n === p.n && /^ ?ダメージ/.test(str.slice(off + m.length))) { done = true; return p.val > p.n ? `<b class="upv">${p.val}</b>` : p.val < p.n ? `<b class="dnv">${p.val}</b>` : `<b>${n}</b>`; }
+      return `<b>${n}</b>`;
     }).replace(/\u0001/g, '<span class="kw">').replace(/\u0002/g, "</span>").split("。").filter(Boolean).map(x => `<div>${x}</div>`).join("") + (p && p.alt && p.n != null ? `<div class="altv">すきだらけには <b>${p.alt}</b></div>` : "");
   }
+  /* ふだの 左上：いまの コスト（たたかいの 中は へったり ふえたり する）。ぜんぶ＝のこりの ほしの ちから ぜんぶ */
+  function costTx(c) {
+    const d = BK.def(c), b = G.b, k = b && c.uid && !b.over ? BK.costOf(b, c) : d.cost;
+    return k === "X" ? '<small class="all">ぜんぶ</small>' : k == null ? "－" : k < d.cost ? `<i class="dn">${k}</i>` : k > d.cost ? `<i class="upc">${k}</i>` : k;
+  }
   function cardEl(c, o) {
-    o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど" }[d.type];
+    o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど", sts: "もやふだ" }[d.type];
     const tx = cardTx(c, o.live);
-    const e = el(`<div class="card ${d.type} ${c.up ? "up" : ""} ${o.static ? "static" : ""}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
-      <div class="cost">${ART("i_cost")}<span>${d.cost}</span></div><div class="art">${ART(d.art)}</div>
+    const e = el(`<div class="card ${d.type} ${c.up ? "up" : ""} ${o.static ? "static" : ""} ${plainLen(tx) > 34 ? "wordy" : ""} ${q && !o.noUnit ? "" : "nounit"}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
+      <div class="cost">${ART("i_cost")}<span>${costTx(c)}</span></div><div class="art">${ART(d.art)}</div>
       <div class="nm ${d.name.length > 9 ? "long" : ""}">${d.name}</div><div class="ty">${ty}</div>
-      <div class="tx ${plainLen(tx) > 20 ? "long" : ""}">${tx}</div>${q && !o.noUnit ? `<div class="un">${unitName(q.unit, 12)}</div>` : ""}</div>`);
+      <div class="tx ${plainLen(tx) > 52 ? "l3" : plainLen(tx) > 34 ? "l2" : plainLen(tx) > 20 ? "long" : ""}">${tx}</div>${q && !o.noUnit ? `<div class="un">${unitName(q.unit, 12)}</div>` : ""}</div>`);
     return e;
   }
   const plainLen = h => h.replace(/<[^>]+>/g, "").length;
@@ -140,7 +148,8 @@
   /* ---------- はじまり（したく） ---------- */
   function title() {
     G.b = null; G.V = null; G.busy = false;
-    const sv = lsGet(SAVE, null), ui = lsGet("mh_ui", {});
+    /* 前の ためし版の つづき（今は ない ふだが 入って いる）は つかわない */
+    const sv0 = lsGet(SAVE, null), sv = sv0 && sv0.run && sv0.run.deck && sv0.run.deck.every(c => BK.CARD[c.id]) ? sv0 : null, ui = lsGet("mh_ui", {});
     if (!G.units.length) { G.grade = (sv && sv.grade) || (ui.grade >= 1 && ui.grade <= 6 ? ui.grade : 3); G.units = defaultUnits(G.grade); }
     base("bg-tou");
     stage.append(el(`<div class="screen">
@@ -261,15 +270,22 @@
   function idle() { if (!window.gsap || G.fast) return; $$(".unit img").forEach((im, i) => gsap.to(im, { y: i ? -9 : -6, duration: 1.1 + i * .17, yoyo: true, repeat: -1, ease: "sine.inOut", delay: i * .2 })); }
   const TIP = { str: "こうげきが 強く なって いる", weak: "へなへな：あたえる ダメージが へる（8なら 6に）", vuln: "すきだらけ：うける ダメージが ふえる（6なら 9に）", poison: "じわじわ：番の はじめに へる", thorns: "たたくと やりかえされる", renkama: "せいかいが つづく ほど こうげきが 強く なる", metal: "番の おわりに たてが ふえる", drawPlus: "まいばん 1まい 多く 引く", moyabarai: "もやカードを けすと たてが ふえる", count: "ふだを 3まい 出すと たてを はる" };
   const TAGIC = { str: "i_str", weak: "i_weak", vuln: "i_vuln", poison: "i_poison", thorns: "i_thorns", renkama: "chain", metal: "moon", drawPlus: "gift", moyabarai: "broom", count: "i_count" };
+  Object.assign(TIP, { demon: "番の はじめに こうげきが ふえる", doubleTap: "つぎの こうげきを 2回 おこなう", vigor: "つぎの こうげき 1回だけ ダメージが ふえる", accuracy: "こがたなの ダメージが ふえる", rupture: "ふだで じぶんの げんきが へると こうげきが ふえる", thousand: "ふだを 出すたび ぜんぶの てきに ダメージ", infBlades: "番の はじめに こがたなを 1まい もらう", rushdown: "もえる かまえに なると 2まい 引く", artifact: "ふせぎ：よわらせる こうかを ふせぐ", wrath: "もえる かまえ：あたえる ダメージも うける ダメージも 2ばい", calm: "しずかな かまえ：やめる 時に ほしの ちから +2", dbl: "この 番、こうげきの ダメージが 2ばい", choke: "ふだを 出すたび この てきの げんきが へる（この 番だけ）", mark: "この てきを こうげきするたび たてを はる" });
+  Object.assign(TAGIC, { demon: "i_up", doubleTap: "twin", vigor: "fire", accuracy: "spark", rupture: "i_str", thousand: "burst", infBlades: "spark", rushdown: "cards", artifact: "i_shield", wrath: "fire", calm: "moon", dbl: "twin", choke: "i_weak", mark: "i_shield" });
+  const POWNAME = { demon: "ぐんぐん つよく", doubleTap: "にどうち", vigor: "ためぢから", accuracy: "するどい こがたな", rupture: "きずの ちから", thousand: "ちりぢりの かぜ", infBlades: "こがたなの たば", rushdown: "いきおいの かまえ", artifact: "ふせぎ", next_energy: "つぎの 番 ちから +", next_draw: "つぎの 番 多く 引く", next_dbl: "つぎの 番 2ばい", next_wrath: "つぎの 番 もえる かまえ" };
+  function syncTags() {
+    const b = G.b; if (!b) return;
+    let t = ""; if (b.stance !== "none") t += tag(b.stance, ""); if (b.st.str) t += tag("str", (b.st.str > 0 ? "+" : "") + b.st.str); if (b.st.weak) t += tag("weak", b.st.weak); if (b.st.vuln) t += tag("vuln", b.st.vuln); if (b.dbl) t += tag("dbl", "");
+    for (const k of ["thorns", "renkama", "metal", "drawPlus", "moyabarai", "demon", "doubleTap", "vigor", "accuracy", "rupture", "thousand", "infBlades", "rushdown", "artifact"]) if (b.pow[k]) t += tag(k, k === "renkama" || k === "drawPlus" ? "" : b.pow[k]);
+    $("#p-tags").innerHTML = t; const hero = $(".unit.hero"); if (hero) hero.dataset.stance = b.stance;
+  }
   const tag = (k, n) => `<button class="tag" data-tip="${TIP[k]}">${ic(TAGIC[k])}${n}</button>`;
   function intentTip(o) { return o.k === "atk" || o.k === "steal" ? `つぎに ${o.n}${o.times > 1 ? " を " + o.times + "かい" : ""} こうげきして くる` + (o.k === "steal" ? "（かけらも とる）" : "") : o.k === "block" ? "つぎに たてを はる" : o.k === "str" ? "つぎに ちからを ためる" : o.k === "sleep" ? "ねむって いる" : "つぎに こちらを よわらせる"; }
   function syncBattle(first) {
     const r = G.run, b = G.b, V = G.V; if (!b) return;
     V.php = r.hp; V.pblk = b.block; b.enemies.forEach((e, i) => { V.e[i].hp = e.hp; V.e[i].blk = e.block; });
     bars(); syncTop();
-    let t = ""; if (b.st.str) t += tag("str", "+" + b.st.str); if (b.st.weak) t += tag("weak", b.st.weak); if (b.st.vuln) t += tag("vuln", b.st.vuln);
-    for (const k of ["thorns", "renkama", "metal", "drawPlus", "moyabarai"]) if (b.pow[k]) t += tag(k, k === "renkama" || k === "drawPlus" ? "" : b.pow[k]);
-    $("#p-tags").innerHTML = t;
+    syncTags();
     b.enemies.forEach((e, i) => {
       const d = D.ENEMIES[e.key], it = $(`.intent[data-i="${i}"]`), tg = $(`.tags[data-t="${i}"]`);
       if (e.dead) { it.classList.add("hide"); tg.innerHTML = ""; return; }
@@ -278,7 +294,7 @@
       it.innerHTML = o.k === "atk" || o.k === "steal" ? `${ic("n_battle")}${o.n}${o.times > 1 ? `<small>×${o.times}</small>` : ""}` : o.k === "block" ? `${ic("i_shield")}<small>たて</small>` : o.k === "str" ? `${ic("i_up")}<small>ためる</small>` : o.k === "sleep" ? `${ic("i_sleep")}<small>ぐう…</small>` : `${ic("i_weak")}<small>よわらせる</small>`;
       it.setAttribute("aria-label", intentTip(o));
       let s = `<span class="tag name">${e.name}</span>`; if (d.count) s += tag("count", `${Math.min(e.cnt, d.count)}/${d.count}`);
-      if (e.st.str) s += tag("str", "+" + e.st.str); if (e.st.weak) s += tag("weak", e.st.weak); if (e.st.vuln) s += tag("vuln", e.st.vuln); if (e.st.poison) s += tag("poison", e.st.poison); if (e.st.thorns) s += tag("thorns", e.st.thorns);
+      if (e.st.str) s += tag("str", "+" + e.st.str); if (e.st.weak) s += tag("weak", e.st.weak); if (e.st.vuln) s += tag("vuln", e.st.vuln); if (e.st.poison) s += tag("poison", e.st.poison); if (e.st.thorns) s += tag("thorns", e.st.thorns); if (e.st.choke) s += tag("choke", e.st.choke); if (e.st.mark) s += tag("mark", e.st.mark);
       tg.innerHTML = s;
     });
     $("#orb .n").innerHTML = `${b.energy}<small>/${b.maxEnergy}</small>`; $("#orb").classList.toggle("zero", b.energy === 0);
@@ -304,7 +320,7 @@
       if (isNew) { e = cardEl(c, { live: "auto" }); hand.append(e); e.addEventListener("mouseenter", () => { if (!G.busy && window.gsap) gsap.to(e, { y: -34, rotation: 0, scale: 1.08, duration: .12, overwrite: "auto" }); e.style.zIndex = 50; }); e.addEventListener("mouseleave", () => { const q = e._p; if (q && window.gsap) gsap.to(e, { y: q.y, rotation: q.a, scale: 1, duration: .14, overwrite: "auto" }); e.style.zIndex = q ? q.z : 1; }); }
       delete have[c.uid]; e._p = { x: p.x, y: p.y, a: p.a, z: i + 1 }; e.style.zIndex = i + 1;
       e.classList.toggle("off", !BK.canPlay(b, c.uid)); e.classList.remove("sel");
-      if (!isNew) $(".tx", e).innerHTML = cardTx(c, "auto");
+      if (!isNew) { $(".tx", e).innerHTML = cardTx(c, "auto"); $(".cost span", e).innerHTML = costTx(c); }
       if (window.gsap && !G.fast) { if (isNew) gsap.fromTo(e, { x: -110, y: 150, rotation: -30, scale: .4, opacity: 0 }, { x: p.x, y: p.y, rotation: p.a, scale: 1, opacity: 1, duration: .32, delay: first ? .08 * i : .05 * i, ease: "power2.out" }); else gsap.to(e, { x: p.x, y: p.y, rotation: p.a, scale: 1, duration: .2, overwrite: "auto" }); }
       else e.style.transform = `translate(${p.x}px,${p.y}px) rotate(${p.a}deg)`;
     });
@@ -315,7 +331,7 @@
     const b = G.b; if (G.busy || !b || b.over) return;
     const c = b.hand.find(x => x.uid === uid); if (!c) return;
     const e = $(`#hand .card[data-uid="${uid}"]`);
-    if (!BK.canPlay(b, uid)) { sfx("ng"); toast("ほしの ちからが たりないよ"); if (window.gsap && e && !G.fast) gsap.fromTo(e, { x: e._p.x - 8 }, { x: e._p.x, duration: .3, ease: "elastic.out(1,.3)" }); return; }
+    if (!BK.canPlay(b, uid)) { sfx("ng"); toast(BK.whyNot(b, uid)); if (window.gsap && e && !G.fast) gsap.fromTo(e, { x: e._p.x - 8 }, { x: e._p.x, duration: .3, ease: "elastic.out(1,.3)" }); return; }
     sfx("card");
     const d = BK.def(c), al = BK.alive(b);
     if (d.target === "one" && al.length > 1) {
@@ -365,7 +381,16 @@
       const ev = BK.play(G.run, b, uid, target, ok);
       for (const x of ev) if (x.t === "moyaAdd") G.cardQ[x.uid] = q;
       if (d.type !== "moya" || ok) delete G.cardQ[uid];
-      await runEvents(ev); syncBattle(); G.busy = false; afterAct();
+      await settle(ev); syncBattle(); G.busy = false; afterAct();
+    }
+  }
+  /* できごとを 見せる。とちゅうで「どの ふだを すてる？」などが あれば、えらんで もらって つづける */
+  async function settle(ev) {
+    await runEvents(ev);
+    while (G.b && G.b.pend) {
+      const p = G.b.pend; syncBattle();
+      const uid = await new Promise(res => deckView(p.act === "discard" ? "どの ふだを すてる？" : "どの ふだを 山ふだの 上に おく？", "must", res, p.from === "hand" ? G.b.hand : G.b.disc));
+      sfx("card"); await runEvents(BK.choose(G.run, G.b, [uid]));
     }
   }
   const ePos = i => { const L = G.lay[i]; return { x: L.cx, y: L.feet - L.h * .62 }; };
@@ -392,8 +417,14 @@
         if (x.who === "p") { V.pblk += x.n; pop("たて +" + x.n, HERO.cx, HERO.feet - 150, "blk"); } else { V.e[x.who].blk += x.n; const p = ePos(x.who); pop((x.count ? "かぞえた！ " : "") + "たて +" + x.n, p.x, p.y, "blk"); }
         bars(); sfx("block"); await sleep(240);
       } else if (x.t === "heal") { V.php = Math.min(G.run.maxHp, V.php + x.n); bars(); pop("+" + x.n, HERO.cx, HERO.feet - 190, "good"); await sleep(220); }
-      else if (x.t === "status") { const nm = { str: "こうげき アップ", weak: "へなへな", vuln: "すきだらけ", poison: "じわじわ", thorns: "とげ", renkama: "かまえた", metal: "まいばん たて", drawPlus: "多く 引く", moyabarai: "もやばらい" }[x.k]; const p = x.who === "p" ? { x: HERO.cx, y: HERO.feet - 230 } : ePos(x.who); pop(nm, p.x, p.y - 40, "sm"); await sleep(260); }
+      else if (x.t === "status") { const nm = { str: "こうげき アップ", weak: "へなへな", vuln: "すきだらけ", poison: "じわじわ", thorns: "とげ", renkama: "かまえた", metal: "まいばん たて", drawPlus: "多く 引く", moyabarai: "もやばらい", choke: "のどもとの おどし", mark: "やさしい てのひら", artifactUse: "ふせいだ！" }[x.k] || POWNAME[x.k] || "じゅんび"; syncTags(); const p = x.who === "p" ? { x: HERO.cx, y: HERO.feet - 230 } : ePos(x.who); pop(nm, p.x, p.y - 40, "sm"); await sleep(260); }
       else if (x.t === "enemyAct") { if (en && window.gsap && !G.fast && (x.k === "atk" || x.k === "steal")) { gsap.fromTo(en, { x: 0 }, { x: -80, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }); await sleep(110); } else await sleep(160); }
+      else if (x.t === "stance") { const nm = { wrath: "もえる かまえ！", calm: "しずかな かまえ", none: "かまえを やめた" }[x.s]; sfx(x.s === "wrath" ? "turn" : "block"); pop(nm, HERO.cx, HERO.feet - 250, x.s === "wrath" ? "hurt" : "good"); if (hero) hero.dataset.stance = x.s; syncTags(); await sleep(320); }
+      else if (x.t === "make" || x.t === "discard" || x.t === "exhaust" || x.t === "toTop") { syncHandView(); if (x.t === "make" && x.to !== "hand") { pop(BK.CARD[x.id].name + (x.to === "disc" ? " → すて山" : " → 山ふだ"), 683, 330, "sm"); await sleep(260); } else await sleep(90); }
+      else if (x.t === "maxHp") { bars(); pop("げんきの 上 +" + x.n, HERO.cx, HERO.feet - 220, "good"); await sleep(320); }
+      else if (x.t === "upDeck") { pop(BK.CARD[x.id].name + " を きたえた！", 683, 300, "good"); sfx("ok"); await sleep(420); }
+      else if (x.t === "strip") { V.e[x.who].blk = 0; bars(); const p = ePos(x.who); pop("たてが きえた", p.x, p.y, "sm"); await sleep(220); }
+      else if (x.t === "miss") { const p = ePos(x.who); pop("まだ げんきが 多い", p.x, p.y, "sm"); await sleep(320); }
       else if (x.t === "draw" || x.t === "discardHand") { if (!drew || x.t === "discardHand") { drew = x.t === "draw"; syncHandView(); await sleep(x.t === "draw" ? 120 : 200); } }
       else if (x.t === "moyaAdd") { const m = cardEl({ id: "moya", uid: 0 }, { noUnit: true }); m.style.left = "595px"; m.style.top = "210px"; m.style.zIndex = 16; stage.append(m); if (window.gsap && !G.fast) { await tw(m, { scale: 1.05, duration: .35, ease: "back.out(2)" }); await tw(m, { x: 650, y: 400, scale: .2, rotation: 40, opacity: .4, duration: .4, ease: "power2.in" }); } m.remove(); }
       else if (x.t === "moyaGone") { pop("もやが はれた！", 683, 330, "good"); sfx("gone"); await sleep(380); }
@@ -409,7 +440,7 @@
   function syncHandView() { const b = G.b; $("#pdraw b").textContent = b.draw.length; $("#pdisc b").textContent = b.disc.length; syncHand(); }
   async function endTurn() {
     const b = G.b; if (G.busy || !b || b.over) return; clearPick(); G.busy = true; sfx("tap"); $("#end").classList.remove("glow");
-    const ev = BK.endTurn(G.run, b); await runEvents(ev); syncBattle(); G.busy = false; afterAct();
+    const ev = BK.endTurn(G.run, b); await settle(ev); syncBattle(); G.busy = false; afterAct();
   }
   async function afterAct() {
     const b = G.b; if (!b || !b.over) return; G.busy = true;
@@ -429,7 +460,7 @@
   }
   /* cards を わたすと、その ふだ（山ふだ・すて山）を ならべる。ならびは しゅるいの 順（引く 順は 見せない） */
   function deckView(titleText, mode, cb, cards, note) {
-    const r = G.run, v = el(`<div class="veil" style="z-index:50"></div>`), s = el(`<div class="sheet paper deck" style="z-index:51"><h2>${titleText}</h2><button class="btn sm wd x" data-a="x">とじる</button><div class="grid"></div></div>`);
+    const r = G.run, v = el(`<div class="veil" style="z-index:50"></div>`), s = el(`<div class="sheet paper deck" style="z-index:51"><h2>${titleText}</h2>${mode === "must" ? "" : '<button class="btn sm wd x" data-a="x">とじる</button>'}<div class="grid"></div></div>`);
     const list = (cards || r.deck).slice().sort((a, b) => a.id < b.id ? -1 : 1);
     if (note) $("h2", s).after(el(`<p class="dnote">${note}</p>`));
     if (!list.length) $(".grid", s).append(el(`<p class="dnone">いまは 0まい</p>`));
@@ -504,18 +535,19 @@
     if (key === "vuln" || key === "pick") setTimeout(() => { G.b.enemies[0].st.vuln = 2; syncBattle(); if (key === "pick") { const c = G.b.hand.find(x => BK.def(x).target === "one" && BK.canPlay(G.b, x.uid)); G.busy = false; onCard(c.uid); } }, 1900);
     if (key === "pick") { const n = walk(r.map.find(x => x.f === 1)); r.lastEnc = "moyacchi"; D.ENCOUNTERS.easy = [["moyacchi", "chibi"]]; battle(n); return true; }
     if (key === "battle" || key === "q" || key === "vuln" || key === "wrong" || key === "yama" || key === "sute") {
-      const n = walk(r.map.find(x => x.f === 4 && x.type === "battle") || r.map.find(x => x.f >= 4 && x.type === "battle")); r.kakera = 46; BK.gainRelic(r, "shizuku"); BK.gainRelic(r, "enpitsu"); BK.addCard(r, "arashi"); BK.addCard(r, "hirameki"); r.hp = 38;
+      const n = walk(r.map.find(x => x.f === 4 && x.type === "battle") || r.map.find(x => x.f >= 4 && x.type === "battle")); r.kakera = 46; BK.gainRelic(r, "shizuku"); BK.gainRelic(r, "enpitsu"); BK.addCard(r, "c014"); BK.addCard(r, "c133"); r.hp = 38;
       battle(n); if (key === "yama" || key === "sute") setTimeout(() => { if (key === "sute") { G.b.disc.push(...G.b.draw.splice(0, 4)); syncBattle(); } $(key === "yama" ? "#pdraw" : "#pdisc").click(); }, 1800);
       setTimeout(() => { if (key === "q" || key === "wrong") { const c = G.b.hand.find(x => BK.canPlay(G.b, x.uid)); G.busy = false; ask(c.uid, 0); } }, 1500); return true;
     }
-    if (key === "boss") { r.kakera = 120; ["shizuku", "donguri", "suzu"].forEach(x => BK.gainRelic(r, x)); ["arashi", "yaruki", "katai", "nidan"].forEach(x => BK.addCard(r, x)); return battle(walk(find("boss"))), true; }
+    if (key === "boss") { r.kakera = 120; ["shizuku", "donguri", "suzu"].forEach(x => BK.gainRelic(r, x)); ["c014", "c042", "c100", "c070"].forEach(x => BK.addCard(r, x)); return battle(walk(find("boss"))), true; }
     if (key === "elite") return battle(walk(find("elite"))), true;
     if (key === "reward") { const n = walk(find("elite")); const { b } = BK.startBattle(r, n); G.b = b; base("bg-sougen"); topBar(floorLabel()); return reward(), true; }
     if (key === "shop") { r.kakera = 95; return shop(walk(find("shop"))), true; }
     if (key === "rest") { r.hp = 31; return rest(walk(find("rest"))), true; }
     if (key === "event") return eventScr(walk(find("event"))), true;
     if (key === "treasure") return treasure(walk(find("treasure"))), true;
-    if (key === "deck") { ["arashi", "yaruki", "katai", "nidan", "megumi", "toge"].forEach(x => BK.addCard(r, x)); map(); return deckView("手もちの ふだ"), true; }
+    if (key === "deck") { (P.ids || "c006,c022,c049,c081,c111,c140,c182,c233,c257,c277,c286,c292").split(",").forEach(x => BK.addCard(r, x)); map(); return deckView("手もちの ふだ"), true; }
+    if (key === "hand") { const n = walk(r.map.find(x => x.f === 1)); battle(n); setTimeout(() => { const ids = (P.ids || "c246,c085,c099,c073,c235").split(","); G.b.hand = ids.map((id, i) => ({ id, uid: 8000 + i, up: P.up === "1" })); G.b.energy = 3; $("#hand").innerHTML = ""; syncBattle(); G.busy = false; }, 1700); return true; }
     if (key === "win" || key === "lose") { r.floor = key === "win" ? 10 : 7; r.stats = { ok: 41, ng: 6, battles: 6, turns: 30, best: 9 }; return result(key === "win"), true; }
     G.run = null; return false;
   }

@@ -227,3 +227,14 @@ svg { display: block; width: 100%; height: 100%; }
 .sheet.deck .dnote { margin: -4px 0 10px; text-align: center; font-size: 17px; color: #7a5a3a; }
 .sheet.deck .dnone { grid-column: 1 / -1; padding: 60px 0; text-align: center; font-family: var(--head); font-size: 24px; color: #a08a6a; }
 .pile { cursor: pointer; }
+
+/* 長い 文の ふだ・コストの 見せ方・かまえ */
+.card .tx div { word-break: keep-all; overflow-wrap: anywhere; }
+.card.wordy .art { height: 56px; } .card.wordy .art svg { width: 50px; height: 50px; }
+.card.wordy .nm { top: 67px; } .card.wordy .ty { top: 92px; }
+.card.wordy .tx { top: 110px; height: 102px; font-size: 13px; line-height: 1.24; } .card.wordy.nounit .tx { height: 128px; }
+.card.wordy .tx b { font-size: 15px; } .card.wordy .tx.l3 { font-size: 12px; line-height: 1.2; } .card.wordy .tx.l3 b { font-size: 14px; }
+.card .cost span small.all { font-size: 11px; letter-spacing: -1px; } .card .cost span i { font-style: normal; } .card .cost span i.dn { color: #1f8f2e; } .card .cost span i.upc { color: var(--red2); }
+.card.sts .art { background: var(--moya); } .card.sts .ty { color: var(--moya2); }
+.unit.hero[data-stance="wrath"] img { filter: drop-shadow(0 0 10px #ff6a3d) drop-shadow(0 0 22px rgba(255,106,61,.7)); }
+.unit.hero[data-stance="calm"] img { filter: drop-shadow(0 0 10px #6fd6ff) drop-shadow(0 0 22px rgba(111,214,255,.6)); }
