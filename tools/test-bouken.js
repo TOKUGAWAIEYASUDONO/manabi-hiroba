@@ -13,12 +13,12 @@ function botTurn(run, b, R, acc) {
   for (let g = 0; g < 40 && !b.over; g++) {
     const incoming = BK.alive(b).reduce((s, e) => { const it = BK.intent(run, b, e); return s + (it.n || 0) * (it.times || 0); }, 0);
     const cs = b.hand.filter(c => BK.canPlay(b, c.uid)); if (!cs.length) break;
-    const score = c => { const d = BK.def(c), k = BK.costOf(b, c); if (d.type === 'moya') return 50; if (d.type === 'pow') return b.turn <= 2 ? 40 : 5; const blk = d.ops.some(o => o.op === 'block'); if (blk && d.type === 'skl') return incoming > b.block ? 30 : 1; if (d.type === 'atk') return 20 + (k === 0 ? 5 : 0) + (k === 'X' ? -3 : 0); return 15; };
+    const score = c => { const d = BK.def(c), k = BK.costOf(b, c); if (d.type === 'moya') return 50; if (d.type === 'pow') return b.turn <= 2 ? 40 : 5; const blk = d.ops.some(o => o.op === 'block'); if (blk && d.type === 'skl') return incoming > b.block && b.turn < 30 ? 30 : 1; if (d.type === 'atk') return 20 + (k === 0 ? 5 : 0) + (k === 'X' ? -3 : 0); return 15; };
     cs.sort((x, y) => score(y) - score(x));
     const c = cs[0]; if (score(c) <= 1 && cs.length === 1 && incoming <= b.block) break;
     const tg = BK.alive(b).sort((x, y) => x.hp - y.hp)[0];
     BK.play(run, b, c.uid, b.enemies.indexOf(tg), R() < acc);
-    for (let w = 0; b.pend && w < 20; w++) BK.choose(run, b, b.pend.opts.slice(0, b.pend.n));
+    for (let w = 0; b.pend && w < 20; w++) BK.choose(run, b, b.pend.opt ? [] : b.pend.opts.slice(0, b.pend.n));
     ok(!b.pend && !b.q.length, 'えらぶ ものが のこった ' + c.id);
     const z = BK.zoneCount(b); for (const u in z) ok(z[u] === 1, 'ふだ ' + u + ' が ' + z[u] + ' つの 山に ある');
   }
@@ -66,7 +66,7 @@ for (let i = 0; i < 500; i++) {
 { const r = BK.rng('shuffle'), cnt = {}; for (let i = 0; i < 24000; i++) { const k = r.shuffle([1, 2, 3, 4]).join(''); cnt[k] = (cnt[k] || 0) + 1; }
   const chi = Object.values(cnt).reduce((s, n) => s + (n - 1000) ** 2 / 1000, 0); ok(Object.keys(cnt).length === 24 && chi < 41.6, 'まぜ方が かたよって いる chi=' + chi.toFixed(1)); }
 // 4) ふだの 文に 数字が 入る・きたえた ふだが ある
-for (const c of D.CARDS) { const t = BK.cardText({ id: c.id, up: false }), u = BK.cardText({ id: c.id, up: true }); ok(!/undefined|\{|[0-9]\.[0-9]|ばい半/.test(t + u) && t.length > 0, c.id + ' の 文が おかしい: ' + t); ok(c.up || c.type === 'sts', c.id + ' に きたえた 形が ない'); }
+for (const c of D.CARDS) { const t = BK.cardText({ id: c.id, up: false }), u = BK.cardText({ id: c.id, up: true }); ok(!/undefined|\{|[0-9]\.[0-9]|ばい半/.test(t + u) && t.length > 0, c.id + ' の 文が おかしい: ' + t); ok(c.up || c.type === 'sts' || c.type === 'crs', c.id + ' に きたえた 形が ない'); }
 // 4b) どの ふだも、1まいずつ 手もとに 入れて 出せる（きたえた 形も）。こわれない・ふだが 2つの 山に 入らない
 for (const c of D.CARDS) for (const up of [false, true]) for (const okAns of [true, false]) {
   const run = BK.newRun('one' + c.id), node = run.map.find(n => n.f === 1); BK.enter(run, node.id);

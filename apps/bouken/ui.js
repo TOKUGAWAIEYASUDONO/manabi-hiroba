@@ -67,7 +67,8 @@
     "もえる かまえ": "あたえる ダメージが 2ばい。でも うける ダメージも 2ばいに なる", "しずかな かまえ": "この かまえを やめる 時、ほしの ちから +2", "かまえを ぬける": "もえる かまえ・しずかな かまえを やめる",
     "こがたな": "コスト 0・4 ダメージ・1回きりの 小さな ふだ", "とっておける": "番が おわっても 手もとに のこる", "その番だけ": "番の おわりに 手もとに あると、この たたかいの あいだ きえる",
     "さいしょから 手もとに": "たたかいの はじめに かならず 引く", "ふせぎ": "よわらせる こうかを その 数だけ ふせぐ", "ぼんやり": "出せない ふだ。番の おわりに きえる", "すてる": "手もとから すて山へ おくる",
-    "X回": "X は、この ふだに つかった ほしの ちからの 数", "こうげき +": "こうげきの ダメージが その 数だけ ふえる", "ぜんいん": "いま いる てき みんな", "だれか": "てきの 中から くじで きまる", "よこく": "てきの 頭の 上に 出て いる、つぎに する こと" };
+    "X回": "X は、この ふだに つかった ほしの ちからの 数", "こうげき +": "こうげきの ダメージが その 数だけ ふえる", "ぜんいん": "いま いる てき みんな", "だれか": "てきの 中から くじで きまる", "よこく": "てきの 頭の 上に 出て いる、つぎに する こと",
+    "まもり +": "ふだで はる たてが その 数だけ ふえる", "けす": "この たたかいの あいだ もどって こない", "のぞく": "山ふだの 上の ふだを 見て、いらなければ すてられる", "かけら": "ほしの かけら。みせで つかう", "つぼみ": "コスト 2。はなを 山ふだに 入れる ふだ", "ひとすじの ひらめき": "コスト 0・2まい 引く・とっておける ふだ" };
   const KWRE = new RegExp("(" + Object.keys(KW).map(k => k.replace(/[+]/g, "\\$&")).join("|") + ")", "g");
   const kwOf = c => [...new Set(BK.cardText(c).match(KWRE) || [])];
   stage.addEventListener("click", e => { const k = e.target.closest(".kw"); if (k) { e.stopPropagation(); sfx("tap"); const w = k.getAttribute("aria-label") || k.textContent; toast(`${w}：${KW[w]}`, 4200); } }, true);
@@ -99,7 +100,7 @@
     return k === "X" ? '<small class="all">ぜんぶ</small>' : k == null ? "－" : k < d.cost ? `<i class="dn">${k}</i>` : k > d.cost ? `<i class="upc">${k}</i>` : k;
   }
   function cardEl(c, o) {
-    o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど", sts: "もやふだ" }[d.type];
+    o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど", sts: "もやふだ", crs: "おもり" }[d.type];
     const tx = cardTx(c, o.live);
     const e = el(`<div class="card ${d.type} ${c.up ? "up" : ""} ${o.static ? "static" : ""} ${q && !o.noUnit ? "" : "nounit"}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
       <div class="cost">${ART("i_cost")}<span>${costTx(c)}</span></div><div class="art ${d.pic ? "pic" : ""}">${d.pic ? `<img src="${IMG}cards/${d.id}.webp" alt="" draggable="false">` : ART(d.art)}</div>
@@ -271,13 +272,13 @@
   function idle() { if (!window.gsap || G.fast) return; $$(".unit img").forEach((im, i) => gsap.to(im, { y: i ? -9 : -6, duration: 1.1 + i * .17, yoyo: true, repeat: -1, ease: "sine.inOut", delay: i * .2 })); }
   const TIP = { str: "こうげきが 強く なって いる", weak: "へなへな：あたえる ダメージが へる（8なら 6に）", vuln: "すきだらけ：うける ダメージが ふえる（6なら 9に）", poison: "じわじわ：番の はじめに へる", thorns: "たたくと やりかえされる", renkama: "せいかいが つづく ほど こうげきが 強く なる", metal: "番の おわりに たてが ふえる", drawPlus: "まいばん 1まい 多く 引く", moyabarai: "もやカードを けすと たてが ふえる", count: "ふだを 3まい 出すと たてを はる" };
   const TAGIC = { str: "i_str", weak: "i_weak", vuln: "i_vuln", poison: "i_poison", thorns: "i_thorns", renkama: "chain", metal: "moon", drawPlus: "gift", moyabarai: "broom", count: "i_count" };
-  Object.assign(TIP, { demon: "番の はじめに こうげきが ふえる", doubleTap: "つぎの こうげきを 2回 おこなう", vigor: "つぎの こうげき 1回だけ ダメージが ふえる", accuracy: "こがたなの ダメージが ふえる", rupture: "ふだで じぶんの げんきが へると こうげきが ふえる", thousand: "ふだを 出すたび ぜんぶの てきに ダメージ", infBlades: "番の はじめに こがたなを 1まい もらう", rushdown: "もえる かまえに なると 2まい 引く", artifact: "ふせぎ：よわらせる こうかを ふせぐ", wrath: "もえる かまえ：あたえる ダメージも うける ダメージも 2ばい", calm: "しずかな かまえ：やめる 時に ほしの ちから +2", dbl: "この 番、こうげきの ダメージが 2ばい", choke: "ふだを 出すたび この てきの げんきが へる（この 番だけ）", mark: "この てきを こうげきするたび たてを はる" });
-  Object.assign(TAGIC, { demon: "i_up", doubleTap: "twin", vigor: "fire", accuracy: "spark", rupture: "i_str", thousand: "burst", infBlades: "spark", rushdown: "cards", artifact: "i_shield", wrath: "fire", calm: "moon", dbl: "twin", choke: "i_weak", mark: "i_shield" });
-  const POWNAME = { demon: "ぐんぐん つよく", doubleTap: "にどうち", vigor: "ためぢから", accuracy: "するどい こがたな", rupture: "きずの ちから", thousand: "ちりぢりの かぜ", infBlades: "こがたなの たば", rushdown: "いきおいの かまえ", artifact: "ふせぎ", next_energy: "つぎの 番 ちから +", next_draw: "つぎの 番 多く 引く", next_dbl: "つぎの 番 2ばい", next_wrath: "つぎの 番 もえる かまえ" };
+  Object.assign(TIP, { demon: "番の はじめに こうげきが ふえる", doubleTap: "つぎの こうげきを 2回 おこなう", vigor: "つぎの こうげき 1回だけ ダメージが ふえる", accuracy: "こがたなの ダメージが ふえる", rupture: "ふだで じぶんの げんきが へると こうげきが ふえる", thousand: "ふだを 出すたび ぜんぶの てきに ダメージ", infBlades: "番の はじめに こがたなを 1まい もらう", rushdown: "もえる かまえに なると 2まい 引く", dex: "ふだで はる たてが ふえる", envenom: "こうげきが 通ると じわじわを あたえる", fumes: "番の はじめに ぜんぶの てきに じわじわ", hymn: "番の はじめに ひかりの いちげきを もらう", establishment: "とっておいた ふだの コストが へる", masterReality: "作られる ふだが きたえた 形に なる", study: "番の おわりに ひとすじの ひらめきを 山ふだに 入れる", magnetism: "番の はじめに きょうつうの ふだを もらう", panache: "ふだを 5まい 出すたび ぜんぶの てきに ダメージ", sadistic: "てきを よわらせるたび ダメージ", omega: "番の おわりに ぜんぶの てきに ダメージ", bomb: "あと 何番かで ぜんぶの てきに ダメージ", noBlock: "ふだで たてを はれない", artifact: "ふせぎ：よわらせる こうかを ふせぐ", wrath: "もえる かまえ：あたえる ダメージも うける ダメージも 2ばい", calm: "しずかな かまえ：やめる 時に ほしの ちから +2", dbl: "この 番、こうげきの ダメージが 2ばい", choke: "ふだを 出すたび この てきの げんきが へる（この 番だけ）", mark: "この てきを こうげきするたび たてを はる" });
+  Object.assign(TAGIC, { dex: "i_shield", envenom: "i_poison", fumes: "i_poison", hymn: "spark", establishment: "moon", masterReality: "i_up", study: "gift", magnetism: "gift", panache: "burst", sadistic: "i_weak", omega: "burst", bomb: "i_count", noBlock: "i_weak", demon: "i_up", doubleTap: "twin", vigor: "fire", accuracy: "spark", rupture: "i_str", thousand: "burst", infBlades: "spark", rushdown: "cards", artifact: "i_shield", wrath: "fire", calm: "moon", dbl: "twin", choke: "i_weak", mark: "i_shield" });
+  const POWNAME = { demon: "ぐんぐん つよく", doubleTap: "にどうち", vigor: "ためぢから", accuracy: "するどい こがたな", rupture: "きずの ちから", thousand: "ちりぢりの かぜ", infBlades: "こがたなの たば", rushdown: "いきおいの かまえ", artifact: "ふせぎ", dex: "まもり +", envenom: "どくの はもの", fumes: "どくの けむり", hymn: "せんいの うた", establishment: "まちぼうけの わざ", masterReality: "つくる ほどの ちから", study: "まなびの ひ", magnetism: "ひきよせの ふえ", panache: "はなやかな ひとさし", sadistic: "いじわるの こころ", omega: "はな", bomb: "じかん ばくだん", strDown: "こうげき −", maxEnergy: "ほしの ちから −", next_energy: "つぎの 番 ちから +", next_draw: "つぎの 番 多く 引く", next_dbl: "つぎの 番 2ばい", next_wrath: "つぎの 番 もえる かまえ" };
   function syncTags() {
     const b = G.b; if (!b) return;
-    let t = ""; if (b.stance !== "none") t += tag(b.stance, ""); if (b.st.str) t += tag("str", (b.st.str > 0 ? "+" : "") + b.st.str); if (b.st.weak) t += tag("weak", b.st.weak); if (b.st.vuln) t += tag("vuln", b.st.vuln); if (b.dbl) t += tag("dbl", "");
-    for (const k of ["thorns", "renkama", "metal", "drawPlus", "moyabarai", "demon", "doubleTap", "vigor", "accuracy", "rupture", "thousand", "infBlades", "rushdown", "artifact"]) if (b.pow[k]) t += tag(k, k === "renkama" || k === "drawPlus" ? "" : b.pow[k]);
+    let t = ""; if (b.stance !== "none") t += tag(b.stance, ""); if (b.st.str) t += tag("str", (b.st.str > 0 ? "+" : "") + b.st.str); if (b.st.weak) t += tag("weak", b.st.weak); if (b.st.vuln) t += tag("vuln", b.st.vuln); if (b.dbl) t += tag("dbl", ""); if (b.st.dex) t += tag("dex", "+" + b.st.dex); if (b.noBlock > 0) t += tag("noBlock", b.noBlock); for (const bm of b.bombs) t += tag("bomb", bm.t);
+    for (const k of ["thorns", "renkama", "metal", "drawPlus", "moyabarai", "demon", "doubleTap", "vigor", "accuracy", "rupture", "thousand", "infBlades", "rushdown", "artifact", "envenom", "fumes", "hymn", "establishment", "masterReality", "study", "magnetism", "panache", "sadistic", "omega"]) if (b.pow[k]) t += tag(k, k === "renkama" || k === "drawPlus" ? "" : b.pow[k]);
     $("#p-tags").innerHTML = t; const hero = $(".unit.hero"); if (hero) hero.dataset.stance = b.stance;
   }
   const tag = (k, n) => `<button class="tag" data-tip="${TIP[k]}">${ic(TAGIC[k])}${n}</button>`;
@@ -390,8 +391,9 @@
     await runEvents(ev);
     while (G.b && G.b.pend) {
       const p = G.b.pend; syncBattle();
-      const uid = await new Promise(res => deckView(p.act === "discard" ? "どの ふだを すてる？" : "どの ふだを 山ふだの 上に おく？", "must", res, p.from === "hand" ? G.b.hand : G.b.disc));
-      sfx("card"); await runEvents(BK.choose(G.run, G.b, [uid]));
+      const title = { discard: "どの ふだを すてる？", top: "どの ふだを 山ふだの 上に おく？", exhaust: "どの ふだを けす？", toHand: "どの ふだを 手もとに 入れる？", bottomFree: "どの ふだを あとに まわす？", scry: "山ふだの 上の ふだ。いらない ふだを すてる？", gain: "どの ふだを もらう？" }[p.act];
+      const uid = await new Promise(res => deckView(title, p.opt ? "skip" : "must", res, p.cards || (p.from === "hand" ? G.b.hand : G.b.disc)));
+      sfx("card"); await runEvents(BK.choose(G.run, G.b, uid ? [uid] : []));
     }
   }
   const ePos = i => { const L = G.lay[i]; return { x: L.cx, y: L.feet - L.h * .62 }; };
@@ -429,11 +431,11 @@
       else if (x.t === "draw" || x.t === "discardHand") { if (!drew || x.t === "discardHand") { drew = x.t === "draw"; syncHandView(); await sleep(x.t === "draw" ? 120 : 200); } }
       else if (x.t === "moyaAdd") { const m = cardEl({ id: "moya", uid: 0 }, { noUnit: true }); m.style.left = "595px"; m.style.top = "210px"; m.style.zIndex = 16; stage.append(m); if (window.gsap && !G.fast) { await tw(m, { scale: 1.05, duration: .35, ease: "back.out(2)" }); await tw(m, { x: 650, y: 400, scale: .2, rotation: 40, opacity: .4, duration: .4, ease: "power2.in" }); } m.remove(); }
       else if (x.t === "moyaGone") { pop("もやが はれた！", 683, 330, "good"); sfx("gone"); await sleep(380); }
-      else if (x.t === "energy") { pop("ちから +" + x.n, 78, 500, "good sm"); await sleep(160); }
+      else if (x.t === "energy") { pop("ちから " + (x.n > 0 ? "+" : "") + x.n, 78, 500, x.n > 0 ? "good sm" : "sm"); await sleep(160); }
       else if (x.t === "turn") { if (x.n > 1) { sfx("turn"); await banner("じぶんの 番", 520); } }
       else if (x.t === "phase2") { await banner("フクロウが ほんきを 出した！", 1000); }
       else if (x.t === "steal") { if (x.n) { const p = ePos(x.who); pop("かけら -" + x.n, p.x, p.y - 30, "sm hurt"); await sleep(260); } }
-      else if (x.t === "kakera") { pop("かけらが もどった +" + x.n, 683, 300, "good"); await sleep(300); }
+      else if (x.t === "kakera") { pop("かけら +" + x.n, 683, 300, "good"); await sleep(300); }
       else if (x.t === "relic") { const R = BK.RELIC[x.id]; pop(R.name, HERO.cx, HERO.feet - 260, "sm good"); await sleep(200); }
     }
   }
@@ -461,12 +463,12 @@
   }
   /* cards を わたすと、その ふだ（山ふだ・すて山）を ならべる。ならびは しゅるいの 順（引く 順は 見せない） */
   function deckView(titleText, mode, cb, cards, note) {
-    const r = G.run, v = el(`<div class="veil" style="z-index:50"></div>`), s = el(`<div class="sheet paper deck" style="z-index:51"><h2>${titleText}</h2>${mode === "must" ? "" : '<button class="btn sm wd x" data-a="x">とじる</button>'}<div class="grid"></div></div>`);
+    const r = G.run, v = el(`<div class="veil" style="z-index:50"></div>`), s = el(`<div class="sheet paper deck" style="z-index:51"><h2>${titleText}</h2>${mode === "must" ? "" : mode === "skip" ? '<button class="btn sm wd x" data-a="skip">えらばない</button>' : '<button class="btn sm wd x" data-a="x">とじる</button>'}<div class="grid"></div></div>`);
     const list = (cards || r.deck).slice().sort((a, b) => a.id < b.id ? -1 : 1);
     if (note) $("h2", s).after(el(`<p class="dnote">${note}</p>`));
     if (!list.length) $(".grid", s).append(el(`<p class="dnone">いまは 0まい</p>`));
     list.forEach(c => { const w = el(`<div class="pickc" data-uid="${c.uid}"></div>`); const ok = !mode || (mode === "up" ? !c.up : true); const ce = cardEl(mode === "up" ? { id: c.id, uid: c.uid, up: true } : c, { static: true, noUnit: true }); if (!ok) ce.classList.add("off"); w.append(ce); $(".grid", s).append(w); });
-    s.addEventListener("click", e => { if (e.target.closest("[data-a=x]")) { v.remove(); s.remove(); return; } const p = e.target.closest(".pickc"); if (!p || !mode) return; const uid = +p.dataset.uid; if ($(".card", p).classList.contains("off")) return; v.remove(); s.remove(); cb(uid); });
+    s.addEventListener("click", e => { if (e.target.closest("[data-a=x]")) { v.remove(); s.remove(); return; } if (e.target.closest("[data-a=skip]")) { v.remove(); s.remove(); return cb(0); } const p = e.target.closest(".pickc"); if (!p || !mode) return; const uid = +p.dataset.uid; if ($(".card", p).classList.contains("off")) return; v.remove(); s.remove(); cb(uid); });
     stage.append(v, s);
   }
   function rest(n) {
