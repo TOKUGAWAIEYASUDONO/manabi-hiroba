@@ -74,7 +74,7 @@ for (const c of D.CARDS) { const t = BK.cardText({ id: c.id, up: false }), u = B
 for (const c of D.CARDS) for (const up of [false, true]) for (const okAns of [true, false]) {
   const run = BK.newRun('one' + c.id), node = run.map.find(n => n.f === 1); BK.enter(run, node.id);
   const { b } = BK.startBattle(run, node); const card = { id: c.id, uid: 7000, up: up && !!c.up }; if (c.id === 'kiribarai') card.x = 2;
-  b.hand.push(card); b.energy = 5; b.draw.length = Math.min(b.draw.length, c.req === 'drawEmpty' ? 0 : 99); if (c.req) b.hand = [card];
+  b.hand.push(card); b.energy = 5; b.kira = 9; b.draw.length = Math.min(b.draw.length, c.req === 'drawEmpty' ? 0 : 99); if (c.req) b.hand = [card];
   try {
     if (BK.canPlay(b, 7000)) { BK.play(run, b, 7000, 0, okAns); for (let w = 0; b.pend && w < 20; w++) BK.choose(run, b, b.pend.opts.slice(0, b.pend.n)); }
     else ok(c.cost == null, c.id + ' が 出せない');

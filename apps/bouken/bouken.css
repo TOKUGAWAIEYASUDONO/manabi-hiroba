@@ -355,3 +355,6 @@ svg { display: block; width: 100%; height: 100%; }
 .shiren button { width: 48px; height: 48px; border: 3px solid var(--ink); border-radius: 10px; background: var(--gold); font-family: var(--head); font-size: 28px; box-shadow: 0 4px 0 var(--ink); }
 .shiren .shs { display: flex; gap: 2px; } .shiren .shs i { width: 34px; height: 34px; opacity: .28; filter: grayscale(1); } .shiren .shs i.on { opacity: 1; filter: none; } .shiren .shs i.no { opacity: .1; } .shiren .shs svg { width: 100%; height: 100%; }
 .shiren .shx { display: flex; align-items: center; gap: 6px; margin-left: 8px; font-size: 18px; font-weight: 700; } .shiren .shx .ic { width: 30px; height: 30px; }
+/* タイプが 5つ いじょうの 時 */
+.tcards.many { gap: 14px; } .tcards.many .tcard { width: 240px; padding: 18px 8px; } .tcards.many .tcard b { font-size: 22px; } .tcards.many .tcard small { font-size: 15px; white-space: nowrap; } .tcards.many .tcard .tart { width: 160px; height: 160px; padding: 20px; }
+.tag.kira { background: #fff3a8; }

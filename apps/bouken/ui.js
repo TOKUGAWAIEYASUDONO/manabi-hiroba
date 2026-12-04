@@ -15,7 +15,7 @@
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const BK_D = window.BK_DATA;
   /* どんぐりで ひらいた もの（ためし版は ためし用の どんぐり）。ひらいた ものは まけても きえない */
-  const META = "bk_meta", TYPE_PRICE = { mamorite: 30, mahou: 40, tanken: 40 }, BOX_PRICE = 5;
+  const META = "bk_meta", TYPE_PRICE = { mamorite: 30, mahou: 40, tanken: 40, tsurugi: 50 }, BOX_PRICE = 5;
   const M = Object.assign({ don: 60, types: ["kenshi"], own: [], bring: {}, sou: 0, pity: null, toshi: 0, shiren: {}, top: {} }, lsGet(META, {}));
   const saveM = () => lsSet(META, M);
   const isRel = id => !!BK.RELIC[id];
@@ -240,7 +240,7 @@
     if (!M.types.includes(G.cls)) G.cls = "kenshi";
     base("bg-tou");
     stage.append(el(`<div class="screen sscr">${stepBar(0)}<h1 class="shead">タイプを えらぼう</h1>
-      <div class="tcards">${BK_D.CLASSES.map(k => { const open = M.types.includes(k.id), st = BK_D.STARTERS[k.id], n = BK_D.CARDS.filter(c => c.cls === k.id && c.rar >= 1 && c.rar <= 3).length;
+      <div class="tcards${BK_D.CLASSES.length > 4 ? " many" : ""}">${BK_D.CLASSES.map(k => { const open = M.types.includes(k.id), st = BK_D.STARTERS[k.id], n = BK_D.CARDS.filter(c => c.cls === k.id && c.rar >= 1 && c.rar <= 3).length;
         return `<button class="tcard paper ${k.id === G.cls ? "on" : ""} ${open ? "" : "lock"}" data-cls="${k.id}"><span class="tart">${ic(k.art)}</span><b>${k.name}</b><small>${k.text}</small><span class="tinfo">${ic("i_deck")}${n}しゅるい</span>${open ? `<span class="pk">${ART("i_check")}</span>` : `<em>${ic("acorn")}${TYPE_PRICE[k.id]}</em>`}</button>`; }).join("")}</div>
       <div class="shiren paper hide" id="shiren"></div>
       <button class="btn go next" data-a="next">つぎへ</button>${donHtml()}</div>`));
@@ -473,7 +473,9 @@
   Object.assign(TIP, { intang: "すけすけ：うける ダメージが 1に なる", frail: "ぐらぐら：ふだで はる たてが へる（8なら 6に）", corpse: "たおれると ほかの てきに ダメージ", wellLaid: "番の おわりに ふだを とっておける", wraith: "番の おわりに まもりが 1 へる" });
   Object.assign(TAGIC, { intang: "moon", frail: "i_weak", corpse: "burst", wellLaid: "bookmark", wraith: "moon" });
   Object.assign(TIP, { regen: "いやし：番の おわりに げんきが もどる（1ずつ へる）" }); Object.assign(TAGIC, { regen: "heart" });
-  const POWNAME2 = { regen: "いやし", wellLaid: "よういの いい ひと", wraith: "すきとおる からだ", intang: "すけすけ", frail: "ぐらぐら", corpse: "ばくはつの しるし", combust: "じばくの ほのお", corruption: "むりょうの くふう", darkEmbrace: "手ばなしの めぐみ", evolve: "もやの かて", fireBreath: "もやの ほのお", focus: "まりょく", mantra: "いのり", divine: "ほしの かまえ", mato: "まと", shirushi: "しるし", energyPlus: "ひっしの かまえ", brutality: "ちからの めざめ", tools: "したくの たしなみ", biased: "かたよる ひらめき", creative: "ひらめきの たね", echo: "こだまの すがた", electro: "ひろがる いなずま", heatsinks: "ねつ にがし", hello: "ごあいさつ ふだ", loop: "ぐるぐる めぐり", static: "せいでんき", storm: "あらしの まえぶれ", deva: "ほしあかりの すがた", devotion: "まいにちの いのり", foresight: "さきを よむ め", likeWater: "みずの ごとく", nirvana: "さとりの ひとみ" };
+  Object.assign(TIP, { kira: "きらめき：ふだを 出すのに つかう。番が おわっても のこる", forge: "ひかりの つるぎの ダメージが ふえて いる", genesis: "ふだを 作るたび こうげき +1", kiraBoom: "きらめきが うごくたび ぜんいんに ダメージ", kiraShield: "きらめきを つかうたび たて", autoForge: "番の はじめに つるぎを みがく", kiraTurn: "番の はじめに きらめきが ふえる", gaze: "こうげきした てきの こうげきが この 番だけ へる", spin: "ほしの ちからを 4 つかうたび +1", dot: "5まい 出すと つぎの 番に 多く 引く", parry: "ひかりの つるぎを 出すと たても はる", makeBlock: "ふだを 作るたび たて", bonusKakera: "たたかいの あと ほしの かけらが ふえる", bladeAll: "ひかりの つるぎが ぜんいんに あたる", bladeTwice: "ひかりの つるぎが 2回 あたる", royal: "番の はじめに 1まい 引いて 1まい けす", voidForm: "まいばん はじめの 2まいが コスト 0", reflect: "この 番 ふせいだ ダメージを かえす" });
+  Object.assign(TAGIC, { kira: "stars", forge: "bigsword", genesis: "i_str", kiraBoom: "burst", kiraShield: "shield", autoForge: "bigsword", kiraTurn: "stars", gaze: "eye", spin: "stars", dot: "cards", parry: "shieldcard", makeBlock: "shield", bonusKakera: "purse", bladeAll: "bigsword", bladeTwice: "bigsword", royal: "cards", voidForm: "moon", reflect: "thorn" });
+  const POWNAME2 = { forge: "つるぎを みがいた", genesis: "つくる ほど つよく", kiraBoom: "きらめき ばくはつ", kiraShield: "ほしの こ", autoForge: "じどう みがき", kiraTurn: "はじまりの ひかり", gaze: "おうの まなざし", spin: "ぐるぐる めぐる", dot: "ちいさな あおい てん", parry: "うけながし", makeBlock: "つくる たて", bonusKakera: "おまけの かけら", bladeAll: "さがす ひかり", bladeTwice: "つるぎの けんじゃ", royal: "ぜいたくな 王", voidForm: "からっぽの かたち", reflect: "はねかえしの たて", regen: "いやし", wellLaid: "よういの いい ひと", wraith: "すきとおる からだ", intang: "すけすけ", frail: "ぐらぐら", corpse: "ばくはつの しるし", combust: "じばくの ほのお", corruption: "むりょうの くふう", darkEmbrace: "手ばなしの めぐみ", evolve: "もやの かて", fireBreath: "もやの ほのお", focus: "まりょく", mantra: "いのり", divine: "ほしの かまえ", mato: "まと", shirushi: "しるし", energyPlus: "ひっしの かまえ", brutality: "ちからの めざめ", tools: "したくの たしなみ", biased: "かたよる ひらめき", creative: "ひらめきの たね", echo: "こだまの すがた", electro: "ひろがる いなずま", heatsinks: "ねつ にがし", hello: "ごあいさつ ふだ", loop: "ぐるぐる めぐり", static: "せいでんき", storm: "あらしの まえぶれ", deva: "ほしあかりの すがた", devotion: "まいにちの いのり", foresight: "さきを よむ め", likeWater: "みずの ごとく", nirvana: "さとりの ひとみ" };
   const POWNAME = { demon: "ぐんぐん つよく", doubleTap: "にどうち", vigor: "ためぢから", accuracy: "するどい こがたな", rupture: "きずの ちから", thousand: "ちりぢりの かぜ", infBlades: "こがたなの たば", rushdown: "いきおいの かまえ", artifact: "ふせぎ", dex: "まもり +", envenom: "どくの はもの", fumes: "どくの けむり", hymn: "せんいの うた", establishment: "まちぼうけの わざ", masterReality: "つくる ほどの ちから", study: "まなびの ひ", magnetism: "ひきよせの ふえ", panache: "はなやかな ひとさし", sadistic: "いじわるの こころ", omega: "はな", bomb: "じかん ばくだん", barricade: "たての とりで", feelNoPain: "手ばなしの たて", juggernaut: "たての とつげき", afterImage: "のこりかげ", buffer: "みがわりの まく", bufferUse: "ふせいだ！", fortress: "こころの とりで", repair: "ねむりの なおし", rage: "いかりの たて", strDown: "こうげき −", maxEnergy: "ほしの ちから −", next_energy: "つぎの 番 ちから +", next_draw: "つぎの 番 多く 引く", next_dbl: "つぎの 番 2ばい", next_wrath: "つぎの 番 もえる かまえ" };
   function syncTags() {
     const b = G.b; if (!b) return;
@@ -482,6 +484,9 @@
     if (b.focus) t += tag("focus", (b.focus > 0 ? "+" : "") + b.focus); if (b.mantra) t += tag("mantra", b.mantra + "/10");
     for (const k of ["energyPlus", "brutality", "tools", "biased", "creative", "echo", "electro", "heatsinks", "hello", "loop", "static", "storm", "deva", "devotion", "foresight", "likeWater", "nirvana", "combust", "corruption", "darkEmbrace", "evolve", "fireBreath", "wellLaid", "wraith", "regen"]) if (b.pow[k]) t += tag(k, ["electro", "echo", "creative", "hello", "tools", "corruption", "darkEmbrace"].includes(k) ? "" : b.pow[k]);
     if (b.st.intang) t += tag("intang", b.st.intang); if (b.st.frail) t += tag("frail", b.st.frail);
+    if (b.cls === "tsurugi" || b.kira) t = `<button class="tag kira" data-tip="${TIP.kira}">${ic("stars")}${b.kira}</button>` + t; if (b.forge) t += tag("forge", "+" + b.forge);
+    for (const k of ["genesis", "kiraBoom", "kiraShield", "autoForge", "kiraTurn", "gaze", "spin", "dot", "parry", "makeBlock", "bonusKakera", "bladeAll", "bladeTwice", "royal", "voidForm"]) if (b.pow[k]) t += tag(k, ["bladeAll", "bladeTwice", "royal", "voidForm"].includes(k) ? "" : b.pow[k]);
+    if (b.reflect) t += tag("reflect", "");
     const ob = $("#p-orbs"); if (ob) ob.innerHTML = b.cls === "mahou" || b.orbs.length ? Array.from({ length: Math.max(b.slots, b.orbs.length) }, (_, i) => { const o = b.orbs[i]; return o ? `<button class="hd" data-tip="${TIP["orb" + o.k]}">${ART("orb" + o.k)}${o.k === "D" ? `<b>${o.v}</b>` : ""}</button>` : `<i class="hd none"></i>`; }).join("") : "";
     $("#p-tags").innerHTML = t; const hero = $(".unit.hero"); if (hero) hero.dataset.stance = b.stance;
   }
@@ -595,7 +600,7 @@
     await runEvents(ev);
     while (G.b && G.b.pend) {
       const p = G.b.pend; syncBattle();
-      const title = { discard: "どの ふだを すてる？", top: "どの ふだを 山ふだの 上に おく？", exhaust: "どの ふだを けす？", toHand: "どの ふだを 手もとに 入れる？", bottomFree: "どの ふだを あとに まわす？", scry: "山ふだの 上の ふだ。いらない ふだを すてる？", gain: "どの ふだを もらう？", nightmare: "どの ふだを ふやす？", recycle: "どの ふだを けす？", topFree: "どの ふだを 山ふだの 上に おく？", toHandRetain: "どの ふだを とっておく？", keep: "どの ふだを とっておく？", twice: "どの ふだを 2回 つかう？", wish: "どの ねがいに する？", upOne: "どの ふだを きたえる？", copy: "どの ふだを ふやす？" }[p.act];
+      const title = { discard: "どの ふだを すてる？", top: "どの ふだを 山ふだの 上に おく？", exhaust: "どの ふだを けす？", toHand: "どの ふだを 手もとに 入れる？", bottomFree: "どの ふだを あとに まわす？", scry: "山ふだの 上の ふだ。いらない ふだを すてる？", gain: "どの ふだを もらう？", nightmare: "どの ふだを ふやす？", recycle: "どの ふだを けす？", topFree: "どの ふだを 山ふだの 上に おく？", toHandRetain: "どの ふだを とっておく？", keep: "どの ふだを とっておく？", twice: "どの ふだを 2回 つかう？", thrice: "どの ふだを 3回 つかう？", morph: "どの ふだを かえる？", wish: "どの ねがいに する？", upOne: "どの ふだを きたえる？", copy: "どの ふだを ふやす？" }[p.act];
       const uid = await new Promise(res => deckView(title, p.opt ? "skip" : "must", res, p.cards || (p.from === "hand" ? G.b.hand : G.b.disc)));
       sfx("card"); await runEvents(BK.choose(G.run, G.b, uid ? [uid] : []));
     }
@@ -639,6 +644,7 @@
       else if (x.t === "potion") { pop(BK.POTION[x.id].name + "を もらった", 683, 300, "good"); syncBins(); await sleep(300); }
       else if (x.t === "noBlock") { pop("たてを はれない", HERO.cx, HERO.feet - 230, "sm"); await sleep(200); }
       else if (x.t === "orb") { if (x.k) sfx(x.fire ? "hit" : "block"); syncTags(); await sleep(x.k ? 180 : 0); }
+      else if (x.t === "kira") { pop("きらめき " + (x.n > 0 ? "+" : "") + x.n, 78, 440, x.n > 0 ? "good sm" : "sm"); syncTags(); await sleep(140); }
       else if (x.t === "energy") { pop("ちから " + (x.n > 0 ? "+" : "") + x.n, 78, 500, x.n > 0 ? "good sm" : "sm"); await sleep(160); }
       else if (x.t === "turn") { if (x.n > 1) { sfx("turn"); await banner("じぶんの 番", 520); } }
       else if (x.t === "phase2") { await banner("フクロウが ほんきを 出した！", 1000); }
