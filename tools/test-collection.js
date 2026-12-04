@@ -542,16 +542,17 @@ t("アバター：自分の 子は もっている子だけ。きめていなけ
 });
 /* ---------- v3.3：きせかえ（Qalc 合体 段階4。どんぐりで 買う・学びで もらう） ---------- */
 const kzState = () => { const S = mkState(); S.ac.e = 200; S.ac.s = 0; return S; };
-t("きせかえ：品の表（ぼうし17・もちもの16・はいけい11・しょうごう19：うち6つは やりこみの じっせきで、12こは たんけんの ボスから、1つは クラスの 1位で、3つは レアボスを おいはらった 数で もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
+t("きせかえ：品の表（ぼうし28・もちもの27・はいけい21・しょうごう25：2026-12-04 に 38こ 足した。うち6つは やりこみの じっせきで、12こは たんけんの ボスから、1つは クラスの 1位で、3つは レアボスを おいはらった 数で もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
   const by = sl => C.KZ.filter(k => k.s === sl).length;
-  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [17, 16, 11, 19]);
+  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [28, 27, 21, 25]);
   assert.strictEqual(new Set(C.KZ_IDS).size, C.KZ_IDS.length);
   assert(C.KZ_IDS.length <= 1294, "番号＋1 が 2字に 入る");
   for (const k of C.KZ) {
     assert(/^[hpbt]-[a-z0-9]+$/.test(k.id) && k.id.length <= 16 && k.id[0] === k.s, k.id);
     assert(!!k.price !== !!k.un, k.id + "：買う物か もらう物の どちらか");
     if (k.price) assert(Number.isInteger(k.price) && k.price >= 1 && k.price <= 20, k.id);
-    if (k.un) assert((["can", "st", "nk", "cls", "rk"].includes(k.un[0]) && Number.isInteger(k.un[1])) || (k.un[0] === "bz" && C.BZ_IDS.includes(k.un[1])) || (k.un[0] === "ach" && C.YA_ACH.some(a => a.id === k.un[1])), k.id);
+    if (k.r) assert([2, 3, 4, 5].includes(k.r) && !!k.un, k.id + "：レア度を 決める のは もらう物だけ（まぼろし は 買えない）");
+    if (k.un) assert((["can", "st", "nk", "cls", "rk", "pd", "nka", "sb", "cr", "ra"].includes(k.un[0]) && Number.isInteger(k.un[1])) || (k.un[0] === "bk" && /^(f\d+|t\d+)$/.test(k.un[1])) || (k.un[0] === "bz" && C.BZ_IDS.includes(k.un[1])) || (k.un[0] === "ach" && C.YA_ACH.some(a => a.id === k.un[1])), k.id);
     if (k.s === "b") assert(Array.isArray(k.bg) && k.bg.length >= 2 && k.bg.every(c => /^#[0-9a-f]{6}$/.test(c)), k.id);
     for (const ch of k.ch) { const cp = ch.codePointAt(0); assert(cp < 0x1FA70 || cp === 0xFE0F, k.id + " " + cp.toString(16)); }   // 1FA70〜（Unicode 12 の後半〜）は つかわない
   }
@@ -559,6 +560,20 @@ t("きせかえ：品の表（ぼうし17・もちもの16・はいけい11・�
   assert(cheap >= 8 && mid >= 8, "はじめの 1つが 1〜2日で 買える 値段が 多い");
   assert(C.KZ.filter(k => k.un).length >= 8, "買わなくても もらえる物が ある");
   assert(Math.min(...C.KZ.filter(k => k.price).map(k => k.price)) <= C.GIFT, "はじめの 5こで 1つ 買える");
+});
+t("きせかえ：2026-12-04 に 足した もらう物（あそんだ 日・すがたの 数・なかま ぜんいん・おうかん・1つの 単元の レアボス・たからの みち 25/30/50・ぼうけんたいは まだ もらえない）", () => {
+  const S = kzState();
+  S.pd = 29; assert(!C.kzHas(S, "t-pd30")); S.pd = 30; assert(C.kzHas(S, "t-pd30")); assert(!C.kzHas(S, "h-pd100"));
+  S.sb.o = C.SB_IDS.slice(0, 4); S.sb.c = S.sb.o[0]; assert(!C.kzHas(S, "t-sb5")); S.sb.o.push(C.SB_IDS[4]); assert(C.kzHas(S, "t-sb5"));
+  assert(!C.kzHas(S, "b-nka")); for (const id of C.MK_IDS) S.mk.own[id] = { d: D, p: 9, ld: D, k: 0, v: 0 }; assert(C.kzHas(S, "b-nka"));
+  S.bz.c = [7, 7, 7, 7, 7, 3]; assert(!C.kzHas(S, "t-crown")); S.bz.c[5] = 7; assert(C.kzHas(S, "t-crown"));
+  S.bz.k = { "u:a": 31, "u:b": 1 }; assert.strictEqual(C.bzRareAll(S), 5); assert(!C.kzHas(S, "t-rall")); S.bz.k["u:a"] = 63; assert(C.kzHas(S, "t-rall"));
+  for (let i = 0; i < 50; i++) S.bz.k["u:x" + i] = 1;
+  assert(C.kzHas(S, "p-rk25") && C.kzHas(S, "h-rk30") && C.kzHas(S, "p-rk50"));
+  const g = C.bzRareGift(S); assert(g.some(r => r.kz === "p-rk50")); assert(S.bz.kg < 4096); assert.strictEqual(C.clean(JSON.parse(JSON.stringify(S)), D).bz.kg, S.bz.kg, "9だんめも のこる");
+  for (const id of ["p-bk10", "b-bk30", "h-bk50", "b-bkt3"]) assert(!C.kzHas(S, id), id + "：ぼうけんたいは まだ");
+  assert(!C.kzBuy(S, "b-st1000"), "まぼろしは 買えない");
+  const S2 = C.clean(JSON.parse(JSON.stringify(S)), D), B = C.hrParse(C.hrMake(S2)); assert(B && B.kp && B.kp.z.includes("p-rk50") && B.kp.z.includes("t-rall"), "バックアップに 入る");
 });
 t("きせかえ：買う（どんぐりが へる・二重に 買えない・足りないと 買えない・もらう物は 買えない・まなびっこが いないと 買えない）", () => {
   const S = kzState();
@@ -658,7 +673,7 @@ t("きせかえ：値段の すじみち（はじめの 5こ＋1日1〜3こで�
   assert(prices[0] <= C.GIFT);                                           // 1日め：はじめの 5こで 1つ
   const week = C.GIFT + 7 * 2; let n = 0, m = week; for (const p of prices) if (p <= m) { m -= p; n++; }
   assert(n >= 3 && n <= 7, "1日 2こなら 1週間で 3〜7こ（" + n + "）");
-  assert(C.KZ_PRICE_TOTAL >= 150 && C.KZ_PRICE_TOTAL <= 300, "ぜんぶで " + C.KZ_PRICE_TOTAL);
+  assert(C.KZ_PRICE_TOTAL >= 150 && C.KZ_PRICE_TOTAL <= 450, "ぜんぶで " + C.KZ_PRICE_TOTAL);
 });
 /* やりこみ（v3.4）：日を またがない。やれば やるほど その日の うちに 進む */
 t("やりこみ：単元の ランクは ★から きまる（★1つ→1・いつもの★2→2・いつもの★3→3・★9こ→4）。シールの きまりは もう 使わない", () => {
@@ -838,10 +853,10 @@ t("レアボスを おいはらった 数の ごほうび（たからの みち�
   assert.strictEqual(C.bzRareWin(L, "u:m3-kuku", 0), true); assert.strictEqual(C.bzRareN(L), 2, "前の 1回ぶんが その 単元の 記録に かわる"); assert.strictEqual(C.bzRareWin(L, "u:m3-wari", 0), true); assert.strictEqual(C.bzRareN(L), 3);
   /* こわれた 記録 */
   const D = JSON.parse(JSON.stringify(S)); D.bz.k = { "u:ok": 5, "x:bad": 3, "u:big": 9e9, "u:zero": 0, "u:<s>": 1, "u:neg": -2 }; D.bz.kg = 999;
-  const Dc = C.clean(D, 100).bz; assert(Object.keys(Dc.k).every(k => /^u:[a-z]+$/.test(k) && Dc.k[k] >= 1 && Dc.k[k] <= 63), JSON.stringify(Dc.k)); assert.strictEqual(Dc.k["u:ok"], 5); assert(!("x:bad" in Dc.k) && !("u:zero" in Dc.k) && !("u:<s>" in Dc.k)); assert(Dc.kg >= 0 && Dc.kg <= 63);
+  const Dc = C.clean(D, 100).bz; assert(Object.keys(Dc.k).every(k => /^u:[a-z]+$/.test(k) && Dc.k[k] >= 1 && Dc.k[k] <= 63), JSON.stringify(Dc.k)); assert.strictEqual(Dc.k["u:ok"], 5); assert(!("x:bad" in Dc.k) && !("u:zero" in Dc.k) && !("u:<s>" in Dc.k)); assert(Dc.kg >= 0 && Dc.kg <= 4095);
   /* 段の 表：数は ふえる 順・どんぐりか きせかえの どちらか・きせかえは 表に ある */
   C.BZ_RK.forEach((r, i) => { assert(i === 0 || r.n > C.BZ_RK[i - 1].n); assert(!!r.dg !== !!r.kz); if (r.kz) { const k = C.KZ.find(x => x.id === r.kz); assert(k && k.un[0] === "rk" && k.un[1] === r.n, r.kz); } });
-  assert(C.BZ_RK.length <= 6, "kg は 6ビット");
+  assert(C.BZ_RK.length <= 12, "kg は 12ビット");
 });
 t("じぶんの まなびっこ（素体）：はじめは ランダムで 1たい・どんぐり 10こで えらんで 買う・きせかえを つける・こわれた 記録は 空", () => {
   assert.strictEqual(C.SB_IDS.length, 16); assert.strictEqual(new Set(C.SB_IDS).size, 16);
