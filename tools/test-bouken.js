@@ -43,9 +43,10 @@ function botRun(seed, acc, opt) {
 }
 
 if (process.argv.includes('--sim')) {
+  const cls = (process.argv.find(a => a.startsWith('--cls=')) || '--cls=kenshi').slice(6);
   for (const easy of [false, true]) for (const acc of [1, 0.9, 0.8, 0.65, 0.5]) {
     let win = 0, fl = 0, hp = 0, turns = 0, bt = 0; const N = 400;
-    for (let i = 0; i < N; i++) { const r = botRun('sim' + i, acc, { easy }); if (r.over === 'win') { win++; hp += r.hp; } fl += r.floor; turns += r.stats.turns; bt += r.stats.battles; }
+    for (let i = 0; i < N; i++) { const r = botRun('sim' + i, acc, { easy, cls }); if (r.over === 'win') { win++; hp += r.hp; } fl += r.floor; turns += r.stats.turns; bt += r.stats.battles; }
     console.log(`${easy ? 'やさしい' : 'ふつう　'} せいかい${Math.round(acc * 100)}%  クリア ${(win / N * 100).toFixed(0)}%  へいきん ${(fl / N).toFixed(1)}かい  クリア時の げんき ${(hp / Math.max(1, win)).toFixed(0)}  1たたかい ${(turns / bt).toFixed(1)}番`);
   }
   process.exit(0);
@@ -99,6 +100,8 @@ for (const rl of D.RELICS) {
       ok(b.over, rl.id + '：たたかいが おわらない'); if (b.over === 'win') BK.rewards(run, b); ok(Number.isFinite(run.hp) && Number.isFinite(run.kakera), rl.id + '：数が おかしい'); }
   } catch (e) { ok(false, rl.id + ' で こわれた: ' + e.message); }
 }
+// 4e) タイプ：どの タイプでも 通して あそべる・はじめの ふだが ある
+for (const k of D.CLASSES) { ok(D.STARTERS[k.id] && D.STARTERS[k.id].every(id => BK.CARD[id]), k.id + ' の はじめの ふだが ない'); for (let i = 0; i < 12; i++) { const r = botRun('cls' + k.id + i, 0.85, { cls: k.id }); ok(r.cls === k.id && r.over, k.id + ' の ぼうけんが おわらない'); } }
 // 5) まけたら おわり・せいかい 100% の ロボットは よく かつ／50% だと むずかしい
 { let w1 = 0, w5 = 0; for (let i = 0; i < 150; i++) { if (botRun('t' + i, 1).over === 'win') w1++; if (botRun('t' + i, 0.5).over === 'win') w5++; }
   console.log(`ロボット 150回：せいかい100% → クリア ${w1}、50% → クリア ${w5}`); ok(w1 > w5, '正しく 答えても とくに ならない'); }

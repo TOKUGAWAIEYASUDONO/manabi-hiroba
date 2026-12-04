@@ -8,6 +8,12 @@
      target: one（てきを 1ぴき えらぶ）/ all / self / rand。 up: きたえた 時に 上書きする もの */
   /* ふだは cards.js（一覧表から 作った もの） */
   const CARDS = root.BK_CARDS.list, STARTER = root.BK_CARDS.starter;
+  /* タイプ。はじめの ふだが ちがい、ごほうびに 出る ふだも その タイプ＋きょうつう */
+  const STARTERS = root.BK_CARDS.starters;
+  const CLASSES = [
+    { id: "kenshi", name: "ほしの けんし", text: "こうげきで おしきる", art: "bigsword" },
+    { id: "mamorite", name: "ほしの まもりて", text: "たてを かさねて はねかえす", art: "bigshield" },
+  ];
 
   /* てき。img: もやの 絵（normal / boss）。hue・size で 見分ける。moves は 上から じゅんに くり返す（first は はじめだけ）。
      atk こうげき（n × times）/ block たて / str ちからを ためる / weak・vuln こちらを よわらせる / sleep ねむる / steal かけらを とる */
@@ -144,5 +150,5 @@
     { id: "ishi", name: "ふしぎな 石", art: "stone", a: { label: "ふだを あずける", text: "ふだを 1まい へらす", fx: { remove: 1 } }, b: { label: "さわる", text: "げんきの 上が +5", fx: { maxhp: 5 } } },
   ];
 
-  root.BK_DATA = { POTIONS, CARDS, STARTER, ENEMIES, ENCOUNTERS, RELICS, EVENTS };
+  root.BK_DATA = { STARTERS, CLASSES, POTIONS, CARDS, STARTER, ENEMIES, ENCOUNTERS, RELICS, EVENTS };
 })(typeof window !== "undefined" ? window : globalThis);
