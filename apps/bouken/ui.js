@@ -67,7 +67,7 @@
     o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど" }[d.type];
     const tx = BK.cardText(c).replace(/(\d+)/g, "<b>$1</b>").split("。").filter(Boolean).map(x => `<div>${x}</div>`).join("");
     const e = el(`<div class="card ${d.type} ${c.up ? "up" : ""} ${o.static ? "static" : ""}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
-      <div class="cost">${ART("i_star")}<span>${d.cost}</span></div><div class="art">${ART(d.art)}</div>
+      <div class="cost">${ART("i_cost")}<span>${d.cost}</span></div><div class="art">${ART(d.art)}</div>
       <div class="nm ${d.name.length > 9 ? "long" : ""}">${d.name}</div><div class="ty">${ty}</div>
       <div class="tx ${plainLen(tx) > 20 ? "long" : ""}">${tx}</div>${q && !o.noUnit ? `<div class="un">${unitName(q.unit, 12)}</div>` : ""}</div>`);
     return e;

@@ -63,6 +63,7 @@
     // しるし
     i_heart: S('<path d="M32 56C12 42 6 32 6 22a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 10-6 20-26 34z" fill="#ff6b7d"/>', 4),
     i_star: S(star(32, 33, 26), 4),
+    i_cost: S(star(32, 32, 31, "#f2b632", 22) + '<circle cx="32" cy="32" r="18" fill="#ffe27a" stroke-width="2.5"/>', 3.5),
     i_orb: S('<circle cx="32" cy="32" r="28" fill="#f2b632"/><circle cx="32" cy="32" r="21" fill="#ffe27a" stroke-width="2"/>' + star(32, 13, 6, "#fff", 2.8) + '<path d="M14 40a20 20 0 0 0 10 10" stroke="#fff" stroke-width="3"/>', 3),
     i_shield: S(shield("", "#7fd9e6"), 4),
     i_str: S('<path d="M32 5c7 12 19 18 19 33a19 19 0 0 1-38 0c0-8 6-12 8-20 4 4 6 6 6 11 3-8 3-16 5-24z" fill="#ff8a3d"/>', 4),

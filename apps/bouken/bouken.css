@@ -100,8 +100,8 @@ svg { display: block; width: 100%; height: 100%; }
 .card .art::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 120%, rgba(255,255,255,.5) 0 40%, transparent 41%), repeating-conic-gradient(from 0deg at 50% 110%, rgba(255,255,255,.14) 0 9deg, transparent 9deg 18deg); }
 .card .art svg { position: relative; width: 74px; height: 74px; }
 .card.skl .art { background: var(--teal); } .card.pow .art { background: var(--gold); } .card.moya .art { background: var(--moya); }
-.card .cost { position: absolute; left: -14px; top: -14px; width: 50px; height: 50px; z-index: 2; }
-.card .cost span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 22px; padding-top: 4px; }
+.card .cost { position: absolute; left: -18px; top: -18px; width: 58px; height: 58px; z-index: 2; }
+.card .cost span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 24px; line-height: 1; padding: 0 0 2px 0; }
 .card .nm { position: absolute; left: 4px; right: 4px; top: 105px; height: 26px; font-family: var(--head); font-size: 17px; line-height: 26px; white-space: nowrap; }
 .card .nm.long { font-size: 14px; letter-spacing: -.5px; }
 .card .ty { position: absolute; left: 0; right: 0; top: 131px; font-size: 13px; font-weight: 700; color: var(--red2); }
