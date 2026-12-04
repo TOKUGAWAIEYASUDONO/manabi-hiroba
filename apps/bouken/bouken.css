@@ -370,3 +370,13 @@ svg { display: block; width: 100%; height: 100%; }
 .tcards.n7 { gap: 10px; } .tcards.n7 .tcard { width: 178px; padding: 18px 4px; } .tcards.n7 .tcard b { font-size: 17px; } .tcards.n7 .tcard small { font-size: 12px; white-space: normal; text-align: center; } .tcards.n7 .tcard .tart { width: 130px; height: 130px; padding: 16px; } .tcards.n7 .tcard .tinfo { font-size: 15px; }
 /* ふし（ポン・ドン・ピ） */
 .tag.mel { padding: 0 9px; } .tag.mel.pon { background: #cfeeff; } .tag.mel.don { background: #ffd9c2; } .tag.mel.pi { background: #e4f7c4; }
+/* たたかいの 前の 単元えらび（2つから 1つ） */
+.ugate .tcards { top: 214px; gap: 56px; }
+.sscr .tcard.ucard { width: 470px; height: 300px; padding: 30px 26px 24px; gap: 14px; justify-content: flex-start; }
+.ucard .sj { flex: none; min-width: 132px; height: 48px; padding: 0 16px; border: 4px solid var(--ink); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 22px; background: #ffd9a0; }
+.ucard .sj.kokugo { background: #ffc2dc; } .ucard .sj.rika { background: #b9eaa0; } .ucard .sj.shakai { background: #ffe27a; } .ucard .sj.eigo { background: #b7d9ff; }
+.tcard.ucard b { font-size: 36px; line-height: 1.3; white-space: normal; text-align: center; margin: auto 0; }
+.ucard > .ic { position: absolute; right: -20px; bottom: -22px; width: 84px; height: 84px; transform: rotate(8deg); filter: drop-shadow(0 4px 0 var(--ink)); }
+.ucard:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--ink); }
+.tryg { position: absolute; right: 12px; bottom: 12px; z-index: 19; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink); background: rgba(255,255,255,.7); border: 2px dashed var(--ink); border-radius: 8px; padding: 4px 8px; }
+.tryg button { width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 700; font-size: 18px; color: var(--ink); } .tryg button.on { background: var(--gold); }
