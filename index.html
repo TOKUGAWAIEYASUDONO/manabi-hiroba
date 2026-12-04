@@ -1621,6 +1621,20 @@ body[data-sg="s"] .sgsel h2{color:#fff;text-shadow:0 2px 0 #1b1530}body[data-sg=
 .tn-n.on .tn-nm,.tn-n:focus-visible .tn-nm{background:#ffd43b}.tn-n:focus{outline:none}
 .tn-n.rp .tn-nm{border-color:#c98a12;background:#fff3b8}
 .tn-ok{position:absolute;right:14%;top:12%;width:30px;height:30px;border-radius:50%;background:#2e9b5b;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;border:3px solid #fff}
+.tn-rk{position:absolute;z-index:3;left:10px;bottom:12px;display:flex;align-items:center;gap:6px;min-height:64px;padding:4px 14px 4px 6px;font:inherit;color:var(--ink);cursor:pointer;background:linear-gradient(#e9c98f,#c99a55);border:4px solid var(--edge);border-radius:14px;box-shadow:0 6px 0 var(--edge),0 10px 14px rgba(0,0,0,.25)}
+.tn-rk:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge)}.tn-rki{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 0 6px #ffe066)}.tn-rk b{font-family:var(--gf);font-weight:400;font-size:26px}
+.tn-rkx{display:grid;justify-items:center;margin-left:8px;padding-left:10px;border-left:3px dashed rgba(90,51,6,.45)}.tn-rkx img{width:44px;height:36px;object-fit:contain}.tn-rkx small{font-weight:800;font-size:13px;line-height:1}
+.tn-rkh{display:flex;align-items:center;gap:10px;margin:2px 0 14px}.tn-rkh img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 0 8px #ffe066)}.tn-rkh b{font-family:var(--gf);font-weight:400;font-size:44px;line-height:1}.tn-rkh span{margin-left:auto;font-family:var(--gf);font-size:18px;background:#fff;border:3px solid var(--edge);border-radius:12px;padding:4px 12px;transform:rotate(-2deg);box-shadow:0 3px 0 var(--edge)}
+.tn-rkw{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px 0 4px}
+.tn-rkl{position:absolute;left:4%;right:4%;top:34px;height:10px;border-radius:6px;background:#d9c9a8;border:2px solid var(--edge)}.tn-rkl::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);border-radius:4px;background:repeating-linear-gradient(90deg,#ffc83d 0 10px,#f2a81d 10px 20px)}
+.tn-rkc{position:relative;display:grid;justify-items:center;gap:2px}.tn-rkc>img{width:100%;max-width:64px;height:56px;object-fit:contain;filter:grayscale(.7) opacity(.75)}.tn-rkc.ok>img,.tn-rkc.cur>img{filter:none}.tn-rkc.cur>img{transform:scale(1.18)}
+.tn-rkc>b{font-family:var(--gf);font-weight:400;font-size:17px;min-width:34px;text-align:center;background:#fff;border:3px solid var(--edge);border-radius:8px;line-height:1.4}.tn-rkc.ok>b{background:#ffd43b}
+.tn-rkp{display:inline-flex;align-items:center;gap:2px;font-weight:800;font-size:15px;min-height:34px}.tn-rkp svg{width:22px;height:22px}.tn-rkp .kzi{font-size:26px}.tn-rkc:not(.ok) .tn-rkp{opacity:.8}
+.tn-rkn{margin:12px 0 0;text-align:center}
+.tn-rkr{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.tn-rkr>img{width:52px;height:52px;object-fit:contain}.tn-rkr>b{font-family:var(--gf);font-weight:400;font-size:28px}.tn-rkr>em{font-style:normal;font-family:var(--gf);font-size:22px;color:#d9480f}
+.tn-rkg{display:inline-flex;align-items:center;gap:4px}.tn-rkg>img{width:52px;height:44px;object-fit:contain}
+@media (max-width:899px){.tn-rk{bottom:10px;min-height:56px}.tn-rki{width:44px;height:44px}.tn-rk b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.tn-rk{transition:none}}
 .tn-left{position:absolute;right:4%;top:10%;border-radius:999px;background:#ff7a1a;color:#fff;font-style:normal;font-weight:800;font-size:13px;line-height:1;padding:5px 9px;border:3px solid #fff;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .tn-n.done .tn-ok{background:#f2b705;color:#5b3a22}
 .tn-gl{list-style:none;margin:2px 0;padding:0;display:grid;gap:2px;font-size:13px;font-weight:800}.tn-gl li{display:flex;align-items:center;gap:5px;line-height:1.3}.tn-gl li>i{font-style:normal;filter:grayscale(1);opacity:.45}.tn-gl li.on>i{filter:none;opacity:1}
@@ -3248,7 +3262,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/nekko.js?v=626823b1"></script><!-- ねっこの たんげん（もとに なる 単元へ あんない。表と えらびかた） --><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
 <script src="data/classlib.js?v=567d06c8"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=e78d3fbb"></script>
+<script src="data/collection.js?v=d31c3d00"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -3659,7 +3673,7 @@ const TX={
  "ks.now":[(v,n)=>`いま ${v} / ${n}`],"ks.go.dojo":["どうじょうへ いく"],"ks.go.tan":["たんけんへ いく"],"ks.go.hiroba":["ひろばへ いく"],"ks.go.sansu":["さんすうの へやへ いく"],"ks.go.meter":["めもりめいじんへ いく"],
  "ks.tag.boss":["ボス"],"ks.tag.cls":["クラス"],"ks.how.cls":[n=>`クラスの はやさの ランキング（${n}人《にん》いじょう）で はじめて 1位《い》に なると もらえるよ`,n=>`クラスの はやさの ランキング（${n}にんいじょう）で はじめて 1いに なると もらえるよ`],"ks.tag.rare":["レアボス"],"ks.tag.nk":["なかま"],"ks.tag.ach":["きろく"],"sg.kzgot":[n=>`きせかえ「${n}」を もらったよ！`],
  "col.kz.i.h-bz1":["きのこの ぼうし"],"col.kz.i.p-bz2":["キャンディの つえ"],"col.kz.i.p-bz3":["ささの は"],"col.kz.i.p-bz4":["おまつり だいこ"],"col.kz.i.b-bz5":["くもの うえ"],"col.kz.i.h-bz6":["ほうせきの かんむり"],
- "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],"col.kz.i.p-cls1":["きんの トロフィー"],"col.kz.i.p-neko":["ねこじゃらし"],
+ "col.kz.i.b-bzr1":["ほたるの もり"],"col.kz.i.h-bzr2":["プリンの ぼうし"],"col.kz.i.p-bzr3":["たけの かざり"],"col.kz.i.b-bzr4":["はなびの よぞら"],"col.kz.i.p-bzr5":["そらの りゅう"],"col.kz.i.h-bzr6":["びっくりばこ"],"col.kz.i.p-cls1":["きんの トロフィー"],"col.kz.i.t-rk3":["レアハンター"],"col.kz.i.p-rk10":["でんせつの ほこ"],"col.kz.i.h-rk20":["つきの かんむり"],"ks.how.rk":[n=>`たんけんで レアボスを ${n}かい おいはらうと もらえるよ。ちがう たんげんや ステージで かつと 1つ ふえるよ`],"tn.rk.t":["レアボスの たからの みち"],"tn.rk.n":[n=>`レアボスを おいはらった かず ${n}`],"tn.rk.next":[n=>`あと ${n}`],"tn.rk.all":["コンプリート！"],"tn.rk.how":["ちがう たんげんや ステージで かつと 1つ ふえるよ"],"tn.rk.same":["この たんげんと ステージは もう かぞえたよ"],"col.kz.i.p-neko":["ねこじゃらし"],
  "hb.kise":["きせかえの へやへ いく"],"hb.kise.d":["ぼうし・もちもの・すがたを えらべるよ"],"hb.star":[n=>`あつめた ★ ${n}`],
  "ks.hint":["もっている ものは おすと つけられるよ。まだの ものは おすと ためしに つけられるよ。"],"ks.cancel":["やめる"],"ks.bought":[n=>`「${n}」を ゲット！`],
  "gh.home":["ホーム"],"gh.hiroba":[`<span class="gh-l">じぶんの </span>ひろば`],"gh.kise":["きせかえ"],"gh.rec":["きろく"],"gh.code":[`コード<span class="gh-l">で はいる</span>`],
@@ -4629,6 +4643,7 @@ function ksRare(x){
   const [c,n]=x.un||[];
   if(c==="ach") return 4;
   if(c==="bz") return n[0]==="r"?4:3;
+  if(c==="rk") return n>=10?4:3;
   if(c==="st") return n>=100?4:n>=30?3:n>=10?2:1;
   if(c==="nk") return n>=2?3:2;
   if(c==="cls") return 4;
@@ -4648,6 +4663,7 @@ function ksHow(S,k){
   const mk=(to,tag,txt,v,need)=>({tag,txt,v:need>1?Math.min(need,v|0):0,need:need>1?need:0,gl:T("ks.go."+to),go:G[to]});
   if(c==="st") return mk("dojo","★"+n,T("ks.how.st",n),COL.stSum(S),n);
   if(c==="bz") return mk("tan",T(n[0]==="r"?"ks.tag.rare":"ks.tag.boss"),T(n[0]==="r"?"ks.how.rare":"ks.how.boss",rbp(sgName(n)),+n.slice(1),COL.BZ_RARE),0,0);
+  if(c==="rk") return mk("tan",T("ks.tag.rare"),T("ks.how.rk",n),COL.bzRareN(S),n);
   if(c==="cls") return {tag:T("ks.tag.cls"),txt:T("ks.how.cls",CL?CL.SP_MIN:3),v:0,need:0,gl:T("cl.rkgo"),go:()=>go("#crank")};
   if(c==="nk"){ const need=COL.MK_STAGE[n]; return mk("hiroba",T("ks.tag.nk"),T("ks.how.nk",need),Math.max(0,...Object.values(S.mk.own).map(o=>o.p|0)),need); }
   if(c==="ach"){ const a=COL.yaList(S,yaExt()).find(x=>x.id===n)||{g:"",v:0,need:1}, to={c:"dojo",nm:"dojo",r4_:"dojo",m100t:"sansu",mt:"meter",kira:"hiroba"}[a.g]||"dojo";
@@ -6228,7 +6244,8 @@ function exItems(S){ return ["h-school"].concat(COL.parts(S).filter(p=>p.have).m
 const TN_MAP="vendor/img/tanken/map-a.webp?v=1", TN_AT=[[14.3,59],[47.3,54.5],[23,32.5],[51.2,21],[71.2,37.5],[84.6,16]], TN_HOME=[25,81];      // 森 → おかし → 竹林 → おまつり → 雲 → お城（絵の 点線の 順）
 let TN={sel:null,rare:false,zk:false};
 function tanMap(){
-  setLG(ui.grade); TN={sel:null,rare:sgBz().rp>0,zk:false}; const b0=bests(); TN.none=!UREADY.some(u=>uBattleOk(u.id,b0)&&tanUnitOk(u.id,b0));
+  setLG(ui.grade); TN={sel:null,rare:sgBz().rp>0,zk:false,rk:false}; if(COLOK&&colMode()==="on"){ const S0=colGet(); if(COL.bzRareGift(S0).length){ colSave(); sfx("coin"); TN.rk=true; } }      // 前から おいはらって いた 分の ごほうびを わたす
+  const b0=bests(); TN.none=!UREADY.some(u=>uBattleOk(u.id,b0)&&tanUnitOk(u.id,b0));
   app.innerHTML=`<div class="tnk"></div>`; window.scrollTo(0,0); tanDraw(true);
 }
 function tanDraw(first){
@@ -6257,6 +6274,8 @@ function tanDraw(first){
     <div class="hud tr"><button type="button" class="acn dgb" data-dg="1" aria-label="${esc(rbp(T("col.door.d",bal)+"・"+T("dg.t")))}">${acornSvg()}<b>${bal}</b><i class="dgq" aria-hidden="true">?</i></button><button type="button" class="hq" id="tnZk" aria-label="${esc(T("sg.zukan"))}" aria-expanded="${TN.zk}">${ic("book-open")}</button></div>
     ${sel===null&&!TN.zk?`<p class="tn-hint" role="status">${TN.msg||(TN.none?T("tn.gate.map",T("ud.lv"+TAN_NEED)):T("tn.hint"))}${!TN.msg&&B.s.some(id=>id[0]==="b")?`<small class="tn-pg">${T("tn.prog",[0,1,2,3,4,5].reduce((a,st)=>a+crN(st),0),[0,1,2,3,4,5].filter(rSeen).length)}</small>`:""}</p>${B.rp?`<div class="tn-rare sg-rare"><div><b>${T("sg.rare.t")}</b><span class="note">${T("sg.rare.paid")}</span></div><button type="button" class="btn sub" id="sgRare">${T("sg.rare.go")}</button></div>`:""}`:""}
     ${card}
+    ${sel===null&&!TN.zk&&!TN.rk&&B.o>=0?tnRkPlank():""}
+    ${TN.rk?`<aside class="hsheet tn-rks"><button type="button" class="btn sub s hx" id="tnRx">${T("col.hud.close")}</button>${tnRkSheet()}</aside>`:""}
     ${TN.zk?`<aside class="hsheet"><button type="button" class="btn sub s hx" id="tnZx">${T("col.hud.close")}</button><h3>${T("sg.zukan")} <span class="note">${T("sg.zukan.n",B.s.length,COL.BZ_IDS.length)}</span></h3>
       <div class="sg-zk">${COL.BZ_IDS.map(id=>{ const seen=B.s.includes(id); return `<div class="sg-zc${seen?"":" no"}${id[0]==="r"?" rr":""}">${sgImg(id,seen?2:0,seen?"":"sil")}<span>${seen?esc(sgName(id)):"？？？"}</span></div>`; }).join("")}</div></aside>`:""}`;
   const vp=root.querySelector(".tn-vp"), stg=root.querySelector(".tn-st");
@@ -6269,9 +6288,28 @@ function tanDraw(first){
   if(q("#tnNo")) q("#tnNo").onclick=()=>{ TN.sel=null; tanDraw(); };
   if(q("#tnGo")) q("#tnGo").onclick=()=>{ const st=TN.sel;
     go("#modesetup?m=sboss&st="+st); };
-  q("#tnZk").onclick=()=>{ TN.zk=!TN.zk; TN.sel=null; tanDraw(); };
+  q("#tnZk").onclick=()=>{ TN.zk=!TN.zk; TN.rk=false; TN.sel=null; tanDraw(); };
+  if(q("#tnRk")) q("#tnRk").onclick=()=>{ TN.rk=true; TN.zk=false; TN.sel=null; tanDraw(); };
+  if(q("#tnRx")) q("#tnRx").onclick=()=>{ TN.rk=false; tanDraw(); };
   if(q("#tnZx")) q("#tnZx").onclick=()=>{ TN.zk=false; tanDraw(); };
 }
+/* レアボスを おいはらった 数の ごほうび「たからの みち」（2026-12-04）。数＝単元 × ステージで 1回ずつ（COL.bzRareN）。
+   地図の 左下に 木の ふだ（数と つぎの 宝箱）→ おすと みち（宝箱が 6つ。とどいた 箱は ひらく）。文では なく 箱・数・中身の 絵で 見せる */
+const tnRkNext=n=>COL.BZ_RK.find(r=>r.n>n);
+const tnRkPrize=r=>r.dg?`<span class="tn-rkp dg">${acornSvg()}<b>${r.dg}</b></span>`:(k=>k?`<span class="tn-rkp kz" title="${esc(rbp(kzNm(k.id)))}">${kzIcon(k)}</span>`:"")(COL.KZ.find(k=>k.id===r.kz));
+function tnRkPlank(){ const n=COL.bzRareN(colGet()), nx=tnRkNext(n);
+  return `<button type="button" class="tn-rk" id="tnRk" aria-label="${esc(rbp(T("tn.rk.t")+"・"+T("tn.rk.n",n)))}"><img class="tn-rki" src="${SG_IMG}rare1-normal.webp" alt="" decoding="async" draggable="false"><b>×${n}</b>
+    <span class="tn-rkx">${nx?`<img src="${SG_IMG}chest-closed.webp" alt="" decoding="async" draggable="false"><small>${T("tn.rk.next",nx.n-n)}</small>`:`<img src="${SG_IMG}chest-open-gold.webp" alt="" decoding="async" draggable="false">`}</span></button>`; }
+function tnRkSheet(){ const n=COL.bzRareN(colGet()), R=COL.BZ_RK, nx=tnRkNext(n), last=R[R.length-1].n;
+  const pos=v=>{ let i=R.findIndex(r=>r.n>=v); if(i<0) return 100; const a=i?R[i-1].n:0, b=R[i].n; return ((i-1+(v-a)/(b-a))+1)/R.length*100; };      // 箱は 等間かく。箱と 箱の 間は 数に 合わせて のびる
+  return `<h3>${T("tn.rk.t")}</h3>
+    <div class="tn-rkh"><img src="${SG_IMG}rare1-normal.webp" alt="" decoding="async" draggable="false"><b>×${n}</b><span>${nx?T("tn.rk.next",nx.n-n):T("tn.rk.all")}</span></div>
+    <div class="tn-rkw" role="list" style="--p:${Math.min(100,pos(Math.min(n,last))).toFixed(1)}%"><i class="tn-rkl" aria-hidden="true"></i>
+      ${R.map(r=>{ const ok=n>=r.n, cur=nx===r; return `<div class="tn-rkc${ok?" ok":""}${cur?" cur":""}" role="listitem"><img src="${SG_IMG}${ok?"chest-open-gold":"chest-closed"}.webp" alt="" decoding="async" draggable="false"><b>${r.n}</b>${tnRkPrize(r)}</div>`; }).join("")}</div>
+    <p class="note tn-rkn">${T("tn.rk.how")}</p>`; }
+function tnRkRes(isNew,gifts){ const n=COL.bzRareN(colGet()), nx=tnRkNext(n);
+  return `<div class="sg-open tn-rkr"><img src="${SG_IMG}rare1-laugh.webp" alt="" decoding="async" draggable="false"><b>×${n}</b>${isNew?`<em>+1</em>`:`<small>${T("tn.rk.same")}</small>`}
+    ${gifts.map(r=>`<span class="tn-rkg"><img src="${SG_IMG}chest-open-gold.webp" alt="" decoding="async" draggable="false">${tnRkPrize(r)}</span>`).join("")}${!gifts.length&&nx?`<span class="tn-rkg nx"><img src="${SG_IMG}chest-closed.webp" alt="" decoding="async" draggable="false"><small>${T("tn.rk.next",nx.n-n)}</small></span>`:""}</div>`; }
 function renderTanken(){
   if(colTanken()) return tanMap();
   if(!colTkOn()) return go("#hiroba");
@@ -7796,9 +7834,11 @@ function sbSide(){
 function sbResult(){      // クリア（ボスを おいはらった）か、ハートが なくなって おわり。メダル・きろくには 数えない（mh_best に 書かない）。ずかん・ひらいた ステージ・おうかんは collection の bz に のこす
   if(!M.sg) return sbResult0();
   const p=M, B=p.sb; B.finish(); const r=B.res, total=p.ok+p.ng, acc=total?Math.round(p.ok/total*100):0;
-  let got={fresh:[],opened:-1}, crNew=[], crAll=r.cr.map(Boolean), uAll=false;
+  let got={fresh:[],opened:-1}, crNew=[], crAll=r.cr.map(Boolean), uAll=false, rkNew=false, rkGift=[];
   if(COLOK){ const S=colGet(), ids=[...(r.zk>0?["z"]:[]),...r.cl.map(st=>sgId("b",st,r.rare))];
-    got=COL.bzKo(S,ids,r.cl); const was=sgUBoss(p.sgKey); crNew=COL.bzCrown(S,r.st,r.cr,p.sgKey); const cv=p.sgKey?COL.bzUnit(S,p.sgKey)[r.st]:S.bz.c[r.st]; crAll=[0,1,2].map(i=>!!(cv&(1<<i))); uAll=!!p.sgKey&&was<COOP.SG.N&&sgUBoss(p.sgKey)>=COOP.SG.N; if(p.sbRare) COL.bzRareDone(S); colSave(); }
+    got=COL.bzKo(S,ids,r.cl); const was=sgUBoss(p.sgKey); crNew=COL.bzCrown(S,r.st,r.cr,p.sgKey); const cv=p.sgKey?COL.bzUnit(S,p.sgKey)[r.st]:S.bz.c[r.st]; crAll=[0,1,2].map(i=>!!(cv&(1<<i))); uAll=!!p.sgKey&&was<COOP.SG.N&&sgUBoss(p.sgKey)>=COOP.SG.N; if(p.sbRare) COL.bzRareDone(S);
+    if(r.clear&&r.rare){ rkNew=COL.bzRareWin(S,p.sgKey,r.st); rkGift=COL.bzRareGift(S); }      // レアボスを おいはらった 数の ごほうび（単元 × ステージで 1回ずつ）
+    colSave(); }
   SGFX.kill(); sfx(r.clear?"medal":"end"); if(r.clear) party();
   const boss=sgId("b",r.st,r.clear?r.rare:p.sbRare), sel=location.hash.replace(/[&?](st|rare)=[^&]*/g,""), next=r.clear&&r.st<COOP.SG.N-1&&!p.sbRare;
   const crRow=i=>`<li class="${r.cr[i]?"ok":crAll[i]?"had":""}"><span>👑 ${T("sg.cr"+i,COOP.SG.CR_HEART)}</span><b>${r.cr[i]?(crNew.includes(i)?T("sg.crnew"):"✓"):crAll[i]?T("sg.crhad"):"—"}</b></li>`;
@@ -7809,6 +7849,7 @@ function sbResult(){      // クリア（ボスを おいはらった）か、�
     ${r.clear?"":`<div class="sg-hp mini"><i class="cur low" style="width:${Math.max(4,Math.round(100*r.left/r.H))}%"></i></div>`}
     ${got.fresh.length?`<div class="sg-new"><b>${T("sg.newzk")}</b><div class="sg-zk">${got.fresh.map(id=>`<div class="sg-zc${id[0]==="r"?" rr":""}">${sgImg(id,2)}<span>${esc(sgName(id))}</span></div>`).join("")}</div></div>`:""}
     ${(g=>g.length?`<div class="sg-open sg-kz">${g.map(k=>`<span>${kzIcon(k)} ${T("sg.kzgot",rbp(kzNm(k.id)))}</span>`).join("")}<button type="button" class="btn sub s" onclick="go('#kisekae')">${T("gh.kise")}</button></div>`:"")(COLOK?COL.KZ.filter(k=>k.un&&k.un[0]==="bz"&&got.fresh.includes(k.un[1])):[])}
+    ${r.clear&&r.rare&&COLOK?tnRkRes(rkNew,rkGift):""}
     ${r.clear&&uAll?`<div class="sg-open">${T("sg.uall",p.sgUN)}</div>`:""}
     ${r.clear?`<div class="sg-crh">${p.sgKey?T("sg.ucr",p.sgUN):T("sg.umix")}</div><ul class="sg-crl">${[0,1,2].map(crRow).join("")}</ul>`:`<ul class="sg-crl tip"><li><span>💡 ${T("sg.tip1")}</span></li><li><span>💡 ${T(p.missObjs.length?"sg.tip2":"sg.tip3",p.missObjs.length)}</span></li></ul>`}
     ${got.opened>=0?`<div class="sg-open">${T("sg.opened",got.opened+1,sgStName(got.opened))}</div>`:""}
