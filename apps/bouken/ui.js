@@ -21,7 +21,7 @@
   const isRel = id => !!BK.RELIC[id];
   /* ボックスで ひらく とっておき：タイプごとに 6まいまで（数を そろえる）。のこりの とっておきは はじめから 出る */
   const LOCKN = {}, LOCKABLE = BK_D.CARDS.filter(c => c.rar === 3 && (LOCKN[c.cls] = (LOCKN[c.cls] || 0) + 1) <= 6).map(c => c.id).concat(BK_D.RELICS.filter(r => r.rar === 3).map(r => r.id));
-  const boxAll = () => LOCKABLE.filter(id => (isRel(id) && (!BK.RELIC[id].cls || M.types.includes(BK.RELIC[id].cls))) || BK.CARD[id].cls === "common" || M.types.includes(BK.CARD[id].cls));
+  const boxAll = () => LOCKABLE.filter(id => isRel(id) ? (!BK.RELIC[id].cls || M.types.includes(BK.RELIC[id].cls)) : (BK.CARD[id].cls === "common" || M.types.includes(BK.CARD[id].cls)));
   const lockNow = () => LOCKABLE.filter(id => !M.own.includes(id));
   const bringOf = cls => { const b = M.bring[cls] || (M.bring[cls] = { cards: [], relic: null }); b.cards = b.cards.filter(id => M.own.includes(id)); if (!M.own.includes(b.relic)) b.relic = null; return b; };
   const G = { cls: "kenshi", run: null, b: null, V: null, grade: 3, sou: 1, shiren: 0, units: [], sky: "hiru", snd: lsGet("mh_sound", false) === true, pool: {}, cardQ: {}, bag: [], busy: false, pick: null, fast: reduce || /[?&]fast=1/.test(location.search), lay: [] };
@@ -345,7 +345,7 @@
       <div class="box"><div class="boxic">${ic("gift")}</div><div class="left"></div><button class="btn green pull" data-a="pull">${ic("acorn")}${BOX_PRICE}　ひく</button><div class="mydon">${ic("acorn")}<b></b></div></div><div class="pickbar"></div><div class="grid"></div></div>`);
     const draw = () => {
       const all = boxAll(), own = all.filter(id => M.own.includes(id)), rest = all.length - own.length, b = bringOf(G.cls);
-      const mine = id => isRel(id) || ["common", G.cls].includes(BK.CARD[id].cls);
+      const mine = id => isRel(id) ? (!BK.RELIC[id].cls || BK.RELIC[id].cls === G.cls) : ["common", G.cls].includes(BK.CARD[id].cls);
       $(".left", s).innerHTML = `のこり <b>${rest}</b>／${all.length}`; $(".mydon b", s).textContent = M.don;
       $(".pull", s).disabled = !rest || M.don < BOX_PRICE;
       $(".pickbar", s).innerHTML = `もって いく　${ic("i_deck")}<b>${b.cards.filter(mine).length}／3</b>　${ic("gift")}<b>${b.relic ? 1 : 0}／1</b>`;
