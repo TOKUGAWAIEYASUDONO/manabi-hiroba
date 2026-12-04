@@ -178,7 +178,13 @@
   }
   function syncBins() { const t = $("#t-bins"); if (t) t.innerHTML = binsHtml(); }
   function syncTop() { syncBins(); const r = G.run, V = G.V; const h = $("#t-hp"), k = $("#t-kk"); if (h) h.textContent = (V ? V.php : r.hp) + "/" + r.maxHp; if (k) k.textContent = r.kakera; }
-  function save() { if (G.run && !G.run.over) lsSet(SAVE, { run: G.run, sky: G.sky, grade: G.grade }); else { try { localStorage.removeItem(SAVE); } catch (e) {} } }
+  function save() {
+    if (G.run && !G.run.over) {
+      const b = G.b, qn = {}; for (const k in G.pool) if (k[0] === "#") qn[k] = G.pool[k];
+      /* たたかいの とちゅうも しまう（手ふだ・山ふだの 順・てき・出て いる 問題）。開き直すと 同じ 場面から */
+      const bt = b && !b.over && !b.pend && !b.q.length ? { node: b.node, b: BK.saveBattle(b), cardQ: G.cardQ } : null;
+      lsSet(SAVE, { run: G.run, sky: G.sky, grade: G.grade, qn, bt });
+    } else { try { localStorage.removeItem(SAVE); } catch (e) {} } }
   const floorLabel = () => `ほしくずの はら　<span class="num">${G.run.floor || 1}</span>かい`;
 
   /* ---------- はじまり（したく） ---------- */
@@ -208,7 +214,7 @@
       if (b.dataset.sky) { G.sky = b.dataset.sky; $(".sky").className = "sky " + (G.sky === "hiru" ? "" : G.sky); $(".stars").classList.toggle("on", G.sky === "yoru"); $$(".skytry button").forEach(x => x.classList.toggle("on", x === b)); }
       if (b.dataset.a === "mochi") return mochiView();
       if (b.dataset.a === "new") return typeScr();
-      if (b.dataset.a === "cont") { G.run = sv.run; G.sky = sv.sky || G.sky; G.grade = sv.grade || G.grade; G.pool = {}; G.cardQ = {}; resume(); }
+      if (b.dataset.a === "cont") { G.run = sv.run; G.sky = sv.sky || G.sky; G.grade = sv.grade || G.grade; G.pool = Object.assign({}, sv.qn); G.cardQ = {}; resume(sv.bt); }
     });
   }
   /* 1. タイプえらび */
@@ -268,10 +274,10 @@
     });
     stage.append(v, s); draw();
   }
-  function resume() {
+  function resume(bt) {
     const r = G.run, n = r.at && BK.nodeOf(r, r.at);
     if (r.gift && !r.at) return gift();
-    if (n && !r.cleared.includes(n.id)) openNode(n); else map();
+    if (n && !r.cleared.includes(n.id)) { if (bt && bt.node === n.id && bt.b) { try { return battle(n, bt); } catch (e) { const o = $("#bt"); if (o) o.parentNode.removeChild(o); } } openNode(n); } else map();
   }
   /* はじまりの おくりもの（3つから 1つ） */
   function gift() {
@@ -365,8 +371,8 @@
 
   /* ---------- たたかい ---------- */
   const HERO = { cx: 300, feet: 384, w: 262 };
-  function battle(node) {
-    const r = G.run, { b, ev } = BK.startBattle(r, node); G.b = b; G.cardQ = {}; G.pick = null;
+  function battle(node, bt) {
+    const r = G.run, { b, ev } = bt ? { b: BK.loadBattle(r, bt.b), ev: [] } : BK.startBattle(r, node); G.b = b; G.cardQ = bt ? bt.cardQ || {} : {}; G.pick = null;
     base(node.type === "boss" ? "bg-boss-fukurou" : "bg-sougen"); topBar(floorLabel());
     const n = b.enemies.length, xs = n === 1 ? [960] : n === 2 ? [820, 1090] : [740, 940, 1140];
     G.lay = b.enemies.map((e, i) => { const d = D.ENEMIES[e.key], boss = d.img === "boss", w = boss ? 300 : Math.round(176 * Math.min(d.size, n === 3 ? 0.95 : 1.3)), h = boss ? 330 : Math.round(w * 1.22); return { cx: xs[i], feet: boss ? 388 : 380, w, h, boss }; });
@@ -401,9 +407,10 @@
       clearPick();
     });
     sc.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); onCard(+e.target.dataset.uid); } });
-    G.V = { php: r.hp, pblk: 0, e: b.enemies.map(x => ({ hp: x.hp, blk: 0 })) };
+    G.V = { php: r.hp, pblk: b.block, e: b.enemies.map(x => ({ hp: x.hp, blk: x.block })) };
+    b.enemies.forEach((x, i) => { if (x.dead) $(`.unit.enemy[data-e="${i}"]`).classList.add("dead", "hide"); });
     G.busy = true;
-    (async () => { syncBattle(true); idle(); await banner(node.type === "boss" ? "ばんにん かぞえフクロウ" : node.type === "elite" ? "大きな もやだ！" : "もやが あらわれた！", 900); await runEvents(ev); syncBattle(); G.busy = false; if (r.stats.battles === 1) toast("ふだを えらんで、問題に 答えよう", 3600); })();
+    (async () => { syncBattle(true); idle(); if (!bt) await banner(node.type === "boss" ? "ばんにん かぞえフクロウ" : node.type === "elite" ? "大きな もやだ！" : "もやが あらわれた！", 900); if (bt) { syncBattle(); G.busy = false; return; } await runEvents(ev); syncBattle(); G.busy = false; save(); if (r.stats.battles === 1) toast("ふだを えらんで、問題に 答えよう", 3600); })();
   }
   function idle() { if (!window.gsap || G.fast) return; $$(".unit img").forEach((im, i) => gsap.to(im, { y: i ? -9 : -6, duration: 1.1 + i * .17, yoyo: true, repeat: -1, ease: "sine.inOut", delay: i * .2 })); }
   const TIP = { str: "こうげきが 強く なって いる", weak: "へなへな：あたえる ダメージが へる（8なら 6に）", vuln: "すきだらけ：うける ダメージが ふえる（6なら 9に）", poison: "じわじわ：番の はじめに へる", thorns: "たたくと やりかえされる", renkama: "せいかいが つづく ほど こうげきが 強く なる", metal: "番の おわりに たてが ふえる", drawPlus: "まいばん 1まい 多く 引く", moyabarai: "もやカードを けすと たてが ふえる", count: "ふだを 3まい 出すと たてを はる" };
@@ -596,7 +603,7 @@
     const ev = BK.endTurn(G.run, b); await settle(ev); syncBattle(); G.busy = false; afterAct();
   }
   async function afterAct() {
-    const b = G.b; if (!b || !b.over) return; G.busy = true;
+    const b = G.b; if (!b) return; if (!b.over) return save(); G.busy = true;
     if (b.over === "win") { sfx("win"); await banner(b.kind === "boss" ? "ばんにんに かった！" : "もやが はれた！", 1100); reward(); }
     else { sfx("lose"); await sleep(500); result(false); }
   }

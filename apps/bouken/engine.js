@@ -7,12 +7,13 @@
   "use strict";
   const D = root.BK_DATA, CARD = {}, RELIC = {};
   D.CARDS.forEach(c => { CARD[c.id] = c; }); D.RELICS.forEach(r => { RELIC[r.id] = r; });
-  const MOYA = { id: "moya", name: "もやカード", type: "moya", cost: 0, target: "self", art: "moya", rar: 9, ops: [], text: "せいかいで きえる。1まい 引く" };
+  const MOYA = { id: "moya", name: "もやカード", type: "moya", cost: 0, target: "self", art: "moya", rar: 9, ops: [], text: "せいかいで きえる。たて 5。1まい 引く" };
 
   function hash(s) { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^ (h >>> 16)) >>> 0; }
   function rng(seed) {
     let a = hash(String(seed));
     const f = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    f.get = () => a; f.set = v => { a = v | 0; };
     f.int = n => Math.floor(f() * n);
     f.pick = arr => arr[f.int(arr.length)];
     f.shuffle = arr => { arr = arr.slice(); for (let i = arr.length - 1; i > 0; i--) { const j = f.int(i + 1); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; };
@@ -268,6 +269,8 @@
     if (b.pow.devotion) addMantra(run, b, b.pow.devotion, ev);
     if (b.collect > 0) { b.collect--; makeCard(b, "c331", "hand", true, ev); }
     for (const nm of b.nightmare) makeCard(b, nm.id, "hand", nm.up, ev); b.nightmare = [];
+    /* こうげきの ふだが 1まいも のこって いない 時は、つきを 1まい わたす（たたかいが 終わらなく ならない ように） */
+    if (!b.hand.concat(b.draw, b.disc).some(c => def(c).type === "atk")) makeCard(b, "tsuki", "hand", false, ev);
     /* 番の はじめに えらぶ もの（のぞく・引いて すてる・えらんで もらう） */
     const tops = [];
     if (b.pow.foresight) tops.push({ op: "scry", n: b.pow.foresight });
@@ -566,7 +569,7 @@
         b.exh.push(c); ev.push({ t: "moyaGone", uid });
         if (b.pow.moyabarai) gainBlock(b, b.pow.moyabarai, ev);
         if (has(run, "keshigomu")) { const hl = heal(run, 2); if (hl) ev.push({ t: "heal", n: hl, relic: "keshigomu" }); }
-        drawCards(b, 1, ev);
+        gainBlock(b, 5, ev); drawCards(b, 1, ev);
       } else b.disc.push(c);
       return finish(run, b, ev, ok);
     }
@@ -741,9 +744,16 @@
     if (node.type === "boss") run.over = "win";
     return out;
   }
+  /* たたかいの とちゅうを しまう・もどす（開き直しても 同じ 場面から） */
+  function saveBattle(b) { const o = JSON.parse(JSON.stringify(b)); delete o.r; o.rs = b.r.get(); return o; }
+  function loadBattle(run, o) {
+    const b = JSON.parse(JSON.stringify(o)), r = rng("x"); r.set(b.rs); delete b.rs; b.r = r;
+    Object.defineProperty(b, "run", { value: run, enumerable: false });
+    return b;
+  }
   /* しらべる ための 数（ふだは いつも 1つの 山に だけ ある） */
   function zoneCount(b) { const m = {}; for (const z of ["draw", "hand", "disc", "exh", "used"]) for (const c of b[z]) m[c.uid] = (m[c.uid] || 0) + 1; return m; }
 
   root.BK = { GIFTS, takeGift, POTION, potionsOf, gainPotion, dropPotion, usePotion, rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
-    rollRelic, rollCards, shopStock, restHeal, eventOf, startBattle, canPlay, whyNot, costOf, previewDmg, play, choose, endTurn, intent, rewards, alive, zoneCount, moveOf };
+    rollRelic, rollCards, shopStock, restHeal, eventOf, startBattle, saveBattle, loadBattle, canPlay, whyNot, costOf, previewDmg, play, choose, endTurn, intent, rewards, alive, zoneCount, moveOf };
 })(typeof window !== "undefined" ? window : globalThis);

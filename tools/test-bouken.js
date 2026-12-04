@@ -107,5 +107,14 @@ for (const k of D.CLASSES) { ok(D.STARTERS[k.id] && D.STARTERS[k.id].every(id =>
 // 5) まけたら おわり・せいかい 100% の ロボットは よく かつ／50% だと むずかしい
 { let w1 = 0, w5 = 0; for (let i = 0; i < 150; i++) { if (botRun('t' + i, 1).over === 'win') w1++; if (botRun('t' + i, 0.5).over === 'win') w5++; }
   console.log(`ロボット 150回：せいかい100% → クリア ${w1}、50% → クリア ${w5}`); ok(w1 > w5, '正しく 答えても とくに ならない'); }
+// 6) たたかいの とちゅうを しまって もどしても、同じ つづきに なる
+for (const cls of D.CLASSES.map(k => k.id)) for (let i = 0; i < 6; i++) {
+  const mk = () => { const run = BK.newRun('sv' + cls + i, { cls }), node = BK.enter(run, BK.choices(run)[0]); return { run, node, b: BK.startBattle(run, node).b }; };
+  const A = mk(), B = mk(), RA = BK.rng('q' + i), RB = BK.rng('q' + i);
+  for (let t = 0; t < 3 && !A.b.over; t++) { botTurn(A.run, A.b, RA, 0.8); if (!A.b.over) endT(A.run, A.b); botTurn(B.run, B.b, RB, 0.8); if (!B.b.over) endT(B.run, B.b);
+    const run2 = JSON.parse(JSON.stringify(B.run)); B.b = BK.loadBattle(run2, JSON.parse(JSON.stringify(BK.saveBattle(B.b)))); B.run = run2; }
+  for (let t = 0; t < 80 && !A.b.over; t++) { botTurn(A.run, A.b, RA, 0.8); if (!A.b.over) endT(A.run, A.b); botTurn(B.run, B.b, RB, 0.8); if (!B.b.over) endT(B.run, B.b); }
+  ok(A.b.over === B.b.over && A.run.hp === B.run.hp && A.b.turn === B.b.turn, 'しまって もどすと つづきが かわる ' + cls + i);
+}
 console.log(bad ? `✗ ${bad} けん` : '✓ ぼうけんたいの しくみ：ぜんぶ 合格');
 process.exit(bad ? 1 : 0);
