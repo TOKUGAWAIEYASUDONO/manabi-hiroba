@@ -89,6 +89,16 @@ for (const p of D.POTIONS) {
   } catch (e) { ok(false, p.id + ' で こわれた: ' + e.message); }
 }
 { const run = BK.newRun('bin3'); for (let i = 0; i < 5; i++) BK.gainPotion(run, 'b04'); ok(BK.potionsOf(run).length === 3, 'びんを 3つより 多く 持てる'); }
+// 4d) おまもり：どれを 持って いても たたかいが こわれない（ひとやすみ・みせ・ごほうびも 通す）
+for (const rl of D.RELICS) {
+  const run = BK.newRun('rel' + rl.id), R = BK.rng('relbot' + rl.id); ok(BK.gainRelic(run, rl.id), rl.id + ' を もらえない'); ok(rl.name && rl.text && rl.art, rl.id + ' の 名前・文・絵が ない');
+  try {
+    BK.restHeal(run); BK.shopStock(run, 'x'); BK.addCard(run, 'c316'); BK.gainPotion(run, 'b04');
+    for (const f of [1, 2]) { const node = run.map.find(n => n.f === f && n.type === 'battle'); if (!node || run.over) break; run.at = null; if (f === 2) run.at = run.map.find(n => n.next.includes(node.id)).id; BK.enter(run, node.id);
+      const { b } = BK.startBattle(run, node); if (f === 1) BK.usePotion(run, b, 0, 0); let t2 = 0; while (!b.over && t2++ < 80) { botTurn(run, b, R, 0.8); if (!b.over) BK.endTurn(run, b); }
+      ok(b.over, rl.id + '：たたかいが おわらない'); if (b.over === 'win') BK.rewards(run, b); ok(Number.isFinite(run.hp) && Number.isFinite(run.kakera), rl.id + '：数が おかしい'); }
+  } catch (e) { ok(false, rl.id + ' で こわれた: ' + e.message); }
+}
 // 5) まけたら おわり・せいかい 100% の ロボットは よく かつ／50% だと むずかしい
 { let w1 = 0, w5 = 0; for (let i = 0; i < 150; i++) { if (botRun('t' + i, 1).over === 'win') w1++; if (botRun('t' + i, 0.5).over === 'win') w5++; }
   console.log(`ロボット 150回：せいかい100% → クリア ${w1}、50% → クリア ${w5}`); ok(w1 > w5, '正しく 答えても とくに ならない'); }
