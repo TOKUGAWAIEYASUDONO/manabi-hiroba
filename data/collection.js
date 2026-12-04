@@ -147,7 +147,9 @@
     /* 2026-12-03 ユーザー「ランキングに応じた報酬」：クラスの はやさの ランキング（3人 いじょう）で はじめて 1位に なると もらえる（["cls",1]。kzGrant で kp.z に 入れる）。うしろに 足すだけ */
     { id: "p-cls1", s: "p", ch: "🏆", un: ["cls", 1] },
     /* 2026-12-03：ねこじゃらし（ユーザー「もちものに 猫じゃらしを」）。絵文字が ないので 絵（im＝vendor/img/kz/〇〇.webp。ch は 絵が 出ない ときの かわり） */
-    { id: "p-neko", s: "p", ch: "🌾", im: "nekojarashi", price: 7 }
+    { id: "p-neko", s: "p", ch: "🌾", im: "nekojarashi", price: 7 },
+    /* 2026-12-04：レアボスを おいはらった 数（単元 × ステージ）で もらえる（["rk", 数]。BZ_RK の kz）。うしろに 足すだけ */
+    { id: "t-rk3", s: "t", ch: "⚔️", un: ["rk", 3] }, { id: "p-rk10", s: "p", ch: "🔱", un: ["rk", 10] }, { id: "h-rk20", s: "h", ch: "🌙", un: ["rk", 20] }
   ];
   const KZ_IDS = KZ.map(k => k.id), KZ_SLOT = ["h", "p", "b", "t"];
   const KZ_BY = new Map(KZ.map(k => [k.id, k]));
@@ -182,12 +184,14 @@
   const BZ_N = 6, BZ_RARE = 3;
   const BZ_IDS = ["z"].concat(Array.from({ length: BZ_N }, (_, i) => "b" + (i + 1)), Array.from({ length: BZ_N }, (_, i) => "r" + (i + 1)));
   const BZ_UMAX = 1000, BZ_UKEY = /^[ug]:[A-Za-z0-9_.-]{1,48}$/;      // u（2026-11-30）：単元ごとの おうかん。キー＝"u:<単元ID>"（単元 1つで たたかった とき）か "g:<ゲームID>"。値＝ステージ 6つ × 3ビット（ステージ st の おうかんは (v >> st*3) & 7）
-  function bzFresh() { return { o: 0, s: [], rd: 0, rp: 0, c: [0, 0, 0, 0, 0, 0], u: {} }; }      // rp：どんぐりを はらって まだ おわっていない レアボス（ステージ番号+1。0＝なし）
+  function bzFresh() { return { o: 0, s: [], rd: 0, rp: 0, c: [0, 0, 0, 0, 0, 0], u: {}, k: {}, kg: 0 }; }      // rp：どんぐりを はらって まだ おわっていない レアボス（ステージ番号+1。0＝なし）
   function bzClean(raw) {
     const B = bzFresh(); if (!raw || typeof raw !== "object") return B;
     B.o = int(raw.o, 0, BZ_N - 1, 0); B.s = uniq(raw.s, id => BZ_IDS.includes(id)); B.rd = int(raw.rd, 0, 9e6, 0); B.rp = int(raw.rp, 0, BZ_N, 0); if (B.rp > B.o + 1) B.rp = 0;
     if (Array.isArray(raw.c)) B.c = B.c.map((_, i) => int(raw.c[i], 0, 7, 0));      // c（2026-11-30）：ステージごとの おうかん（ビット 1＝クリア・2＝ハートを のこす・4＝ひっさつで とどめ）
     if (raw.u && typeof raw.u === "object" && !Array.isArray(raw.u)) { let n = 0; for (const k of Object.keys(raw.u)) { if (n >= BZ_UMAX) break; const v = int(raw.u[k], 0, 262143, 0); if (BZ_UKEY.test(k) && v) { B.u[k] = v; n++; } } }
+    if (raw.k && typeof raw.k === "object" && !Array.isArray(raw.k)) { let n = 0; for (const k of Object.keys(raw.k)) { if (n >= BZ_UMAX) break; const v = int(raw.k[k], 0, 63, 0); if (BZ_UKEY.test(k) && v) { B.k[k] = v; n++; } } }
+    B.kg = int(raw.kg, 0, 63, 0);
     return B;
   }
   /* おいはらった：ids を ずかんに のせ、ボス（stage 番号の ならび cl）の つぎの ステージを ひらく。かえす値＝{ fresh: はじめて のった id, opened: 新しく ひらいた ステージ（なければ -1） } */
@@ -209,6 +213,31 @@
     for (let i = 0; i < 3; i++) if (cr[i] && !(v & (1 << (st * 3 + i)))) { v |= 1 << (st * 3 + i); gu.push(i); }
     if (v) B.u[key] = v;
     return gu;
+  }
+  /* レアボスを おいはらった 数の ごほうび（2026-12-04 ユーザー「レアボスの 倒した 数に 応じた 報酬」）。
+     数え方：「単元 × ステージ」ごとに 1回だけ（k＝単元の キー → ステージの ビット）。同じ 単元・同じ ステージを くり返しても ふえない（1日 1回を なくした ので、同じ ボスの くり返しで 全部 もらえない ように）。
+     この しくみの 前に おいはらった 分（ずかん s に r1〜r6 が あるのに k に その ステージが 無い）も 1つずつ 数える（すでに 遊んだ 子が 損を しない）。
+     BZ_RK＝ごほうびの 段。dg＝どんぐり（1日の 上限とは べつ。kg の ビットで 1回きり）。きせかえは KZ の un:["rk",n]（kzUnlocked） */
+  const BZ_RK = [{ n: 1, dg: 5 }, { n: 3, kz: "t-rk3" }, { n: 6, dg: 10 }, { n: 10, kz: "p-rk10" }, { n: 15, dg: 20 }, { n: 20, kz: "h-rk20" }];
+  function bzRareN(S) {
+    const B = S.bz || {}, K = B.k || {}; let n = 0, seen = 0;
+    for (const key of Object.keys(K)) { const v = K[key] | 0; seen |= v; for (let st = 0; st < BZ_N; st++) if (v & (1 << st)) n++; }
+    for (let st = 0; st < BZ_N; st++) if (!(seen & (1 << st)) && (B.s || []).includes("r" + (st + 1))) n++;
+    return n;
+  }
+  /* レアボスを おいはらった（key＝単元の キー、st＝ステージ）。かえす値＝数が ふえた とき true */
+  function bzRareWin(S, key, st) {
+    const B = S.bz; if (typeof key !== "string" || !BZ_UKEY.test(key) || !(st >= 0 && st < BZ_N)) return false;
+    if (!B.k) B.k = {};
+    const v = B.k[key] | 0; if (v & (1 << st)) return false; if (!v && Object.keys(B.k).length >= BZ_UMAX) return false;
+    B.k[key] = v | (1 << st); return true;
+  }
+  /* とどいた 段の ごほうびを わたす（どんぐりは 1回きり・きせかえは kp.z に のこす）。かえす値＝今 わたした 段の ならび */
+  function bzRareGift(S) {
+    const B = S.bz, n = bzRareN(S), out = [];
+    BZ_RK.forEach((r, i) => { if (n < r.n || ((B.kg | 0) & (1 << i))) return; B.kg = (B.kg | 0) | (1 << i); if (r.dg) S.ac.e += r.dg; out.push(r); });
+    if (out.length) keepUp(S);
+    return out;
   }
   /* その 単元の おうかん：ステージごとの ビット（長さ 6）。記録が なければ ぜんぶ 0 */
   function bzUnit(S, key) { const v = (S.bz.u && S.bz.u[key]) | 0; return Array.from({ length: BZ_N }, (_, st) => (v >> (st * 3)) & 7); }
@@ -564,6 +593,7 @@
     if (c === "ach") return !!(S.y && S.y.a.includes(n));
     if (c === "st") return stSum(S) >= n;
     if (c === "bz") return !!(S.bz && S.bz.s.includes(n));
+    if (c === "rk") return !!S.bz && bzRareN(S) >= n;                    // レアボスを おいはらった 数
     if (c === "cls") return false;                                       // クラスの 1位：もらった 時に kp.z に 入る（上で 見る）
     if (c === "nk") return Object.keys(S.mk.own).some(id => mkStageP(S.mk.own[id].p) >= n);
     const sm = summary(S);
@@ -1165,7 +1195,7 @@
     for (const id of x.sh) if (M.sh.length < MK_SHOW && !M.sh.includes(id)) M.sh.push(id);
   }
 
-  return { GB_GOLD, GB_NIJI, grpBonus, BZ_N, BZ_RARE, BZ_IDS, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
+  return { GB_GOLD, GB_NIJI, grpBonus, BZ_N, BZ_RARE, BZ_IDS, BZ_RK, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, bzRareN, bzRareWin, bzRareGift, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, CAP, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
     MK, MK_IDS, MK_SOON, MK_STAGE, MK_CAND, MK_SHOW, MK_ART, mkFresh,
     SB, SB_IDS, SB_PRICE, sbFresh, sbStart, sbBuy, sbSet,
     KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzGrant, kzWear, kzOf, kzHatOk, kzTtlOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
