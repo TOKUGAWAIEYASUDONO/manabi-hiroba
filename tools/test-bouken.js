@@ -124,5 +124,11 @@ for (const cls of D.CLASSES.map(k => k.id)) for (let i = 0; i < 6; i++) {
   ok(b5.enemies.every(e => Number.isInteger(e.max)) && b5.sc > b1.sc, '上の そうの てきが 強く ない');
   let far = 0; for (let i = 0; i < 40; i++) { const r = botRun('all' + i, 1, { all: true }); ok(r.over, 'とおしの ぼうけんが おわらない'); far = Math.max(far, r.sou || 1); }
   console.log('せいかい100% の ロボット 40回：いちばん 上は ' + far + 'そうめ'); }
+// 8) ほしの しれん：数が 上がるほど むずかしい・数は 整数の まま
+{ const r0 = BK.newRun('sh', {}), r10 = BK.newRun('sh', { shiren: 10 }); ok(r10.maxHp === r0.maxHp - 10 && r10.deck.length === r0.deck.length + 1, 'しれんの はじまりが おかしい');
+  const n0 = BK.enter(r0, BK.choices(r0)[0]), n10 = BK.enter(r10, BK.choices(r10)[0]), b0 = BK.startBattle(r0, n0).b, b10 = BK.startBattle(r10, n10).b;
+  ok(b10.enemies[0].max > b0.enemies[0].max && Number.isInteger(b10.enemies[0].max), 'しれんで てきが 強く ならない');
+  let w0 = 0, w10 = 0; for (let i = 0; i < 80; i++) { if (botRun('sh' + i, 1, {}).over === 'win') w0++; if (botRun('sh' + i, 1, { shiren: 10 }).over === 'win') w10++; }
+  console.log('しれん 0 → クリア ' + w0 + '／80、しれん 10 → クリア ' + w10 + '／80'); ok(w10 < w0, 'しれん 10が むずかしく ない'); }
 console.log(bad ? `✗ ${bad} けん` : '✓ ぼうけんたいの しくみ：ぜんぶ 合格');
 process.exit(bad ? 1 : 0);

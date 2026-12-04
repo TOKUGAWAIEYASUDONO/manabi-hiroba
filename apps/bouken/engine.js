@@ -95,6 +95,12 @@
   const souPickCards = run => rollCards(run, "souPick" + run.souPick, "elite", 3);
   function takeSouPick(run, id) { if (id) addCard(run, id); run.souPick = Math.max(0, (run.souPick || 0) - 1); }
   function takeSouCard(run, id) { if (id && (run.souCards || []).includes(id)) addCard(run, id); delete run.souCards; }
+  /* ほしの しれん 1〜10（5そうめを クリアした タイプで ひらく）。数が 上がるほど きまりが 1つずつ ふえる */
+  const SHIREN = [null,
+    { art: "sword", text: "てきの こうげきが ふえる" }, { art: "i_heart", text: "てきの げんきが ふえる" }, { art: "heart", text: "はじめの げんき −5" },
+    { art: "i_star", text: "かけらが へる" }, { art: "moon", text: "ひとやすみの かいふくが へる" }, { art: "moya", text: "おもりふだを 1まい もって 出る" },
+    { art: "bigsword", text: "てきの こうげきが もっと ふえる" }, { art: "wall", text: "てきの げんきが もっと ふえる" }, { art: "n_boss", text: "ばんにんが 強く なる" }, { art: "burst", text: "はじめの げんき さらに −5" }];
+  const shOf = run => run.shiren || 0;
   function newRun(seed, opt) {
     opt = opt || {}; seed = String(seed);
     const cls = D.STARTERS[opt.cls] ? opt.cls : "kenshi", st = D.STARTERS[cls];
@@ -114,6 +120,9 @@
     /* おたすけの ほし：同じ そうで まけた 数（3つまで） */
     run.pity = Math.max(0, Math.min(3, opt.pity | 0)); for (let i = 0; i < run.pity; i++) run.got.push(souBonus(run, "pity" + i, false));
     run.got = run.got.filter(Boolean);
+    run.from = sou; run.shiren = Math.max(0, Math.min(10, opt.shiren | 0));
+    if (run.shiren >= 3) { run.maxHp -= 5; run.hp -= 5; } if (run.shiren >= 10) { run.maxHp -= 5; run.hp -= 5; }
+    if (run.shiren >= 6) run.deck.push({ id: "c361", uid: run.nextUid++, up: false });
     return run;
   }
   const GIFTS = {
@@ -151,7 +160,7 @@
     if (g.kakera) run.kakera += g.kakera;
     if (g.up) { const r = rng(run.seed + "|relicup|" + id); for (let i = 0; i < g.n; i++) { const pool = run.deck.filter(c => !c.up && CARD[c.id] && CARD[c.id].up && CARD[c.id].type === g.up); if (pool.length) r.pick(pool).up = true; } }
     return true; }
-  function gainKakera(run, n) { n = has(run, "saifu") ? Math.round(n * 1.25) : n; run.kakera += n; return n; }
+  function gainKakera(run, n) { n = has(run, "saifu") ? Math.round(n * 1.25) : n; if (shOf(run) >= 4) n = Math.round(n * 3 / 4); run.kakera += n; return n; }
   function rollRelic(run, tag) {
     const pool = D.RELICS.filter(r => !has(run, r.id) && !locked(run, r.id)); if (!pool.length) return null;
     const r = rng(run.seed + "|relic|" + tag);
@@ -169,7 +178,7 @@
     if (has(run, "r166")) { st.cards.forEach(c => { c.price = Math.round(c.price * 0.8); }); if (st.relic) st.relic.price = 88; }
     return st;
   }
-  function restHeal(run) { if (has(run, "r004")) run.tea = true; return heal(run, Math.round(run.maxHp * 0.3) + (has(run, "r134") ? 15 : 0) + (has(run, "r050") ? 3 * Math.floor(run.deck.length / 5) : 0)); }
+  function restHeal(run) { if (has(run, "r004")) run.tea = true; return heal(run, Math.round(run.maxHp * (shOf(run) >= 5 ? 0.2 : 0.3)) + (has(run, "r134") ? 15 : 0) + (has(run, "r050") ? 3 * Math.floor(run.deck.length / 5) : 0)); }
   function eventOf(run, id) { return rng(run.seed + "|event|" + id).pick(D.EVENTS); }
 
   /* ---------- たたかい ---------- */
@@ -184,7 +193,7 @@
     return e.mi < first.length ? first[e.mi] : ms[(e.mi - first.length) % ms.length];
   }
   function startBattle(run, node) {
-    const keys = encounter(run, node), r = rng(run.seed + "|battle|" + node.id), dm = 1 + (souOf(run) - 1) / 10, hm = 1 + (souOf(run) - 1) / 5, sc = (run.easy ? 0.7 : 1) * dm;
+    const keys = encounter(run, node), r = rng(run.seed + "|battle|" + node.id), sh = shOf(run), dm = (1 + (souOf(run) - 1) / 10) * (1 + (sh >= 1 ? 0.1 : 0) + (sh >= 7 ? 0.1 : 0)), hm = (1 + (souOf(run) - 1) / 5) * (1 + (sh >= 2 ? 0.1 : 0) + (sh >= 8 ? 0.1 : 0)) * (sh >= 9 && node.type === "boss" ? 1.2 : 1), sc = (run.easy ? 0.7 : 1) * dm;
     const b = { cls: run.cls || "kenshi", node: node.id, kind: node.type, r, sc, turn: 0, energy: 0, maxEnergy: run.easy ? 2 : 3, handSize: run.easy ? 4 : 5, block: 0,
       st: { str: has(run, "enpitsu") ? 1 : 0, weak: 0, vuln: 0, dex: 0 }, pow: {}, free: {}, cap1: {}, noBlock: 0, bombs: [], played: 0, atkPlayed: 0, discarded: 0, hpLost: 0, combo: 0, grow: {}, gGrow: {}, costD: {}, nextUid: 9000,
       stance: "none", tempStr: 0, tempDex: 0, tempThorns: 0, rage: 0, keepBlock: 0, retainAll: false, freeAtk: false, powPlayed: 0, next: { energy: 0, draw: 0, dbl: 0, wrath: 0, block: 0 }, dbl: false, last: null, rebound: 0, q: [], pend: null,
@@ -207,6 +216,7 @@
     if (b.rel.r007) for (const e of b.enemies) e.st.vuln += 1;
     if (b.rel.r163) b.stance = "calm";
     startTurn(run, b, ev);
+    if (b.cls === "mahou") channel(run, b, "L", ev);
     if (b.rel.r104) for (let i = 0; i < 3; i++) makeCard(b, "shiv", "hand", false, ev);
     if (b.rel.r129) makeCard(b, "c331", "hand", false, ev);
     return { b, ev };
@@ -787,6 +797,6 @@
   /* しらべる ための 数（ふだは いつも 1つの 山に だけ ある） */
   function zoneCount(b) { const m = {}; for (const z of ["draw", "hand", "disc", "exh", "used"]) for (const c of b[z]) m[c.uid] = (m[c.uid] || 0) + 1; return m; }
 
-  root.BK = { SOU_MAX, souOf, nextSou, stopSou, souPickCards, takeSouPick, takeSouCard, GIFTS, takeGift, POTION, potionsOf, gainPotion, dropPotion, usePotion, rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
+  root.BK = { SHIREN, SOU_MAX, souOf, nextSou, stopSou, souPickCards, takeSouPick, takeSouCard, GIFTS, takeGift, POTION, potionsOf, gainPotion, dropPotion, usePotion, rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
     rollRelic, rollCards, shopStock, restHeal, eventOf, startBattle, saveBattle, loadBattle, canPlay, whyNot, costOf, previewDmg, play, choose, endTurn, intent, rewards, alive, zoneCount, moveOf };
 })(typeof window !== "undefined" ? window : globalThis);

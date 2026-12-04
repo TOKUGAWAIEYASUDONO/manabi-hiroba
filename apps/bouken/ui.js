@@ -16,14 +16,15 @@
   const BK_D = window.BK_DATA;
   /* どんぐりで ひらいた もの（ためし版は ためし用の どんぐり）。ひらいた ものは まけても きえない */
   const META = "bk_meta", TYPE_PRICE = { mamorite: 30, mahou: 40, tanken: 40 }, BOX_PRICE = 5;
-  const M = Object.assign({ don: 60, types: ["kenshi"], own: [], bring: {}, sou: 0, pity: null }, lsGet(META, {}));
+  const M = Object.assign({ don: 60, types: ["kenshi"], own: [], bring: {}, sou: 0, pity: null, toshi: 0, shiren: {}, top: {} }, lsGet(META, {}));
   const saveM = () => lsSet(META, M);
   const isRel = id => !!BK.RELIC[id];
-  const LOCKABLE = BK_D.CARDS.filter(c => c.rar === 3).map(c => c.id).concat(BK_D.RELICS.filter(r => r.rar === 3).map(r => r.id));
+  /* ボックスで ひらく とっておき：タイプごとに 6まいまで（数を そろえる）。のこりの とっておきは はじめから 出る */
+  const LOCKN = {}, LOCKABLE = BK_D.CARDS.filter(c => c.rar === 3 && (LOCKN[c.cls] = (LOCKN[c.cls] || 0) + 1) <= 6).map(c => c.id).concat(BK_D.RELICS.filter(r => r.rar === 3).map(r => r.id));
   const boxAll = () => LOCKABLE.filter(id => isRel(id) || BK.CARD[id].cls === "common" || M.types.includes(BK.CARD[id].cls));
   const lockNow = () => LOCKABLE.filter(id => !M.own.includes(id));
   const bringOf = cls => { const b = M.bring[cls] || (M.bring[cls] = { cards: [], relic: null }); b.cards = b.cards.filter(id => M.own.includes(id)); if (!M.own.includes(b.relic)) b.relic = null; return b; };
-  const G = { cls: "kenshi", run: null, b: null, V: null, grade: 3, sou: 1, units: [], sky: "hiru", snd: lsGet("mh_sound", false) === true, pool: {}, cardQ: {}, bag: [], busy: false, pick: null, fast: reduce || /[?&]fast=1/.test(location.search), lay: [] };
+  const G = { cls: "kenshi", run: null, b: null, V: null, grade: 3, sou: 1, shiren: 0, units: [], sky: "hiru", snd: lsGet("mh_sound", false) === true, pool: {}, cardQ: {}, bag: [], busy: false, pick: null, fast: reduce || /[?&]fast=1/.test(location.search), lay: [] };
   window.BK_UI = G;      // しらべる 時に 外から 見る
 
   /* ---------- 大きさ合わせ ---------- */
@@ -225,7 +226,7 @@
     base("bg-tou");
     stage.append(el(`<div class="screen sscr"><button class="btn sm wd back" data-a="back" aria-label="もどる">${ic("i_back")}</button><h1 class="shead">どの そうから のぼる？</h1>
       <div class="tcards sous">${SOU.slice(1).map((x, i) => { const n = i + 1, open = n <= (M.sou || 0) + 1, done = n <= (M.sou || 0), pt = pityOf(n);
-        return `<button class="tcard paper sou ${n === G.sou ? "on" : ""} ${open ? "" : "lock"}" data-sou="${n}" ${open ? "" : "disabled"}><span class="tart ${x.sky}" style="background-image:url(${IMG}bg-sougen.webp)"><i>${n}</i></span><b>${x.name}</b><span class="tinfo">${n * 10 - 9}〜${n * 10}かい</span>${pt ? `<span class="pity">${ic("i_star").repeat(pt)}</span>` : ""}${done ? `<span class="pk done">${ART("i_check")}</span>` : ""}</button>`; }).join("")}</div>
+        return `<button class="tcard paper sou ${n === G.sou ? "on" : ""} ${open ? "" : "lock"}" data-sou="${n}" ${open ? "" : "disabled"}><span class="tart ${x.sky}" style="background-image:url(${IMG}bg-sougen.webp)"><i>${n}</i></span><b>${x.name}</b><span class="tinfo">${n * 10 - 9}〜${n * 10}かい</span>${pt ? `<span class="pity">${ic("i_star").repeat(pt)}</span>` : ""}${n === 1 && M.toshi > 10 ? `<span class="rec">${ic("feather")}${M.toshi}かい</span>` : ""}${done ? `<span class="pk done">${ART("i_check")}</span>` : ""}</button>`; }).join("")}</div>
       <button class="btn go next" data-a="next">つぎへ</button></div>`));
     $(".screen").addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return; sfx("tap");
@@ -241,13 +242,19 @@
     stage.append(el(`<div class="screen sscr">${stepBar(0)}<h1 class="shead">タイプを えらぼう</h1>
       <div class="tcards">${BK_D.CLASSES.map(k => { const open = M.types.includes(k.id), st = BK_D.STARTERS[k.id], n = BK_D.CARDS.filter(c => c.cls === k.id && c.rar >= 1 && c.rar <= 3).length;
         return `<button class="tcard paper ${k.id === G.cls ? "on" : ""} ${open ? "" : "lock"}" data-cls="${k.id}"><span class="tart">${ic(k.art)}</span><b>${k.name}</b><small>${k.text}</small><span class="tinfo">${ic("i_deck")}${n}しゅるい</span>${open ? `<span class="pk">${ART("i_check")}</span>` : `<em>${ic("acorn")}${TYPE_PRICE[k.id]}</em>`}</button>`; }).join("")}</div>
+      <div class="shiren paper hide" id="shiren"></div>
       <button class="btn go next" data-a="next">つぎへ</button>${donHtml()}</div>`));
+    /* ほしの しれん：5そうめを クリアした タイプだけ。星の 数で えらぶ（クリアした 数の つぎまで） */
+    const shDraw = () => { const bx = $("#shiren"), max = Math.min(10, (M.shiren[G.cls] || 0) + 1); if (!M.top[G.cls]) return bx.classList.add("hide"); G.shiren = Math.min(G.shiren, max); bx.classList.remove("hide");
+      bx.innerHTML = `<b>ほしの しれん</b><button data-sh="-1" aria-label="へらす">−</button><span class="shs">${Array.from({ length: 10 }, (_, i) => `<i class="${i < G.shiren ? "on" : i < max ? "" : "no"}">${ART("i_star")}</i>`).join("")}</span><button data-sh="1" aria-label="ふやす">＋</button>${G.shiren ? `<span class="shx">${ic(BK.SHIREN[G.shiren].art)}${BK.SHIREN[G.shiren].text}</span>` : ""}`; };
+    shDraw();
     $(".screen").addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return; sfx("tap"); if (donClick(b)) return;
+      if (b.dataset.sh) { G.shiren = Math.max(0, Math.min(Math.min(10, (M.shiren[G.cls] || 0) + 1), G.shiren + +b.dataset.sh)); return shDraw(); }
       if (b.dataset.a === "back") return M.sou ? souScr() : title();
       if (b.dataset.a === "next") return unitScr();
       if (b.dataset.cls && !M.types.includes(b.dataset.cls)) return buyType(b.dataset.cls);
-      if (b.dataset.cls) { G.cls = b.dataset.cls; $$(".tcard").forEach(x => x.classList.toggle("on", x === b)); }
+      if (b.dataset.cls) { G.cls = b.dataset.cls; $$(".tcard").forEach(x => x.classList.toggle("on", x === b)); shDraw(); }
     });
   }
   /* 2. たんげんえらび */
@@ -274,7 +281,7 @@
     base("bg-tou");
     stage.append(el(`<div class="screen sscr">${stepBar(2)}</div>`));
     $(".screen").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.a === "back") { sfx("tap"); unitScr(); } });
-    mochiView(() => { G.run = BK.newRun(Date.now().toString(36), { units: G.units, easy: G.grade <= 2, cls: G.cls, lock: lockNow(), bring: bringOf(G.cls), sou: G.sou, pity: pityOf(G.sou) }); G.pool = {}; G.cardQ = {}; save(); gift(); });
+    mochiView(() => { G.run = BK.newRun(Date.now().toString(36), { units: G.units, easy: G.grade <= 2, cls: G.cls, lock: lockNow(), bring: bringOf(G.cls), sou: G.sou, pity: pityOf(G.sou), shiren: M.top[G.cls] ? Math.min(G.shiren, (M.shiren[G.cls] || 0) + 1) : 0 }); G.pool = {}; G.cardQ = {}; save(); gift(); });
   }
   function unitPicker() {
     const all = unitsOfGrade(G.grade), subs = Object.keys(SJ).filter(s => all.some(u => u.subj === s)); let tab = unitOf(G.units[0]) ? unitOf(G.units[0]).subj : subs[0];
@@ -645,13 +652,15 @@
   async function afterAct() {
     const b = G.b; if (!b) return; if (!b.over) return save(); G.busy = true;
     if (b.over === "win") { sfx("win"); await banner(b.kind === "boss" ? "ばんにんに かった！" : "もやが はれた！", 1100); reward(); }
-    else { sfx("lose"); const n = souN(G.run); M.pity = { sou: n, n: Math.min(3, pityOf(n) + 1) }; saveM(); await sleep(500); result(false); }
+    else { sfx("lose"); const n = souN(G.run); if (G.run.from === 1) M.toshi = Math.max(M.toshi || 0, kai(G.run) - 1); M.pity = { sou: n, n: Math.min(3, pityOf(n) + 1) }; saveM(); await sleep(500); result(false); }
   }
 
   /* ---------- ごほうび ---------- */
   function sheet(cls, ribbon, rcls, inner) { const v = el(`<div class="veil"></div>`), s = el(`<div class="sheet paper ${cls}"><div class="ribbon ${rcls || ""}">${ribbon}</div>${inner}</div>`); stage.append(v, s); if (window.gsap && !G.fast) gsap.from(s, { y: 40, opacity: 0, duration: .2 }); return s; }
   function reward() {
     const r = G.run, b = G.b, rw = BK.rewards(r, b); G.b = null; G.V = null; G.busy = false; save(); syncTop();
+    if (r.from === 1) M.toshi = Math.max(M.toshi || 0, souN(r) * 10);
+    if (r.over === "win") { M.top[r.cls] = true; if (r.shiren) M.shiren[r.cls] = Math.max(M.shiren[r.cls] || 0, r.shiren); }
     if (r.over === "win" || r.souEnd) { M.sou = Math.max(M.sou || 0, souN(r)); if (M.pity && M.pity.sou === souN(r)) M.pity = null; saveM(); }
     if (r.over === "win") return result(true);
     if (r.souEnd) return souEnd();
@@ -731,7 +740,8 @@
     const P = Object.fromEntries(h.split("&").map(s => s.split("="))); if (P.sky) G.sky = P.sky; if (P.g) { G.grade = +P.g; }
     const key = Object.keys(P)[0];
     G.units = defaultUnits(G.grade); G.run = BK.newRun(P.seed || "mihon", { units: G.units, easy: G.grade <= 2, cls: P.cls, sou: +P.sou || 1 }); const r = G.run;
-    if (key === "sous") { M.sou = +P.msou || 2; M.pity = P.pity ? { sou: M.sou + 1, n: +P.pity } : null; G.sou = M.sou + 1; G.run = null; return souScr(), true; }
+    if (key === "shiren") { M.sou = 5; M.top = { kenshi: true }; M.shiren = { kenshi: +P.n || 3 }; G.shiren = +P.n || 3; G.run = null; return typeScr(), true; }
+    if (key === "sous") { M.toshi = +P.toshi || 0; M.sou = +P.msou || 2; M.pity = P.pity ? { sou: M.sou + 1, n: +P.pity } : null; G.sou = M.sou + 1; G.run = null; return souScr(), true; }
     if (key === "soupick") { delete r.gift; return souPick(), true; }
     if (key === "souend") { r.floor = 10; r.souEnd = true; if (P.pick) r.souCards = ["c014", "c042", "c100"]; return souEnd(), true; }
     const find = t => r.map.find(n => n.type === t), walk = n => { r.at = n.id; r.floor = n.f; return n; };

@@ -346,3 +346,12 @@ svg { display: block; width: 100%; height: 100%; }
 .tart i { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-family: var(--head); font-style: normal; font-size: 84px; color: #fff; text-shadow: 0 5px 0 var(--ink), 0 -3px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 3px 4px 0 var(--ink), -3px 4px 0 var(--ink); } .opt .tart i { font-size: 60px; }
 .tcard.sou .tinfo { font-size: 20px; } .tcard.sou .pk.done { display: block; }
 .tcard.sou .pity { position: absolute; left: 50%; top: -22px; transform: translateX(-50%); display: flex; gap: 2px; filter: drop-shadow(0 0 8px #ffe36b) drop-shadow(0 0 3px #fff); } .tcard.sou .pity .ic { width: 40px; height: 40px; }
+
+/* とおしのぼりの きろく・ほしの しれん */
+.tcard.sou .rec { position: absolute; left: -12px; top: -18px; display: flex; align-items: center; gap: 4px; padding: 2px 12px 2px 6px; border: 3px solid var(--ink); border-radius: 10px; background: #fff4d6; font-family: var(--head); font-size: 20px; transform: rotate(-4deg); box-shadow: 0 3px 0 var(--ink); } .tcard.sou .rec .ic { width: 30px; height: 30px; }
+.sscr .tcard:not(.sou) { height: 396px; }
+.shiren { position: absolute; left: 50%; bottom: 124px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 16px; border-radius: 14px; white-space: nowrap; z-index: 5; }
+.shiren b { font-family: var(--head); font-weight: 400; font-size: 22px; margin-right: 4px; }
+.shiren button { width: 48px; height: 48px; border: 3px solid var(--ink); border-radius: 10px; background: var(--gold); font-family: var(--head); font-size: 28px; box-shadow: 0 4px 0 var(--ink); }
+.shiren .shs { display: flex; gap: 2px; } .shiren .shs i { width: 34px; height: 34px; opacity: .28; filter: grayscale(1); } .shiren .shs i.on { opacity: 1; filter: none; } .shiren .shs i.no { opacity: .1; } .shiren .shs svg { width: 100%; height: 100%; }
+.shiren .shx { display: flex; align-items: center; gap: 6px; margin-left: 8px; font-size: 18px; font-weight: 700; } .shiren .shx .ic { width: 30px; height: 30px; }
