@@ -3248,7 +3248,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/nekko.js?v=626823b1"></script><!-- ねっこの たんげん（もとに なる 単元へ あんない。表と えらびかた） --><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
 <script src="data/classlib.js?v=567d06c8"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=aed2075b"></script>
+<script src="data/collection.js?v=9e1b0af9"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -6209,7 +6209,8 @@ function exItems(S){ return ["h-school"].concat(COL.parts(S).filter(p=>p.have).m
 const TN_MAP="vendor/img/tanken/map-a.webp?v=1", TN_AT=[[14.3,59],[47.3,54.5],[23,32.5],[51.2,21],[71.2,37.5],[84.6,16]], TN_HOME=[25,81];      // 森 → おかし → 竹林 → おまつり → 雲 → お城（絵の 点線の 順）
 let TN={sel:null,rare:false,zk:false};
 function tanMap(){
-  setLG(ui.grade); TN={sel:null,rare:sgBz().rp>0,zk:false,rk:false}; if(COLOK&&colMode()==="on"){ const S0=colGet(); if(COL.bzRareGift(S0).length){ colSave(); sfx("coin"); TN.rk=true; } }      // 前から おいはらって いた 分の ごほうびを わたす const b0=bests(); TN.none=!UREADY.some(u=>uBattleOk(u.id,b0)&&tanUnitOk(u.id,b0));
+  setLG(ui.grade); TN={sel:null,rare:sgBz().rp>0,zk:false,rk:false}; if(COLOK&&colMode()==="on"){ const S0=colGet(); if(COL.bzRareGift(S0).length){ colSave(); sfx("coin"); TN.rk=true; } }      // 前から おいはらって いた 分の ごほうびを わたす
+  const b0=bests(); TN.none=!UREADY.some(u=>uBattleOk(u.id,b0)&&tanUnitOk(u.id,b0));
   app.innerHTML=`<div class="tnk"></div>`; window.scrollTo(0,0); tanDraw(true);
 }
 function tanDraw(first){

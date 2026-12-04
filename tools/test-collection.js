@@ -550,16 +550,16 @@ t("アバター：自分の 子は もっている子だけ。きめていなけ
 });
 /* ---------- v3.3：きせかえ（Qalc 合体 段階4。どんぐりで 買う・学びで もらう） ---------- */
 const kzState = () => { const S = mkState(); S.ac.e = 200; S.ac.s = 0; return S; };
-t("きせかえ：品の表（ぼうし16・もちもの15・はいけい11・しょうごう18：うち6つは やりこみの じっせきで、12こは たんけんの ボスから、1つは クラスの 1位で もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
+t("きせかえ：品の表（ぼうし17・もちもの16・はいけい11・しょうごう19：うち6つは やりこみの じっせきで、12こは たんけんの ボスから、1つは クラスの 1位で、3つは レアボスを おいはらった 数で もらう）。ID は ちがう・値段は 1〜20（上限 10 の 2日ぶんまで）・絵文字は Unicode 12 まで", () => {
   const by = sl => C.KZ.filter(k => k.s === sl).length;
-  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [16, 15, 11, 18]);
+  assert.deepStrictEqual([by("h"), by("p"), by("b"), by("t")], [17, 16, 11, 19]);
   assert.strictEqual(new Set(C.KZ_IDS).size, C.KZ_IDS.length);
   assert(C.KZ_IDS.length <= 1294, "番号＋1 が 2字に 入る");
   for (const k of C.KZ) {
     assert(/^[hpbt]-[a-z0-9]+$/.test(k.id) && k.id.length <= 16 && k.id[0] === k.s, k.id);
     assert(!!k.price !== !!k.un, k.id + "：買う物か もらう物の どちらか");
     if (k.price) assert(Number.isInteger(k.price) && k.price >= 1 && k.price <= C.CAP * 2, k.id);
-    if (k.un) assert((["can", "st", "nk", "cls"].includes(k.un[0]) && Number.isInteger(k.un[1])) || (k.un[0] === "bz" && C.BZ_IDS.includes(k.un[1])) || (k.un[0] === "ach" && C.YA_ACH.some(a => a.id === k.un[1])), k.id);
+    if (k.un) assert((["can", "st", "nk", "cls", "rk"].includes(k.un[0]) && Number.isInteger(k.un[1])) || (k.un[0] === "bz" && C.BZ_IDS.includes(k.un[1])) || (k.un[0] === "ach" && C.YA_ACH.some(a => a.id === k.un[1])), k.id);
     if (k.s === "b") assert(Array.isArray(k.bg) && k.bg.length >= 2 && k.bg.every(c => /^#[0-9a-f]{6}$/.test(c)), k.id);
     for (const ch of k.ch) { const cp = ch.codePointAt(0); assert(cp < 0x1FA70 || cp === 0xFE0F, k.id + " " + cp.toString(16)); }   // 1FA70〜（Unicode 12 の後半〜）は つかわない
   }
@@ -802,8 +802,8 @@ t("バックアップ HR4：1字 かえると 断る・表に ない じっせ�
   assert.strictEqual(C.hrParse(mk4("0".repeat(9) + "1" + "ZZZZ" + kp0 + core)), null, "20ビットを こえる");
   assert.strictEqual(C.hrParse(mk4("0".repeat(8) + "11" + "ZZ" + "000" + "1" + "0000" + kp0 + core)), null, "表に ない 単元");
 });
-t("ボスバトルの ステージ（bz）：ずかん・ステージが ひらく・レアボスは どんぐり 3こで 1日 1回・こわれた 記録は 0 から", () => {
-  const S = C.clean(null, 100); assert.deepStrictEqual(S.bz, { o: 0, s: [], rd: 0, rp: 0, c: [0, 0, 0, 0, 0, 0], u: {} });
+t("ボスバトルの ステージ（bz）：ずかん・ステージが ひらく・レアボスは どんぐり 3こで 何回でも・こわれた 記録は 0 から", () => {
+  const S = C.clean(null, 100); assert.deepStrictEqual(S.bz, { o: 0, s: [], rd: 0, rp: 0, c: [0, 0, 0, 0, 0, 0], u: {}, k: {}, kg: 0 });
   { const U = C.clean(null, 100);      // 単元ごとの おうかん（2026-11-30）
     assert.deepStrictEqual(C.bzCrown(U, 1, [true, true, false], "u:m3-kuku"), [0, 1]); assert.deepStrictEqual(C.bzCrown(U, 1, [true, true, true], "u:m3-kuku"), [2]);
     assert.deepStrictEqual(C.bzCrown(U, 1, [true, false, false], "g:kuku"), [0], "べつの 単元は べつに 数える"); assert.strictEqual(U.bz.c[1], 7);
@@ -825,8 +825,31 @@ t("ボスバトルの ステージ（bz）：ずかん・ステージが ひら�
   C.bzRareDone(S); assert.strictEqual(S.bz.rp, 0);
   const T2 = C.clean(JSON.parse(JSON.stringify(S)), 101); assert.deepStrictEqual(T2.bz.s, ["z", "b1", "b6"]); assert.strictEqual(T2.bz.o, 1);
   const bad = JSON.parse(JSON.stringify(S)); bad.bz = { o: "x", s: ["b1", "b1", "q", 3], rd: -1, rp: 4 };
-  assert.deepStrictEqual(C.clean(bad, 101).bz, { o: 0, s: ["b1"], rd: 0, rp: 0, c: [0, 0, 0, 0, 0, 0], u: {} });
+  assert.deepStrictEqual(C.clean(bad, 101).bz, { o: 0, s: ["b1"], rd: 0, rp: 0, c: [0, 0, 0, 0, 0, 0], u: {}, k: {}, kg: 0 });
   assert.strictEqual(C.BZ_IDS.length, 13);
+});
+t("レアボスを おいはらった 数の ごほうび（たからの みち）：単元 × ステージで 1回・前から あそんでいた 子の 分も 数える・どんぐりは 1回きり・こわれた 記録は 0 から", () => {
+  const S = C.clean(null, 100); S.sb = { c: C.SB_IDS[0], o: [C.SB_IDS[0]] };
+  assert.strictEqual(C.bzRareN(S), 0); assert.deepStrictEqual(C.bzRareGift(S), []);
+  assert.strictEqual(C.bzRareWin(S, "u:m3-kuku", 0), true); assert.strictEqual(C.bzRareWin(S, "u:m3-kuku", 0), false, "同じ 単元・同じ ステージは 1回だけ");
+  assert.strictEqual(C.bzRareWin(S, "<bad>", 0), false); assert.strictEqual(C.bzRareWin(S, "u:m3-kuku", 6), false); assert.strictEqual(C.bzRareWin(S, "u:m3-kuku", -1), false);
+  assert.strictEqual(C.bzRareN(S), 1);
+  const e0 = S.ac.e; let g = C.bzRareGift(S); assert.deepStrictEqual(g.map(r => r.n), [1]); assert.strictEqual(S.ac.e, e0 + 5);
+  assert.deepStrictEqual(C.bzRareGift(S), [], "2回目は もらえない"); assert.strictEqual(S.ac.e, e0 + 5);
+  assert.strictEqual(C.bzRareWin(S, "u:m3-kuku", 1), true, "同じ 単元の べつの ステージ"); assert.strictEqual(C.bzRareWin(S, "u:m3-wari", 0), true, "べつの 単元の 同じ ステージ");
+  assert.strictEqual(C.bzRareN(S), 3); g = C.bzRareGift(S); assert.deepStrictEqual(g.map(r => r.kz), ["t-rk3"]); assert.strictEqual(S.ac.e, e0 + 5, "きせかえの 段では どんぐりは ふえない");
+  assert.strictEqual(C.kzUnlocked(S, C.KZ.find(k => k.id === "t-rk3")), true); assert.strictEqual(C.kzUnlocked(S, C.KZ.find(k => k.id === "p-rk10")), false); assert(S.kp.z.includes("t-rk3"), "もらった きせかえは のこる");
+  const R = C.clean(JSON.parse(JSON.stringify(S)), 100); assert.deepStrictEqual(R.bz.k, S.bz.k); assert.strictEqual(R.bz.kg, 3); assert.strictEqual(C.bzRareN(R), 3); assert.deepStrictEqual(C.bzRareGift(R), []);
+  /* 前から あそんでいた 子：ずかんに レアボスが いる ステージは 1つと 数える。あとで 同じ ステージに かっても へらない・二重に ならない */
+  const L = C.clean(null, 100); L.bz.s = ["z", "b1", "r1", "r3"]; assert.strictEqual(C.bzRareN(L), 2);
+  const l0 = L.ac.e; assert.deepStrictEqual(C.bzRareGift(L).map(r => r.n), [1]); assert.strictEqual(L.ac.e, l0 + 5);
+  assert.strictEqual(C.bzRareWin(L, "u:m3-kuku", 0), true); assert.strictEqual(C.bzRareN(L), 2, "前の 1回ぶんが その 単元の 記録に かわる"); assert.strictEqual(C.bzRareWin(L, "u:m3-wari", 0), true); assert.strictEqual(C.bzRareN(L), 3);
+  /* こわれた 記録 */
+  const D = JSON.parse(JSON.stringify(S)); D.bz.k = { "u:ok": 5, "x:bad": 3, "u:big": 9e9, "u:zero": 0, "u:<s>": 1, "u:neg": -2 }; D.bz.kg = 999;
+  const Dc = C.clean(D, 100).bz; assert(Object.keys(Dc.k).every(k => /^u:[a-z]+$/.test(k) && Dc.k[k] >= 1 && Dc.k[k] <= 63), JSON.stringify(Dc.k)); assert.strictEqual(Dc.k["u:ok"], 5); assert(!("x:bad" in Dc.k) && !("u:zero" in Dc.k) && !("u:<s>" in Dc.k)); assert(Dc.kg >= 0 && Dc.kg <= 63);
+  /* 段の 表：数は ふえる 順・どんぐりか きせかえの どちらか・きせかえは 表に ある */
+  C.BZ_RK.forEach((r, i) => { assert(i === 0 || r.n > C.BZ_RK[i - 1].n); assert(!!r.dg !== !!r.kz); if (r.kz) { const k = C.KZ.find(x => x.id === r.kz); assert(k && k.un[0] === "rk" && k.un[1] === r.n, r.kz); } });
+  assert(C.BZ_RK.length <= 6, "kg は 6ビット");
 });
 t("じぶんの まなびっこ（素体）：はじめは ランダムで 1たい・どんぐり 10こで えらんで 買う・きせかえを つける・こわれた 記録は 空", () => {
   assert.strictEqual(C.SB_IDS.length, 16); assert.strictEqual(new Set(C.SB_IDS).size, 16);
