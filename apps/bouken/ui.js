@@ -14,6 +14,15 @@
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const BK_D = window.BK_DATA;
+  /* どんぐりで ひらいた もの（ためし版は ためし用の どんぐり）。ひらいた ものは まけても きえない */
+  const META = "bk_meta", TYPE_PRICE = { mamorite: 30 }, BOX_PRICE = 5;
+  const M = Object.assign({ don: 60, types: ["kenshi"], own: [], bring: {} }, lsGet(META, {}));
+  const saveM = () => lsSet(META, M);
+  const isRel = id => !!BK.RELIC[id];
+  const LOCKABLE = BK_D.CARDS.filter(c => c.rar === 3).map(c => c.id).concat(BK_D.RELICS.filter(r => r.rar === 3).map(r => r.id));
+  const boxAll = () => LOCKABLE.filter(id => isRel(id) || BK.CARD[id].cls === "common" || M.types.includes(BK.CARD[id].cls));
+  const lockNow = () => LOCKABLE.filter(id => !M.own.includes(id));
+  const bringOf = cls => { const b = M.bring[cls] || (M.bring[cls] = { cards: [], relic: null }); b.cards = b.cards.filter(id => M.own.includes(id)); if (!M.own.includes(b.relic)) b.relic = null; return b; };
   const G = { cls: "kenshi", run: null, b: null, V: null, grade: 3, units: [], sky: "hiru", snd: lsGet("mh_sound", false) === true, pool: {}, cardQ: {}, bag: [], busy: false, pick: null, fast: reduce || /[?&]fast=1/.test(location.search), lay: [] };
   window.BK_UI = G;      // しらべる 時に 外から 見る
 
@@ -183,23 +192,30 @@
       <div class="title"><small>ほしふる とうの</small><b>ぼうけんたい</b></div>
       <div class="herobig"><div class="shadow"></div><img src="${IMG}hero.webp" alt="ほしの けんし"></div>
       <div class="board wood">
-        <div class="types">${BK_D.CLASSES.map(k => `<button data-cls="${k.id}" class="${k.id === G.cls ? "on" : ""}">${ic(k.art)}<span><b>${k.name}</b><small>${k.text}</small></span></button>`).join("")}</div>
+        <div class="types">${BK_D.CLASSES.map(k => `<button data-cls="${k.id}" class="${k.id === G.cls ? "on" : ""} ${M.types.includes(k.id) ? "" : "lock"}">${ic(k.art)}<span><b>${k.name}</b><small>${k.text}</small></span>${M.types.includes(k.id) ? "" : `<em>${ic("acorn")}${TYPE_PRICE[k.id]}</em>`}</button>`).join("")}</div>
         <div class="grades"><span>がくねん</span>${[1, 2, 3, 4, 5, 6].map(g => `<button data-g="${g}" class="${g === G.grade ? "on" : ""}">${g}</button>`).join("")}</div>
         <h3>もっていく たんげん</h3><div id="slots"></div>
+        <button class="mochi" data-a="mochi"><b>もちふだ</b><span id="mslots"></span><span class="chg">かえる</span></button>
         <button class="btn go" data-a="go">${sv && sv.run ? "はじめから" : "しゅっぱつ"}</button>
         ${sv && sv.run ? `<button class="btn go teal" data-a="cont">つづきから（${sv.run.floor || 1}かい）</button>` : ""}
       </div>
       <div class="skytry paper"><span>上の そうの 空（見本）</span>${[["hiru", "ひる"], ["yuu", "ゆうがた"], ["yoru", "よる"]].map(s => `<button data-sky="${s[0]}" class="${G.sky === s[0] ? "on" : ""}">${s[1]}</button>`).join("")}</div>
+      <div class="don"><span id="don">${ic("acorn")}<b>${M.don}</b></span><button data-a="don">ためし用 +50</button></div>
       <div class="try">ためし版</div></div>`));
+    const mslots = () => { const b = bringOf(G.cls), cs = b.cards.filter(id => ["common", G.cls].includes(BK.CARD[id].cls)); $("#mslots").innerHTML = [0, 1, 2].map(i => cs[i] ? `<i class="has">${ic(BK.CARD[cs[i]].art)}</i>` : `<i></i>`).join("") + (b.relic ? `<i class="has rl">${ic(BK.RELIC[b.relic].art)}</i>` : `<i class="rl"></i>`); };
+    mslots(); G.mslots = mslots;
     const slots = () => { $("#slots").innerHTML = G.units.map(id => { const u = unitOf(id); return `<button class="slot" data-a="units"><span class="sj ${u.subj}">${SJ[u.subj]}</span><span class="nm">${unitName(id)}</span><span class="chg">かえる</span></button>`; }).join(""); };
     slots();
     $(".screen").addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return; sfx("tap");
       if (b.dataset.g) { G.grade = +b.dataset.g; G.units = defaultUnits(G.grade); $$(".grades button").forEach(x => x.classList.toggle("on", x === b)); slots(); }
-      if (b.dataset.cls) { G.cls = b.dataset.cls; $$(".types button").forEach(x => x.classList.toggle("on", x === b)); }
+      if (b.dataset.a === "don") { M.don += 50; saveM(); $("#don b").textContent = M.don; }
+      if (b.dataset.a === "mochi") return mochiView();
+      if (b.dataset.cls && !M.types.includes(b.dataset.cls)) return buyType(b.dataset.cls);
+      if (b.dataset.cls) { G.cls = b.dataset.cls; mslots(); $$(".types button").forEach(x => x.classList.toggle("on", x === b)); }
       if (b.dataset.sky) { G.sky = b.dataset.sky; $(".sky").className = "sky " + (G.sky === "hiru" ? "" : G.sky); $(".stars").classList.toggle("on", G.sky === "yoru"); $$(".skytry button").forEach(x => x.classList.toggle("on", x === b)); }
       if (b.dataset.a === "units") unitPicker();
-      if (b.dataset.a === "go") { G.run = BK.newRun(Date.now().toString(36), { units: G.units, easy: G.grade <= 2, cls: G.cls }); G.pool = {}; G.cardQ = {}; save(); map(); }
+      if (b.dataset.a === "go") { G.run = BK.newRun(Date.now().toString(36), { units: G.units, easy: G.grade <= 2, cls: G.cls, lock: lockNow(), bring: bringOf(G.cls) }); G.pool = {}; G.cardQ = {}; save(); gift(); }
       if (b.dataset.a === "cont") { G.run = sv.run; G.sky = sv.sky || G.sky; G.grade = sv.grade || G.grade; G.pool = {}; G.cardQ = {}; resume(); }
     });
   }
@@ -220,7 +236,64 @@
   }
   function resume() {
     const r = G.run, n = r.at && BK.nodeOf(r, r.at);
+    if (r.gift && !r.at) return gift();
     if (n && !r.cleared.includes(n.id)) openNode(n); else map();
+  }
+  /* はじまりの おくりもの（3つから 1つ） */
+  function gift() {
+    const r = G.run; if (!r.gift) return map();
+    base("bg-tou"); topBar(floorLabel());
+    const s = sheet("panel", "はじまりの おくりもの", "gold", `<div class="big2 big3">${r.gift.map((k, i) => { const g = BK.GIFTS[k]; return `<button class="btn opt ${["", "teal", "green"][i]}" data-i="${i}">${ic(g.art)}${g.name}<small>${g.text}</small></button>`; }).join("")}</div>`);
+    s.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; BK.takeGift(r, +b.dataset.i); sfx("ok"); save(); map(); });
+  }
+  /* タイプを どんぐりで ひらく */
+  function buyType(id) {
+    const k = BK_D.CLASSES.find(x => x.id === id), p = TYPE_PRICE[id], ok = M.don >= p;
+    const s = sheet("binsh", "タイプを ひらく", "teal", `<div class="binbig">${ic(k.art, "binic")}</div><h2>${k.name}</h2><div class="sub">${k.text}</div><div class="acts"><button class="btn green" data-a="buy" ${ok ? "" : "disabled"}>${ic("acorn")}${p}　ひらく</button><button class="btn sm wd" data-a="x">やめる</button></div>`), v = s.previousSibling;
+    s.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; if (b.dataset.a === "buy") { M.don -= p; M.types.push(id); G.cls = id; saveM(); sfx("ok"); return title(); } sfx("tap"); v.remove(); s.remove(); });
+  }
+  /* もちふだ：ひらいた ふだ・おまもりの ずかん＋もって いく ものを えらぶ＋どんぐりの ボックス */
+  function mochiView() {
+    const v = el(`<div class="veil" style="z-index:50"></div>`), s = el(`<div class="sheet paper deck mochiv" style="z-index:51"><h2>もちふだ</h2><button class="btn sm wd x" data-a="x">とじる</button>
+      <div class="box"><div class="boxic">${ic("gift")}</div><div class="left"></div><button class="btn green pull" data-a="pull">${ic("acorn")}${BOX_PRICE}　ひく</button><div class="mydon">${ic("acorn")}<b></b></div></div><div class="pickbar"></div><div class="grid"></div></div>`);
+    const draw = () => {
+      const all = boxAll(), own = all.filter(id => M.own.includes(id)), rest = all.length - own.length, b = bringOf(G.cls);
+      const mine = id => isRel(id) || ["common", G.cls].includes(BK.CARD[id].cls);
+      $(".left", s).innerHTML = `のこり <b>${rest}</b>／${all.length}`; $(".mydon b", s).textContent = M.don;
+      $(".pull", s).disabled = !rest || M.don < BOX_PRICE;
+      $(".pickbar", s).innerHTML = `もって いく　${ic("i_deck")}<b>${b.cards.filter(mine).length}／3</b>　${ic("gift")}<b>${b.relic ? 1 : 0}／1</b>`;
+      const g = $(".grid", s); g.innerHTML = "";
+      own.filter(mine).forEach(id => {
+        const on = isRel(id) ? b.relic === id : b.cards.includes(id), w = el(`<div class="pickc ${on ? "on" : ""}" data-id="${id}">${on ? `<span class="pk">${ART("i_check")}</span>` : ""}</div>`);
+        if (isRel(id)) { const R = BK.RELIC[id]; w.append(el(`<div class="mrel"><span class="rb">${ART(R.art)}</span><b>${R.name}</b><small>${R.text}</small></div>`)); }
+        else w.append(cardEl({ id, uid: 0 }, { static: true, noUnit: true }));
+        g.append(w);
+      });
+      for (let i = 0; i < rest; i++) g.append(el(`<div class="qback"><span>？</span></div>`));
+    };
+    s.addEventListener("click", e => {
+      const a = e.target.closest("[data-a]"), p = e.target.closest(".pickc");
+      if (a && a.dataset.a === "x") { v.remove(); s.remove(); if (G.mslots) G.mslots(); const d = $("#don b"); if (d) d.textContent = M.don; return; }
+      if (a && a.dataset.a === "pull") {
+        if (a.disabled) return; const left = boxAll().filter(id => !M.own.includes(id)), id = left[Math.floor(Math.random() * left.length)];
+        M.don -= BOX_PRICE; M.own.push(id); saveM(); sfx("ok"); draw(); return gotView(id);
+      }
+      if (!p) return; const id = p.dataset.id, b = bringOf(G.cls); sfx("tap");
+      if (isRel(id)) b.relic = b.relic === id ? null : id;
+      else if (b.cards.includes(id)) b.cards = b.cards.filter(x => x !== id);
+      else if (b.cards.length < 3) b.cards.push(id); else return;
+      saveM(); draw();
+    });
+    draw(); stage.append(v, s);
+  }
+  function gotView(id) {
+    const v = el(`<div class="veil" style="z-index:60"></div>`), s = el(`<div class="sheet paper binsh gotv" style="z-index:61"><div class="ribbon gold">ひらいた！</div><div class="gotc"></div><div class="sub">これから ずっと つかえる</div><div class="acts"><button class="btn green" data-a="x">やったー</button></div></div>`);
+    if (isRel(id)) { const R = BK.RELIC[id]; $(".gotc", s).append(el(`<div class="mrel"><span class="rb">${ART(R.art)}</span><b>${R.name}</b><small>${R.text}</small></div>`)); }
+    else $(".gotc", s).append(cardEl({ id, uid: 0 }, { static: true, noUnit: true }));
+    s.addEventListener("click", e => { if (e.target.closest("[data-a=x]")) { v.remove(); s.remove(); } });
+    stage.append(v, s);
+    if (window.gsap && !G.fast) gsap.from($(".gotc", s), { scale: .3, rotation: -12, duration: .35, ease: "back.out(2)" });
+    if (window.confetti && !G.fast) confetti({ particleCount: 70, spread: 80, origin: { y: .5 }, zIndex: 99 });
   }
 
   /* ---------- 地図 ---------- */
@@ -581,6 +654,8 @@
     if (key === "treasure") return treasure(walk(find("treasure"))), true;
     if (key === "deck") { (P.ids || "c006,c022,c049,c081,c111,c140,c182,c233,c257,c277,c286,c292").split(",").forEach(x => BK.addCard(r, x)); map(); return deckView("手もちの ふだ"), true; }
     if (key === "hand") { const n = walk(r.map.find(x => x.f === 1)); battle(n); setTimeout(() => { const ids = (P.ids || "c246,c085,c099,c073,c235").split(","); G.b.hand = ids.map((id, i) => ({ id, uid: 8000 + i, up: P.up === "1" })); G.b.energy = 3; $("#hand").innerHTML = ""; if (P.bins) P.bins.split(",").forEach(x => BK.gainPotion(G.run, x)); syncBattle(); syncBins(); G.busy = false; }, 1700); return true; }
+    if (key === "mochi" || key === "gift" || key === "title") { if (P.own) { M.own = P.own === "all" ? LOCKABLE.slice() : LOCKABLE.slice(0, +P.own); M.types = ["kenshi", "mamorite"]; M.bring = { kenshi: { cards: M.own.filter(id => !isRel(id)).slice(0, 2), relic: M.own.find(isRel) || null } }; }
+      if (key === "gift") return gift(), true; G.run = null; title(); if (key === "mochi") mochiView(); return true; }
     if (key === "win" || key === "lose") { r.floor = key === "win" ? 10 : 7; r.stats = { ok: 41, ng: 6, battles: 6, turns: 30, best: 9 }; return result(key === "win"), true; }
     G.run = null; return false;
   }

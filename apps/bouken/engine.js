@@ -76,10 +76,34 @@
   function newRun(seed, opt) {
     opt = opt || {}; seed = String(seed);
     const cls = D.STARTERS[opt.cls] ? opt.cls : "kenshi", st = D.STARTERS[cls];
-    return { v: 1, seed, cls, easy: !!opt.easy, units: (opt.units || []).slice(), hp: 50, maxHp: 50, kakera: 0, nextUid: st.length + 1,
+    const run = { v: 1, lock: (opt.lock || []).slice(), seed, cls, easy: !!opt.easy, units: (opt.units || []).slice(), hp: 50, maxHp: 50, kakera: 0, nextUid: st.length + 1,
       deck: st.map((id, i) => ({ id, uid: i + 1, up: false })), relics: [], map: genMap(seed), at: null, floor: 0, cleared: [],
       stats: { ok: 0, ng: 0, battles: 0, turns: 0, best: 0 }, lastEnc: "", over: null };
+    /* もちふだ：どんぐりで ひらいた ふだ 3まいまで と おまもり 1つを はじめから もって 入る */
+    const bring = opt.bring || {};
+    (bring.cards || []).slice(0, 3).forEach(id => { const d = CARD[id]; if (d && (d.cls === cls || d.cls === "common")) run.deck.push({ id, uid: run.nextUid++, up: false }); });
+    if (bring.relic) gainRelic(run, bring.relic);
+    /* はじまりの おくりもの：3つから 1つ（どんぐりは いらない） */
+    const gr = rng(seed + "|gift"), keys = Object.keys(GIFTS); run.gift = [];
+    for (let g = 0; run.gift.length < 3 && g < 99; g++) { const k = gr.pick(keys); if (!run.gift.includes(k)) run.gift.push(k); }
+    return run;
   }
+  const GIFTS = {
+    kakera: { name: "ほしの かけら", text: "+100", art: "i_star" }, maxhp: { name: "げんき", text: "さいだい +8", art: "heart" },
+    relic: { name: "おまもり", text: "1つ もらう", art: "gift" }, up: { name: "きたえる", text: "ふだ 2まいが 強く なる", art: "i_up" },
+    bin: { name: "ほしの びん", text: "2つ もらう", art: "bin" }, card: { name: "めずらしい ふだ", text: "1まい もらう", art: "cards" },
+  };
+  function takeGift(run, i) {
+    const k = (run.gift || [])[i]; if (!k) return null; run.gift = null; const r = rng(run.seed + "|giftget"), out = { k };
+    if (k === "kakera") run.kakera += 100;
+    else if (k === "maxhp") { run.maxHp += 8; run.hp += 8; }
+    else if (k === "relic") { out.relic = rollRelic(run, "gift"); if (out.relic) gainRelic(run, out.relic); }
+    else if (k === "up") for (let j = 0; j < 2; j++) { const p = run.deck.filter(c => !c.up && CARD[c.id].up); if (p.length) r.pick(p).up = true; }
+    else if (k === "bin") for (let j = 0; j < 2; j++) gainPotion(run, rollPotion(r));
+    else if (k === "card") { const p = poolFor(run.cls).filter(x => x.rar === 2 && !locked(run, x.id)); out.card = r.pick(p).id; addCard(run, out.card); }
+    return out;
+  }
+  const locked = (run, id) => !!(run.lock && run.lock.includes(id));
   const nodeOf = (run, id) => run.map.find(n => n.id === id);
   function choices(run) { return run.at ? nodeOf(run, run.at).next.slice() : run.map.filter(n => n.f === 1).map(n => n.id); }
   function enter(run, id) { if (!choices(run).includes(id)) return null; const n = nodeOf(run, id); run.at = id; run.floor = n.f; if (has(run, "r087")) run.kakera += 12; return n; }
@@ -101,14 +125,14 @@
     return true; }
   function gainKakera(run, n) { n = has(run, "saifu") ? Math.round(n * 1.25) : n; run.kakera += n; return n; }
   function rollRelic(run, tag) {
-    const pool = D.RELICS.filter(r => !has(run, r.id)); if (!pool.length) return null;
+    const pool = D.RELICS.filter(r => !has(run, r.id) && !locked(run, r.id)); if (!pool.length) return null;
     const r = rng(run.seed + "|relic|" + tag);
     for (let g = 0; g < 20; g++) { const rar = r.weighted([[1, 50], [2, 33], [3, 17]]), p = pool.filter(x => (x.rar || 1) === rar); if (p.length) return r.pick(p).id; }
     return r.pick(pool).id;
   }
   function rollCards(run, tag, kind, n) {
     const r = rng(run.seed + "|cards|" + tag), w = kind === "elite" ? [[1, 45], [2, 40], [3, 15]] : kind === "shop" ? [[1, 50], [2, 37], [3, 13]] : [[1, 62], [2, 32], [3, 6]], out = [];
-    for (let g = 0; out.length < (n || 3) && g < 200; g++) { const rar = r.weighted(w), c = r.pick(poolFor(run.cls || "kenshi").filter(x => x.rar === rar)); if (!out.includes(c.id)) out.push(c.id); }
+    for (let g = 0; out.length < (n || 3) && g < 200; g++) { const rar = r.weighted(w), p = poolFor(run.cls || "kenshi").filter(x => x.rar === rar && !locked(run, x.id)); if (!p.length) continue; const c = r.pick(p); if (!out.includes(c.id)) out.push(c.id); }
     return out;
   }
   const PRICE = { 1: 35, 2: 55, 3: 85 };
@@ -612,6 +636,6 @@
   /* しらべる ための 数（ふだは いつも 1つの 山に だけ ある） */
   function zoneCount(b) { const m = {}; for (const z of ["draw", "hand", "disc", "exh", "used"]) for (const c of b[z]) m[c.uid] = (m[c.uid] || 0) + 1; return m; }
 
-  root.BK = { POTION, potionsOf, gainPotion, dropPotion, usePotion, rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
+  root.BK = { GIFTS, takeGift, POTION, potionsOf, gainPotion, dropPotion, usePotion, rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
     rollRelic, rollCards, shopStock, restHeal, eventOf, startBattle, canPlay, whyNot, costOf, previewDmg, play, choose, endTurn, intent, rewards, alive, zoneCount, moveOf };
 })(typeof window !== "undefined" ? window : globalThis);

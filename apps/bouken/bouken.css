@@ -262,3 +262,42 @@ svg { display: block; width: 100%; height: 100%; }
 .types button b { display: block; font-family: var(--head); font-weight: 400; font-size: 18px; white-space: nowrap; }
 .types button small { display: block; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .types button.on { background: var(--gold); transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+/* どんぐりで ひらく（タイプ・もちふだ・ボックス）と はじまりの おくりもの */
+.types button { position: relative; }
+.types button.lock { background: #b9a58c; }
+.types button.lock > .ic, .types button.lock > span { opacity: .55; }
+.types button em { position: absolute; right: -6px; top: -12px; display: flex; align-items: center; gap: 2px; padding: 2px 8px 2px 4px; border: 3px solid var(--ink); border-radius: 8px; background: #fff4d6; font-family: var(--head); font-style: normal; font-size: 16px; transform: rotate(4deg); }
+.types button em .ic { width: 22px; height: 22px; }
+.mochi { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 60px; margin: 2px 0 6px; padding: 6px 12px; border: 3px solid var(--ink); border-radius: 12px; background: var(--paper); box-shadow: 0 4px 0 var(--ink); color: var(--ink); }
+.mochi b { font-family: var(--head); font-weight: 400; font-size: 20px; }
+.mochi #mslots { display: flex; gap: 8px; flex: 1; }
+.mochi #mslots i { width: 34px; height: 44px; border: 3px dashed #b79a72; border-radius: 6px; display: grid; place-items: center; }
+.mochi #mslots i.rl { width: 44px; border-radius: 50%; margin-left: 10px; }
+.mochi #mslots i.has { border: 3px solid var(--ink); background: #fff; }
+.mochi #mslots .ic { width: 26px; height: 26px; }
+.mochi .chg { font-size: 15px; font-weight: 700; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 8px; background: var(--gold); }
+.don { position: absolute; right: 66px; top: 22px; z-index: 19; display: flex; align-items: center; gap: 10px; }
+.don #don { display: flex; align-items: center; gap: 6px; padding: 4px 16px 4px 8px; border: 4px solid var(--ink); border-radius: 12px; background: #fff4d6; font-family: var(--head); font-size: 26px; box-shadow: 0 4px 0 var(--ink); }
+.don #don .ic { width: 36px; height: 36px; }
+.don button { min-height: 44px; padding: 0 10px; border: 2px dashed var(--ink); border-radius: 8px; background: rgba(255,255,255,.7); font-size: 14px; font-weight: 700; color: var(--ink); }
+.big2.big3 { gap: 18px; } .big2.big3 .opt { width: 262px; min-height: 240px; font-size: 24px; }
+.mochiv h2 { margin-top: 22px; }
+.mochiv .box { position: absolute; left: 40px; top: 96px; width: 230px; bottom: 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 14px; border: 4px solid var(--ink); border-radius: 16px; background: repeating-linear-gradient(92deg, rgba(74,44,23,.08) 0 2px, transparent 2px 23px), var(--woodl); }
+.mochiv .boxic .ic { display: block; width: 150px; height: 150px; }
+.mochiv .left { font-size: 20px; font-weight: 700; } .mochiv .left b { font-family: var(--head); font-size: 34px; font-weight: 400; }
+.mochiv .pull { width: 100%; min-height: 76px; font-size: 26px; padding: 0 8px; }
+.mochiv .mydon { margin-top: auto; display: flex; align-items: center; gap: 6px; font-family: var(--head); font-size: 26px; } .mochiv .mydon .ic { width: 34px; height: 34px; }
+.mochiv .pickbar { position: absolute; left: 300px; top: 96px; right: 60px; height: 50px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 20px; font-weight: 700; }
+.mochiv .pickbar .ic { width: 34px; height: 34px; } .mochiv .pickbar b { font-family: var(--head); font-weight: 400; font-size: 26px; }
+.mochiv .grid { left: 290px; right: 30px; top: 150px; gap: 22px 18px; }
+.mochiv .pickc { cursor: pointer; } .mochiv .pickc.on { transform: translateY(-8px); }
+.mochiv .pickc.on .card, .mochiv .pickc.on .mrel { outline: 6px solid #8fe07a; outline-offset: 2px; }
+.mochiv .pickc .pk { position: absolute; right: -12px; top: -14px; z-index: 3; width: 48px; height: 48px; }
+.mrel { width: 176px; height: 248px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 12px; border: 4px solid var(--ink); border-radius: 14px; background: #fff8e6; text-align: center; }
+.mrel .rb { width: 104px; height: 104px; padding: 14px; border: 4px solid var(--ink); border-radius: 50%; background: #fff; flex: none; }
+.mrel b { font-family: var(--head); font-weight: 400; font-size: 19px; line-height: 1.2; } .mrel small { font-size: 14px; font-weight: 700; line-height: 1.35; }
+.qback { width: 176px; height: 248px; display: grid; place-items: center; border: 4px solid var(--ink); border-radius: 14px; background: repeating-linear-gradient(45deg, #5a78c8 0 14px, #6686d6 14px 28px); opacity: .55; }
+.qback span { font-family: var(--head); font-size: 70px; color: #fff; text-shadow: 0 4px 0 var(--ink); }
+.sheet.gotv { top: 110px; } .gotv .gotc { display: flex; justify-content: center; margin: 26px 0 12px; }
+.mochiv .pickc .pk svg { width: 100%; height: 100%; display: block; }
+.board { top: 80px; padding-bottom: 22px; } .board .go { min-height: 74px; font-size: 32px; } .try { top: 62px; right: 4px; }
