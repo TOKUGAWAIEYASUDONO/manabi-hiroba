@@ -812,7 +812,8 @@ t("ボスバトルの ステージ（bz）：ずかん・ステージが ひら�
   assert.strictEqual(C.bzRarePay(S, 100, 0), false, "どんぐりが たりない");
   S.ac.e = 5; assert.strictEqual(C.bzRarePay(S, 100, 3), false, "ひらいていない ステージ");
   assert.strictEqual(C.bzRarePay(S, 100, 1), true); assert.strictEqual(C.balance(S), 2); assert.strictEqual(S.bz.rp, 2);
-  S.ac.e = 20; assert.strictEqual(C.bzRarePay(S, 100, 1), false, "1日 1回"); assert.strictEqual(C.bzRareOk(S, 101), true);
+  S.ac.e = 20; C.bzRareDone(S); assert.strictEqual(C.bzRarePay(S, 100, 1), true, "同じ 日でも 何回でも（2026-12-04：1日 1回を なくした）"); assert.strictEqual(S.bz.rp, 2); assert.strictEqual(C.bzRareOk(S, 100), true);
+  S.ac.s = S.ac.e - 2; assert.strictEqual(C.bzRareOk(S, 100), false, "どんぐりが たりないと できない");
   C.bzRareDone(S); assert.strictEqual(S.bz.rp, 0);
   const T2 = C.clean(JSON.parse(JSON.stringify(S)), 101); assert.deepStrictEqual(T2.bz.s, ["z", "b1", "b6"]); assert.strictEqual(T2.bz.o, 1);
   const bad = JSON.parse(JSON.stringify(S)); bad.bz = { o: "x", s: ["b1", "b1", "q", 3], rd: -1, rp: 4 };
