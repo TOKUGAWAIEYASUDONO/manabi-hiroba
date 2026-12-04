@@ -221,7 +221,7 @@
   const HERO = { cx: 300, feet: 384, w: 262 };
   function battle(node) {
     const r = G.run, { b, ev } = BK.startBattle(r, node); G.b = b; G.cardQ = {}; G.pick = null;
-    base(node.type === "boss" ? "bg-tou" : "bg-sougen"); topBar(floorLabel());
+    base(node.type === "boss" ? "bg-boss-fukurou" : "bg-sougen"); topBar(floorLabel());
     const n = b.enemies.length, xs = n === 1 ? [960] : n === 2 ? [820, 1090] : [740, 940, 1140];
     G.lay = b.enemies.map((e, i) => { const d = D.ENEMIES[e.key], boss = d.img === "boss", w = boss ? 300 : Math.round(176 * Math.min(d.size, n === 3 ? 0.95 : 1.3)), h = boss ? 330 : Math.round(w * 1.22); return { cx: xs[i], feet: boss ? 388 : 380, w, h, boss }; });
     const sc = el(`<div class="screen" id="bt">
