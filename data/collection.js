@@ -154,10 +154,10 @@
     /* 2026-12-04 ユーザー「きせかえや ほうしゅうを もっと ふやして。たんけんの やりこみ用に もう一段 上の レア度を」：38こ。r＝レア度を 決めて おく（5＝まぼろし。どんぐりでは 買えない）。
        un の 新しい しゅるい：["pd",n] あそんだ 日（S.pd）が n／["nka",st] まなびっこ ぜんいんが なかよしの すがた st／["sb",n] じぶんの まなびっこ（すがた）を n たい／
        ["cr",n] たんけんの n ステージで おうかん 3つ／["ra",n] 1つの 単元で n ステージの レアボスを おいはらう／["bk",…] ぼうけんたい（まだ つないで いない。見せない） */
-    { id: "h-hachi", s: "h", ch: "🎗️", price: 3 }, { id: "h-nekomimi", s: "h", ch: "🐱", price: 4 }, { id: "h-beret", s: "h", ch: "🧶", price: 5 },
-    { id: "h-tanken", s: "h", ch: "🤠", price: 7 }, { id: "h-kaizoku", s: "h", ch: "⚓", price: 9 }, { id: "h-majo", s: "h", ch: "🧙", price: 12 }, { id: "h-knight", s: "h", ch: "🛡️", price: 20 },
-    { id: "p-jouro", s: "p", ch: "🚿", price: 4 }, { id: "p-ami", s: "p", ch: "🦋", price: 5 }, { id: "p-fusen", s: "p", ch: "🎈", price: 6 }, { id: "p-kasa", s: "p", ch: "☂️", price: 6 },
-    { id: "p-tsuri", s: "p", ch: "🎣", price: 8 }, { id: "p-lantern", s: "p", ch: "🏮", price: 10 }, { id: "p-tsue", s: "p", ch: "✨", price: 15 },
+    { id: "h-hachi", s: "h", ch: "🎗️", price: 3 }, { id: "h-nekomimi", s: "h", ch: "🐱", im: "h-nekomimi", price: 4 }, { id: "h-beret", s: "h", ch: "🧶", price: 5 },
+    { id: "h-tanken", s: "h", ch: "🤠", price: 7 }, { id: "h-kaizoku", s: "h", ch: "⚓", price: 9 }, { id: "h-majo", s: "h", ch: "🧙", im: "h-majo", price: 12 }, { id: "h-knight", s: "h", ch: "🛡️", price: 20 },
+    { id: "p-jouro", s: "p", ch: "🚿", im: "p-jouro", price: 4 }, { id: "p-ami", s: "p", ch: "🦋", price: 5 }, { id: "p-fusen", s: "p", ch: "🎈", price: 6 }, { id: "p-kasa", s: "p", ch: "☂️", price: 6 },
+    { id: "p-tsuri", s: "p", ch: "🎣", price: 8 }, { id: "p-lantern", s: "p", ch: "🏮", im: "p-lantern", price: 10 }, { id: "p-tsue", s: "p", ch: "✨", price: 15 },
     { id: "b-tosho", s: "b", ch: "📚", price: 8, bg: ["#fbf1df", "#d9b98a"] }, { id: "b-himawari", s: "b", ch: "🌻", price: 10, bg: ["#d8f0ff", "#ffe27a"] },
     { id: "b-matsuri", s: "b", ch: "🏮", price: 12, bg: ["#2b2350", "#c4553f"] }, { id: "b-yukiyo", s: "b", ch: "❄️", price: 12, bg: ["#3b4a7a", "#c9d6ee"] },
     { id: "b-hoshiumi", s: "b", ch: "🌌", price: 15, bg: ["#1f2d5c", "#3f8fb0"] }, { id: "t-oshare", s: "t", ch: "👗", price: 8 },
@@ -165,10 +165,10 @@
     { id: "h-st500", s: "h", ch: "🏵️", un: ["st", 500], r: 4 }, { id: "b-st1000", s: "b", ch: "🌌", un: ["st", 1000], r: 5, bg: ["#141737", "#2f6f73", "#7b5fb0"] },
     { id: "t-pd30", s: "t", ch: "📅", un: ["pd", 30], r: 2 }, { id: "h-pd100", s: "h", ch: "🌰", un: ["pd", 100], r: 3 }, { id: "t-pd200", s: "t", ch: "🏝️", un: ["pd", 200], r: 4 },
     { id: "b-nka", s: "b", ch: "🌷", un: ["nka", 2], r: 4, bg: ["#fff2f6", "#bfe6b0"] }, { id: "t-sb5", s: "t", ch: "🐾", un: ["sb", 5], r: 2 },
-    { id: "t-crown", s: "t", ch: "👑", un: ["cr", 6], r: 4 }, { id: "p-rk25", s: "p", ch: "🥚", un: ["rk", 25], r: 4 }, { id: "h-rk30", s: "h", ch: "🐲", un: ["rk", 30], r: 4 },
-    { id: "p-rk50", s: "p", ch: "☄️", un: ["rk", 50], r: 5 }, { id: "t-rall", s: "t", ch: "🗺️", un: ["ra", 6], r: 5 },
+    { id: "t-crown", s: "t", ch: "👑", un: ["cr", 6], r: 4 }, { id: "p-rk25", s: "p", ch: "🥚", im: "p-rk25", un: ["rk", 25], r: 4 }, { id: "h-rk30", s: "h", ch: "🐲", im: "h-rk30", un: ["rk", 30], r: 4 },
+    { id: "p-rk50", s: "p", ch: "☄️", im: "p-rk50", un: ["rk", 50], r: 5 }, { id: "t-rall", s: "t", ch: "🗺️", un: ["ra", 6], r: 5 },
     { id: "p-bk10", s: "p", ch: "💠", un: ["bk", "f10"], r: 3 }, { id: "b-bk30", s: "b", ch: "🌇", un: ["bk", "f30"], r: 4, bg: ["#ffcf8a", "#c0556e"] },
-    { id: "h-bk50", s: "h", ch: "🌠", un: ["bk", "f50"], r: 5 }, { id: "b-bkt3", s: "b", ch: "🌃", un: ["bk", "t3"], r: 5, bg: ["#0f1433", "#2a3a7a"] }
+    { id: "h-bk50", s: "h", ch: "🌠", im: "h-bk50", un: ["bk", "f50"], r: 5 }, { id: "b-bkt3", s: "b", ch: "🌃", un: ["bk", "t3"], r: 5, bg: ["#0f1433", "#2a3a7a"] }
   ];
   const KZ_IDS = KZ.map(k => k.id), KZ_SLOT = ["h", "p", "b", "t"];
   const KZ_BY = new Map(KZ.map(k => [k.id, k]));
