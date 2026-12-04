@@ -66,10 +66,11 @@
   const KW = { "すきだらけ": "うける ダメージが ふえる（6なら 9に）。数字は つづく 番の 数", "へなへな": "あたえる ダメージが へる（8なら 6に）。数字は つづく 番の 数", "じわじわ": "番の はじめに その 数の ダメージ。まいばん 1ずつ へる", "たて": "うける ダメージを その 数だけ ふせぐ。じぶんの 番が 来ると 0に もどる", "1回きり": "つかうと、この たたかいの あいだは もどって こない", "ほしの ちから": "ふだを 出すのに つかう。まいばん もとに もどる",
     "もえる かまえ": "あたえる ダメージが 2ばい。でも うける ダメージも 2ばいに なる", "しずかな かまえ": "この かまえを やめる 時、ほしの ちから +2", "かまえを ぬける": "もえる かまえ・しずかな かまえを やめる",
     "こがたな": "コスト 0・4 ダメージ・1回きりの 小さな ふだ", "とっておける": "番が おわっても 手もとに のこる", "その番だけ": "番の おわりに 手もとに あると、この たたかいの あいだ きえる",
-    "さいしょから 手もとに": "たたかいの はじめに かならず 引く", "ふせぎ": "よわらせる こうかを その 数だけ ふせぐ", "ぼんやり": "出せない ふだ。番の おわりに きえる", "すてる": "手もとから すて山へ おくる" };
-  const KWRE = new RegExp("(" + Object.keys(KW).join("|") + ")", "g");
+    "さいしょから 手もとに": "たたかいの はじめに かならず 引く", "ふせぎ": "よわらせる こうかを その 数だけ ふせぐ", "ぼんやり": "出せない ふだ。番の おわりに きえる", "すてる": "手もとから すて山へ おくる",
+    "X回": "X は、この ふだに つかった ほしの ちからの 数", "こうげき +": "こうげきの ダメージが その 数だけ ふえる", "ぜんいん": "いま いる てき みんな", "だれか": "てきの 中から くじで きまる", "よこく": "てきの 頭の 上に 出て いる、つぎに する こと" };
+  const KWRE = new RegExp("(" + Object.keys(KW).map(k => k.replace(/[+]/g, "\\$&")).join("|") + ")", "g");
   const kwOf = c => [...new Set(BK.cardText(c).match(KWRE) || [])];
-  stage.addEventListener("click", e => { const k = e.target.closest(".kw"); if (k) { e.stopPropagation(); sfx("tap"); toast(`${k.textContent}：${KW[k.textContent]}`, 4200); } }, true);
+  stage.addEventListener("click", e => { const k = e.target.closest(".kw"); if (k) { e.stopPropagation(); sfx("tap"); const w = k.getAttribute("aria-label") || k.textContent; toast(`${w}：${KW[w]}`, 4200); } }, true);
 
   /* ---------- 共通の 部品 ---------- */
   /* たたかいの 中の ふだは、いまの ダメージで 数字を 出す（ふえて いれば みどり、へって いれば 青）。
@@ -90,7 +91,7 @@
     return BK.cardText(c).replace(KWRE, "\u0001$1\u0002").replace(/(\d+)(?![^\u0001]*\u0002)/g, (m, n, off, str) => {
       if (!done && p && p.n != null && +n === p.n && /^ ?ダメージ/.test(str.slice(off + m.length))) { done = true; return p.val > p.n ? `<b class="upv">${p.val}</b>` : p.val < p.n ? `<b class="dnv">${p.val}</b>` : `<b>${n}</b>`; }
       return `<b>${n}</b>`;
-    }).replace(/\u0001/g, '<span class="kw">').replace(/\u0002/g, "</span>").split("。").filter(Boolean).map(x => `<div>${x}</div>`).join("") + (p && p.alt && p.n != null ? `<div class="altv">すきだらけには <b>${p.alt}</b></div>` : "");
+    }).replace(/\u0001/g, '<span class="kw">').replace(/\u0002/g, "</span>").replace(/<span class="kw">ほしの ちから<\/span> ?/g, `<span class="kw en" aria-label="ほしの ちから">${ART("i_cost")}</span>`).split("。").filter(Boolean).map(x => `<span class="sn">${x}</span>`).join(" ") + (p && p.alt && p.n != null ? `<div class="altv">すきだらけには <b>${p.alt}</b></div>` : "");
   }
   /* ふだの 左上：いまの コスト（たたかいの 中は へったり ふえたり する）。ぜんぶ＝のこりの ほしの ちから ぜんぶ */
   function costTx(c) {
@@ -100,10 +101,10 @@
   function cardEl(c, o) {
     o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど", sts: "もやふだ" }[d.type];
     const tx = cardTx(c, o.live);
-    const e = el(`<div class="card ${d.type} ${c.up ? "up" : ""} ${o.static ? "static" : ""} ${plainLen(tx) > 34 ? "wordy" : ""} ${q && !o.noUnit ? "" : "nounit"}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
+    const e = el(`<div class="card ${d.type} ${c.up ? "up" : ""} ${o.static ? "static" : ""} ${q && !o.noUnit ? "" : "nounit"}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
       <div class="cost">${ART("i_cost")}<span>${costTx(c)}</span></div><div class="art">${ART(d.art)}</div>
       <div class="nm ${d.name.length > 9 ? "long" : ""}">${d.name}</div><div class="ty">${ty}</div>
-      <div class="tx ${plainLen(tx) > 52 ? "l3" : plainLen(tx) > 34 ? "l2" : plainLen(tx) > 20 ? "long" : ""}">${tx}</div>${q && !o.noUnit ? `<div class="un">${unitName(q.unit, 12)}</div>` : ""}</div>`);
+      <div class="tx ${plainLen(tx) > 40 ? "l3" : plainLen(tx) > 24 ? "l2" : plainLen(tx) > 16 ? "long" : ""}">${tx}</div>${q && !o.noUnit ? `<div class="un">${unitName(q.unit, 12)}</div>` : ""}</div>`);
     return e;
   }
   const plainLen = h => h.replace(/<[^>]+>/g, "").length;

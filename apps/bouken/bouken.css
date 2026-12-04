@@ -229,11 +229,16 @@ svg { display: block; width: 100%; height: 100%; }
 .pile { cursor: pointer; }
 
 /* 長い 文の ふだ・コストの 見せ方・かまえ */
-.card .tx div { word-break: keep-all; overflow-wrap: anywhere; }
-.card.wordy .art { height: 56px; } .card.wordy .art svg { width: 50px; height: 50px; }
-.card.wordy .nm { top: 67px; } .card.wordy .ty { top: 92px; }
-.card.wordy .tx { top: 110px; height: 102px; font-size: 13px; line-height: 1.24; } .card.wordy.nounit .tx { height: 128px; }
-.card.wordy .tx b { font-size: 15px; } .card.wordy .tx.l3 { font-size: 12px; line-height: 1.2; } .card.wordy .tx.l3 b { font-size: 14px; }
+.card .tx { display: block; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; align-content: center; }
+.card .tx .sn { display: inline-block; max-width: 100%; }
+.card .tx .altv { display: block; }
+.card .tx .kw.en { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -.42em; margin: -.2em 1px; border: 0; } .card .tx .kw.en svg { width: 100%; height: 100%; display: block; }
+/* 絵と 文の わくの 大きさは どの ふだも 同じ（文が 長い 時は 字だけ 小さく する） */
+.card .art { height: 78px; } .card .art svg { width: 66px; height: 66px; } .card .nm { top: 89px; } .card .ty { top: 113px; }
+.card .tx { top: 131px; height: 76px; } .card.nounit .tx { height: 102px; }
+.card .tx .kw { border-bottom: 0; padding: 0; }
+.card .tx.l2 { font-size: 13px; line-height: 1.24; } .card .tx.l2 b { font-size: 15px; }
+.card .tx.l3 { font-size: 12px; line-height: 1.2; } .card .tx.l3 b { font-size: 14px; }
 .card .cost span small.all { font-size: 11px; letter-spacing: -1px; } .card .cost span i { font-style: normal; } .card .cost span i.dn { color: #1f8f2e; } .card .cost span i.upc { color: var(--red2); }
 .card.sts .art { background: var(--moya); } .card.sts .ty { color: var(--moya2); }
 .unit.hero[data-stance="wrath"] img { filter: drop-shadow(0 0 10px #ff6a3d) drop-shadow(0 0 22px rgba(255,106,61,.7)); }
