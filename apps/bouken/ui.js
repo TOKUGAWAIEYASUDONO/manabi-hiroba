@@ -149,6 +149,9 @@
     const t = el(`<div class="toast paper" style="position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:60;padding:10px 20px;border-radius:10px;font-size:19px;font-weight:700;white-space:nowrap;box-shadow:0 5px 0 rgba(43,29,18,.5)">${text}</div>`);
     stage.append(t); setTimeout(() => t.remove(), ms || 2200);
   }
+  /* 文が わくから はみ出す 時は、入るまで 字を 小さく する（.fit を つけた ところ） */
+  function fitAll() { $$(".fit:not([data-fit])").forEach(e => { e.dataset.fit = 1; let f = parseFloat(getComputedStyle(e).fontSize); while (e.scrollHeight > e.clientHeight + 1 && f > 9) e.style.fontSize = (f -= 1) + "px"; }); }
+  new MutationObserver(() => requestAnimationFrame(fitAll)).observe(stage, { childList: true, subtree: true });
   function pop(text, x, y, cls) {
     const p = el(`<div class="pop ${cls || ""}" style="left:${x}px;top:${y}px">${text}</div>`); stage.append(p);
     if (window.gsap && !G.fast) gsap.fromTo(p, { y: 10, scale: .6, xPercent: -50 }, { y: -46, scale: 1, duration: .5, ease: "back.out(2.4)", onComplete: () => gsap.to(p, { opacity: 0, y: -70, duration: .3, delay: .25, onComplete: () => p.remove() }) });
@@ -343,7 +346,7 @@
       const g = $(".grid", s); g.innerHTML = "";
       own.filter(mine).forEach(id => {
         const on = isRel(id) ? b.relic === id : b.cards.includes(id), w = el(`<div class="pickc ${on ? "on" : ""}" data-id="${id}">${on ? `<span class="pk">${ART("i_check")}</span>` : ""}</div>`);
-        if (isRel(id)) { const R = BK.RELIC[id]; w.append(el(`<div class="mrel"><span class="rb">${ART(R.art)}</span><b>${R.name}</b><small>${R.text}</small></div>`)); }
+        if (isRel(id)) { const R = BK.RELIC[id]; w.append(el(`<div class="mrel"><span class="rb">${ART(R.art)}</span><b>${R.name}</b><small class="fit">${R.text}</small></div>`)); }
         else w.append(cardEl({ id, uid: 0 }, { static: true, noUnit: true }));
         g.append(w);
       });
@@ -367,7 +370,7 @@
   }
   function gotView(id) {
     const v = el(`<div class="veil" style="z-index:60"></div>`), s = el(`<div class="sheet paper binsh gotv" style="z-index:61"><div class="ribbon gold">ひらいた！</div><div class="gotc"></div><div class="sub">これから ずっと つかえる</div><div class="acts"><button class="btn green" data-a="x">やったー</button></div></div>`);
-    if (isRel(id)) { const R = BK.RELIC[id]; $(".gotc", s).append(el(`<div class="mrel"><span class="rb">${ART(R.art)}</span><b>${R.name}</b><small>${R.text}</small></div>`)); }
+    if (isRel(id)) { const R = BK.RELIC[id]; $(".gotc", s).append(el(`<div class="mrel"><span class="rb">${ART(R.art)}</span><b>${R.name}</b><small class="fit">${R.text}</small></div>`)); }
     else $(".gotc", s).append(cardEl({ id, uid: 0 }, { static: true, noUnit: true }));
     s.addEventListener("click", e => { if (e.target.closest("[data-a=x]")) { v.remove(); s.remove(); } });
     stage.append(v, s);
@@ -780,7 +783,7 @@
     const draw = () => {
       const row = $(".row", s); row.innerHTML = "";
       st.cards.forEach((c, i) => { const w = el(`<div class="pickc ${sold.has("c" + i) ? "sold" : ""}" data-buy="c${i}">${price(c.price, "c" + i)}</div>`); w.prepend(cardEl({ id: c.id, uid: 0 }, { static: true })); row.append(w); });
-      if (st.relic) { const R = BK.RELIC[st.relic.id]; row.append(el(`<div class="pickc ${sold.has("r") ? "sold" : ""}" data-buy="r" style="width:176px;text-align:center"><div class="relicbig" style="width:120px;height:120px;margin:0 auto 6px">${ART(R.art)}</div><div style="font-family:var(--head);font-size:17px">${R.name}</div><div style="font-size:16px;font-weight:700;height:64px">${R.text}</div>${price(st.relic.price, "r")}</div>`)); }
+      if (st.relic) { const R = BK.RELIC[st.relic.id]; row.append(el(`<div class="pickc ${sold.has("r") ? "sold" : ""}" data-buy="r" style="width:176px;text-align:center"><div class="relicbig" style="width:120px;height:120px;margin:0 auto 6px">${ART(R.art)}</div><div style="font-family:var(--head);font-size:17px">${R.name}</div><div class="fit" style="font-size:16px;font-weight:700;line-height:1.3;height:64px">${R.text}</div>${price(st.relic.price, "r")}</div>`)); }
       syncTop();
     };
     draw();
@@ -829,6 +832,7 @@
     if (key === "boss") { r.kakera = 120; ["shizuku", "donguri", "suzu"].forEach(x => BK.gainRelic(r, x)); ["c014", "c042", "c100", "c070"].forEach(x => BK.addCard(r, x)); return battle(walk(find("boss"))), true; }
     if (key === "elite") return battle(walk(find("elite"))), true;
     if (key === "reward") { const n = walk(find("elite")); const { b } = BK.startBattle(r, n); G.b = b; base("bg-sougen"); topBar(floorLabel()); return reward(), true; }
+    if (key === "shop" && P.rel) { const o = BK.shopStock; BK.shopStock = (...a) => { const x = o(...a); x.relic = { id: P.rel, price: 99 }; return x; }; }
     if (key === "shop") { r.kakera = 95; return shop(walk(find("shop"))), true; }
     if (key === "rest") { r.hp = 31; return rest(walk(find("rest"))), true; }
     if (key === "event") return eventScr(walk(find("event"))), true;
