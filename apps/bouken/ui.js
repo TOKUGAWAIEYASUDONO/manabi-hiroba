@@ -138,7 +138,7 @@
     o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど", sts: "もやふだ", crs: "おもり" }[d.type];
     const tx = cardTx(c, o.live);
     const e = el(`<div class="card ${d.type} ${c.up ? "up" : ""} ${o.static ? "static" : ""} ${q && !o.noUnit ? "" : "nounit"}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
-      <div class="cost">${ART("i_cost")}<span>${costTx(c)}</span></div><div class="art ${d.pic ? "pic" : ""}">${d.pic ? `<img src="${IMG}cards/${d.id}.webp" alt="" draggable="false">` : ART(d.art)}</div>
+      <div class="cost">${ART("i_cost")}<span>${costTx(c)}</span></div><div class="art ${d.pic ? "pic" : ""}">${d.pic ? `<img src="${IMG}cards/${d.pic === 1 ? d.id : d.pic}.webp" alt="" draggable="false">` : ART(d.art)}</div>
       <div class="nm ${d.name.length > 9 ? "long" : ""}">${d.name}</div><div class="ty">${ty}</div>
       <div class="tx ${plainLen(tx) > 40 ? "l3" : plainLen(tx) > 24 ? "l2" : plainLen(tx) > 16 ? "long" : ""}">${tx}</div>${q && !o.noUnit ? `<div class="un">${unitName(q.unit, 12)}</div>` : ""}</div>`);
     return e;
