@@ -154,6 +154,14 @@
   /* 文が わくから はみ出す 時は、入るまで 字を 小さく する（.fit を つけた ところ） */
   function fitAll() { $$(".fit:not([data-fit])").forEach(e => { e.dataset.fit = 1; let f = parseFloat(getComputedStyle(e).fontSize); while (e.scrollHeight > e.clientHeight + 1 && f > 9) e.style.fontSize = (f -= 1) + "px"; }); }
   new MutationObserver(() => requestAnimationFrame(fitAll)).observe(stage, { childList: true, subtree: true });
+  /* ひっ算の 形（本体の renderHissan と 同じ ならべ方）。小数点を そろえて たてに ならべる */
+  function hissanEl(d) {
+    const op = String(d.op || "+"), x = String(d.a), y = String(d.b), e = document.createElement("span"); e.className = "hissan"; e.setAttribute("role", "img"); e.setAttribute("aria-label", `${x} ${op} ${y}`);
+    const add = (cls, t) => { const n = document.createElement("span"); n.className = cls; n.textContent = t; e.append(n); };
+    if (op === "÷" || op === "/") { add("hs-quotient", " "); add("hs-divisor", y); add("hs-dividend", x); }
+    else { const pl = Math.max((x.split(".")[1] || "").length, (y.split(".")[1] || "").length), al = v => pl ? v + (v.includes(".") ? "" : " ") + " ".repeat(pl - (v.split(".")[1] || "").length) : v; add("hs-num", al(x)); add("hs-op", op); add("hs-num", al(y)); add("hs-rule", " "); }
+    return e;
+  }
   function pop(text, x, y, cls) {
     const p = el(`<div class="pop ${cls || ""}" style="left:${x}px;top:${y}px">${text}</div>`); stage.append(p);
     if (window.gsap && !G.fast) gsap.fromTo(p, { y: 10, scale: .6, xPercent: -50 }, { y: -46, scale: 1, duration: .5, ease: "back.out(2.4)", onComplete: () => gsap.to(p, { opacity: 0, y: -70, duration: .3, delay: .25, onComplete: () => p.remove() }) });
@@ -574,7 +582,7 @@
     const tx = $(".text", s);
     if (q.picture) { const pic = window.MH_MATHVIEW.pictureSVG(q.picture, document); if (pic) { const w = el(`<div style="width:340px;padding:10px 12px 4px;border-radius:10px;background:#5b4636;margin-bottom:10px"></div>`); w.append(pic); tx.append(w); } }
     const ck = window.MH_MATHVIEW.parseClockQ(q.q); if (ck) { const cs = window.MH_MATHVIEW.clockSVG(ck.h, ck.m, { size: 150 }); if (cs) { cs.style.width = "150px"; cs.style.height = "150px"; cs.style.flex = "none"; tx.append(cs); } }
-    const qd = document.createElement("div"); qd.append(rich(q.q)); tx.append(qd);
+    const qd = document.createElement("div"); const hs = q.hissan && q.hs !== 0 ? hissanEl(q.hissan) : null; if (hs) tx.classList.remove("m", "s"); qd.append(hs || rich(q.q)); tx.append(qd);
     q.choices.forEach((ch, i) => { const bt = el(`<button class="btn wd ch ${plain(ch).length > 9 ? "long" : ""}" data-c="${i}"></button>`); const sp = document.createElement("span"); sp.append(rich(ch)); bt.append(sp); $(".choices", s).append(bt); });
     let done = false;
     s.addEventListener("click", async e => {
