@@ -106,7 +106,14 @@
     "まもり +": "ふだで はる たてが その 数だけ ふえる", "ほしだま": "まわりに うかぶ たま。番ごとに はたらき、はなつと 大きく はたらく。わくは 3つ", "かみなりだま": "番の おわりに 3 ダメージ。はなつと 8 ダメージ", "こおりだま": "番の おわりに たて 2。はなつと たて 5", "よるだま": "番の おわりに 6 そだつ。はなつと その 数の ダメージ", "ひかりだま": "番の はじめに ほしの ちから +1。はなつと +2", "はなつ": "いちばん 古い ほしだまを つかって なくす", "まりょく": "ほしだまの 数字が その 数だけ ふえる", "まと": "ほしだまの ダメージが ふえる（8なら 12）", "いのり": "10 たまると ほしの かまえ（ダメージ 3ばい・ほしの ちから +3）", "しるし": "たまった 数だけ げんきが へる", "しずかな かまえ": "ぬける 時に ほしの ちから +2", "きず": "出せない ふだ", "やりかえす": "たたいて きた てきに その 数の ダメージ", "かたい まもり": "コスト 1・たて 12・とっておける・1回きりの ふだ", "けす": "この たたかいの あいだ もどって こない", "のぞく": "山ふだの 上の ふだを 見て、いらなければ すてられる", "かけら": "ほしの かけら。みせで つかう", "つぼみ": "コスト 2。はなを 山ふだに 入れる ふだ", "ひとすじの ひらめき": "コスト 0・2まい 引く・とっておける ふだ" };
   const KWRE = new RegExp("(" + Object.keys(KW).map(k => k.replace(/[+]/g, "\\$&")).join("|") + ")", "g");
   const kwOf = c => [...new Set(BK.cardText(c).match(KWRE) || [])];
-  stage.addEventListener("click", e => { const k = e.target.closest(".kw"); if (k) { e.stopPropagation(); sfx("tap"); const w = k.getAttribute("aria-label") || k.textContent; toast(`${w}：${KW[w]}`, 4200); } }, true);
+  stage.addEventListener("click", e => { const k = e.target.closest(".kw"); if (k) { e.stopPropagation(); sfx("tap"); const w = k.getAttribute("aria-label") || k.textContent; toast(`${w}：${KW[w]}`, 4200); peek(w); } }, true);
+  /* ことばが ふだの 名前の 時（こがたな・きず・つぼみ など）は、その ふだも 見せる。どこかを おすと きえる */
+  function peek(w) {
+    $$(".peek").forEach(x => x.remove()); const d = Object.values(BK.CARD).find(c => c.name === w); if (!d) return;
+    const bx = el(`<div class="peek"></div>`); bx.append(cardEl({ id: d.id, uid: 0 }, { static: true, noUnit: true })); stage.append(bx);
+    if (window.gsap && !G.fast) gsap.from(bx, { scale: .5, y: -30, opacity: 0, duration: .22, ease: "back.out(2)" });
+    const off = () => { bx.remove(); document.removeEventListener("pointerdown", off, true); }; setTimeout(() => document.addEventListener("pointerdown", off, true), 60); setTimeout(off, 6000);
+  }
 
   /* ---------- 共通の 部品 ---------- */
   /* たたかいの 中の ふだは、いまの ダメージで 数字を 出す（ふえて いれば みどり、へって いれば 青）。
