@@ -134,11 +134,13 @@
     const d = BK.def(c), b = G.b, k = b && c.uid && !b.over ? BK.costOf(b, c) : d.cost;
     return k === "X" ? '<small class="all">ぜんぶ</small>' : k == null ? "－" : k < d.cost ? `<i class="dn">${k}</i>` : k > d.cost ? `<i class="upc">${k}</i>` : k;
   }
+  /* とっておきの ふだの うち、たて長の 絵（img/cards/full/）が ある ものは、絵が ふだ いっぱいに 広がる */
+  const FULL = new Set(["c002", "c005", "c008", "c010", "c017", "c020", "c022", "c027", "c028", "c030", "c039", "c040", "c045", "c046", "c048", "c055", "c075", "c078", "c079", "c080", "c088", "c089", "c104", "c107", "c109", "c117", "c118"]);
   function cardEl(c, o) {
     o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど", sts: "もやふだ", crs: "おもり" }[d.type];
     const tx = cardTx(c, o.live);
-    const e = el(`<div class="card ${d.type} k-${d.cls || "common"} r${d.rar === 2 || d.rar === 3 ? d.rar : 1} ${c.up ? "up" : ""} ${o.static ? "static" : ""} ${q && !o.noUnit ? "" : "nounit"}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
-      <div class="cost">${ART("i_cost")}<span>${costTx(c)}</span></div><div class="art ${d.pic ? "pic" : ""}"><div class="ai">${d.pic ? `<img src="${IMG}cards/${d.pic === 1 ? d.id : d.pic}.webp" alt="" draggable="false">` : ART(d.art)}</div></div>
+    const e = el(`<div class="card ${d.type} k-${d.cls || "common"} r${d.rar === 2 || d.rar === 3 ? d.rar : 1} ${FULL.has(d.id) ? "full" : ""} ${c.up ? "up" : ""} ${o.static ? "static" : ""} ${q && !o.noUnit ? "" : "nounit"}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
+      <div class="cost">${ART("i_cost")}<span>${costTx(c)}</span></div><div class="art ${d.pic ? "pic" : ""}"><div class="ai">${d.pic ? `<img src="${IMG}cards/${FULL.has(d.id) ? "full/" + d.id : d.pic === 1 ? d.id : d.pic}.webp" alt="" draggable="false">` : ART(d.art)}</div></div>
       <div class="nm ${d.name.length > 9 ? "long" : ""}"><span>${d.name}</span></div><div class="ty">${ty}</div>
       <div class="tx ${plainLen(tx) > 40 ? "l3" : plainLen(tx) > 24 ? "l2" : plainLen(tx) > 16 ? "long" : ""}">${tx}</div>${q && !o.noUnit ? `<div class="un">${unitName(q.unit, 12)}</div>` : ""}</div>`);
     return e;

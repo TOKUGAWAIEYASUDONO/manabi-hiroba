@@ -419,3 +419,10 @@ svg { display: block; width: 100%; height: 100%; }
 .card.nounit .tx { height: 104px; }
 .card .un { left: 7px; right: 7px; bottom: 7px; height: 24px; line-height: 20px; }
 .card.r3 .nm.long span::before, .card.r3 .nm.long span::after { display: none; } .card.r3 .nm.long { font-size: 14px; }
+/* 絵が ふだ いっぱいの ふだ（とっておき） */
+.card.full .art { left: 0; right: 0; top: 0; height: 100%; --shape: inset(0 round 10px); background: none; }
+.card.full .art .ai { inset: 0; }
+.card.full { box-shadow: inset 0 0 0 0 transparent, 0 0 0 3px #ffd84a, 0 0 0 6px var(--ink), 0 8px 0 3px rgba(74,44,23,.55); }
+.card.full .nm { top: 100px; } .card.full .ty { top: 131px; left: 50%; right: auto; transform: translateX(-50%); z-index: 2; padding: 0 8px; border: 2px solid var(--ink); border-radius: 5px; background: #ffd84a; line-height: 16px; white-space: nowrap; }
+.card.full .tx { top: 142px; height: 66px; padding-top: 6px; background: rgba(255,244,214,.9); border-color: var(--ink); z-index: 1; } .card.full.nounit .tx { height: 96px; }
+.card.full .un { z-index: 1; }
