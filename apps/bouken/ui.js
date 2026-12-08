@@ -169,6 +169,30 @@
     else { const pl = Math.max((x.split(".")[1] || "").length, (y.split(".")[1] || "").length), al = v => pl ? v + (v.includes(".") ? "" : " ") + " ".repeat(pl - (v.split(".")[1] || "").length) : v; add("hs-num", al(x)); add("hs-op", op); add("hs-num", al(y)); add("hs-rule", " "); }
     return e;
   }
+  /* ひっ算の 答えを マスに 入れる 形。こたえの 行を 足し、今の マス・入れる・けす・よむ・正しい 答えを 見せる を 返す */
+  function hsInput(q) {
+    const d = q.hissan, op = String(d.op || "+"), x = String(d.a), y = String(d.b), div = op === "÷" || op === "/", num = /^\d+(\.\d+)?$/;
+    const want = String(q.val != null ? q.val : q.a).split("|");
+    if (!/^(num|dec|amari)$/.test(q.ans) || !num.test(x) || !num.test(y) || !want.every(w => num.test(w))) return null;
+    const e = hissanEl(d); e.classList.add("in"); e.removeAttribute("role");
+    const row = (n, cls) => { const r = document.createElement("span"); r.className = cls; for (let i = 0; i < n; i++) { const c = document.createElement("button"); c.type = "button"; c.className = "hc"; r.append(c); } return r; };
+    const wide = Math.max(...$$(".hs-num", e).map(n => n.textContent.length), 0);
+    const main = row(Math.max(want[0].length, div ? x.length : op === "×" ? x.length + y.length : wide + (op === "+" ? 1 : 0)), "hs-ans"), rows = [main];
+    if (div) { const qt = $(".hs-quotient", e); qt.textContent = ""; qt.append(main); } else e.append(main);
+    if (want[1] != null) { const am = document.createElement("span"); am.className = "hs-amari"; const lb = document.createElement("i"); lb.textContent = "あまり"; const r2 = row(Math.max(want[1].length, y.length), "hs-ans"); am.append(lb, r2); e.append(am); rows.push(r2); }
+    const all = $$(".hc", e), step = c => (div ? c.nextElementSibling : c.previousElementSibling);
+    let sel = null; const pick = c => { all.forEach(k => k.classList.toggle("on", k === c)); sel = c; };
+    pick(div ? main.firstChild : main.lastChild);
+    const text = r => [...r.children].map(c => c.textContent || " ").join("").trim();
+    return {
+      el: e, pick, has: () => !!text(main),
+      put(ch) { sel.textContent = ch; const n = step(sel); if (n) pick(n); },
+      back() { if (sel.textContent) return void (sel.textContent = ""); const b = div ? sel.previousElementSibling : sel.nextElementSibling; if (b) { b.textContent = ""; pick(b); } },
+      move(k) { const n = k < 0 ? sel.previousElementSibling : sel.nextElementSibling; if (n) pick(n); },
+      ok() { return rows.every((r, i) => { const t = text(r) || (i ? "0" : ""); return num.test(t) && +t === +want[i]; }); },
+      show(ok) { all.forEach(c => { c.disabled = true; c.classList.remove("on"); }); e.classList.add(ok ? "ok" : "ng"); if (!ok) rows.forEach((r, i) => { const cs = [...r.children], w = want[i]; cs.forEach((c, j) => { c.textContent = w[j - (cs.length - w.length)] || ""; }); }); }
+    };
+  }
   function pop(text, x, y, cls) {
     const p = el(`<div class="pop ${cls || ""}" style="left:${x}px;top:${y}px">${text}</div>`); stage.append(p);
     if (window.gsap && !G.fast) gsap.fromTo(p, { y: 10, scale: .6, xPercent: -50 }, { y: -46, scale: 1, duration: .5, ease: "back.out(2.4)", onComplete: () => gsap.to(p, { opacity: 0, y: -70, duration: .3, delay: .25, onComplete: () => p.remove() }) });
@@ -603,15 +627,23 @@
     const tx = $(".text", s);
     if (q.picture) { const pic = window.MH_MATHVIEW.pictureSVG(q.picture, document); if (pic) { const w = el(`<div style="width:340px;padding:10px 12px 4px;border-radius:10px;background:#5b4636;margin-bottom:10px"></div>`); w.append(pic); tx.append(w); } }
     const ck = window.MH_MATHVIEW.parseClockQ(q.q); if (ck) { const cs = window.MH_MATHVIEW.clockSVG(ck.h, ck.m, { size: 150 }); if (cs) { cs.style.width = "150px"; cs.style.height = "150px"; cs.style.flex = "none"; tx.append(cs); } }
-    const qd = document.createElement("div"); const hs = q.hissan && q.hs !== 0 ? hissanEl(q.hissan) : null; if (hs) tx.classList.remove("m", "s"); qd.append(hs || rich(q.q)); tx.append(qd);
-    q.choices.forEach((ch, i) => { const bt = el(`<button class="btn wd ch ${plain(ch).length > 9 ? "long" : ""}" data-c="${i}"></button>`); const sp = document.createElement("span"); sp.append(rich(ch)); bt.append(sp); $(".choices", s).append(bt); });
+    const qd = document.createElement("div"); const hin = q.hissan && q.hs !== 0 ? hsInput(q) : null, hs = hin ? hin.el : q.hissan && q.hs !== 0 ? hissanEl(q.hissan) : null; if (hs) tx.classList.remove("m", "s"); qd.append(hs || rich(q.q)); tx.append(qd);
+    if (hin) { s.classList.add("hsq"); const pd = $(".choices", s); pd.classList.add("pad"); pd.innerHTML = "1234567890".split("").map(k => `<button class="btn wd key" data-k="${k}">${k}</button>`).join("") + (q.ans === "dec" ? `<button class="btn wd key dot" data-k=".">.</button>` : "") + `<button class="btn wd key del ${q.ans === "dec" ? "" : "tall"}" data-k="del">${ic("i_back")}</button><button class="btn green key go" data-k="go">${ic("i_check")}</button>`; }
+    else q.choices.forEach((ch, i) => { const bt = el(`<button class="btn wd ch ${plain(ch).length > 9 ? "long" : ""}" data-c="${i}"></button>`); const sp = document.createElement("span"); sp.append(rich(ch)); bt.append(sp); $(".choices", s).append(bt); });
     let done = false;
     s.addEventListener("click", async e => {
       const bt = e.target.closest("button"); if (!bt) return;
       if (bt.dataset.a === "cancel" && !done) { sfx("tap"); v.remove(); s.remove(); G.busy = false; return; }
       if (bt.dataset.a === "next") { v.remove(); s.remove(); return resolve(false); }
-      if (bt.dataset.c == null || done) return; done = true;
-      const ok = q.choices[+bt.dataset.c] === q.a; $(".after", s).innerHTML = ""; missNote(q.unit, ok);
+      if (hin && !done) {
+        if (bt.classList.contains("hc")) return void hin.pick(bt);
+        const k = bt.dataset.k; if (k == null) return;
+        if (k !== "go") { sfx("tap"); return void (k === "del" ? hin.back() : hin.put(k)); }
+        if (!hin.has()) return;
+      } else if (bt.dataset.c == null || done) return;
+      done = true;
+      const ok = hin ? hin.ok() : q.choices[+bt.dataset.c] === q.a; $(".after", s).innerHTML = ""; missNote(q.unit, ok);
+      if (hin) { hin.show(ok); $$(".key", s).forEach(x => { x.disabled = true; }); $(".pad", s).classList.add("done"); }
       $$(".ch", s).forEach((x, i) => { if (q.choices[i] === q.a) x.classList.add("ok"); else if (x === bt) x.classList.add("ng"); else x.classList.add("dim"); x.disabled = true; x.style.filter = "none"; });
       if (ok) { sfx("ok"); if (window.gsap && !G.fast) gsap.fromTo(bt, { scale: 1 }, { scale: 1.08, duration: .12, yoyo: true, repeat: 1 }); await sleep(520); v.remove(); s.remove(); resolve(true); }
       else {
@@ -622,6 +654,7 @@
       }
     });
     stage.append(v, s);
+    if (hin) { const onKey = e => { if (!s.isConnected) return document.removeEventListener("keydown", onKey); if (done) return; const k = e.key; if (/^[0-9]$/.test(k) || (k === "." && q.ans === "dec")) hin.put(k); else if (k === "Backspace" || k === "Delete") hin.back(); else if (k === "ArrowLeft") hin.move(-1); else if (k === "ArrowRight") hin.move(1); else if (k === "Enter") $(".key.go", s).click(); else return; e.preventDefault(); }; document.addEventListener("keydown", onKey); }
     if (window.gsap && !G.fast) gsap.from(s, { y: 40, opacity: 0, duration: .18 });
     async function resolve(ok) {
       const ce = $(`#hand .card[data-uid="${uid}"]`);
@@ -843,7 +876,7 @@
     const h = location.hash.replace(/^#/, ""); if (!h) return false;
     const P = Object.fromEntries(h.split("&").map(s => s.split("="))); if (P.sky) G.sky = P.sky; if (P.g) { G.grade = +P.g; }
     const key = Object.keys(P)[0];
-    G.run = BK.newRun(P.seed || "mihon", { units: [], easy: G.grade <= 2, cls: P.cls, sou: +P.sou || 1 }); const r = G.run; r.units = unitPair(r, { id: "mihon", f: 1 }).slice(0, 1);
+    G.run = BK.newRun(P.seed || "mihon", { units: [], easy: G.grade <= 2, cls: P.cls, sou: +P.sou || 1 }); const r = G.run; r.units = unitPair(r, { id: "mihon", f: 1 }).slice(0, 1); if (P.u && unitOf(P.u)) r.units = [P.u];
     if (key === "ugate") { if (P.miss) M.miss = { [eligUnits(G.grade)[+P.miss].id]: 3 }; const n = r.map.find(x => x.f === (+P.f || 1) && x.type === "battle") || r.map.find(x => x.type === "battle"); r.at = n.id; r.floor = n.f; return unitGate(n), true; }
     if (key === "shiren") { M.sou = 5; M.top = { kenshi: true }; M.shiren = { kenshi: +P.n || 3 }; G.shiren = +P.n || 3; G.run = null; return typeScr(), true; }
     if (key === "sous") { M.toshi = +P.toshi || 0; M.sou = +P.msou || 2; M.pity = P.pity ? { sou: M.sou + 1, n: +P.pity } : null; G.sou = M.sou + 1; G.run = null; return souScr(), true; }
@@ -851,7 +884,7 @@
     if (key === "souend") { r.floor = 10; r.souEnd = true; if (P.pick) r.souCards = ["c014", "c042", "c100"]; return souEnd(), true; }
     const find = t => r.map.find(n => n.type === t), walk = n => { r.at = n.id; r.floor = n.f; return n; };
     if (key === "map") { const a = r.map.find(n => n.f === 1); r.cleared.push(a.id); r.at = a.id; const b2 = BK.nodeOf(r, a.next[0]); r.cleared.push(b2.id); r.at = b2.id; r.floor = 2; r.kakera = 31; BK.gainRelic(r, "shizuku"); return map(), true; }
-    if (key === "wrong") setTimeout(() => { const q = Object.values(G.cardQ)[0], s = $(".sheet.q"); if (s) $$(".ch", s)[q.choices.findIndex(c => c !== (G.cardQ[+$(".qcard .card", s).dataset.uid] || q).a)].click(); }, 2000);
+    if (key === "wrong") setTimeout(() => { const q = Object.values(G.cardQ)[0], s = $(".sheet.q"); if (!s) return; if ($(".key.go", s)) { $(".key[data-k=\"1\"]", s).click(); $(".key.go", s).click(); } else $$(".ch", s)[q.choices.findIndex(c => c !== (G.cardQ[+$(".qcard .card", s).dataset.uid] || q).a)].click(); }, 2000);
     if (key === "vuln" || key === "pick") setTimeout(() => { G.b.enemies[0].st.vuln = 2; syncBattle(); if (key === "pick") { const c = G.b.hand.find(x => BK.def(x).target === "one" && BK.canPlay(G.b, x.uid)); G.busy = false; onCard(c.uid); } }, 1900);
     if (key === "efx") { const n = walk(r.map.find(x => x.f === 1)); r.lastEnc = ""; r.maxHp = r.hp = 200; D.ENCOUNTERS.easy = [P.efx.split(",")]; battle(n); setTimeout(() => { G.b.enemies.forEach(e => { e.mi = +P.mi || 0; if (P.p2) e.phase2 = true; }); syncBattle(); }, 1500); return true; }
     if (key === "pick") { const n = walk(r.map.find(x => x.f === 1)); r.lastEnc = "moyacchi"; D.ENCOUNTERS.easy = [["moyacchi", "chibi"]]; battle(n); return true; }
