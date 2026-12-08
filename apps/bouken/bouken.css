@@ -390,3 +390,32 @@ svg { display: block; width: 100%; height: 100%; }
 @keyframes hitfl { 0% { filter: brightness(2.4) saturate(.2); } 35% { filter: brightness(1.1) sepia(1) saturate(6) hue-rotate(-35deg); } 100% { filter: none; } }
 /* 説明の 文が わくを はみ出さない ように */
 .mrel small { flex: 1 1 0; min-height: 0; width: 100%; overflow: hidden; } .fit { overflow: hidden; }
+/* ふだの わく：しゅるいで 絵の わくの 形、タイプで 台紙の 色、めずらしさで 名前の リボン */
+.card { --cb: #cdb893; --cb2: #a98f66; background: var(--cb); box-shadow: inset 0 0 0 3px var(--cb2), 0 6px 0 rgba(74,44,23,.55); }
+.card.sel { box-shadow: inset 0 0 0 3px var(--cb2), 0 0 0 6px #fff, 0 10px 0 rgba(74,44,23,.55); }
+.card.k-kenshi { --cb: #f29a7c; --cb2: #cf6a4c; } .card.k-mamorite { --cb: #86b6ee; --cb2: #4f86cc; } .card.k-mahou { --cb: #b79cea; --cb2: #8565c8; } .card.k-tanken { --cb: #93d07c; --cb2: #5fa348; }
+.card.k-tsurugi { --cb: #f3cf5a; --cb2: #cc9c1e; } .card.k-otomo { --cb: #f5a9cb; --cb2: #d56f9d; } .card.k-yumi { --cb: #6fd0c0; --cb2: #359c8c; }
+.card.sts, .card.moya, .card.crs { --cb: #b3a6dc; --cb2: #8a78c8; }
+/* 絵の わく：こうげき＝下が とがった はた、まもり・くふう＝四角、ずっと きく＝上が まるい まど */
+.card .art { left: 7px; right: 7px; top: 7px; border: 0; border-radius: 0; background: var(--ink); overflow: visible; --shape: inset(0 round 9px); clip-path: var(--shape); }
+.card .art::before { display: none; }
+.card .art .ai { position: absolute; inset: 3px; clip-path: var(--shape); background: var(--red); display: flex; align-items: center; justify-content: center; }
+.card .art .ai::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 120%, rgba(255,255,255,.5) 0 40%, transparent 41%), repeating-conic-gradient(from 0deg at 50% 110%, rgba(255,255,255,.14) 0 9deg, transparent 9deg 18deg); }
+.card .art.pic .ai::before { display: none; } .card .art.pic .ai img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .art .ai svg { position: relative; width: 62px; height: 62px; }
+.card.skl .art .ai { background: var(--teal); } .card.pow .art .ai { background: var(--gold); } .card.moya .art .ai, .card.sts .art .ai, .card.crs .art .ai { background: var(--moya); }
+.card.atk .art { height: 84px; --shape: polygon(0 0, 100% 0, 100% 76%, 50% 100%, 0 76%); }
+.card.pow .art { --shape: inset(0 round 78px 78px 9px 9px / 62px 62px 9px 9px); }
+/* 名前の リボン：ふつう＝きなり、めずらしい＝水色、とっておき＝金（星つき） */
+.card .nm { left: -9px; right: -9px; top: 86px; height: 30px; line-height: 28px; z-index: 1; isolation: isolate; --rb: #fff4d6; }
+.card .nm::before, .card .nm::after { content: ""; position: absolute; z-index: -1; clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%); }
+.card .nm::before { inset: 0; background: var(--ink); } .card .nm::after { inset: 3px 5px; background: var(--rb); }
+.card .nm span { position: relative; }
+.card.r2 .nm { --rb: #bfe6ff; } .card.r3 .nm { --rb: #ffd84a; }
+.card.r3 .nm span::before, .card.r3 .nm span::after { content: "★"; font-size: 11px; vertical-align: 2px; margin: 0 3px; color: #fff; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+.card.r3 .nm.long { font-size: 13px; }
+.card .ty { top: 117px; font-size: 12px; color: var(--ink); } .card.skl .ty, .card.pow .ty, .card.moya .ty, .card.sts .ty { color: var(--ink); }
+.card .tx { left: 7px; right: 7px; top: 135px; height: 72px; padding: 0 3px; border: 2px solid var(--ink2); border-radius: 8px; background: var(--paper); }
+.card.nounit .tx { height: 104px; }
+.card .un { left: 7px; right: 7px; bottom: 7px; height: 24px; line-height: 20px; }
+.card.r3 .nm.long span::before, .card.r3 .nm.long span::after { display: none; } .card.r3 .nm.long { font-size: 14px; }
