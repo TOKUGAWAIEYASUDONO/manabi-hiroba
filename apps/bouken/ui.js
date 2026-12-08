@@ -21,6 +21,9 @@
   const isRel = id => !!BK.RELIC[id];
   /* ボックスで ひらく とっておき：タイプごとに 6まいまで（数を そろえる）。のこりの とっておきは はじめから 出る */
   const LOCKN = {}, LOCKABLE = BK_D.CARDS.filter(c => c.rar === 3 && (LOCKN[c.cls] = (LOCKN[c.cls] || 0) + 1) <= 6).map(c => c.id).concat(BK_D.RELICS.filter(r => r.rar === 3).map(r => r.id));
+  /* ためし版：タイプも とっておきも はじめから ぜんぶ ひらいて おく（本体に つなぐ 時は false） */
+  const TRY_OPEN = true;
+  if (TRY_OPEN) { M.types = BK_D.CLASSES.map(k => k.id); M.own = LOCKABLE.slice(); }
   const boxAll = () => LOCKABLE.filter(id => isRel(id) ? (!BK.RELIC[id].cls || M.types.includes(BK.RELIC[id].cls)) : (BK.CARD[id].cls === "common" || M.types.includes(BK.CARD[id].cls)));
   const lockNow = () => LOCKABLE.filter(id => !M.own.includes(id));
   const bringOf = cls => { const b = M.bring[cls] || (M.bring[cls] = { cards: [], relic: null }); b.cards = b.cards.filter(id => M.own.includes(id)); if (!M.own.includes(b.relic)) b.relic = null; return b; };
@@ -104,8 +107,12 @@
     "さいしょから 手もとに": "たたかいの はじめに かならず 引く", "ふせぎ": "よわらせる こうかを その 数だけ ふせぐ", "ぼんやり": "出せない ふだ。番の おわりに きえる", "すてる": "手もとから すて山へ おくる",
     "X回": "X は、この ふだに つかった ほしの ちからの 数", "こうげき +": "こうげきの ダメージが その 数だけ ふえる。「この 番だけ」と 書いて なければ、たたかいが おわるまで つづく", "ぜんいん": "いま いる てき みんな", "だれか": "てきの 中から くじで きまる", "よこく": "てきの 頭の 上に 出て いる、つぎに する こと",
     "まもり +": "ふだで はる たてが その 数だけ ふえる。「この 番だけ」と 書いて なければ、たたかいが おわるまで つづく", "ほしだま": "まわりに うかぶ たま。番ごとに はたらき、はなつと 大きく はたらく。わくは 3つ", "かみなりだま": "番の おわりに 3 ダメージ。はなつと 8 ダメージ", "こおりだま": "番の おわりに たて 2。はなつと たて 5", "よるだま": "番の おわりに 6 そだつ。はなつと その 数の ダメージ", "ひかりだま": "番の はじめに ほしの ちから +1。はなつと +2", "はなつ": "いちばん 古い ほしだまを つかって なくす", "まりょく": "ほしだまの 数字が その 数だけ ふえる", "まと": "ほしだまの ダメージが ふえる（8なら 12）", "いのり": "10 たまると ほしの かまえ（ダメージ 3ばい・ほしの ちから +3）", "しるし": "たまった 数だけ げんきが へる", "しずかな かまえ": "ぬける 時に ほしの ちから +2", "きず": "出せない ふだ", "やりかえす": "たたいて きた てきに その 数の ダメージ", "かたい まもり": "コスト 1・たて 12・とっておける・1回きりの ふだ", "けす": "この たたかいの あいだ もどって こない", "のぞく": "山ふだの 上の ふだを 見て、いらなければ すてられる", "かけら": "ほしの かけら。みせで つかう", "つぼみ": "コスト 2。はなを 山ふだに 入れる ふだ", "ひとすじの ひらめき": "コスト 0・2まい 引く・とっておける ふだ" };
-  const KWRE = new RegExp("(" + Object.keys(KW).map(k => k.replace(/[+]/g, "\\$&")).join("|") + ")", "g");
-  const kwOf = c => [...new Set(BK.cardText(c).match(KWRE) || [])];
+  /* 札が 作る 札の 名前も ことばに する（押すと その 札が 見える）。その 札を 作る 札の 文の 中だけ */
+  const MADE = {}; BK_D.CARDS.forEach(c => [c.ops || [], (c.up || {}).ops || []].flat().forEach(o => { const d = o && o.op === "make" && o.id !== "self" && BK.CARD[o.id]; if (!d) return; MADE[d.name] = d.id; if (!KW[d.name]) KW[d.name] = (d.cost == null ? "" : "コスト " + d.cost + "・") + d.text.replace(/。/g, "・"); }));
+  const KWRE = new RegExp("(" + Object.keys(KW).sort((a, b) => b.length - a.length).map(k => k.replace(/[+]/g, "\\$&")).join("|") + ")", "g");
+  const makes = (c, id) => { const d = BK.def(c); return JSON.stringify([d.ops || [], (d.up || {}).ops || []]).includes('"' + id + '"'); };
+  const kwMark = c => BK.cardText(c).replace(KWRE, m => (MADE[m] && !makes(c, MADE[m]) ? m : "\u0001" + m + "\u0002"));
+  const kwOf = c => [...new Set((kwMark(c).match(/\u0001[^\u0002]*\u0002/g) || []).map(x => x.slice(1, -1)))];
   stage.addEventListener("click", e => { const k = e.target.closest(".kw"); if (k) { e.stopPropagation(); sfx("tap"); const w = k.getAttribute("aria-label") || k.textContent; toast(`${w}：${KW[w]}`, 4200); peek(w); } }, true);
   /* ことばが ふだの 名前の 時（こがたな・きず・つぼみ など）は、その ふだも 見せる。どこかを おすと きえる */
   function peek(w) {
@@ -131,7 +138,7 @@
   }
   function cardTx(c, live) {
     const p = liveDmg(c, live); let done = false;
-    return BK.cardText(c).replace(KWRE, "\u0001$1\u0002").replace(/(\d+)(?![^\u0001]*\u0002)/g, (m, n, off, str) => {
+    return kwMark(c).replace(/(\d+)(?![^\u0001]*\u0002)/g, (m, n, off, str) => {
       if (!done && p && p.n != null && +n === p.n && /^ ?ダメージ/.test(str.slice(off + m.length))) { done = true; return p.val > p.n ? `<b class="upv">${p.val}</b>` : p.val < p.n ? `<b class="dnv">${p.val}</b>` : `<b>${n}</b>`; }
       return `<b>${n}</b>`;
     }).replace(/\u0001/g, '<span class="kw">').replace(/\u0002/g, "</span>").replace(/<span class="kw">ほしの ちから<\/span> ?/g, `<span class="kw en" aria-label="ほしの ちから">${ART("i_cost")}</span>`).split("。").filter(Boolean).map(x => `<span class="sn">${x}</span>`).join(" ") + (p && p.alt && p.n != null ? `<div class="altv">すきだらけには <b>${p.alt}</b></div>` : "");
