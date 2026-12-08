@@ -181,12 +181,13 @@ t("きょうの1回め：1日1回・5問以上・6割以上で +1", () => {
   assert.strictEqual(gain(run(S, D, [], { answered: 10, correct: 10 })), 0);
   assert.strictEqual(gain(run(S, D + 1, [], { answered: 10, correct: 10 })), 1);
 });
-t("先生のクイズ：3問以上で +2、1日1回", () => {
+t("先生のクイズ：3問以上 正解で +2、1日1回", () => {
   const S = C.fresh(D);
   assert.strictEqual(gain(run(S, D, [], { quiz: true, answered: 2, correct: 2 })), 0);
-  assert.strictEqual(gain(run(S, D, [], { quiz: true, answered: 3, correct: 0 })), 2);
-  assert.strictEqual(gain(run(S, D, [], { quiz: true, answered: 4, correct: 0 })), 0);
-  assert.strictEqual(gain(run(S, D + 1, [], { quiz: true, answered: 5, correct: 0 })), 2);
+  assert.strictEqual(gain(run(S, D, [], { quiz: true, answered: 12, correct: 2 })), 0, "てきとうに おしても 3問 正解しないと もらえない（2026-12-04）");
+  assert.strictEqual(gain(run(S, D, [], { quiz: true, answered: 3, correct: 3 })), 2);
+  assert.strictEqual(gain(run(S, D, [], { quiz: true, answered: 4, correct: 4 })), 0);
+  assert.strictEqual(gain(run(S, D + 1, [], { quiz: true, answered: 6, correct: 3 })), 2);
 });
 t("1日の上限なし（2026-12-04）：たくさん やった日は その日に ぜんぶ もらえる", () => {
   const S = C.fresh(D), ids = C.UNIT_IDS.filter(i => i[0] === "m" && (i[1] === "3" || i[1] === "4")).slice(0, 14);
