@@ -6792,7 +6792,7 @@ function renderTeacher(q){
         <label id="ngl">問題<select id="ng"><option value="unit">📋 単元から えらぶ（下で えらぶ）</option>${opt}${setOpt}</select></label>
         <label>学年<select id="ngr"></select></label>
         <label id="nsl" class="hidden">ステージの数<select id="nstg"><option value="5" selected>ふつう（5ステージ・約5分）</option><option value="3">みじかい（3ステージ・約3分）</option></select></label>
-        <label id="ntl">時間<select id="nt"><option value="60">1分</option><option value="90">1分30秒</option><option value="120">2分</option><option value="150">2分30秒</option><option value="180" selected>3分</option><option value="240">4分</option><option value="300">5分</option></select></label>
+        <label id="ntl">時間<select id="nt"><option value="60">1分</option><option value="90">1分30秒</option><option value="120">2分</option><option value="150">2分30秒</option><option value="180" selected>3分</option><option value="240">4分</option><option value="300">5分</option><option value="420">7分</option><option value="600">10分</option></select></label>
         <label id="nrl">ルール<select id="nr">${RULES.map(r=>`<option value="${r.id}">${r.t}</option>`).join("")}</select></label>
         <label>なまえのきめかた<select id="nmm"><option value="auto" selected>自動ニックネーム（動物）</option><option value="input">児童が入力する</option></select></label>
       </div>
@@ -8356,7 +8356,7 @@ function hrHandle(r,conn,m){
 /* あそびの中身（あそびかた・問題・学年・時間・ルール）を、値を調べてから作る。部屋を作るときと「つぎの あそび」で同じ部品（server.js の buildGame と同じ） */
 function hrBuild(s){
   let set=null, qz=null;
-  const easyR=ruleOf(s.rule)==="easy", tt=Math.min(300,Math.max(60,s.t|0));
+  const easyR=ruleOf(s.rule)==="easy", tt=Math.min(600,Math.max(60,s.t|0));
   const co=s.mode==="rocket"?COOP.engine({easy:easyR,g:s.g,stages:s.ns===3?3:5})      // 協力モード「ロケット はっしゃ」
     :s.mode==="boss"?COOP.bossEngine({easy:easyR,g:s.g,t:tt}):s.mode==="jin"?COOP.jinEngine({easy:easyR,g:s.g,t:tt}):null;      // ボスバトル／じんとりバトル
   if(s.mode!=="m100"&&(s.mode==="quiz"||s.game==="mine")){        // 先生のもんだい：型・文字数・個数・時間の値を調べてから使う
