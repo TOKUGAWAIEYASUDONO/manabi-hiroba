@@ -23,7 +23,7 @@
   const LOCKN = {}, LOCKABLE = BK_D.CARDS.filter(c => c.rar === 3 && (LOCKN[c.cls] = (LOCKN[c.cls] || 0) + 1) <= 6).map(c => c.id).concat(BK_D.RELICS.filter(r => r.rar === 3).map(r => r.id));
   /* ためし版：タイプも とっておきも はじめから ぜんぶ ひらいて おく（本体に つなぐ 時は false） */
   const TRY_OPEN = true;
-  if (TRY_OPEN) { M.types = BK_D.CLASSES.map(k => k.id); M.own = LOCKABLE.slice(); }
+  if (TRY_OPEN) { M.types = BK_D.CLASSES.map(k => k.id); M.own = LOCKABLE.slice(); M.sou = BK.SOU_MAX; M.types.forEach(k => { M.top[k] = true; M.shiren[k] = 10; }); }
   const boxAll = () => LOCKABLE.filter(id => isRel(id) ? (!BK.RELIC[id].cls || M.types.includes(BK.RELIC[id].cls)) : (BK.CARD[id].cls === "common" || M.types.includes(BK.CARD[id].cls)));
   const lockNow = () => LOCKABLE.filter(id => !M.own.includes(id));
   const bringOf = cls => { const b = M.bring[cls] || (M.bring[cls] = { cards: [], relic: null }); b.cards = b.cards.filter(id => M.own.includes(id)); if (!M.own.includes(b.relic)) b.relic = null; return b; };
@@ -293,7 +293,7 @@
       const b = e.target.closest("button"); if (!b) return; sfx("tap"); if (donClick(b)) return;
       if (b.dataset.a === "mochi") return mochiView();
       if (b.dataset.g) { G.grade = +b.dataset.g; $$(".tryg button").forEach(x => x.classList.toggle("on", x === b)); return; }
-      if (b.dataset.a === "new") { G.sou = Math.min(BK.SOU_MAX, (M.sou || 0) + 1); return M.sou ? souScr() : typeScr(); }
+      if (b.dataset.a === "new") { G.sou = TRY_OPEN ? 1 : Math.min(BK.SOU_MAX, (M.sou || 0) + 1); return M.sou ? souScr() : typeScr(); }
       if (b.dataset.a === "cont") { G.run = sv.run; G.run.lock = lockNow(); /* とちゅうで ボックスから ひらいた とっておきも、つづきから 出る */ G.sky = sv.sky || G.sky; G.grade = sv.grade || G.grade; G.pool = Object.assign({}, sv.qn); G.cardQ = {}; resume(sv.bt); }
     });
   }
@@ -384,24 +384,33 @@
   /* もちふだ：ひらいた ふだ・おまもりの ずかん＋もって いく ものを えらぶ＋どんぐりの ボックス */
   function mochiView(go) {
     const v = el(`<div class="veil" style="z-index:${go ? 5 : 50};${go ? "background:none" : ""}"></div>`), s = el(`<div class="sheet paper deck mochiv ${go ? "step" : ""}" style="z-index:${go ? 6 : 51}"><h2>${go ? "もって いく ものを えらぼう" : "もちふだ"}</h2>${go ? `<button class="btn green x gogo" data-a="go">しゅっぱつ</button>` : `<button class="btn sm wd x" data-a="x">とじる</button>`}
-      <div class="box"><div class="boxic">${ic("gift")}</div><div class="left"></div><button class="btn green pull" data-a="pull">${ic("acorn")}${BOX_PRICE}　ひく</button><div class="mydon">${ic("acorn")}<b></b></div></div><div class="pickbar"></div><div class="grid"></div></div>`);
+      <div class="box"><div class="boxic">${ic("gift")}</div><div class="left"></div><button class="btn green pull" data-a="pull">${ic("acorn")}${BOX_PRICE}　ひく</button><div class="mydon">${ic("acorn")}<b></b></div></div><div class="pickbar"></div><div class="mtypes"></div><div class="mtabs"></div><div class="grid"></div></div>`);
+    let tab = "cls";
     const draw = () => {
       const all = boxAll(), own = all.filter(id => M.own.includes(id)), rest = all.length - own.length, b = bringOf(G.cls);
       const mine = id => isRel(id) ? (!BK.RELIC[id].cls || BK.RELIC[id].cls === G.cls) : ["common", G.cls].includes(BK.CARD[id].cls);
       $(".left", s).innerHTML = `のこり <b>${rest}</b>／${all.length}`; $(".mydon b", s).textContent = M.don;
       $(".pull", s).disabled = !rest || M.don < BOX_PRICE;
       $(".pickbar", s).innerHTML = `もって いく　${ic("i_deck")}<b>${b.cards.filter(mine).length}／3</b>　${ic("gift")}<b>${b.relic ? 1 : 0}／1</b>`;
-      const g = $(".grid", s); g.innerHTML = "";
-      own.filter(mine).forEach(id => {
+      const kind = id => isRel(id) ? "rel" : BK.CARD[id].cls === "common" ? "common" : "cls";
+      const K = BK_D.CLASSES.find(k => k.id === G.cls), cnt = t => own.filter(mine).filter(id => kind(id) === t).length;
+      /* タイトルから 開いた 時：どの タイプの もちふだを 見るか（しゅっぱつの 前は、もう えらんだ タイプだけ） */
+      $(".mtypes", s).innerHTML = go ? "" : BK_D.CLASSES.filter(k => M.types.includes(k.id)).map(k => `<button class="mty ${k.id === G.cls ? "on" : ""}" data-ty="${k.id}" aria-label="${k.name}">${ic(k.art)}</button>`).join("");
+      s.classList.toggle("hasty", !go);
+      $(".mtabs", s).innerHTML = [["cls", K.name, K.art], ["common", "きょうつう", "i_deck"], ["rel", "おまもり", "gift"]].map(t => `<button class="mtab k-${t[0] === "cls" ? G.cls : t[0]} ${tab === t[0] ? "on" : ""}" data-tab="${t[0]}">${ic(t[2])}<span>${t[1]}</span><i>${cnt(t[0])}</i></button>`).join("");
+      const g = $(".grid", s); g.innerHTML = ""; g.classList.toggle("rels", tab === "rel");
+      own.filter(mine).filter(id => kind(id) === tab).forEach(id => {
         const on = isRel(id) ? b.relic === id : b.cards.includes(id), w = el(`<div class="pickc ${on ? "on" : ""}" data-id="${id}">${on ? `<span class="pk">${ART("i_check")}</span>` : ""}</div>`);
         if (isRel(id)) { const R = BK.RELIC[id]; w.append(el(`<div class="mrel"><span class="rb">${ART(R.art)}</span><b>${R.name}</b><small class="fit">${R.text}</small></div>`)); }
         else w.append(cardEl({ id, uid: 0 }, { static: true, noUnit: true }));
         g.append(w);
       });
-      for (let i = 0; i < rest; i++) g.append(el(`<div class="qback"><span>？</span></div>`));
+      if (tab !== "rel") for (let i = 0; i < rest; i++) g.append(el(`<div class="qback"><span>？</span></div>`));
     };
     s.addEventListener("click", e => {
-      const a = e.target.closest("[data-a]"), p = e.target.closest(".pickc");
+      const a = e.target.closest("[data-a]"), p = e.target.closest(".pickc"), tb = e.target.closest("[data-tab]"), ty = e.target.closest("[data-ty]");
+      if (tb) { sfx("tap"); tab = tb.dataset.tab; draw(); $(".grid", s).scrollTop = 0; return; }
+      if (ty) { sfx("tap"); G.cls = ty.dataset.ty; tab = "cls"; draw(); $(".grid", s).scrollTop = 0; return; }
       if (a && a.dataset.a === "x") { v.remove(); s.remove(); const d = $("#don b"); if (d) d.textContent = M.don; return; }
       if (a && a.dataset.a === "go") { sfx("ok"); return go(); }
       if (a && a.dataset.a === "pull") {
@@ -502,7 +511,7 @@
     stage.append(sc);
     sc.addEventListener("click", e => {
       const en = e.target.closest(".unit.enemy"), it = e.target.closest(".intent"), tg = e.target.closest(".tag[data-tip], .hd[data-tip]"), cd = e.target.closest(".card");
-      if (cd && cd.parentNode.id === "hand") return onCard(+cd.dataset.uid);
+      if (cd && cd.parentNode.id === "hand") { if (cd._drag && Date.now() - cd._drag < 400) return; return onCard(+cd.dataset.uid); }
       if (en && G.pick != null && en.classList.contains("pick")) { const uid = G.pick; clearPick(); return ask(uid, +en.dataset.e); }
       if (G.pick != null && !e.target.closest(".toast")) clearPick();
       if (it) { return toast(intentTip(BK.intent(r, b, b.enemies[+it.dataset.i]))); }
@@ -599,7 +608,7 @@
     b.hand.forEach((c, i) => {
       if (!G.cardQ[c.uid]) assignQ(c.uid);
       let e = have[c.uid]; const p = fan(i, n), isNew = !e;
-      if (isNew) { e = cardEl(c, { live: "auto" }); hand.append(e); e.addEventListener("mouseenter", () => { if (!G.busy && window.gsap) gsap.to(e, { y: -34, rotation: 0, scale: 1.08, duration: .12, overwrite: "auto" }); e.style.zIndex = 50; }); e.addEventListener("mouseleave", () => { if (e.classList.contains("sel")) return; const q = e._p; if (q && window.gsap) gsap.to(e, { y: q.y, rotation: q.a, scale: 1, duration: .14, overwrite: "auto" }); e.style.zIndex = q ? q.z : 1; }); }
+      if (isNew) { e = cardEl(c, { live: "auto" }); hand.append(e); e.addEventListener("mouseenter", () => { if (!G.busy && window.gsap) gsap.to(e, { y: -34, rotation: 0, scale: 1.08, duration: .12, overwrite: "auto" }); e.style.zIndex = 50; }); e.addEventListener("mouseleave", () => { if (e.classList.contains("sel")) return; const q = e._p; if (q && window.gsap) gsap.to(e, { y: q.y, rotation: q.a, scale: 1, duration: .14, overwrite: "auto" }); e.style.zIndex = q ? q.z : 1; }); bindDrag(e, c.uid); }
       delete have[c.uid]; e._p = { x: p.x, y: p.y, a: p.a, z: i + 1 }; e.style.zIndex = i + 1;
       e.classList.toggle("off", !BK.canPlay(b, c.uid)); e.classList.remove("sel");
       if (!isNew) { $(".tx", e).innerHTML = cardTx(c, "auto"); $(".cost span", e).innerHTML = costTx(c); }
@@ -608,7 +617,49 @@
     });
     for (const k in have) have[k].remove();
   }
-  function clearPick() { G.pick = null; $$(".pv").forEach(x => x.remove()); $$(".unit.enemy").forEach(x => x.classList.remove("pick")); $$("#hand .card.sel").forEach(x => { x.classList.remove("sel"); const q = x._p; if (!q) return; x.style.zIndex = q.z; if (window.gsap && !G.fast) gsap.to(x, { y: q.y, rotation: q.a, scale: 1, duration: .14, overwrite: "auto" }); else x.style.transform = `translate(${q.x}px,${q.y}px) rotate(${q.a}deg)`; }); }
+  /* 上へ 引っぱって 出す：ふだを つかんで 手もとの 列より 上で はなすと 出る。ねらう てきが 2ひき 以上の 時は、その てきの 上で はなす */
+  function bindDrag(e, uid) {
+    let st = null;
+    const sc = () => stage.getBoundingClientRect().width / (stage.offsetWidth || 1);
+    const back = () => { const q = e._p, up = e.classList.contains("sel"); if (!q) return; if (!up) e.style.zIndex = q.z; if (window.gsap && !G.fast) gsap.to(e, up ? { x: q.x, y: -46, rotation: 0, scale: 1.1, duration: .16, overwrite: "auto" } : { x: q.x, y: q.y, rotation: q.a, scale: 1, duration: .16, overwrite: "auto" }); else e.style.transform = up ? `translate(${q.x}px,-46px) scale(1.1)` : `translate(${q.x}px,${q.y}px) rotate(${q.a}deg)`; };
+    e.addEventListener("pointerdown", ev => { if (G.busy || !G.b || G.b.over || ev.target.closest(".kw") || (ev.button != null && ev.button > 0)) return; st = { x: ev.clientX, y: ev.clientY, id: ev.pointerId, on: false }; });
+    e.addEventListener("pointermove", ev => {
+      if (!st || ev.pointerId !== st.id) return; const k = sc(), dx = (ev.clientX - st.x) / k, dy = (ev.clientY - st.y) / k;
+      if (!st.on) {
+        if (Math.hypot(dx, dy) < 14) return;
+        if (G.busy || !BK.canPlay(G.b, uid)) { st = null; return; }
+        st.on = true; try { e.setPointerCapture(st.id); } catch (x) {}
+        if (G.pick !== uid) onCard(uid);
+        $$(".ctip").forEach(x => x.remove()); e.classList.add("drag"); st.by = e.classList.contains("sel") ? -46 : e._p.y;
+      }
+      const x = e._p.x + dx, y = st.by + dy; e.classList.toggle("go", dy < -90);
+      if (window.gsap) gsap.set(e, { x, y, rotation: 0, scale: 1.1 }); else e.style.transform = `translate(${x}px,${y}px) scale(1.1)`;
+    });
+    const end = ev => {
+      if (!st || ev.pointerId !== st.id) return; const o = st; st = null; if (!o.on) return;
+      e._drag = Date.now(); e.classList.remove("drag", "go");
+      const b = G.b, c = b && b.hand.find(x => x.uid === uid), dy = (ev.clientY - o.y) / sc();
+      if (!c || ev.type === "pointercancel" || dy > -90 || G.busy) { clearPick(); return back(); }
+      const d = BK.def(c), al = BK.alive(b);
+      if (d.target === "one" && al.length > 1) {
+        e.style.pointerEvents = "none"; const hit = document.elementFromPoint(ev.clientX, ev.clientY), en = hit && hit.closest(".unit.enemy.pick"); e.style.pointerEvents = "";
+        if (!en) { cardTip(c, e); return back(); }
+        clearPick(); return ask(uid, +en.dataset.e);
+      }
+      clearPick(); ask(uid, b.enemies.indexOf(al[0]));
+    };
+    e.addEventListener("pointerup", end); e.addEventListener("pointercancel", end);
+  }
+  /* えらんだ ふだの よこに 出る 説明：ことば 1つに 1まいの 小さな 紙。ふだを 作る ことばは、その ふだも 見せる */
+  function cardTip(c, e) {
+    $$(".ctip").forEach(x => x.remove()); const ws = kwOf(c).filter(w => KW[w]); if (!ws.length || !e || !e._p) return;
+    const t = el(`<div class="ctip"></div>`), right = e._p.x < 480;
+    ws.slice(0, 4).forEach(w => { const r = el(`<div class="ct paper"><b>${w === "ほしの ちから" ? ART("i_cost") : ""}${w}</b><span>${KW[w]}</span></div>`), d = MADE[w] && BK.CARD[MADE[w]];
+      if (d) { r.classList.add("mk"); r.innerHTML = ""; r.classList.remove("paper"); r.append(cardEl({ id: d.id, uid: 0 }, { static: true, noUnit: true })); } t.append(r); });
+    t.style.left = (right ? e._p.x + e.offsetWidth * 1.1 + 4 : e._p.x - 262 - e.offsetWidth * .05 - 12) + "px"; $("#hand").append(t);
+    if (window.gsap && !G.fast) gsap.from(t.children, { x: right ? -20 : 20, opacity: 0, duration: .16, stagger: .04 });
+  }
+  function clearPick() { G.pick = null; $$(".ctip").forEach(x => x.remove()); $$(".pv").forEach(x => x.remove()); $$(".unit.enemy").forEach(x => x.classList.remove("pick")); $$("#hand .card.sel").forEach(x => { x.classList.remove("sel"); const q = x._p; if (!q) return; x.style.zIndex = q.z; if (window.gsap && !G.fast) gsap.to(x, { y: q.y, rotation: q.a, scale: 1, duration: .14, overwrite: "auto" }); else x.style.transform = `translate(${q.x}px,${q.y}px) rotate(${q.a}deg)`; }); }
   function onCard(uid) {
     const b = G.b; if (G.busy || !b || b.over) return;
     const c = b.hand.find(x => x.uid === uid); if (!c) return;
@@ -625,6 +676,7 @@
     if (d.target === "one") b.enemies.forEach((x, i) => { if (x.dead) return; $(`.unit.enemy[data-e="${i}"]`).classList.add("pick");
       const p = BK.previewDmg(G.run, b, c, x), L = G.lay[i]; if (p) $("#bt").append(el(`<div class="pv ${p.vuln ? "up" : ""}" style="left:${L.cx}px;top:${L.feet - L.h * .5}px">${p.val}${p.times > 1 ? `<small>×${p.times}</small>` : ""}<small>ダメージ</small>${p.vuln ? "<i>すきだらけ！</i>" : ""}</div>`)); });
     if (many) toast("どの もやに つかう？");
+    cardTip(c, e);
   }
   /* 問題の 紙。答えると ふだが はつどう（せいかい＝そのまま、まちがい＝半分） */
   function ask(uid, target) {
