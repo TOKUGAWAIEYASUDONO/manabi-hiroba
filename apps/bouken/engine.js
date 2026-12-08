@@ -135,8 +135,8 @@
     if (k === "kakera") run.kakera += 100;
     else if (k === "maxhp") { run.maxHp += 8; run.hp += 8; }
     else if (k === "relic") { out.relic = rollRelic(run, "gift"); if (out.relic) gainRelic(run, out.relic); }
-    else if (k === "up") for (let j = 0; j < 2; j++) { const p = run.deck.filter(c => !c.up && CARD[c.id].up); if (p.length) r.pick(p).up = true; }
-    else if (k === "bin") for (let j = 0; j < 2; j++) gainPotion(run, rollPotion(r, run.cls));
+    else if (k === "up") { out.ups = []; for (let j = 0; j < 2; j++) { const p = run.deck.filter(c => !c.up && CARD[c.id].up); if (p.length) { const c = r.pick(p); c.up = true; out.ups.push(c.id); } } }
+    else if (k === "bin") { out.bins = []; for (let j = 0; j < 2; j++) { const id = rollPotion(r, run.cls); if (gainPotion(run, id) !== false) out.bins.push(id); } }
     else if (k === "card") { const p = poolFor(run.cls).filter(x => x.rar === 2 && !locked(run, x.id)); out.card = r.pick(p).id; addCard(run, out.card); }
     return out;
   }

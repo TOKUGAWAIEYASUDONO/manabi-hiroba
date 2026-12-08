@@ -321,7 +321,7 @@
     const r = G.run; if (!r.gift) return souPick();
     base("bg-tou"); topBar(floorLabel());
     const s = sheet("panel", "はじまりの おくりもの", "gold", `<div class="big2 big3">${r.gift.map((k, i) => { const g = BK.GIFTS[k]; return `<button class="btn opt ${["", "teal", "green"][i]}" data-i="${i}">${ic(g.art)}${g.name}<small>${g.text}</small></button>`; }).join("")}</div>`);
-    s.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; BK.takeGift(r, +b.dataset.i); sfx("ok"); save(); souPick(); });
+    s.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; const out = BK.takeGift(r, +b.dataset.i); sfx("ok"); save(); gotGift(out); });
   }
   /* そうの おくりもの：とばした そうの 数だけ、ふだを 1まいずつ えらぶ（おまもり・きたえる・げんきは もう 入って いる） */
   function souPick() {
@@ -384,6 +384,20 @@
       saveM(); draw();
     });
     draw(); stage.append(v, s);
+  }
+  /* はじまりの おくりもので もらった ものを 絵で 見せる（ふだ・おまもり・びん・かけら・げんき） */
+  function gotGift(out) {
+    if (!out) return souPick();
+    base("bg-tou"); topBar(floorLabel());
+    const s = sheet("panel gotg", "もらった！", "gold", `<div class="gotrow"></div><div><button class="btn green" data-a="ok">つぎへ</button></div>`), row = $(".gotrow", s);
+    const big = (art, t) => row.append(el(`<div class="gbig"><span class="gi">${ART(art)}</span><b>${t}</b></div>`));
+    if (out.k === "kakera") big("i_star", "+100"); if (out.k === "maxhp") big("heart", "+8");
+    if (out.relic) { const R = BK.RELIC[out.relic]; row.append(el(`<div class="mrel"><span class="rb">${ART(R.art)}</span><b>${R.name}</b><small class="fit">${R.text}</small></div>`)); }
+    if (out.card) row.append(cardEl({ id: out.card, uid: 0 }, { static: true, noUnit: true }));
+    (out.ups || []).forEach(id => { const w = el(`<div class="gup"><span class="gi">${ART("i_up")}</span></div>`); w.prepend(cardEl({ id, uid: 0, up: true }, { static: true, noUnit: true })); row.append(w); });
+    (out.bins || []).forEach(id => row.append(el(`<div class="mrel"><span class="rb gbin" style="border:0;background:none;padding:0">${binIc(id)}</span><b>${BK.POTION[id].name}</b><small class="fit">${BK.POTION[id].text}</small></div>`)));
+    if (window.gsap && !G.fast) gsap.from(row.children, { scale: .3, y: 40, rotation: -10, opacity: 0, duration: .35, stagger: .12, ease: "back.out(2)" });
+    s.addEventListener("click", e => { if (e.target.closest("[data-a=ok]")) { sfx("tap"); souPick(); } });
   }
   function gotView(id) {
     const v = el(`<div class="veil" style="z-index:60"></div>`), s = el(`<div class="sheet paper binsh gotv" style="z-index:61"><div class="ribbon gold">ひらいた！</div><div class="gotc"></div><div class="sub">これから ずっと つかえる</div><div class="acts"><button class="btn green" data-a="x">やったー</button></div></div>`);
@@ -857,6 +871,7 @@
     if (key === "deck") { (P.ids || "c006,c022,c049,c081,c111,c140,c182,c233,c257,c277,c286,c292").split(",").forEach(x => BK.addCard(r, x)); map(); return deckView("手もちの ふだ"), true; }
     if (key === "hand") { const n = walk(r.map.find(x => x.f === 1)); battle(n); setTimeout(() => { const ids = (P.ids || "c246,c085,c099,c073,c235").split(","); G.b.hand = ids.map((id, i) => ({ id, uid: 8000 + i, up: P.up === "1" })); G.b.energy = 3; $("#hand").innerHTML = ""; if (P.bins) P.bins.split(",").forEach(x => BK.gainPotion(G.run, x)); if (P.orbs) P.orbs.split("").forEach(k => G.b.orbs.push({ k, v: 12 })); syncBattle(); syncBins(); G.busy = false; }, 1700); return true; }
     if (key === "mochi" || key === "gift" || key === "title") { if (P.own) { M.own = P.own === "all" ? LOCKABLE.slice() : LOCKABLE.slice(0, +P.own); M.types = ["kenshi", "mamorite"]; M.bring = { kenshi: { cards: M.own.filter(id => !isRel(id)).slice(0, 2), relic: M.own.find(isRel) || null } }; }
+      if (key === "gift" && P.take) { r.gift = [P.take]; return gotGift(BK.takeGift(r, 0)), true; }
       if (key === "gift") return gift(), true; G.run = null; if (key === "mochi") mochiView(); else ({ type: typeScr, bring: mochiScr }[P.title] || title)(); if (key === "mochi") { title(); mochiView(); } return true; }
     if (key === "win" || key === "lose") { r.floor = key === "win" ? 10 : 7; r.stats = { ok: 41, ng: 6, battles: 6, turns: 30, best: 9 }; return result(key === "win"), true; }
     G.run = null; return false;
