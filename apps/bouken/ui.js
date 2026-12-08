@@ -282,7 +282,7 @@
     base("bg-title");
     stage.append(el(`<div class="screen tscr">
       <h1 class="logo"><img src="${IMG}logo.webp" alt="ほしふる とうの ぼうけんたい"></h1>
-      <div class="herobig"><div class="shadow"></div><img src="${IMG}hero.webp" alt="ほしの けんし"></div>
+      <div class="herobig"><div class="shadow"></div><img src="${IMG}${heroImg()}.webp" alt="ほしの けんし"></div>
       <div class="tmenu">
         <button class="btn go" data-a="new">${sv && sv.run ? "はじめから" : "ぼうけんに 出る"}</button>
         ${sv && sv.run ? `<button class="btn go teal" data-a="cont">つづきから（${kai(sv.run)}かい）</button>` : ""}
@@ -457,7 +457,7 @@
       sheet.append(b);
     }
     const cur = r.at ? BK.nodeOf(r, r.at) : null;
-    sheet.append(el(`<div class="me" style="left:${cur ? px(cur) : 20}px;top:${cur ? py(cur) : H / 2 + 20}px"><img src="${IMG}hero.webp" alt=""></div>`));
+    sheet.append(el(`<div class="me" style="left:${cur ? px(cur) : 20}px;top:${cur ? py(cur) : H / 2 + 20}px"><img src="${IMG}${heroImg()}.webp" alt=""></div>`));
     sheet.append(el(`<div class="legend">${["battle", "elite", "event", "shop", "rest", "treasure", "boss"].map(t => `<span>${ic("n_" + t)}${NODE_NAME[t]}</span>`).join("")}</div>`));
     sheet.addEventListener("click", e => {
       const b = e.target.closest(".node"); if (!b) return;
@@ -474,13 +474,15 @@
 
   /* ---------- たたかい ---------- */
   const HERO = { cx: 300, feet: 384, w: 262 };
+  /* 主人公の 絵：新しい 絵が ある タイプは その 子、まだの タイプは 仮の 絵 */
+  function heroImg() { return ({ kenshi: "hero-riku", mahou: "hero-luna" })[(G.run && G.run.cls) || G.cls] || "hero"; }
   function battle(node, bt) {
     const r = G.run, { b, ev } = bt ? { b: BK.loadBattle(r, bt.b), ev: [] } : BK.startBattle(r, node); G.b = b; G.cardQ = bt ? bt.cardQ || {} : {}; G.pick = null;
     base(node.type === "boss" ? "bg-boss-fukurou" : "bg-sougen"); topBar(floorLabel());
     const n = b.enemies.length, xs = n === 1 ? [960] : n === 2 ? [820, 1090] : [740, 940, 1140];
     G.lay = b.enemies.map((e, i) => { const d = D.ENEMIES[e.key], boss = d.img === "boss", w = boss ? 300 : Math.round(176 * Math.min(d.size, n === 3 ? 0.95 : 1.3)), h = boss ? 330 : Math.round(w * 1.22); return { cx: xs[i], feet: boss ? 388 : 380, w, h, boss }; });
     const sc = el(`<div class="screen" id="bt">
-      <div class="unit hero" style="left:${HERO.cx - HERO.w / 2}px;top:${HERO.feet - 282}px;width:${HERO.w}px;height:282px"><div class="shadow"></div><img src="${IMG}hero.webp" alt="ほしの けんし"></div>
+      <div class="unit hero" style="left:${HERO.cx - HERO.w / 2}px;top:${HERO.feet - 282}px;width:${HERO.w}px;height:282px"><div class="shadow"></div><img src="${IMG}${heroImg()}.webp" alt="ほしの けんし"></div>
       <div class="bar" id="p-bar" style="left:${HERO.cx - 120}px;top:${HERO.feet + 14}px;width:240px"><i></i><b></b></div>
       <div class="shieldn hide" id="p-blk" style="left:${HERO.cx - 158}px;top:${HERO.feet + 2}px">${ART("i_shield")}<span></span></div>
       <div class="hdama" id="p-orbs" style="left:${HERO.cx - 150}px;top:${HERO.feet - 292}px"></div>
