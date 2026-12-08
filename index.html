@@ -10671,7 +10671,7 @@ function renderUnits(q){
     if(kc){      // 学年 → 学習項目（たし算・わり算…）ごとに、小さいカードを並べる
       const bb=bests();
       const card=u=>h("div",{class:"ucardw"},
-        h("button",{type:"button",class:"ucard"+uGlow(u.id,bb),role:"checkbox","aria-checked":"false","data-id":u.id,onclick:()=>toggle(u.id)},h("span",{class:"ubox","aria-hidden":"true"}),h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"unote",text:u.note}),uIsStar(u.id)?uStarRow(u.id,bb):null)),
+        h("button",{type:"button",class:"ucard"+uGlow(u.id,bb),role:"checkbox","aria-checked":"false","data-id":u.id,onclick:()=>toggle(u.id)},h("span",{class:"ubox","aria-hidden":"true"}),h("span",{class:"ubody"},h("b",{text:u.title}),u.subj==="rika"?null:h("span",{class:"unote",text:u.note}),uIsStar(u.id)?uStarRow(u.id,bb):null)),      // 2026-12-08 ユーザー「単元の画面 縦すぎる」：理科は どの 単元も 同じ ひとこと（ことばで たしかめよう）なので 出さない
         h("button",{type:"button",class:"btn sub s uexb",text:"💡","aria-label":T("u.ex")+"："+u.title,title:T("u.ex"),onclick:()=>uEx(u)}));
       /* 学年 → 学習項目。3つ以上ある項目（たし算の段階など）は 1行に たたみ、ひらくと段階の順に カードが出る */
       const stepOf=u=>u.series&&u.step!=null?u.step:1e9;
