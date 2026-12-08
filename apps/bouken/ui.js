@@ -263,7 +263,7 @@
       if (b.dataset.a === "mochi") return mochiView();
       if (b.dataset.g) { G.grade = +b.dataset.g; $$(".tryg button").forEach(x => x.classList.toggle("on", x === b)); return; }
       if (b.dataset.a === "new") { G.sou = Math.min(BK.SOU_MAX, (M.sou || 0) + 1); return M.sou ? souScr() : typeScr(); }
-      if (b.dataset.a === "cont") { G.run = sv.run; G.sky = sv.sky || G.sky; G.grade = sv.grade || G.grade; G.pool = Object.assign({}, sv.qn); G.cardQ = {}; resume(sv.bt); }
+      if (b.dataset.a === "cont") { G.run = sv.run; G.run.lock = lockNow(); /* とちゅうで ボックスから ひらいた とっておきも、つづきから 出る */ G.sky = sv.sky || G.sky; G.grade = sv.grade || G.grade; G.pool = Object.assign({}, sv.qn); G.cardQ = {}; resume(sv.bt); }
     });
   }
   /* 0. そうえらび（1そうめを クリアして から 出る）。クリアした そうの つぎまで えらべる。ひかる 星＝おたすけの ほし */
