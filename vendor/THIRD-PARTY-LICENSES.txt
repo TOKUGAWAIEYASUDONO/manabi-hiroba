@@ -238,6 +238,7 @@ UI SFX（uisfx 0.4.0、https://github.com/romainsimon/uisfx 、npm の uisfx パ
 # バトルの 単元えらびの 絵（ふたば・星・ほのお・王冠・かぎ・剣・きらきら）
 # ホーム・どうじょう・問題の 画面の 絵（2026-12-01 追加。おしろ castle は 256px、教科の 絵 abacus・memo・worldmap・microscope・abc は 128px、ほかは 96px）：castle・star・chestnut・house・island・gi・trophy・key・gear・compass・abacus・memo・worldmap・microscope・abc・stopwatch・flag・fire・gradcap・sparkles・bulb・toolbox
 # 先生の おすすめ（2026-12-03 追加、96px）：megaphone・school
+# クラスの ランキングの せんしゅう／こんしゅう（2026-12-08 追加、96px）：medal1・medal2・medal3（1st/2nd/3rd place medal）・calendar（tear-off calendar）
 # 配布元：https://github.com/microsoft/fluentui-emoji
     MIT License
 
