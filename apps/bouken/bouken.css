@@ -231,6 +231,8 @@ svg { display: block; width: 100%; height: 100%; }
 /* 長い 文の ふだ・コストの 見せ方・かまえ */
 .card .tx { display: block; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; align-content: center; }
 .card .tx .sn { display: inline-block; max-width: 100%; }
+/* 文と 文の あいだ：「たて 2」「1まい 引く」が「21まい」と 読めない ように、くぎりの 点と すきまを 入れる */
+.card .tx .sn:not(:last-child)::after { content: "。"; margin-right: .35em; }
 .card .tx .altv { display: block; }
 .card .tx .kw.en { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -.42em; margin: -.2em 1px; border: 0; } .card .tx .kw.en svg { width: 100%; height: 100%; display: block; }
 /* 絵と 文の わくの 大きさは どの ふだも 同じ（文が 長い 時は 字だけ 小さく する） */
