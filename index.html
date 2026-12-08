@@ -4712,6 +4712,8 @@ function homeZones(){
   const games=GAMESV.filter(x=>ui.grade===0||x.g.includes(ui.grade));
   return SUBJ_ORDER.map(k=>[k,games.filter(x=>x.s===k)]).filter(z=>z[1].length || (z[0]==="math" && UREADY.some(u=>u.subj==="sansu"&&(ui.grade===0||u.g===ui.grade))) || (z[0]==="rika" && (ui.grade===0 || ui.grade>=3) && UREADY.some(u=>u.subj==="rika")));
 }
+/* どうじょうの 中が「単元を えらぶ」だけの 教科（今は 理科）：教科を えらんだら すぐ 単元えらびへ（2026-12-03 ユーザー「理科道場を選んだ時点で単元選択画面に飛んでいい」） */
+const subjDirect=k=>k!=="math"&&!!SJR[k]&&!GAMESV.some(x=>x.s===k&&(ui.grade===0||x.g.includes(ui.grade)));
 const DOOR_ART={math:"a-soroban",jp:"a-kanji",soc:"a-japan",rika:"a-rika",eng:"a-abc"};
 /* 教科の とびら（3〜6年・「ぜんぶ」）。docs/screen-split.md 3章の 段階④ */
 function doorTile(k,l,b){      // 2026-11-26：とびらは「どうじょう」。上に かんばん、下に その学年の ★の 数（算数は うでだめしが ひらいた 単元の 数も）
@@ -4752,7 +4754,7 @@ function homeWire(root,pre){
   root.querySelectorAll("[data-door]").forEach(e=>e.onclick=P0(()=>{
     const k=e.dataset.door;
     if(k==="math") withGrade(g0=>go(g0>=3&&SI?"#subj?s=sansu":"#units?kid=1&subj=sansu"));      // 3〜6年は 算数の どうじょう
-    else go(`#subj?s=${SJR[k]}`);
+    else go(subjDirect(k)?`#units?kid=1&subj=${SJR[k]}`:`#subj?s=${SJR[k]}`);
   }));
   root.querySelectorAll("[data-un]").forEach(e=>e.onclick=P0(()=>e.dataset.un==="sansu"?withGrade(()=>go("#units?kid=1&subj=sansu")):go("#units?kid=1")));      // 1・2年だけ
 }
@@ -5490,8 +5492,8 @@ function sdTick(p){
   if(lt&&!lt.innerHTML) lt.innerHTML=T("sd.ren"); if(un&&!un.innerHTML) un.innerHTML=T("sd.unit");
   if(nb&&nb.textContent!==String(n)){ nb.textContent=n; nb.classList.remove("sdbump"); void nb.offsetWidth; if(n) nb.classList.add("sdbump"); }
   const parts=[];
-  if(p.u&&!p.u.box&&p.u.ids.length===1&&uIsMath(p.u.ids[0])){
-    const u=UBY[p.u.ids[0]], tier=uTier(u,!!p.u.choice), cap=uCap(u,!!p.u.choice,1), th=UST_SD[tier].slice(0,cap), i=th.findIndex(x=>x>n);
+  if(p.u&&!p.u.box&&p.u.ids.length===1&&uIs9(p.u.ids[0])){
+    const u=UBY[p.u.ids[0]], tier=uTierX(u,!!p.u.choice), cap=uCapX(u,!!p.u.choice,1), th=UST_SD[tier].slice(0,cap), i=th.findIndex(x=>x>n);
     parts.push(i>=0?T("sd.next",th[i]-n,i+1):T("sd.max"));
   }
   const b=spBestOf(spKey(p),"sd");
@@ -5637,7 +5639,7 @@ function unitBook(b){
     const us=UREADY.filter(u=>u.subj===sj&&b["u:"+u.id]&&(b["u:"+u.id].score||b["u:"+u.id].medal||b["u:"+u.id].ta||b["u:"+u.id].sd));
     if(!us.length) return "";
     return `<div class="ubk"><h4>${subjN(k)}</h4>${us.map(u=>{ const e=b["u:"+u.id], m=e.medal|0;
-      if(uIsMath(u.id)){ const s=uStars(u.id,b); return `<div class="stamp ustamp"><span class="sn">${esc(u.title)}<small>${u.g}年《ねん》・${T("u.best",e.score|0)}</small></span><span class="ustrow${s.n+s.ta+s.sd>=9?" all":""}" role="img" aria-label="${esc(T("ust.aria",s.n,s.ta,s.sd))}">${[["n",s.n],["ta",s.ta],["sd",s.sd]].map(([k,v])=>`<span class="ustg"><small>${T("ust."+k)}</small>${uStarH(v)}</span>`).join("")}</span></div>`; }
+      if(uIs9(u.id)){ const s=uStars(u.id,b); return `<div class="stamp ustamp"><span class="sn">${esc(u.title)}<small>${u.g}年《ねん》・${T("u.best",e.score|0)}</small></span><span class="ustrow${s.n+s.ta+s.sd>=9?" all":""}" role="img" aria-label="${esc(T("ust.aria",s.n,s.ta,s.sd))}">${[["n",s.n],["ta",s.ta],["sd",s.sd]].map(([k,v])=>`<span class="ustg"><small>${T("ust."+k)}</small>${uStarH(v)}</span>`).join("")}</span></div>`; }
       return `<div class="stamp"><span class="sn">${esc(u.title)}<small>${u.g}年《ねん》・${T("u.best",e.score|0)}</small></span>${uStarH(ustClamp(m))}</div>`; }).join("")}</div>`;
   }).join("");
   return `<div class="book unitbook"><h3>${T("rec.unit")}</h3>${secs||`<div class="note" style="padding:8px 0">${T("rec.unit.none")}</div>`}</div>`;
@@ -5654,9 +5656,9 @@ const U_ACC=[60,75,90], uNeed=k=>[3,5,8].map(v=>Math.max(2,Math.ceil(v/Math.max(
    ・3年生より 上の 入力の 単元を「4つから えらぶ」で あそぶと ★2まで（めもり名人と 同じ）。1・2年の 単元は 4つから えらんでも ★3まで
    ・いつものの ★3で、ホームの バトル（ひとりで あそぶ とき）で その単元を えらべる（uBattleOk）。授業モード・先生の へや・課題リンクは かえない */
 /* UST-BEGIN 画面に依存しない きまり（tools/test-unit-stars.js で検査） */
-const UST_N={A:[6,10,14],B:[4,7,10],C:[3,5,7],D:[5,8,12]};            // いつもの：1分の ○ の数
-const UST_TA={A:[0,120,85],B:[0,170,120],C:[0,240,170],D:[0,150,100]};      // タイムアタック：★2・★3の タイム（秒いか）。★1は かんそう
-const UST_SD={A:[5,10,20],B:[4,8,15],C:[3,6,10],D:[5,10,20]};        // サドンデス：れんぞく せいかい
+const UST_N={A:[6,10,14],B:[4,7,10],C:[3,5,7],D:[5,8,12],R:[3,5,8]};            // R＝理科（いつものは 前の きまり uNeed の まま。表の 形を そろえる ためだけ）            // いつもの：1分の ○ の数
+const UST_TA={A:[0,120,85],B:[0,170,120],C:[0,240,170],D:[0,150,100],R:[0,200,140]};      // R＝理科：文を 読む ぶん 4たくの 算数(D)より ゆっくり      // タイムアタック：★2・★3の タイム（秒いか）。★1は かんそう
+const UST_SD={A:[5,10,20],B:[4,8,15],C:[3,6,10],D:[5,10,20],R:[5,10,20]};        // サドンデス：れんぞく せいかい
 const UST_TA_OK3=18, UST_CALC=["たし算","ひき算","かけ算","わり算"];   //T
 /* タイプ：ans＝こたえかた、item＝学習項目、load＝問題と答えの 数字の 数（平均）、hs＝ひっ算が あるか、choice＝4つから えらんで あそぶ */
 function ustTier(o){
@@ -5692,6 +5694,10 @@ function uTierInfo(u){            // 単元の 見本 12問から タイプを �
 }
 const uTier=(u,choice)=>ustTier({...uTierInfo(u),choice:!!choice});
 const uCap=(u,choice,k)=>k>1?2:(choice&&u.g>=3&&uTierInfo(u).ans!=="choice4"?2:3);      // まぜた ときは ★2まで。3年より 上の 入力の 単元を 4つから えらぶと ★2まで
+/* 2026-12-08 ユーザー：理科の 単元えらびの ★も 算数と 同じ 形（いつもの・タイム・サドンで ★9こ）に。
+   理科の いつものは 前の きまり（uNeed・U_ACC）の まま。タイムアタック・サドンデスは タイプ R。うでだめしの かぎは 算数だけ（uIsMath）の まま */
+const uIsRika=id=>!!(UBY[id]&&UBY[id].subj==="rika"), uIs9=id=>uIsMath(id)||uIsRika(id);
+const uTierX=(u,choice)=>uIsRika(u.id)?"R":uTier(u,choice), uCapX=(u,choice,k)=>uIsRika(u.id)?(k>1?2:3):uCap(u,choice,k);
 function uStars(id,b){ const e=(b||bests())["u:"+id]||{}; return {n:ustClamp(e.medal),ta:ustClamp(e.ta),sd:ustClamp(e.sd)}; }
 const uStarSum=(id,b)=>{ const s=uStars(id,b); return s.n+s.ta+s.sd; };
 /* ★が そろった 単元カードの ふち：どれかで ★3つ＝金、9こ ぜんぶ＝虹色（バトルに 出せる）（ゆっくり 光る。動くのは ふちの 色だけ） */
@@ -5744,7 +5750,7 @@ const uStarH=(n,cls)=>`<span class="mtst${cls?" "+cls:""}" role="img" aria-label
 function uStarRow(id,b){
   const s=uStars(id,b), all=s.n+s.ta+s.sd>=9;
   const one=(k,v)=>h("span",{class:"ustg"},h("small",{text:T("ust."+k)}),h("span",{innerHTML:uStarH(v)}));
-  if(!uIsMath(id)) return h("span",{class:"ustrow",role:"img","aria-label":"ほし "+s.n},one("n",s.n));      // 算数いがい：いつものの ★だけ
+  if(!uIs9(id)) return h("span",{class:"ustrow",role:"img","aria-label":"ほし "+s.n},one("n",s.n));      // 算数・理科いがい：いつものの ★だけ
   return h("span",{class:"ustrow"+(all?" all":""),role:"img","aria-label":T("ust.aria",s.n,s.ta,s.sd)},one("n",s.n),one("ta",s.ta),one("sd",s.sd),all?h("span",{class:"ustall",text:"👑"}):null);
 }
 function uNext(res,p){       // 結果の「つぎの ★・メダルまで」：いちばん よかった 単元で 数える
@@ -5774,8 +5780,8 @@ function uRecord(p){       // 単元ごとのベストとメダル（算数は �
 }
 /* タイムアタック・サドンデスの ★（算数の 単元を 1つだけ えらんだ とき。にがて ボックスは 入れない）。もどり：{stars, up, was} か null */
 function uSpStar(p,spr){
-  if(!p.u||p.u.box||p.u.ids.length!==1||!uIsMath(p.u.ids[0])||!(p.sm==="ta"||p.sm==="sd")) return null;
-  const id=p.u.ids[0], u=UBY[id], ch=!!p.u.choice, tier=uTier(u,ch), cap=uCap(u,ch,1);
+  if(!p.u||p.u.box||p.u.ids.length!==1||!uIs9(p.u.ids[0])||!(p.sm==="ta"||p.sm==="sd")) return null;
+  const id=p.u.ids[0], u=UBY[id], ch=!!p.u.choice, tier=uTierX(u,ch), cap=uCapX(u,ch,1);
   const stars=p.sm==="ta"?(spr&&spr.counted?ustTA(tier,p.ok+p.ng,p.ok,p.el,cap):0):ustSD(tier,p.ok,cap);
   const all=bests(), key="u:"+id, prev=all[key]||{score:0,medal:0}, was=ustClamp(prev[p.sm]);
   if(stars>was){ all[key]={...prev,[p.sm]:stars}; store.set("mh_best",all); refreshMedals(); }      // 右上の ★の 数も すぐ 直す
@@ -5783,8 +5789,8 @@ function uSpStar(p,spr){
 }
 /* ★の もらいかた（算数の 単元。その回の タイプと あそびかたで 出す） */
 function howUStar(u,choice,mode,k){
-  if(!uIsMath(u.id)) return howUnit(k||1);
-  const tier=uTier(u,choice), cap=uCap(u,choice,k||1), st=n=>`<span class="hst" aria-label="ほし ${n}">${"★".repeat(n)}</span>`;
+  if(!uIs9(u.id)||(!uIsMath(u.id)&&!(mode==="ta"||mode==="sd"))) return howUnit(k||1);      // 理科の いつものは 前の きまり
+  const tier=uTierX(u,choice), cap=uCapX(u,choice,k||1), st=n=>`<span class="hst" aria-label="ほし ${n}">${"★".repeat(n)}</span>`;
   const rows=mode==="ta"?[[st(1),T("ust.h.ta1",SP_TA,SP_TA_OK)],[st(2),T("ust.h.ta",spFmtMS(UST_TA[tier][1]),SP_TA)],[st(3),T("ust.h.ta3",spFmtMS(UST_TA[tier][2]),UST_TA_OK3,SP_TA)]]
     :mode==="sd"?[0,1,2].map(i=>[st(i+1),T("ust.h.sd",UST_SD[tier][i])])
     :ustN(tier,0,0,k||1,3).need.map((n,i)=>[st(i+1),T("how.u",n,U_ACC[i])]);
@@ -5798,7 +5804,7 @@ const recGoals=()=>typeof COL!=="undefined"?[...new Set(COL.KZ.filter(k=>k.un&&k
    ・単元の 金／にじ ＝ 単元カードの ふちの 色（uGlow）。2026-11-26 から 金は「どれかの あそびかたで ★3」
    ・まとまりの 金 ＝ 中の 単元が ぜんぶ 金（上と 同じ uGlow）。算数の どうじょうの タイル（renderSubjRoom の srgold）と 同じ きまり（2026-12-01 に どちらも uGlow に そろった） */
 function recStat(us,b){ let got=0,max=0,any=0,gold=0,niji=0;
-  for(const u of us){ const s=uStars(u.id,b), n=s.n+s.ta+s.sd, mx=uIsMath(u.id)?9:3, gl=uGlow(u.id,b); got+=n; max+=mx; if(n) any++; if(gl) gold++; if(gl===" urainbow") niji++; }
+  for(const u of us){ const s=uStars(u.id,b), n=s.n+s.ta+s.sd, mx=uIs9(u.id)?9:3, gl=uGlow(u.id,b); got+=n; max+=mx; if(n) any++; if(gl) gold++; if(gl===" urainbow") niji++; }
   return {got,max,any,gold,niji,n:us.length}; }
 const recCls=st=>st.n&&st.got>=st.max&&st.max===st.n*9?" niji":st.n&&st.gold>=st.n?" gold":"";
 function recHero(b){
@@ -6655,7 +6661,7 @@ function zukanBind(){
   app.querySelectorAll(".sk").forEach(b=>b.onclick=()=>{
     const u=UBY[b.dataset.id], st=COL.stage(S,u.id), pend=COL.pending(S,u.id);
     const t=st===0?T("col.zk.hint0",u.title):st===1?T(pend?"col.zk.hint1":"col.zk.hint1b"):st===2?T("col.zk.hint2"):T("col.zk.hint3");
-    const yr=COL.yaRank(S,u.id), ss=uStars(u.id,bb), mx=uIsMath(u.id)?9:3, sn=ss.n+ss.ta+ss.sd, box=$("#zkmsg"); box.innerHTML=`<b>${esc(u.title)}</b><span>${esc(T("col.s."+st))}</span><p>${esc(t)}</p><p class="yanx"><span class="skr r${yr}">${T("ust.sum",sn,mx)}</span> ${esc(T(sn>=mx?"col.ya.nx.top":"col.ya.nx"))}</p><button type="button" class="btn s" id="zkgo">${T("col.zk.go")}</button>`;
+    const yr=COL.yaRank(S,u.id), ss=uStars(u.id,bb), mx=uIs9(u.id)?9:3, sn=ss.n+ss.ta+ss.sd, box=$("#zkmsg"); box.innerHTML=`<b>${esc(u.title)}</b><span>${esc(T("col.s."+st))}</span><p>${esc(t)}</p><p class="yanx"><span class="skr r${yr}">${T("ust.sum",sn,mx)}</span> ${esc(T(sn>=mx?"col.ya.nx.top":"col.ya.nx"))}</p><button type="button" class="btn s" id="zkgo">${T("col.zk.go")}</button>`;
     $("#zkgo").onclick=()=>go(uHash({ids:[u.id],n:20,t:20,seed:uSeed(),mix:true,choice:null}));
     box.scrollIntoView({block:"nearest"});
   });
@@ -10659,7 +10665,7 @@ function uModeSheet(u,choice,start,setHow){
   if(document.getElementById("umsheet")) return;
   const onKey=e=>{ if(e.key==="Escape") close(); };
   const close=()=>{ el.remove(); document.removeEventListener("keydown",onKey); };
-  const s=uStars(u.id), math=uIsMath(u.id), tier=math?uTier(u,choice):"", cap=math?uCap(u,choice,1):3;      // 算数いがいは いつものだけ ★（きまりは uNeed・U_ACC）
+  const s=uStars(u.id), math=uIsMath(u.id), s9=uIs9(u.id), tier=s9?uTierX(u,choice):"", cap=s9?uCapX(u,choice,1):3;      // 算数・理科いがいは いつものだけ ★（きまりは uNeed・U_ACC）。理科の いつものも uNeed
   /* 2026-11-26：まだ あそんで いない ときに ★1の きまりしか 出ず わかりにくかったので、★1〜★3の きまりを いつも ぜんぶ ならべる。
      とった ★は ✓、つぎに ねらう ★は 色を こく する */
   const cond=(m,i)=>m==="n"?T("ust.g.n",math?UST_N[tier][i]:uNeed(1)[i],U_ACC[i]):m==="ta"?(i===0?T("ust.h.ta1",SP_TA,SP_TA_OK):i===2?T("ust.h.ta3",spFmtMS(UST_TA[tier][2]),UST_TA_OK3,SP_TA):T("ust.h.ta",spFmtMS(UST_TA[tier][1]),SP_TA)):T("ust.h.sd",UST_SD[tier][i]);
@@ -10669,7 +10675,7 @@ function uModeSheet(u,choice,start,setHow){
       h("span",{class:"umgt",text:capd?T("ust.cap.ch"):cond(m,i)}),
       done?h("span",{class:"umgk",text:"✓","aria-label":T("um.got")}):null); }));
   /* 2026-11-26：3行 ずっと 出すと 行が 多すぎるので、はじめは「つぎの ★」の 1行だけ。「★の きまりを ぜんぶ 見る」で 3行 ひらく */
-  const star=m=>math||m==="n";
+  const star=m=>s9||m==="n";
   const nextLine=(m,n)=>n>=3?T("ust.top"):n>=cap?T("ust.cap.ch"):T("um.next")+(n+1)+"："+cond(m,n);
   const btn=(m,ico,n)=>{
     const b=h("button",{type:"button",class:"umbtn um-"+m,onclick:()=>{ close(); start(m); }},
@@ -10901,7 +10907,7 @@ function renderUnits(q){
     if(kc){      // 学年 → 学習項目（たし算・わり算…）ごとに、小さいカードを並べる
       const bb=bests();
       const card=u=>h("div",{class:"ucardw"},
-        h("button",{type:"button",class:"ucard"+uGlow(u.id,bb),role:"checkbox","aria-checked":"false","data-id":u.id,onclick:()=>toggle(u.id)},h("span",{class:"ubox","aria-hidden":"true"}),h("span",{class:"ubody"},h("b",{text:u.title}),h("span",{class:"unote",text:u.note}),uIsStar(u.id)?uStarRow(u.id,bb):null)),
+        h("button",{type:"button",class:"ucard"+uGlow(u.id,bb),role:"checkbox","aria-checked":"false","data-id":u.id,onclick:()=>toggle(u.id)},h("span",{class:"ubox","aria-hidden":"true"}),h("span",{class:"ubody"},h("b",{text:u.title}),u.subj==="rika"?null:h("span",{class:"unote",text:u.note}),uIsStar(u.id)?uStarRow(u.id,bb):null)),      // 2026-12-08 ユーザー「単元の画面 縦すぎる」：理科は どの 単元も 同じ ひとこと（ことばで たしかめよう）なので 出さない
         h("button",{type:"button",class:"btn sub s uexb",text:"💡","aria-label":T("u.ex")+"："+u.title,title:T("u.ex"),onclick:()=>uEx(u)}));
       /* 学年 → 学習項目。3つ以上ある項目（たし算の段階など）は 1行に たたみ、ひらくと段階の順に カードが出る */
       const stepOf=u=>u.series&&u.step!=null?u.step:1e9;
@@ -10915,7 +10921,10 @@ function renderUnits(q){
           h("div",{class:"usrb"},all,h("div",{class:"ugrid ucomp"},...list.map(card))));
       };
       cards.replaceChildren(...(grades.length?grades.map(g=>{ const byI={}; byG[g].forEach(u=>(byI[u.item||""]=byI[u.item||""]||[]).push(u));
-        const its=Object.keys(byI); its.forEach(it=>{ byI[it]=byI[it].map((u,i)=>({u,i})).sort((a,b)=>stepOf(a.u)-stepOf(b.u)||a.i-b.i).map(x=>x.u); });
+        let its=Object.keys(byI);
+        /* 項目ごとに 単元が 1つずつ（理科）：見出しを やめて 1つの グリッドに よこに ならべる（2026-12-03 ユーザー「単元が縦に並んでいるのが気になる」） */
+        if(its.length>1&&its.every(it=>byI[it].length===1)){ byI[""]=its.flatMap(it=>byI[it]); its.forEach(it=>{ if(it) delete byI[it]; }); its=[""]; }
+        its.forEach(it=>{ byI[it]=byI[it].map((u,i)=>({u,i})).sort((a,b)=>stepOf(a.u)-stepOf(b.u)||a.i-b.i).map(x=>x.u); });
         return h("section",{class:"ugrp",id:"ugrade-"+g},grades.length>1?h("h3",{class:"ugh",text:g+"年《ねん》"}):null,
           ...its.map(it=>item(g,it,byI[it],its.length>1))); }):[h("div",{class:"empty",text:"この条件《じょうけん》の単元《たんげん》はありません"})]));
       paint(); return;
@@ -11010,7 +11019,7 @@ function renderUnits(q){
   }
   const startBtn=h("button",{type:"button",class:"btn again ustart",text:T("u.go"),onclick:()=>{ if(!need()) return; uSave(); go(uHash({...cfg(),n:Math.min(UPK.n,20)})); }});
   if(kc) root.append(
-    h("div",{class:"topbar"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go(`#subj?s=${subj}`)}),h("h2",{class:"th2 uttl",text:`${SUBJ_JA[subj]}　${T("u.pick")}`}),h("span")),
+    h("div",{class:"topbar"},h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>{ if(subjDirect(SJ[subj])){ window.GH_AUTO=1; go("#home"); } else go(`#subj?s=${subj}`); }}),h("h2",{class:"th2 uttl",text:`${SUBJ_JA[subj]}　${T("u.pick")}`}),h("span")),
     ...[boxDoor(SJ[subj]?subj:"",location.hash)].filter(Boolean),
     h("div",{class:"ufilters"},filt,sets),cards,h("div",{class:"ufoot kbar"},panel,startBtn));
   if(kc&&window.ResizeObserver){ const uf=root.querySelector(".ufilters"); new ResizeObserver(()=>root.style.setProperty("--ufh",uf.offsetHeight+"px")).observe(uf); }      // 学年の見出しを しぼりこみの すぐ下に とめる
@@ -11093,6 +11102,7 @@ const SI_MARK={kazu:"123",tashihiki:"+−",kake:"×",wari:"÷",shosu:"0.1",bunsu
 function renderSubjMini(k){
   setLG(ui.grade);
   const z=homeZones().find(y=>y[0]===k); if(!z) return go("#home");
+  if(subjDirect(k)){ location.replace(location.href.split("#")[0]+`#units?kid=1&subj=${SJR[k]}`); return; }      // 古い リンク・もどる：単元えらびへ
   const b=bests(), l=z[1];
   const ut=k==="rika"?`<button class="tile unitgo" data-un="rika"><span class="tico">${svgU("a-rika")}</span><span class="tbody"><span class="tt">${T("u.pick")}</span></span></button>`:unitTile(k);
   app.innerHTML=`<div class="up kid si sroom smini">
@@ -11139,14 +11149,15 @@ function renderUnitLink(hash){
   if(!UNITS_OK||!c){ setLG(0); app.replaceChildren(h("div",{class:"play"},h("div",{class:"q"},T("u.bad"),h("br"),h("button",{type:"button",class:"btn",text:T("n.home"),onclick:()=>go("#home")})))); return; }
   const g=uMaxG(c.ids); setLG(g);
   let choice=uChoice(c.ids,c.choice);
-  const how=h("div",{class:"pills",style:"justify-content:center"}), howU=h("div"), drawHow=()=>{ howU.innerHTML=howUnit(c.ids.length,c.ids,choice); }, draw=()=>{ how.replaceChildren(upill(T("u.type"),!choice,()=>{ choice=false; draw(); }),upill(T("u.c4"),choice,()=>{ choice=true; draw(); })); drawHow(); };
+  /* 2026-12-08：単元 1つ（算数・理科）は タイム・サドンを えらぶと その ★の もらいかたを 出す */
+  const how=h("div",{class:"pills",style:"justify-content:center"}), howU=h("div"), drawHow=()=>{ howU.innerHTML=c.ids.length===1&&uIs9(c.ids[0])&&(SPM==="ta"||SPM==="sd")?howUStar(UBY[c.ids[0]],!!choice,SPM,1):howUnit(c.ids.length,c.ids,choice); }, draw=()=>{ how.replaceChildren(upill(T("u.type"),!choice,()=>{ choice=false; draw(); }),upill(T("u.c4"),choice,()=>{ choice=true; draw(); })); drawHow(); };
   drawHow(); if(uTypeOk(c.ids,"")) draw();
   app.replaceChildren(h("div",{class:"play up"},
     h("div",{class:"topbar"},c.task?h("span"):h("button",{type:"button",class:"back",innerHTML:BK(),onclick:()=>go(runBack())}),h("b"),h("span")),
     h("div",{class:"q"},h("div",{class:"big",text:T("u.intro")}),spOn(c.task)?null:h("div",{class:"small",text:T("u.1min")})),
     h("div",{class:"uchips cen"},...c.ids.map(id=>h("span",{class:"uchipw"},h("span",{class:"uchip static"},c.task&&UBY[id].g<=2?null:h("span",{class:"ucg",text:UBY[id].g+"年《ねん》"}),h("span",{text:UBY[id].title})),
       h("button",{type:"button",class:"btn sub s uexb",text:T("u.ex"),"aria-label":T("u.ex")+"："+UBY[id].title,onclick:()=>uEx(UBY[id])})))),
-    how,spOn(c.task)?spChips({bestKey:"u:"+[...c.ids].sort().join(",")}):null,
+    how,spOn(c.task)?spChips({bestKey:"u:"+[...c.ids].sort().join(","),onPick:drawHow}):null,
     c.task?null:howU,
     h("div",{style:"margin-top:12px"},h("button",{type:"button",class:"btn again",id:"ugo",text:T("u.go"),onclick:()=>startUnitRun({...c,choice})}))));
   const b=document.getElementById("ugo"); if(b) b.focus();
