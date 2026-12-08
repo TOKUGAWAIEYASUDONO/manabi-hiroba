@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>見本：ロケット はっしゃ の作り直し（2026-12-04）</title>
+<!-- 見本だけ（本体には入っていない）。?v=kid（子ども PC）／kidsp（子ども スマホ）／host（先生の大画面）／seeno（せーので・子ども PC）／hostsy（せーので・大画面）
+     絵：背景は vendor/img/space/、ロケットは data/rocket-art.js。ほかの部品（タンク・計器パネル・道・時計・リボン・ランプ）は この ファイルの SVG と CSS で 描いた。 -->
+<link rel="stylesheet" href="../../../vendor/fonts/mochiy-pop-one.css">
+<link rel="stylesheet" href="../../../vendor/fonts/biz-udpgothic.css">
+<style>
+:root{
+  --edge:#5a3306; --ink:#3a2208; --paper:#fff; --math:#cf3d2c; --jp:#2f6fd8; --soc:#f2c230; --go:#1b7a4b; --sun:#ff9422; --agray:#b9c6c0;
+  --cream1:#fffdf6; --cream2:#fff1cf; --wood:#9a5f2a; --wood2:#7a4518; --board:#0f5266; --fuel:#ff9422; --fuel2:#ffc24a;
+  --gf:'Mochiy Pop One','BIZ UDPGothic',sans-serif; --bf:'BIZ UDPGothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--bf);color:var(--ink);overflow:hidden;background:#9fd9f2}
+.stage{position:fixed;inset:0;background:center/cover no-repeat url("../../../vendor/img/space/bg-launch-norocket.webp")}
+.stage.sky2{background-image:url("../../../vendor/img/space/bg-clouds-norocket.webp")}
+.gf{font-family:var(--gf);font-weight:400}
+
+/* ---------- 共通の部品 ---------- */
+/* 木の ふだ（ピルの かわり）：角は小さく、下に 厚み、左右に くぎ */
+.plate{position:relative;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);border-radius:10px;box-shadow:0 5px 0 var(--edge);padding:6px 18px;font-family:var(--gf);color:var(--ink)}
+.plate::before,.plate::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#c79a5b;border:2px solid var(--edge)}
+.plate::before{left:5px}.plate::after{right:5px}
+
+/* 行き先の 道：5つの メダル（くも・そら・うちゅう・つき・ほし）を ロープで つなぐ。いまの 所に ロケットの しるし */
+.route{display:flex;align-items:center;gap:0}
+.route .md{position:relative;width:54px;height:54px;border-radius:50%;background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);display:grid;place-items:center}
+.route .md svg{width:34px;height:34px}
+.route .md.done{background:linear-gradient(#fff36b,#ffb300)}
+.route .md.done::after{content:"";position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border:2.5px solid var(--edge)}
+.route .md.cur{transform:scale(1.18);box-shadow:0 4px 0 var(--edge),0 0 0 5px rgba(255,148,34,.55)}
+.route .md.todo{filter:saturate(.35) brightness(.96)}
+.route .rope{width:26px;height:6px;background:repeating-linear-gradient(90deg,var(--edge) 0 7px,transparent 7px 12px);opacity:.75}
+.route .mk{position:absolute;left:50%;top:-40px;width:26px;height:36px;margin-left:-13px;animation:mk 1.6s ease-in-out infinite}
+@keyframes mk{50%{transform:translateY(-4px)}}
+
+/* タンク：ねんりょうが たまる ガラスの つつ（めもり 5つ＝ステージの 気分）。液の 上は なみ */
+.tank svg{display:block}
+.tank .wave{animation:wave 2.4s linear infinite}
+@keyframes wave{to{transform:translateX(-60px)}}
+.tank .bub{animation:bub 2.2s ease-in infinite;opacity:0}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+
+/* 時計：のこり時間を 円の 量で */
+.dial{position:relative;width:96px;height:96px;border-radius:50%;border:4px solid var(--edge);box-shadow:0 5px 0 var(--edge);background:conic-gradient(var(--fuel) 0 var(--a),var(--cream1) var(--a) 100%);display:grid;place-items:center}
+.dial b{width:62px;height:62px;border-radius:50%;background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);display:grid;place-items:center;font-family:var(--gf);font-weight:400;font-size:26px;color:var(--ink)}
+.dial small{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);white-space:nowrap}
+
+/* リボン：みんなへの ひとこと（大画面の まんなか） */
+.ribbon{position:relative;display:inline-block;padding:14px 56px 16px;background:linear-gradient(#fff6dc,#ffe7a8);border:4px solid var(--edge);box-shadow:0 6px 0 var(--edge);font-family:var(--gf);font-size:40px;color:var(--ink);text-align:center}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:16px;width:46px;height:100%;background:#f0a83a;border:4px solid var(--edge);z-index:-1}
+.ribbon::before{left:-34px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,28% 50%)}
+.ribbon::after{right:-34px;clip-path:polygon(0 0,100% 0,72% 50%,100% 100%,0 100%)}
+
+/* 計器パネル（子どもの 操縦席）：クリームの 板＋木の 帯＋くぎ。問題は 黒板色の モニター */
+.console{position:relative;background:linear-gradient(var(--cream1),var(--cream2));border:4px solid var(--edge);border-radius:22px;box-shadow:0 8px 0 var(--edge),0 18px 30px rgba(20,40,60,.25);padding:0 22px 22px}
+.console .bar{margin:0 -22px 16px;padding:8px 22px;background:linear-gradient(var(--wood),var(--wood2));border-bottom:4px solid var(--edge);border-radius:17px 17px 0 0;display:flex;align-items:center;justify-content:space-between;color:#fff8e6;font-family:var(--gf);font-size:20px}
+.console .bar small{font-family:var(--bf);font-size:14px;opacity:.85}
+.rivet{position:absolute;width:10px;height:10px;border-radius:50%;background:#c79a5b;border:2px solid var(--edge)}
+.monitor{position:relative;background:radial-gradient(120% 90% at 30% 20%,#167089,var(--board));border:4px solid var(--edge);border-radius:16px;box-shadow:inset 0 4px 0 rgba(0,0,0,.25);color:#fff;text-align:center;padding:16px 12px 14px}
+.monitor .qh{font-family:var(--gf);font-size:16px;color:#cdeef6}
+.monitor .big{font-family:var(--gf);font-size:84px;line-height:1.15;margin:4px 0}
+.monitor .sm{font-size:17px;color:#cdeef6}
+.monitor::after{content:"";position:absolute;inset:8px 10px auto auto;width:12px;height:12px;border-radius:50%;background:#7ee08a;border:2px solid #0a3240;box-shadow:0 0 6px #7ee08a}
+
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.key{position:relative;min-height:84px;border:4px solid var(--edge);border-radius:16px;box-shadow:0 7px 0 var(--edge);font-family:var(--gf);font-size:32px;color:#fff;display:grid;place-items:center;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.key .n{position:absolute;left:10px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--cream1);border:2.5px solid var(--edge);color:var(--ink);font-size:16px;display:grid;place-items:center;text-shadow:none}
+.key::after{content:"";position:absolute;inset:6px 10px auto 46px;height:10px;border-radius:8px;background:rgba(255,255,255,.28)}
+.k1{background:linear-gradient(#e25a47,var(--math))}.k2{background:linear-gradient(#4a86e6,var(--jp))}.k3{background:linear-gradient(#ffd85a,var(--soc));color:var(--ink);text-shadow:none}.k4{background:linear-gradient(#2f9a64,var(--go))}
+.key.pressed{transform:translateY(5px);box-shadow:0 2px 0 var(--edge)}
+
+/* ブースト：3つの ランプ（正解で 1つずつ つく）＋ 大きな ボタン */
+.boostrow{display:flex;align-items:center;gap:14px;margin-top:18px}
+.lamps{display:flex;gap:8px;padding:8px 10px;background:#3b2410;border:3px solid var(--edge);border-radius:12px}
+.lamp{width:26px;height:26px;border-radius:50%;background:#6b5a48;border:2.5px solid #1e1206}
+.lamp.on{background:radial-gradient(circle at 35% 35%,#fff7b0,#ffb300 60%,#e07800);box-shadow:0 0 10px #ffc24a}
+.boost{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border:4px solid var(--edge);border-radius:14px;box-shadow:0 6px 0 var(--edge);background:linear-gradient(#ffe27a,#ffb300);font-family:var(--gf);font-size:24px;color:var(--ink)}
+.boost svg{width:36px;height:36px}
+.boost.off{background:linear-gradient(#e9e1cd,#d6cbb1);color:#7a6a52}
+.boost.off svg{opacity:.45}
+
+/* 子どもの 画面の タンク（ロケットの よこ。パイプで つながる） */
+.pad{position:absolute;left:0;right:0;bottom:0;height:22%;}
+
+/* ---------- 子ども PC ---------- */
+.kid{position:fixed;inset:0;display:grid;grid-template-columns:44% 56%;padding:18px 26px 26px}
+.kid .left{position:relative}
+.kid .left .route,.seeno .left .route{position:absolute;left:4px;top:44px}
+.kid .hud{position:absolute;right:0;top:0;display:flex;gap:8px}
+.icbtn{width:46px;height:46px;border-radius:12px;background:linear-gradient(var(--cream1),var(--cream2));border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);display:grid;place-items:center;font-family:var(--gf);font-size:12px;line-height:1.1;text-align:center;color:var(--ink)}
+.kid .ship{position:absolute;left:12%;bottom:8%;width:58%;height:78%}
+.kid .right{display:flex;align-items:center;justify-content:center}
+.kid .console{width:100%;max-width:700px}
+.cap{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-family:var(--gf);font-size:18px;color:#fff;text-shadow:0 2px 0 var(--edge),0 0 6px var(--edge);white-space:nowrap}
+.fb{font-family:var(--gf);font-size:22px;text-align:center;margin-top:12px;min-height:30px}
+.fb.ok{color:var(--go)}
+.hit{position:absolute;font-family:var(--gf);font-size:30px;color:#fff;text-shadow:0 3px 0 var(--edge),0 0 8px var(--edge)}
+
+/* ---------- 子ども スマホ ---------- */
+.kidsp{position:fixed;inset:0;display:flex;flex-direction:column}
+.kidsp .top{position:relative;flex:1;min-height:250px}
+.kidsp .route{position:absolute;left:10px;top:34px;transform:scale(.62);transform-origin:0 0}
+.kidsp .ship{position:absolute;left:50%;bottom:0;width:240px;height:200px;margin-left:-120px}
+.kidsp .console{margin:0 10px 12px;flex:none;padding:0 12px 12px;border-radius:18px}
+.kidsp .console .bar{margin:0 -12px 10px;padding:6px 14px;font-size:16px;border-radius:13px 13px 0 0}
+.kidsp .monitor .big{font-size:56px}.kidsp .monitor{padding:10px}
+.kidsp .keys{gap:10px;margin-top:10px}.kidsp .key{min-height:70px;font-size:24px}
+.kidsp .boostrow{margin-top:12px;gap:10px}.kidsp .lamp{width:20px;height:20px}.kidsp .boost{min-height:52px;font-size:18px}
+
+/* ---------- 大画面 ---------- */
+.host{position:fixed;inset:0}
+.host .tl{position:absolute;left:22px;top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.host .tl .plate{font-size:24px;padding:8px 24px}
+.host .route{margin-left:6px;margin-top:30px}
+.host .route .md{width:64px;height:64px}.host .route .md svg{width:40px;height:40px}
+.host .route .rope{width:34px}
+.host .tr{position:absolute;right:30px;top:20px;display:flex;align-items:flex-start;gap:26px}
+.host .tank{position:absolute;right:56px;top:150px}
+.host .tank .lbl{position:absolute;left:50%;top:-34px;transform:translateX(-50%);white-space:nowrap;font-size:20px;padding:4px 16px}
+.host .tank .pct{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);font-size:34px;padding:2px 22px}
+.host .ship{position:absolute;left:31%;bottom:4%;width:300px;height:420px}
+.host .mid{position:absolute;left:50%;top:20px;transform:translateX(-50%);text-align:center}
+.host .ribbon{font-size:30px;padding:10px 44px 12px}.host .ribbon::before,.host .ribbon::after{top:12px}
+.host .mid .sub{margin-top:18px;font-family:var(--gf);font-size:26px;color:#fff;text-shadow:0 3px 0 var(--edge),0 0 8px var(--edge)}
+.host .code{position:absolute;left:22px;bottom:18px;font-size:18px}
+.host .code b{font-size:38px;letter-spacing:.12em}
+.host .kids{position:absolute;left:330px;bottom:22px;display:flex;gap:6px}
+.host .kids span{width:46px;height:46px;border-radius:50%;background:var(--cream1);border:3px solid var(--edge);display:grid;place-items:center;font-size:24px}
+.bubble{position:absolute;background:#fff;border:3px solid var(--edge);border-radius:16px;padding:6px 14px;font-family:var(--gf);font-size:18px;box-shadow:0 4px 0 var(--edge)}
+.bubble::after{content:"";position:absolute;left:24px;bottom:-14px;border:8px solid transparent;border-top-color:var(--edge)}
+
+/* ---------- せーので ---------- */
+.sig{display:flex;gap:18px;padding:16px 22px;background:linear-gradient(#5b3a1c,#3b2410);border:4px solid var(--edge);border-radius:20px;box-shadow:0 6px 0 var(--edge)}
+.sig .l{width:86px;height:86px;border-radius:50%;background:#5c4a38;border:4px solid #1e1206;display:grid;place-items:center;font-family:var(--gf);font-size:44px;color:#2a1a0c}
+.sig .l.on{background:radial-gradient(circle at 35% 35%,#fff7b0,#ffb300 55%,#e07800);color:var(--ink);box-shadow:0 0 24px #ffc24a}
+.sig .l.go{background:radial-gradient(circle at 35% 35%,#c9ffd2,#46c46a 55%,#1b7a4b);color:#fff;box-shadow:0 0 28px #7ee08a}
+.bigbtn{position:relative;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#b8c4cc 0 62%,#7d8a92 63% 70%,transparent 71%);border:5px solid var(--edge);box-shadow:0 10px 0 var(--edge);display:grid;place-items:center}
+.bigbtn i{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#ff8a74,#e2412b 55%,#a82414);border:5px solid var(--edge);box-shadow:0 9px 0 #6a1408,inset 0 -6px 0 rgba(0,0,0,.18);display:grid;place-items:center;font-family:var(--gf);font-size:40px;color:#fff;text-shadow:0 3px 0 var(--edge)}
+.seeno{position:fixed;inset:0;display:grid;grid-template-columns:44% 56%;padding:18px 26px 26px}
+.seeno .right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.together{display:flex;align-items:center;gap:12px;font-family:var(--gf);font-size:20px;color:#fff;text-shadow:0 2px 0 var(--edge),0 0 6px var(--edge)}
+.together .ppl{display:flex;gap:4px}
+.together .ppl i{width:22px;height:22px;border-radius:50%;background:#fff;border:2.5px solid var(--edge)}
+.together .ppl i.on{background:#ffd34a}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div id="app"></div>
+<script src="../../../data/rocket-art.js"></script>
+<script>
+const V=new URLSearchParams(location.search).get("v")||"kid";
+const use=(id,vb,cls,st)=>`<svg viewBox="${vb}" class="${cls||""}" style="${st||""}" aria-hidden="true"><use href="#${id}"/></svg>`;
+/* 行き先の 小さな 絵（線 3.5・こげ茶・丸い角：rocket-art.js と 同じ 描き方） */
+const L='stroke="#5a3306" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+const ICON={
+  cloud:`<svg viewBox="0 0 48 48"><path d="M12 34h24a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8 8 0 0 0-3 18z" fill="#fff" ${L}/></svg>`,
+  sky:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="#ffd34a" ${L}/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3.5 3.5M33.5 33.5 37 37M37 11l-3.5 3.5M14.5 33.5 11 37" fill="none" ${L}/></svg>`,
+  space:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="#8fd0ff" ${L}/><ellipse cx="24" cy="25" rx="19" ry="6" fill="none" ${L} transform="rotate(-18 24 25)"/></svg>`,
+  moon:`<svg viewBox="0 0 48 48"><path d="M30 8a16 16 0 1 0 10 26A13 13 0 0 1 30 8z" fill="#ffe98a" ${L}/></svg>`,
+  star:`<svg viewBox="0 0 48 48"><path d="M24 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd34a" ${L}/></svg>`};
+const ROCKETMK=`<svg class="mk" viewBox="0 0 120 150" aria-hidden="true"><use href="#rk-rocket"/></svg>`;
+function route(cur){
+  return `<div class="route">${["cloud","sky","space","moon","star"].map((k,i)=>`${i?'<i class="rope"></i>':""}<div class="md ${i<cur?"done":i===cur?"cur":"todo"}">${ICON[k]}${i===cur?ROCKETMK:""}</div>`).join("")}</div>`;
+}
+/* タンク：w×h。p＝0〜1。めもり 5つ。上に ふた・下に 台。液は なみ＋あわ */
+function tank(w,h,p,pipe){
+  const gx=18,gy=34,gw=w-36,gh=h-80,ly=gy+gh*(1-p);
+  const ticks=[1,2,3,4].map(i=>`<path d="M${gx} ${gy+gh*i/5}h14M${gx+gw-14} ${gy+gh*i/5}h14" stroke="#5a3306" stroke-width="3" stroke-linecap="round"/>`).join("");
+  const wv=Array.from({length:8},(_,i)=>`q15 -8 30 0t30 0`).join("");
+  return `<svg viewBox="0 0 ${w+(pipe?60:0)} ${h}" width="${w+(pipe?60:0)}" height="${h}" aria-hidden="true">
+   <defs><clipPath id="tg${w}"><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="${gw/2.6}"/></clipPath>
+   <linearGradient id="gl${w}" x1="0" x2="1"><stop offset="0" stop-color="#e9f8ff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#d3ecf7"/></linearGradient>
+   <linearGradient id="fl${w}" x1="0" x2="1"><stop offset="0" stop-color="#ff8a12"/><stop offset=".45" stop-color="#ffc24a"/><stop offset="1" stop-color="#ff9422"/></linearGradient></defs>
+   ${pipe?`<path d="M${w-6} ${h-70}h40v-${h*0.38}h22" fill="none" stroke="#5a3306" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M${w-6} ${h-70}h40v-${h*0.38}h22" fill="none" stroke="#c9d3d8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`:""}
+   <rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="${gw/2.6}" fill="url(#gl${w})"/>
+   <g clip-path="url(#tg${w})">
+     <rect x="${gx}" y="${ly}" width="${gw}" height="${gh}" fill="url(#fl${w})"/>
+     <path class="wave" d="M${gx-60} ${ly} ${wv} V${gy+gh+10} H${gx-60}z" fill="#ffd77a"/>
+     <rect x="${gx}" y="${ly+6}" width="${gw}" height="${gh}" fill="url(#fl${w})"/>
+     ${[0,1,2].map(i=>`<circle class="bub" style="animation-delay:${i*.7}s" cx="${gx+gw*(.3+.2*i)}" cy="${gy+gh-10}" r="${4+i}" fill="#fff6d0"/>`).join("")}
+     <rect x="${gx+gw*.18}" y="${gy+10}" width="${gw*.12}" height="${gh-20}" rx="6" fill="#fff" opacity=".7"/>
+   </g>
+   ${ticks}
+   <rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="${gw/2.6}" fill="none" stroke="#5a3306" stroke-width="4"/>
+   <path d="M6 ${gy+6}c0-18 12-28 ${w/2-6}-28s${w/2-6} 10 ${w/2-6} 28z" fill="#c9d3d8" stroke="#5a3306" stroke-width="4" stroke-linejoin="round"/>
+   <rect x="${w/2-14}" y="2" width="28" height="12" rx="4" fill="#9aa8b0" stroke="#5a3306" stroke-width="3.5"/>
+   <path d="M6 ${gy+gh-6}h${w-12}l-6 ${36}H12z" fill="#c9d3d8" stroke="#5a3306" stroke-width="4" stroke-linejoin="round"/>
+   ${[0,1,2,3].map(i=>`<circle cx="${18+i*(w-36)/3}" cy="${gy+gh+14}" r="3.5" fill="#5a3306"/>`).join("")}
+  </svg>`;
+}
+/* 発射台の 場面：タンク → パイプ（バルブつき）→ 台の 上の ロケット。1つの 座標で 組む（420×460） */
+function scene(p,fl){
+  const t=tank(130,300,p,false).replace('<svg ','<svg x="6" y="150" ');
+  return `<svg viewBox="0 0 420 470" style="width:100%;height:100%;overflow:visible" aria-hidden="true">
+    <path d="M128 404H196V340H244" fill="none" stroke="#5a3306" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M128 404H196V340H244" fill="none" stroke="#c9d3d8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="196" cy="404" r="15" fill="#e2412b" stroke="#5a3306" stroke-width="4"/><path d="M186 404h20M196 394v20" stroke="#5a3306" stroke-width="3.5" stroke-linecap="round"/>
+    ${t}
+    <use href="#rk-pad" x="150" y="402" width="260" height="43"/>
+    <use href="#rk-rocket" x="184" y="178" width="192" height="240"/>
+    ${fl?'<use href="#rk-fl1" x="237" y="392" width="86" height="130"/>':""}
+  </svg>`;
+}
+const ship=(fl)=>`<svg viewBox="0 0 120 240" style="width:100%;height:100%" aria-hidden="true"><use href="#rk-rocket" x="0" y="0" width="120" height="150"/>${fl?'<use href="#rk-fl1" x="33" y="134" width="54" height="81"/>':""}</svg>`;
+const keys=(ch,pr)=>`<div class="keys">${ch.map((c,i)=>`<div class="key k${i+1}${pr===i?" pressed":""}"><span class="n">${i+1}</span>${c}</div>`).join("")}</div>`;
+const boost=(n)=>`<div class="boostrow"><div class="lamps">${[0,1,2].map(i=>`<i class="lamp${i<n?" on":""}"></i>`).join("")}</div><div class="boost${n<3?" off":""}">${use("rk-bolt","0 0 64 64")}ブースト！</div></div>`;
+const app=document.getElementById("app"), stg=document.getElementById("stage");
+
+if(V==="kid"||V==="seeno"){
+  const sy=V==="seeno";
+  app.innerHTML=`<div class="${sy?"seeno":"kid"}">
+    <div class="left">${route(0)}
+      <div class="tank" style="position:absolute;left:0;bottom:3%;width:100%;height:84%">${scene(sy?1:.42,false)}</div>
+    </div>
+    <div class="right">${sy?`
+      <div class="sig"><div class="l">3</div><div class="l">2</div><div class="l on">1</div></div>
+      <div class="bigbtn"><i>おす！</i></div>
+      <div class="together"><span>いっしょに おした</span><span class="ppl">${Array.from({length:12},(_,i)=>`<i class="${i<7?"on":""}"></i>`).join("")}</span></div>`:`
+      <div class="console"><i class="rivet" style="left:10px;bottom:10px"></i><i class="rivet" style="right:10px;bottom:10px"></i>
+        <div class="bar"><span>ステージ 1 ／ 5</span><span style="display:flex;gap:8px;align-items:center"><small>へや 1231</small></span></div>
+        <div class="monitor"><div class="qh">こたえて ねんりょうを ためよう</div><div class="big">右手</div><div class="sm">この かんじの よみは？</div></div>
+        ${keys(["みぎて","あし","おんな","あめ"],0)}
+        <div class="fb ok"><svg viewBox="0 0 24 24" width="24" height="24" style="vertical-align:-4px"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#1b7a4b" stroke-width="3.5"/></svg> せいかい！ ねんりょう ＋5</div>
+        ${boost(2)}
+      </div>`}
+    </div>
+    <div class="hud" style="position:fixed;right:22px;top:16px;display:flex;gap:8px"><div class="icbtn">ふりがな<br>あり</div><div class="icbtn"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="#5a3306" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 9l4 6M21 9l-4 6" stroke="#5a3306" stroke-width="2.4" stroke-linecap="round"/></svg></div></div>
+  </div>`;
+}
+if(V==="kidsp"){
+  app.innerHTML=`<div class="kidsp"><div class="top">${route(0)}
+      <div class="tank" style="position:absolute;left:50%;bottom:2px;width:250px;height:262px;margin-left:-135px">${scene(.42,false)}</div>
+      <div class="hud" style="position:absolute;right:8px;top:8px;display:flex;gap:6px"><div class="icbtn" style="width:40px;height:40px;font-size:10px">ふりがな<br>あり</div></div>
+    </div>
+    <div class="console"><div class="bar"><span>ステージ 1 ／ 5</span><small>へや 1231</small></div>
+      <div class="monitor"><div class="qh">こたえて ねんりょうを ためよう</div><div class="big">右手</div><div class="sm">この かんじの よみは？</div></div>
+      ${keys(["みぎて","あし","おんな","あめ"])}
+      ${boost(2)}
+    </div></div>`;
+}
+if(V==="host"||V==="hostsy"){
+  const sy=V==="hostsy";
+  app.innerHTML=`<div class="host">
+    <div class="tl"><span class="plate" style="font-size:24px">${use("rk-rocket","0 0 120 150","","width:26px;height:32px")}ロケット はっしゃ</span>${route(0)}</div>
+    <div class="tr">${sy?"":`<div class="dial" style="--a:62%"><b>37</b></div>`}<span class="plate" style="font-size:16px;padding:8px 18px">≡ メニュー</span></div>
+    <div class="tank">${tank(150,420,sy?1:.42,false)}<span class="plate lbl">みんなの ねんりょう</span><span class="plate pct">${sy?100:42}%</span></div>
+    <div class="ship"><svg viewBox="0 0 300 420" style="width:100%;height:100%;overflow:visible" aria-hidden="true"><use href="#rk-pad" x="-20" y="318" width="340" height="57"/><use href="#rk-rocket" x="30" y="40" width="240" height="300"/>${sy?"":'<use href="#rk-fl1" x="107" y="310" width="86" height="80" opacity=".0"/>'}</svg></div>
+    <div class="bubble" style="left:52%;top:46%">まじめなライオン ＋5！</div>
+    <div class="mid">${sy?`<div class="ribbon">せーので はっしゃ！</div>
+      <div style="display:flex;justify-content:center;margin-top:26px"><div class="sig"><div class="l">3</div><div class="l">2</div><div class="l on">1</div></div></div>
+      <div class="sub">「1」で みんな いっしょに おそう！</div>`:`<div class="ribbon">こたえて ねんりょうを ためよう！</div>`}</div>
+    <span class="plate code">とちゅうからでも 入れるよ <b>1231</b></span>
+  </div>`;
+}
+</script>
+</body>
+</html>
