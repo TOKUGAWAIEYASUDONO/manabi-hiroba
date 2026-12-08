@@ -503,7 +503,8 @@
     sc.addEventListener("click", e => {
       const en = e.target.closest(".unit.enemy"), it = e.target.closest(".intent"), tg = e.target.closest(".tag[data-tip], .hd[data-tip]"), cd = e.target.closest(".card");
       if (cd && cd.parentNode.id === "hand") return onCard(+cd.dataset.uid);
-      if (en && G.pick != null) { const uid = G.pick; clearPick(); return ask(uid, +en.dataset.e); }
+      if (en && G.pick != null && en.classList.contains("pick")) { const uid = G.pick; clearPick(); return ask(uid, +en.dataset.e); }
+      if (G.pick != null && !e.target.closest(".toast")) clearPick();
       if (it) { return toast(intentTip(BK.intent(r, b, b.enemies[+it.dataset.i]))); }
       if (tg) return toast(tg.dataset.tip, 3000);
       if (e.target.closest("#end")) return endTurn();
@@ -598,7 +599,7 @@
     b.hand.forEach((c, i) => {
       if (!G.cardQ[c.uid]) assignQ(c.uid);
       let e = have[c.uid]; const p = fan(i, n), isNew = !e;
-      if (isNew) { e = cardEl(c, { live: "auto" }); hand.append(e); e.addEventListener("mouseenter", () => { if (!G.busy && window.gsap) gsap.to(e, { y: -34, rotation: 0, scale: 1.08, duration: .12, overwrite: "auto" }); e.style.zIndex = 50; }); e.addEventListener("mouseleave", () => { const q = e._p; if (q && window.gsap) gsap.to(e, { y: q.y, rotation: q.a, scale: 1, duration: .14, overwrite: "auto" }); e.style.zIndex = q ? q.z : 1; }); }
+      if (isNew) { e = cardEl(c, { live: "auto" }); hand.append(e); e.addEventListener("mouseenter", () => { if (!G.busy && window.gsap) gsap.to(e, { y: -34, rotation: 0, scale: 1.08, duration: .12, overwrite: "auto" }); e.style.zIndex = 50; }); e.addEventListener("mouseleave", () => { if (e.classList.contains("sel")) return; const q = e._p; if (q && window.gsap) gsap.to(e, { y: q.y, rotation: q.a, scale: 1, duration: .14, overwrite: "auto" }); e.style.zIndex = q ? q.z : 1; }); }
       delete have[c.uid]; e._p = { x: p.x, y: p.y, a: p.a, z: i + 1 }; e.style.zIndex = i + 1;
       e.classList.toggle("off", !BK.canPlay(b, c.uid)); e.classList.remove("sel");
       if (!isNew) { $(".tx", e).innerHTML = cardTx(c, "auto"); $(".cost span", e).innerHTML = costTx(c); }
@@ -607,7 +608,7 @@
     });
     for (const k in have) have[k].remove();
   }
-  function clearPick() { G.pick = null; $$(".pv").forEach(x => x.remove()); $$(".unit.enemy").forEach(x => x.classList.remove("pick")); $$("#hand .card").forEach(x => x.classList.remove("sel")); }
+  function clearPick() { G.pick = null; $$(".pv").forEach(x => x.remove()); $$(".unit.enemy").forEach(x => x.classList.remove("pick")); $$("#hand .card.sel").forEach(x => { x.classList.remove("sel"); const q = x._p; if (!q) return; x.style.zIndex = q.z; if (window.gsap && !G.fast) gsap.to(x, { y: q.y, rotation: q.a, scale: 1, duration: .14, overwrite: "auto" }); else x.style.transform = `translate(${q.x}px,${q.y}px) rotate(${q.a}deg)`; }); }
   function onCard(uid) {
     const b = G.b; if (G.busy || !b || b.over) return;
     const c = b.hand.find(x => x.uid === uid); if (!c) return;
@@ -615,13 +616,15 @@
     if (!BK.canPlay(b, uid)) { sfx("ng"); toast(BK.whyNot(b, uid)); if (window.gsap && e && !G.fast) gsap.fromTo(e, { x: e._p.x - 8 }, { x: e._p.x, duration: .3, ease: "elastic.out(1,.3)" }); return; }
     sfx("card");
     const d = BK.def(c), al = BK.alive(b);
-    if (d.target === "one" && al.length > 1) {
-      if (G.pick === uid) return clearPick();
-      clearPick(); G.pick = uid; e.classList.add("sel"); b.enemies.forEach((x, i) => { if (x.dead) return; $(`.unit.enemy[data-e="${i}"]`).classList.add("pick");
-        const p = BK.previewDmg(G.run, b, c, x), L = G.lay[i]; if (p) $("#bt").append(el(`<div class="pv ${p.vuln ? "up" : ""}" style="left:${L.cx}px;top:${L.feet - L.h * .5}px">${p.val}${p.times > 1 ? `<small>×${p.times}</small>` : ""}<small>ダメージ</small>${p.vuln ? "<i>すきだらけ！</i>" : ""}</div>`)); });
-      return toast("どの もやに つかう？");
-    }
-    clearPick(); ask(uid, b.enemies.indexOf(al[0]));
+    const many = d.target === "one" && al.length > 1;
+    /* 2回め：同じ ふだを もう一度 押すと 出す（ねらう てきが 2ひき 以上なら やめる。てきを 押して 出す） */
+    if (G.pick === uid) { clearPick(); return many ? undefined : ask(uid, b.enemies.indexOf(al[0])); }
+    /* 1回め：えらぶだけ。ふだが もち上がる。ことばを 押そうと して ずれても、ふだは 出ない */
+    clearPick(); G.pick = uid; e.classList.add("sel"); e.style.zIndex = 50;
+    if (window.gsap && !G.fast) gsap.to(e, { y: -46, rotation: 0, scale: 1.1, duration: .12, overwrite: "auto" }); else e.style.transform = `translate(${e._p.x}px,-46px) scale(1.1)`;
+    if (d.target === "one") b.enemies.forEach((x, i) => { if (x.dead) return; $(`.unit.enemy[data-e="${i}"]`).classList.add("pick");
+      const p = BK.previewDmg(G.run, b, c, x), L = G.lay[i]; if (p) $("#bt").append(el(`<div class="pv ${p.vuln ? "up" : ""}" style="left:${L.cx}px;top:${L.feet - L.h * .5}px">${p.val}${p.times > 1 ? `<small>×${p.times}</small>` : ""}<small>ダメージ</small>${p.vuln ? "<i>すきだらけ！</i>" : ""}</div>`)); });
+    if (many) toast("どの もやに つかう？");
   }
   /* 問題の 紙。答えると ふだが はつどう（せいかい＝そのまま、まちがい＝半分） */
   function ask(uid, target) {
