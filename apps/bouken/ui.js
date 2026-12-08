@@ -571,8 +571,11 @@
     const pk = $("#p-poko"); if (pk) { pk.hidden = !(b.pokoHp > 0); pk.dataset.tip = TIP.poko; pk.innerHTML = ART("poko") + `<b>${ic("i_heart")}${b.pokoHp}/${b.pokoMax}</b>`; }
     $("#p-tags").innerHTML = t; const hero = $(".unit.hero"); if (hero) hero.dataset.stance = b.stance;
   }
+  const FOE_PW = ["fly", "curl", "mal", "plated", "barricade", "slow", "intang", "link", "spore", "ritual", "angry", "enrage", "curious", "regen", "fade", "shift", "rebirth", "minion"];
+  Object.assign(TIP, { f_fly: "とんで いる：うける ダメージが 半分。この 回数 たたくと おちて、1回 休む", f_curl: "はじめて げんきが へった 時、たてを はる", f_mal: "げんきが へる たびに たてを はる（その 番の あいだ だんだん ふえる）", f_plated: "番の おわりに この 数の たてを はる。げんきを へらすと 1ずつ へる", f_barricade: "たてが 番の はじめに きえない", f_slow: "のろのろ：ふだを 1まい 出すたび、うける ダメージが 1ずつ ふえる（その 番だけ）", f_intang: "すりぬけ：この 番は どんな こうげきも 1ダメージ", f_link: "なかまが のこって いると、たおしても よみがえる", f_spore: "たおすと こちらが すきだらけに なる", f_ritual: "番ごとに こうげきが 強く なる", f_angry: "たたかれる たびに こうげきが 強く なる", f_enrage: "「まもり・くふう」の ふだを 出すと こうげきが 強く なる", f_curious: "「ずっと きく」の ふだを 出すと こうげきが 強く なる", f_regen: "番ごとに げんきが もどる", f_fade: "この 番数が すぎると いなく なる", f_shift: "あと この 数の ダメージで まるく なって、たてと とげを はる", f_rebirth: "たおしても 1回だけ めざめて、げんきが ぜんぶ もどる", f_minion: "おやぶんを たおすと いっしょに いなく なる" });
+  Object.assign(TAGIC, { f_fly: "feather", f_curl: "i_shield", f_mal: "wall", f_plated: "shield", f_barricade: "wall", f_slow: "i_count", f_intang: "moon", f_link: "chain", f_spore: "powder", f_ritual: "i_up", f_angry: "fire", f_enrage: "fire", f_curious: "eye", f_regen: "heart", f_fade: "i_count", f_shift: "shieldbash", f_rebirth: "stars", f_minion: "chain" });
   const tag = (k, n) => `<button class="tag" data-tip="${TIP[k]}">${ic(TAGIC[k])}${n}</button>`;
-  function intentTip(o) { return o.k === "atk" || o.k === "steal" ? `つぎに ${o.n}${o.times > 1 ? " を " + o.times + "かい" : ""} こうげきして くる` + (o.k === "steal" ? "（かけらも とる）" : "") : o.k === "block" ? "つぎに たてを はる" : o.k === "str" ? "つぎに ちからを ためる" : o.k === "sleep" ? "ねむって いる" : "つぎに こちらを よわらせる"; }
+  function intentTip(o) { return o.k === "atk" || o.k === "steal" ? `つぎに ${o.n}${o.times > 1 ? " を " + o.times + "かい" : ""} こうげきして くる` + (o.k === "steal" ? "（かけらも とる）" : "") : o.k === "block" ? "つぎに たてを はる" : o.k === "str" ? "つぎに ちからを ためる" : o.k === "sleep" ? "ねむって いる" : o.k === "heal" ? "つぎに なかまの げんきを もどす" : o.k === "call" ? "つぎに なかまを よぶ" : o.k === "escape" ? "つぎに にげる（とった かけらは もどらない）" : o.k === "charge" ? "じゅんびを して いる" : o.k === "stun" ? "ふらふら して いて、何も できない" : "つぎに こちらを よわらせる"; }
   function syncBattle(first) {
     const r = G.run, b = G.b, V = G.V; if (!b) return;
     V.php = r.hp; V.pblk = b.block; b.enemies.forEach((e, i) => { V.e[i].hp = e.hp; V.e[i].blk = e.block; });
@@ -583,9 +586,10 @@
       if (e.dead) { it.classList.add("hide"); tg.innerHTML = ""; return; }
       const o = BK.intent(r, b, e);
       it.className = "intent " + (o.k === "atk" || o.k === "steal" ? "atk" : "");
-      it.innerHTML = o.k === "atk" || o.k === "steal" ? `${ic("n_battle")}${o.n}${o.times > 1 ? `<small>×${o.times}</small>` : ""}` : o.k === "block" ? `${ic("i_shield")}<small>たて</small>` : o.k === "str" ? `${ic("i_up")}<small>ためる</small>` : o.k === "sleep" ? `${ic("i_sleep")}<small>ぐう…</small>` : `${ic("i_weak")}<small>よわらせる</small>`;
+      it.innerHTML = o.k === "atk" || o.k === "steal" ? `${ic(o.boom ? "burst" : "n_battle")}${o.n}${o.times > 1 ? `<small>×${o.times}</small>` : ""}` : o.k === "heal" ? `${ic("heart")}<small>かいふく</small>` : o.k === "call" ? `${ic("voice")}<small>よぶ</small>` : o.k === "escape" ? `${ic("wind")}<small>にげる</small>` : o.k === "charge" ? `${ic("i_count")}<small>${o.label && o.label.length <= 2 ? o.label : "じゅんび"}</small>` : o.k === "stun" ? `${ic("i_sleep")}<small>ふらふら</small>` : o.k === "block" ? `${ic("i_shield")}<small>たて</small>` : o.k === "str" ? `${ic("i_up")}<small>ためる</small>` : o.k === "sleep" ? `${ic("i_sleep")}<small>ぐう…</small>` : `${ic("i_weak")}<small>よわらせる</small>`;
       it.setAttribute("aria-label", intentTip(o));
       let s = `<span class="tag name">${e.name}</span>`; if (d.count) s += tag("count", `${Math.min(e.cnt, d.count)}/${d.count}`);
+      const pw = e.pw || {}; for (const k of FOE_PW) { if (!pw[k]) continue; if (k === "thorns" || (k === "intang" && !e.intangNow) || (k === "slow" && !e.slowN && false)) continue; s += tag("f_" + k, k === "fly" || k === "fade" || k === "plated" || k === "curl" ? pw[k] : k === "slow" ? "+" + (e.slowN || 0) : k === "shift" ? pw.shift - (e.shiftN || 0) : ""); }
       if (e.st.str) s += tag("str", "+" + e.st.str); if (e.st.weak) s += tag("weak", e.st.weak); if (e.st.vuln) s += tag("vuln", e.st.vuln); if (e.st.poison) s += tag("poison", e.st.poison); if (e.st.thorns) s += tag("thorns", e.st.thorns); if (e.st.choke) s += tag("choke", e.st.choke); if (e.st.mark) s += tag("mark", e.st.mark); if (e.st.mato) s += tag("mato", e.st.mato); if (e.st.shirushi) s += tag("shirushi", e.st.shirushi); if (e.st.corpse) s += tag("corpse", ""); if (e.st.stuck) s += tag("stuck", e.st.stuck > 1 ? e.st.stuck : ""); if (e.st.doom) s += `<button class="tag doom" data-tip="${TIP.doom}">${ic("i_count")}${e.st.doom}</button>`;
       tg.innerHTML = s;
     });
@@ -599,7 +603,7 @@
     const r = G.run, b = G.b, V = G.V;
     const set = (bar, sh, hp, max, blk) => { $("i", bar).style.width = Math.max(0, hp / max * 100) + "%"; $("b", bar).textContent = hp + "/" + max; sh.classList.toggle("hide", !(blk > 0)); $("span", sh).textContent = blk; };
     set($("#p-bar"), $("#p-blk"), V.php, r.maxHp, V.pblk);
-    b.enemies.forEach((e, i) => { const bar = $(`.bar[data-b="${i}"]`), sh = $(`.shieldn[data-s="${i}"]`); if (e.dead && V.e[i].hp <= 0) { bar.classList.add("hide"); sh.classList.add("hide"); } else set(bar, sh, V.e[i].hp, e.max, V.e[i].blk); });
+    b.enemies.forEach((e, i) => { const bar = $(`.bar[data-b="${i}"]`), sh = $(`.shieldn[data-s="${i}"]`); if (e.dead && V.e[i].hp <= 0) { bar.classList.add("hide"); sh.classList.add("hide"); } else if (V.e[i].hp <= 0) { bar.classList.add("hide"); sh.classList.add("hide"); } else { bar.classList.remove("hide"); set(bar, sh, V.e[i].hp, e.max, V.e[i].blk); } });
     syncTop();
   }
   function fan(i, n) { const sp = Math.min(160, 820 / Math.max(1, n - 1)), mid = (n - 1) / 2, x = 500 - 88 + (i - mid) * sp, a = (i - mid) * (n > 6 ? 1.8 : 3), y = 6 + Math.abs(i - mid) ** 2 * (n > 6 ? 1.6 : 4); return { x, y, a }; }
@@ -743,7 +747,7 @@
   /* ---------- てきの わざの 演出 ----------
      わざごとに 動きを かえる。enemyAct で かまえ・とびこみ、つづく hurt 1回ごとに あたる 絵を 出す。fast の 時は 何も しない。 */
   const FXL = { "つつく": "peck", "はばたき": "feather", "はねの あめ": "feather", "ながれぼし": "starfall", "にらむ": "glare", "ほしの まなざし": "glare", "ねむたい うた": "song", "かぞえうた": "chant", "はねを さかだてる": "block" };
-  const fxKind = x => FXL[x.label] || (x.k === "atk" ? (x.times > 1 ? "multi" : x.n >= 10 ? "heavy" : "tackle") : x.k === "weak" ? "droop" : x.k === "vuln" ? "glare" : x.k);
+  const fxKind = x => FXL[x.label] || (x.k === "atk" ? (x.times > 1 ? "multi" : x.n >= 10 ? "heavy" : "tackle") : x.k === "weak" ? "droop" : x.k === "vuln" ? "glare" : ({ buff: "str", heal: "str", charge: "str", call: "chant", guard: "block", junk: "droop", frail: "droop", drain: "droop", stun: "sleep" })[x.k] || x.k);
   const HP = () => ({ x: HERO.cx + 10, y: HERO.feet - 130 });
   function fxp(icon, x, y, size, cls, hue) { const p = el(`<div class="fxp ${cls || ""}" style="left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px${hue ? `;filter:hue-rotate(${hue}deg)` : ""}">${ART(icon)}</div>`); stage.append(p); return p; }
   const fxGo = (p, v) => new Promise(r => gsap.to(p, Object.assign({ onComplete: () => { p.remove(); r(); } }, v)));
@@ -803,7 +807,7 @@
         if (en && window.gsap && !G.fast) { gsap.fromTo(en, { x: 16 }, { x: 0, duration: .32, ease: "elastic.out(1,.35)" }); gsap.fromTo($("img", en), { filter: "brightness(2.2)" }, { filter: en.querySelector("img").style.filter && en.querySelector("img").style.filter.includes("hue") ? en.querySelector("img").style.filter.replace(/brightness\([^)]*\)/, "") : "brightness(1)", duration: .25, clearProps: "" }); }
         await sleep(230);
       } else if (x.t === "die") {
-        const img = $("img", en); en.classList.add("dead"); sfx("gone");
+        const img = $("img", en); en.classList.add("dead"); sfx("gone"); V.e[x.who].hp = 0; V.e[x.who].blk = 0; bars();
         if (!G.lay[x.who].boss) { img.src = IMG + "moya-sukkiri.webp"; img.style.filter = "none"; }
         await sleep(260); await tw(en, { y: -90, opacity: 0, duration: .5, ease: "power1.in" }); en.classList.add("hide");
       } else if (x.t === "hurt") {
@@ -816,7 +820,7 @@
         if (x.who === "p") { V.pblk += x.n; pop("たて +" + x.n, HERO.cx, HERO.feet - 150, "blk"); } else { V.e[x.who].blk += x.n; const p = ePos(x.who); pop((x.count ? "かぞえた！ " : "") + "たて +" + x.n, p.x, p.y, "blk"); }
         bars(); sfx("block"); await sleep(240);
       } else if (x.t === "heal") { V.php = Math.min(G.run.maxHp, V.php + x.n); bars(); pop("+" + x.n, HERO.cx, HERO.feet - 190, "good"); await sleep(220); }
-      else if (x.t === "status") { const nm = { str: "こうげき アップ", weak: "へなへな", vuln: "すきだらけ", poison: "じわじわ", thorns: "とげ", renkama: "かまえた", metal: "まいばん たて", drawPlus: "多く 引く", moyabarai: "もやばらい", choke: "のどもとの おどし", mark: "やさしい てのひら", artifactUse: "ふせいだ！" }[x.k] || POWNAME[x.k] || POWNAME2[x.k] || "じゅんび"; syncTags(); const p = x.who === "p" ? { x: HERO.cx, y: HERO.feet - 230 } : ePos(x.who); pop(nm, p.x, p.y - 40, "sm"); await sleep(260); }
+      else if (x.t === "status") { const nm = { str: "こうげき アップ", weak: "へなへな", vuln: "すきだらけ", poison: "じわじわ", thorns: "とげ", renkama: "かまえた", metal: "まいばん たて", drawPlus: "多く 引く", moyabarai: "もやばらい", choke: "のどもとの おどし", mark: "やさしい てのひら", artifactUse: "ふせいだ！", flyDown: "おちた！", strDown: "こうげき ダウン", frail: "ぐらぐら" }[x.k] || POWNAME[x.k] || POWNAME2[x.k] || "じゅんび"; syncTags(); const p = x.who === "p" ? { x: HERO.cx, y: HERO.feet - 230 } : ePos(x.who); pop(nm, p.x, p.y - 40, "sm"); await sleep(260); }
       else if (x.t === "enemyAct") { if (G.efx && G.efx.who !== x.who) await sleep(220); G.efx = null; if (en && window.gsap && !G.fast) await enemyFx(x, en); else await sleep(160); }
       else if (x.t === "turn" && (G.efx = null)) {}
       else if (x.t === "stance") { const nm = { wrath: "もえる かまえ！", calm: "しずかな かまえ", divine: "ほしの かまえ！", none: "かまえを やめた" }[x.s]; sfx(x.s === "wrath" ? "turn" : "block"); pop(nm, HERO.cx, HERO.feet - 250, x.s === "wrath" ? "hurt" : "good"); if (hero) hero.dataset.stance = x.s; syncTags(); await sleep(320); }
@@ -839,7 +843,12 @@
       else if (x.t === "kira") { pop("きらめき " + (x.n > 0 ? "+" : "") + x.n, 78, 440, x.n > 0 ? "good sm" : "sm"); syncTags(); await sleep(140); }
       else if (x.t === "energy") { pop("ちから " + (x.n > 0 ? "+" : "") + x.n, 78, 500, x.n > 0 ? "good sm" : "sm"); await sleep(160); }
       else if (x.t === "turn") { if (x.n > 1) { sfx("turn"); await banner("じぶんの 番", 520); } }
-      else if (x.t === "phase2") { await banner("フクロウが ほんきを 出した！", 1000); }
+      else if (x.t === "phase2") { const d = D.ENEMIES[b.enemies[x.who].key] || {}; await banner(d.phase2Text || (d.name || "フクロウ") + "が ほんきを 出した！", 1000); syncTags(); }
+      else if (x.t === "revive") { const L = G.lay[x.who], d = D.ENEMIES[b.enemies[x.who].key], img = $("img", en); V.e[x.who].hp = x.n; V.e[x.who].blk = 0; en.classList.remove("dead", "hide"); img.src = IMG + (L.boss ? "boss" : "moya") + ".webp"; img.style.filter = d.hue ? `hue-rotate(${d.hue}deg)` : ""; const it = $(`.intent[data-i="${x.who}"]`); if (it) it.classList.remove("hide"); bars(); sfx("buff");
+        if (window.gsap && !G.fast) { gsap.set(en, { x: 0, y: 0, opacity: 1 }); await tw(en, { scaleX: 1, scaleY: 1, duration: .01 }); gsap.fromTo(en, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .4, ease: "back.out(2)" }); } else { en.style.opacity = 1; en.style.transform = ""; }
+        const p = ePos(x.who); pop("もどって きた！", p.x, p.y - 40, "sm hurt"); await sleep(420); }
+      else if (x.t === "flee") { V.e[x.who].hp = 0; V.e[x.who].blk = 0; bars(); sfx("swish"); const p = ePos(x.who); pop("にげた！", p.x, p.y - 40, "sm"); en.classList.add("dead"); if (window.gsap && !G.fast) await tw(en, { x: 420, opacity: 0, duration: .45, ease: "power2.in" }); en.classList.add("hide"); }
+      else if (x.t === "eheal") { V.e[x.who].hp = Math.min(b.enemies[x.who].max, V.e[x.who].hp + x.n); bars(); const p = ePos(x.who); pop("+" + x.n, p.x, p.y, "good"); await sleep(220); }
       else if (x.t === "steal") { if (x.n) { const p = ePos(x.who); pop("かけら -" + x.n, p.x, p.y - 30, "sm hurt"); await sleep(260); } }
       else if (x.t === "kakera") { pop("かけら +" + x.n, 683, 300, "good"); await sleep(300); }
       else if (x.t === "relic") { const R = BK.RELIC[x.id]; pop(R.name, HERO.cx, HERO.feet - 260, "sm good"); await sleep(200); }

@@ -16,7 +16,8 @@ function botTurn(run, b, R, acc) {
     const score = c => { const d = BK.def(c), k = BK.costOf(b, c); if (d.type === 'moya') return 50; if (d.type === 'pow') return b.turn <= 2 ? 40 : 5; const blk = d.ops.some(o => o.op === 'block'); if (blk && d.type === 'skl') return incoming > b.block && b.turn < 30 ? 30 : 1; if (d.type === 'atk') return 20 + (k === 0 ? 5 : 0) + (k === 'X' ? -3 : 0); return 15; };
     cs.sort((x, y) => score(y) - score(x));
     const c = cs[0]; if (score(c) <= 1 && cs.length === 1 && incoming <= b.block) break;
-    const tg = BK.alive(b).sort((x, y) => x.hp - y.hp)[0];
+    /* なかまを よぶ 親分が いる 時は、よばれる 子分より 親分を ねらう */
+    const tg = BK.alive(b).sort((x, y) => ((x.pw && x.pw.minion) ? 1 : 0) - ((y.pw && y.pw.minion) ? 1 : 0) || x.hp - y.hp)[0];
     BK.play(run, b, c.uid, b.enemies.indexOf(tg), R() < acc);
     for (let w = 0; b.pend && w < 20; w++) BK.choose(run, b, b.pend.opt ? [] : b.pend.opts.slice(0, b.pend.n));
     ok(!b.pend && !b.q.length, 'えらぶ ものが のこった ' + c.id);
@@ -34,7 +35,7 @@ function botRun(seed, acc, opt) {
     if (['battle', 'elite', 'boss'].includes(node.type)) {
       const { b } = BK.startBattle(run, node); let t = 0;
       while (!b.over && t++ < 80) { botTurn(run, b, R, acc); if (!b.over) endT(run, b); }
-      ok(b.over, 'たたかいが おわらない ' + seed + ' ' + node.id);
+      ok(b.over, 'たたかいが おわらない ' + seed + ' ' + node.id + ' ' + b.enemies.map(e => e.key + ':' + e.hp + (e.dead ? 'x' : '') + '/blk' + e.block).join(' ') + ' hp' + run.hp + ' hand' + b.hand.length + ' draw' + b.draw.length + ' disc' + b.disc.length);
       if (b.over === 'win') { const rw = BK.rewards(run, b); if (run.souEnd) { BK.takeSouCard(run, run.souCards[0]); if (opt && opt.all) BK.nextSou(run); else run.over = 'win'; } if (rw.cards.length && run.deck.length < 22) BK.addCard(run, rw.cards.slice().sort((x, y) => BK.CARD[y].rar - BK.CARD[x].rar)[0]); }
     } else if (node.type === 'rest') { if (run.hp < run.maxHp * 0.65) BK.restHeal(run); else { const c = run.deck.find(x => !x.up); if (c) BK.upgradeCard(run, c.uid); } }
     else if (node.type === 'treasure') { const id = BK.rollRelic(run, node.id); if (id) BK.gainRelic(run, id); }
@@ -42,6 +43,20 @@ function botRun(seed, acc, opt) {
     else if (node.type === 'shop') { const s = BK.shopStock(run, node.id); for (const c of s.cards) if (run.kakera >= c.price && BK.CARD[c.id].rar >= 2) { run.kakera -= c.price; BK.addCard(run, c.id); } if (run.kakera >= s.remove) { run.kakera -= s.remove; BK.removeCard(run, (run.deck.find(c => c.id === 'tsuki' || c.id === 'mamori') || run.deck[0]).uid); } }
   }
   return run;
+}
+
+/* --sousim：そうごとに、その そうだけを のぼらせて クリアの 割合と、組み合わせごとの かち・へった げんきを 出す（てきの 強さを きめる 時） */
+if (process.argv.includes('--sousim')) {
+  const cls = (process.argv.find(a => a.startsWith('--cls=')) || '--cls=kenshi').slice(6), N = 300;
+  const start = BK.startBattle, rew = BK.rewards; let cur = null; const st = {};
+  BK.startBattle = (run, node) => { const o = start(run, node); cur = { key: (node.type === 'boss' ? 'B ' : node.type === 'elite' ? 'E ' : '  ') + o.b.enemies.map(e => e.key).join('+'), hp: run.hp, sou: BK.souOf(run) }; const z = st[cur.sou + cur.key] = st[cur.sou + cur.key] || { n: 0, win: 0, lost: 0, turns: 0, sou: cur.sou, key: cur.key }; z.n++; cur.z = z; cur.b = o.b; return o; };
+  BK.rewards = (run, b) => { cur.z.win++; cur.z.lost += cur.hp - run.hp; cur.z.turns += b.turn; return rew(run, b); };
+  for (let sou = 1; sou <= BK.SOU_MAX; sou++) for (const acc of [1, 0.8]) {
+    let win = 0, fl = 0; for (let i = 0; i < N; i++) { const r = botRun('ss' + sou + i, acc, { cls, sou }); if (r.over === 'win') win++; fl += r.floor; }
+    console.log(`${sou}そうめから せいかい${acc * 100}%  その そうを クリア ${(win / N * 100).toFixed(0)}%  へいきん ${(fl / N).toFixed(1)}かい`);
+  }
+  for (const z of Object.values(st).sort((a, b) => a.sou - b.sou || a.key.localeCompare(b.key))) console.log(`${z.sou} ${z.key.padEnd(40)} ${String(z.n).padStart(5)}回  かち ${(z.win / z.n * 100).toFixed(0).padStart(3)}%  へった げんき ${(z.lost / Math.max(1, z.win)).toFixed(1).padStart(5)}  ${(z.turns / Math.max(1, z.win)).toFixed(1)}番`);
+  process.exit(0);
 }
 
 if (process.argv.includes('--sim')) {

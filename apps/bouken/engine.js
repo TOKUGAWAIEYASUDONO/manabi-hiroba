@@ -204,8 +204,9 @@
       draw: r.shuffle(run.deck.map(c => c.g ? { id: c.id, uid: c.uid, up: c.up, g: c.g } : { id: c.id, uid: c.uid, up: c.up })), hand: [], disc: [], exh: [], used: [], over: null,
       enemies: keys.map((key, i) => {
         const d = D.ENEMIES[key], hp = Math.max(1, Math.round((d.hp[0] + r.int(d.hp[1] - d.hp[0] + 1)) * sc / dm * hm * (d.elite && has(run, "r127") ? 0.75 : 1)));
-        return { key, name: d.name, hp, max: hp, block: 0, st: { str: 0, weak: 0, vuln: has(run, "rupe") ? 1 : 0, poison: 0, thorns: 0, choke: 0, chokeNew: 0, mark: 0, mato: 0, shirushi: 0, doom: 0, stuck: 0 }, mi: d.first ? 0 : i % d.moves.length, stolen: 0, phase2: false, cnt: 0, dead: false };
+        return { key, name: d.name, hp, max: hp, block: 0, st: { str: 0, weak: 0, vuln: has(run, "rupe") ? 1 : 0, poison: 0, thorns: 0, choke: 0, chokeNew: 0, mark: 0, mato: 0, shirushi: 0, doom: 0, stuck: 0 }, mi: d.first ? 0 : i % d.moves.length, stolen: 0, phase2: false, cnt: 0, dead: false, pw: Object.assign({}, d.pow || {}), uses: {}, malN: 0, slowN: 0, block0: d.block0 ? Math.round(d.block0 * sc) : 0 };
       }) };
+    for (const e of b.enemies) { e.block = e.block0 || 0; e.st.thorns = e.pw.thorns || 0; }
     /* 「さいしょから 手もとに」の ふだは 山ふだの いちばん 上へ */
     b.draw.sort((x, y) => (def(x).innate ? 1 : 0) - (def(y).innate ? 1 : 0));
     run.stats.battles++;
@@ -447,15 +448,36 @@
     if (b.wave) for (const t of alive(b)) { t.st.weak += b.wave; ev.push({ t: "status", who: b.enemies.indexOf(t), k: "weak", n: b.wave }); }
     if (b.pow.juggernaut && b.run) { const e = b.r.pick(alive(b)); if (e) hitEnemy(b.run, b, e, b.pow.juggernaut, ev); }
   }
+  /* てきの しかけで ダメージが かわる：とんで いる（半分）・のろのろ（ふだ 1まいごとに +1）・すりぬけ（1に なる） */
+  function foeAdj(e, v) { const p = e.pw; if (!p) return v; if (p.fly > 0) v = Math.floor(v / 2); if (p.slow) v += e.slowN || 0; if (e.intangNow && v > 1) v = 1; return v; }
+  function pDebuff(b, k, n, ev) { if (k === "weak" && b.rel.r058) return; if (k === "frail" && b.rel.r179) return; if (b.pow.artifact > 0) { b.pow.artifact--; ev.push({ t: "status", who: "p", k: "artifactUse", n: 1 }); return; } b.st[k] += n; ev.push({ t: "status", who: "p", k, n }); }
+  function onFoeHit(run, b, e, n, ev) {
+    const i = b.enemies.indexOf(e), p = e.pw, d = D.ENEMIES[e.key];
+    if (p.fly > 0 && --p.fly === 0) { e.stun = true; ev.push({ t: "status", who: i, k: "flyDown", n: 1 }); }
+    if (n > 0 && p.curl) { e.block += p.curl; ev.push({ t: "block", who: i, n: p.curl }); p.curl = 0; }
+    if (n > 0 && p.mal) { const v = p.mal + e.malN++; e.block += v; ev.push({ t: "block", who: i, n: v }); }
+    if (n > 0 && p.plated > 0) p.plated--;
+    if (p.angry) { e.st.str += p.angry; ev.push({ t: "status", who: i, k: "str", n: p.angry }); }
+    if (n > 0 && p.shift && !e.phase2) { e.shiftN = (e.shiftN || 0) + n; if (e.shiftN >= p.shift) { e.phase2 = true; e.mi = 0; e.shiftN = 0; p.shift += 10; const v = Math.round((d.shiftBlock || 20) * b.sc); e.block += v; ev.push({ t: "phase2", who: i, shift: true }); ev.push({ t: "block", who: i, n: v }); } }
+  }
+  function onFoeDie(run, b, e, ev) {
+    const p = e.pw || {};
+    if (p.spore) pDebuff(b, "vuln", p.spore, ev);
+    if (p.link && alive(b).some(y => y.pw && y.pw.link)) e.reviveIn = 2;
+    if (!p.minion && alive(b).length && alive(b).every(y => y.pw && y.pw.minion)) for (const y of alive(b)) { y.hp = 0; y.dead = true; y.block = 0; ev.push({ t: "die", who: b.enemies.indexOf(y) }); }
+  }
   function hitEnemy(run, b, e, dmg, ev, raw) {
     if (e.dead) return 0;
+    if (!raw) dmg = foeAdj(e, dmg);
     const blocked = raw ? 0 : Math.min(e.block, dmg), dealt = Math.min(e.hp, dmg - blocked); e.block -= blocked; e.hp -= dmg - blocked;
     ev.push({ t: "hit", who: b.enemies.indexOf(e), n: dmg - blocked, blocked, vuln: !raw && e.st.vuln > 0 });
     if (blocked > 0 && e.block === 0 && e.hp > 0 && b.rel && b.rel.r066) { e.st.vuln += 2; ev.push({ t: "status", who: b.enemies.indexOf(e), k: "vuln", n: 2 }); }
     if (!raw && e.st.thorns > 0) hurtPlayer(run, b, e.st.thorns, ev, true);
     if (!raw && e.st.mark > 0) gainBlock(b, e.st.mark, ev);
-    if (e.hp <= 0) { e.hp = 0; e.dead = true; e.block = 0; ev.push({ t: "die", who: b.enemies.indexOf(e) }); onFall(b); if (e.st.poison > 0 && b.rel && b.rel.r167) { const y = alive(b).sort((p, q) => q.hp - p.hp)[0]; if (y) { y.st.poison += e.st.poison; ev.push({ t: "status", who: b.enemies.indexOf(y), k: "poison", n: e.st.poison }); } } if (e.st.stuck > 0) { b.arrows += e.st.stuck; e.st.stuck = 0; } for (const s of (b.smug || [])) { const k = run.deck.find(y => y.uid === s.uid); if (k) k.g = (k.g || 0) + s.n; } if (e.st.corpse) { e.st.corpse = 0; for (const y of alive(b)) hitEnemy(run, b, y, Math.floor(e.max / 2), ev, true); } if (b.rel && b.rel.r063 && alive(b).length) { b.energy++; ev.push({ t: "energy", n: 1 }); drawCards(b, 1, ev); } if (e.stolen) { run.kakera += e.stolen; ev.push({ t: "kakera", n: e.stolen }); e.stolen = 0; } }
-    else { const d = D.ENEMIES[e.key]; if (d.moves2 && !e.phase2 && e.hp <= e.max / 2) { e.phase2 = true; e.mi = 0; ev.push({ t: "phase2", who: b.enemies.indexOf(e) }); } }
+    if (!raw && e.pw && e.hp > 0) onFoeHit(run, b, e, dmg - blocked, ev);
+    if (e.hp <= 0 && e.pw && e.pw.rebirth) { e.pw.rebirth = 0; e.pw.curious = 0; e.hp = e.max; e.phase2 = true; e.mi = 0; Object.assign(e.st, { weak: 0, vuln: 0, poison: 0, doom: 0 }); ev.push({ t: "phase2", who: b.enemies.indexOf(e) }); ev.push({ t: "eheal", who: b.enemies.indexOf(e), n: e.max }); return dealt; }
+    if (e.hp <= 0) { e.hp = 0; e.dead = true; e.block = 0; ev.push({ t: "die", who: b.enemies.indexOf(e) }); onFall(b); onFoeDie(run, b, e, ev); if (e.st.poison > 0 && b.rel && b.rel.r167) { const y = alive(b).sort((p, q) => q.hp - p.hp)[0]; if (y) { y.st.poison += e.st.poison; ev.push({ t: "status", who: b.enemies.indexOf(y), k: "poison", n: e.st.poison }); } } if (e.st.stuck > 0) { b.arrows += e.st.stuck; e.st.stuck = 0; } for (const s of (b.smug || [])) { const k = run.deck.find(y => y.uid === s.uid); if (k) k.g = (k.g || 0) + s.n; } if (e.st.corpse) { e.st.corpse = 0; for (const y of alive(b)) hitEnemy(run, b, y, Math.floor(e.max / 2), ev, true); } if (b.rel && b.rel.r063 && alive(b).length) { b.energy++; ev.push({ t: "energy", n: 1 }); drawCards(b, 1, ev); } if (e.stolen) { run.kakera += e.stolen; ev.push({ t: "kakera", n: e.stolen }); e.stolen = 0; } }
+    else { const d = D.ENEMIES[e.key]; if (d.moves2 && !e.phase2 && !(d.pow && d.pow.shift) && e.hp <= e.max / 2) { e.phase2 = true; e.mi = 0; ev.push({ t: "phase2", who: b.enemies.indexOf(e) }); } }
     return dealt;
   }
   function hurtPlayer(run, b, dmg, ev, raw) {
@@ -483,7 +505,7 @@
   /* この ふだを、この てき（e。いなければ てきの ぶんを 入れない）に 出した 時の 1かいの ダメージ。ふだに 書く 数（n）と くらべて 見せる */
   function previewDmg(run, b, c, e) {
     const d = def(c), o = d.ops.find(x => x.op === "dmg"); if (!o) return null;
-    return { n: o.n, val: atkValue(run, b, hitBase(run, b, c, o), e, o), times: timesOf(b, c, o), vuln: !!(e && e.st.vuln > 0) };
+    return { n: o.n, val: e ? foeAdj(e, atkValue(run, b, hitBase(run, b, c, o), e, o)) : atkValue(run, b, hitBase(run, b, c, o), e, o), times: timesOf(b, c, o), vuln: !!(e && e.st.vuln > 0) };
   }
   const COND = {
     vuln: (b, x) => { const e = b.enemies[x.target]; return !!e && e.st.vuln > 0; },
@@ -868,6 +890,7 @@
       if (b.pow.thousand) hitEnemy(run, b, e, b.pow.thousand, ev);
       if (e.st.choke > 0 && !e.dead) hitEnemy(run, b, e, e.st.choke, ev, true);
       e.st.choke += e.st.chokeNew; e.st.chokeNew = 0;
+      if (!e.dead && e.pw) { const i = b.enemies.indexOf(e); if (e.pw.slow) e.slowN++; const up = (e.pw.enrage && d.type === "skl" ? e.pw.enrage : 0) + (e.pw.curious && d.type === "pow" ? e.pw.curious : 0); if (up) { e.st.str += up; ev.push({ t: "status", who: i, k: "str", n: up }); } }
       const ed = D.ENEMIES[e.key]; if (!e.dead && ed.count && ++e.cnt === ed.count) { const n = Math.round(ed.countBlock * b.sc); e.block += n; ev.push({ t: "block", who: b.enemies.indexOf(e), n, count: true }); }
     }
     finish(run, b, ev, x.ok);
@@ -927,13 +950,33 @@
     const debuff = (k, n) => { if (k === "weak" && b.rel.r058) return; if (k === "frail" && b.rel.r179) return; if (b.pow.artifact > 0) { b.pow.artifact--; ev.push({ t: "status", who: "p", k: "artifactUse", n: 1 }); return; } b.st[k] += n; ev.push({ t: "status", who: "p", k, n }); };
     for (const f of endFx) { if (f.weak) debuff("weak", f.weak); if (f.frail) debuff("frail", f.frail); }
     for (const e of b.enemies) {
+      if (e.dead && e.reviveIn && run.hp > 0 && !skip && alive(b).length) { if (--e.reviveIn === 0) { e.dead = false; e.hp = Math.ceil(e.max / 2); e.block = 0; e.mi = 0; ev.push({ t: "revive", who: b.enemies.indexOf(e), n: e.hp }); } continue; }
       if (e.dead || run.hp <= 0 || skip) continue;
-      const idx = b.enemies.indexOf(e); e.block = 0; e.st.thorns = 0; e.st.choke = 0; e.st.chokeNew = 0;
+      const idx = b.enemies.indexOf(e), ed0 = D.ENEMIES[e.key], pw = e.pw || {}; if (!pw.barricade) e.block = 0; e.st.thorns = pw.thorns || 0; e.st.choke = 0; e.st.chokeNew = 0; e.malN = 0; e.slowN = 0;
+      if (pw.shift && e.phase2 && e.mi >= ed0.moves2.length) { e.phase2 = false; e.mi = 0; }
       if (e.st.poison > 0) { hitEnemy(run, b, e, e.st.poison, ev, true); e.st.poison--; if (e.dead) continue; }
-      const m = moveOf(e), s = n => Math.max(1, Math.round(n * b.sc));
-      ev.push({ t: "enemyAct", who: idx, k: m.k, n: m.n || m.atk || 0, times: m.times || 1, label: m.label || "", thorns: m.thorns || 0, all: !!m.all });
+      e.uses = e.uses || {};
+      const stunned = !!e.stun, m = stunned ? { k: "stun" } : moveOf(e), s = n => Math.max(1, Math.round(n * b.sc)), uk = m.label || m.k, used = e.uses[uk] || 0;
+      const junk = j => { for (let q = 0; q < (j.n || 1); q++) makeCard(b, j.id, j.to === "draw" ? "draw" : "disc", false, ev); };
+      ev.push({ t: "enemyAct", who: idx, k: m.k === "boom" ? "atk" : m.k, n: m.n || m.atk || 0, times: m.times || 1, label: m.label || "", thorns: m.thorns || 0, all: !!m.all });
       const strike = (n, times) => { for (let k = 0; k < (times || 1) && run.hp > 0 && !e.dead; k++) { const bb = b.block; hurtPlayer(run, b, enemyDmg(b, e, s(n)), ev); if (b.reflect && bb > b.block) hitEnemy(run, b, e, bb - b.block, ev, true); if (b.pow.thorns) hitEnemy(run, b, e, b.pow.thorns, ev, true); } };
-      if (m.k === "atk") strike(m.n, m.times);
+      if (m.k === "atk" || m.k === "boom") { const hp0 = run.hp; strike(m.n + (m.inc || 0) * used, (m.times || 1) + (m.grow || 0) * used); const lost = hp0 - run.hp;
+        if (m.suck && lost > 0 && !e.dead) { const h = Math.min(e.max - e.hp, lost); e.hp += h; if (h) ev.push({ t: "eheal", who: idx, n: h }); }
+        if (m.wound && lost > 0) junk({ id: "c355", n: m.wound, to: "disc" });
+        if (m.k === "boom" && !e.dead) { e.hp = 0; e.dead = true; e.block = 0; ev.push({ t: "die", who: idx }); onFoeDie(run, b, e, ev); } }
+      if (m.k === "frail") debuff("frail", m.n);
+      if (m.k === "junk") junk(m);
+      if (m.k === "buff") for (const y of alive(b)) { y.st.str += m.n; ev.push({ t: "status", who: b.enemies.indexOf(y), k: "str", n: m.n }); }
+      if (m.k === "heal") for (const y of alive(b)) { const h = Math.min(y.max - y.hp, s(m.n)); y.hp += h; if (h) ev.push({ t: "eheal", who: b.enemies.indexOf(y), n: h }); }
+      if (m.k === "guard") { const os = alive(b).filter(y => y !== e), y = os.length ? b.r.pick(os) : e; y.block += s(m.n); ev.push({ t: "block", who: b.enemies.indexOf(y), n: s(m.n) }); }
+      if (m.k === "call") { let left = m.n || 1; for (const y of b.enemies) if (left > 0 && y.dead && !y.fled && y.pw && y.pw.minion) { left--; y.dead = false; y.hp = y.max; y.block = 0; y.mi = 0; y.reviveIn = 0; Object.assign(y.st, { str: 0, weak: 0, vuln: 0, poison: 0 }); ev.push({ t: "revive", who: b.enemies.indexOf(y), n: y.hp }); } }
+      if (m.k === "escape") { e.dead = true; e.fled = true; e.block = 0; ev.push({ t: "flee", who: idx }); }
+      if (m.k === "drain") { b.st.str -= m.n; ev.push({ t: "status", who: "p", k: "strDown", n: m.n }); }
+      if (m.k !== "weak" && m.weak) debuff("weak", m.weak); if (m.k !== "weak" && m.k !== "vuln" && m.vuln) debuff("vuln", m.vuln); if (m.k !== "frail" && m.frail) debuff("frail", m.frail);
+      if (m.k !== "junk" && m.junk && !e.dead) junk(m.junk);
+      if (m.selfStr && !e.dead) { e.st.str += m.selfStr; ev.push({ t: "status", who: idx, k: "str", n: m.selfStr }); }
+      e.uses[uk] = used + 1;
+      if (!e.dead && !stunned) { if (pw.ritual) { e.st.str += pw.ritual; ev.push({ t: "status", who: idx, k: "str", n: pw.ritual }); } if (pw.plated > 0) { e.block += pw.plated; ev.push({ t: "block", who: idx, n: pw.plated }); } if (pw.regen && e.hp < e.max) { const h = Math.min(e.max - e.hp, pw.regen); e.hp += h; ev.push({ t: "eheal", who: idx, n: h }); } if (pw.intang) e.intangNow = !e.intangNow; if (pw.fade && --pw.fade === 0) { e.dead = true; e.fled = true; e.block = 0; ev.push({ t: "flee", who: idx }); } }
       if (m.k === "steal") { const n = Math.min(m.n, run.kakera); run.kakera -= n; e.stolen += n; ev.push({ t: "steal", who: idx, n }); strike(m.atk, 1); }
       if (m.k === "block") { for (const y of (m.all ? alive(b) : [e])) { y.block += s(m.n); ev.push({ t: "block", who: b.enemies.indexOf(y), n: s(m.n) }); } if (m.thorns) e.st.thorns = m.thorns; }
       else if (m.block && !e.dead) { e.block += s(m.block); ev.push({ t: "block", who: idx, n: s(m.block) }); }
@@ -943,7 +986,7 @@
       if (e.st.weak > 0) e.st.weak--; if (e.st.vuln > 0) e.st.vuln--; if (e.st.mato > 0) e.st.mato--;
       if (e.tmpStr) { e.st.str += e.tmpStr; e.tmpStr = 0; }
       doomCheck(run, b, e, ev);
-      e.mi++;
+      if (stunned) { e.stun = false; if (ed0.pow && ed0.pow.fly) pw.fly = ed0.pow.fly; } else e.mi++;
     }
     if (run.hp <= 0 && potionsOf(run).includes("b19")) { potionsOf(run).splice(potionsOf(run).indexOf("b19"), 1); run.hp = Math.floor(run.maxHp / 3); ev.push({ t: "potionUse", id: "b19" }); ev.push({ t: "heal", n: run.hp }); }
     if (run.hp <= 0 && has(run, "r081") && !run.tail) { run.tail = true; run.hp = Math.floor(run.maxHp / 2); ev.push({ t: "relic", id: "r081" }); ev.push({ t: "heal", n: run.hp }); }
@@ -958,8 +1001,9 @@
   function enemyDmg(b, e, n) { let v = Math.max(0, n + e.st.str); if (e.st.weak > 0) v = b.amp > 0 || (b.rel && b.rel.r117) ? Math.floor(v / 2) : Math.floor(v * 0.75); if (b.st.vuln > 0) v = Math.floor(v * (b.rel && b.rel.r107 ? 1.25 : 1.5)); if (b.stance === "wrath") v *= 2; return v; }
   /* てきの 頭の 上に 出す よこく（つぎに する こと） */
   function intent(run, b, e) {
-    const m = moveOf(e), s = n => Math.max(1, Math.round(n * b.sc)), o = { k: m.k, label: m.label || "" };
-    if (m.k === "atk") { o.n = enemyDmg(b, e, s(m.n)); o.times = m.times || 1; }
+    const m = e.stun ? { k: "stun" } : moveOf(e), s = n => Math.max(1, Math.round(n * b.sc)), used = e.uses ? e.uses[m.label || m.k] || 0 : 0;
+    const SHOW = { boom: "atk", frail: "weak", junk: "weak", drain: "weak", buff: "str", guard: "block" }, o = { k: SHOW[m.k] || m.k, label: m.label || "" };
+    if (m.k === "atk" || m.k === "boom") { o.n = enemyDmg(b, e, s(m.n + (m.inc || 0) * used)); o.times = (m.times || 1) + (m.grow || 0) * used; if (m.k === "boom") o.boom = true; }
     if (m.k === "steal") { o.n = enemyDmg(b, e, s(m.atk)); o.times = 1; }
     return o;
   }
