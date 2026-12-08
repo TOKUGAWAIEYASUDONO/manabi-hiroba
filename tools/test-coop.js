@@ -22,7 +22,7 @@ function run(E, from, to, step, f) { let now = from; for (; now <= to; now += st
   await t("目標の式：人数・学年・むずかしさで自動調整（最小 10・やさしいは低い）", () => {
     const tb = [[1, 3], [5, 3], [20, 3], [30, 3], [28, 1], [60, 5]].map(([N, g]) => [N, g, CO.stageTarget(N, g, false), CO.stageTarget(N, g, true)]);
     console.log("    人数・学年・ふつう・やさしい（1ステージの目標）:", tb.map(r => r.join("/")).join("  "));
-    assert.strictEqual(CO.stageTarget(30, 3, false), 310, "ふつうの学級（3〜4年・30人）");
+    assert.strictEqual(CO.stageTarget(30, 3, false), 235, "ふつうの学級（3〜4年・30人）。まちがいで もれる分を 見こんだ 目標（2026-12-04）");
     assert.strictEqual(CO.stageTarget(1, 3, false), 10); assert.strictEqual(CO.stageTarget(1, 1, true), 10, "1人でも終わる（最小 10）");
     for (const [N, g, a, b] of tb) assert.ok(b <= a && a >= 10, "やさしい版は低い " + N);
     assert.ok(CO.stageTarget(60, 5, false) > CO.stageTarget(30, 5, false) * 1.9, "人数に比例");
@@ -51,6 +51,31 @@ function run(E, from, to, step, f) { let now = from; for (; now <= to; now += st
     for (const [N, g] of [[30, 3], [60, 5]]) { assert.ok(table[`${N}人/${g}年/ふつう/正答率0.7`] >= 60, `${N}人 ふつう0.7: ${table[`${N}人/${g}年/ふつう/正答率0.7`]}`); assert.ok(table[`${N}人/${g}年/やさしい/正答率0.7`] >= table[`${N}人/${g}年/ふつう/正答率0.7`]); }
     assert.ok(table["30人/3年/ふつう/正答率0.9"] >= table["30人/3年/ふつう/正答率0.5"], "正答率が高いほど届く");
     assert.ok(table["28人/1年/やさしい/正答率0.7"] >= 60, "1年のやさしい");
+  });
+
+  /* ---------- てきとう連打（2026-12-04） ---------- */
+  await t("まちがいで 自分の ねんりょうが もれる（ほかの子の 分は へらない）・4択の 連打では とどかない", () => {
+    const E = room(10, {}); ans(E, "p0", true, 4000); ans(E, "p1", true, 4000);
+    assert.strictEqual(E.fp, 10);
+    const r = ans(E, "p0", false, 5200); assert.strictEqual(r[1].leak, 2); assert.strictEqual(E.fp, 8);
+    ans(E, "p0", false, 7700); assert.strictEqual(E.fp, 6); ans(E, "p0", false, 10200); assert.strictEqual(E.fp, 5, "p0 の 5 だけ もれて おわり");
+    ans(E, "p0", false, 12700); assert.strictEqual(E.fp, 5, "p1 の 分は へらない"); assert.ok(E.P.get("p0").f < 0, "下に かりが たまる");
+    ans(E, "p0", false, 15200); ans(E, "p0", true, 17700); assert.strictEqual(E.P.get("p0").f, 0); assert.strictEqual(E.fp, 5, "かり（-5）が ある あいだは 当たっても ふえない");
+    // 30人が 4択を あてずっぽうで（正答率 0.25）できるだけ速く おす：どの たねでも 1ステージも クリアできない
+    let cleared = 0;
+    for (let s = 0; s < 10; s++) {
+      const r2 = rng(500 + s), F = room(30, {}); const next = Array(30).fill(3000);
+      for (let now = 3000; now < 15 * 60000 && F.ph !== "end"; now += 250) {
+        F.tick(now);
+        if (F.ph === "mini" && F.m.k === "st") for (let i = 0; i < 30; i++) F.act("p" + i, "mini", { n: 5 }, now);
+        if (F.ph === "mini" && F.m.k === "sy") for (let i = 0; i < 30; i++) F.act("p" + i, "mini", { at: F.m.t0[0] }, now);
+        if (F.ph !== "play") continue;
+        for (let i = 0; i < 30; i++) if (now >= next[i]) { const ok = r2() < .25; ans(F, "p" + i, ok, now); next[i] = now + (ok ? 1300 : 2600); }
+      }
+      cleared += F.st;
+    }
+    console.log("    あてずっぽう連打の 30人 × 10回：クリアした ステージの 合計 " + cleared);
+    assert.ok(cleared <= 2, "連打では ほぼ とどかない " + cleared);
   });
 
   /* ---------- 燃料 ---------- */
@@ -92,11 +117,17 @@ function run(E, from, to, step, f) { let now = from; for (; now <= to; now += st
 
   /* ---------- 段階 ---------- */
   function toMini(E, start) { let t = start; for (let i = 0; i < 400 && E.ph === "play"; i++) { for (const [pid] of E.P) ans(E, pid, true, t); t += 1300; E.tick(t); } return t; }
-  await t("目標に届くとミニゲーム（全員同時）。時間切れでも ミニゲームへ進む（止まらない）", () => {
+  await t("目標に届くとミニゲーム（全員同時）。時間切れは「ねんりょう ぶそく」→ ためた分は そのままで やり直し・3回で おわり", () => {
     const E = room(4, {}); const t1 = toMini(E, 4000);
     assert.strictEqual(E.ph, "mini"); assert.strictEqual(E.m.k, "sy"); assert.strictEqual(E.pub(t1).mg.a, 1);
-    const F = room(30, {}); const tt = run(F, 3000, 3000 + 61000, 250);
-    assert.strictEqual(F.ph, "mini", "誰も答えなくても 時間切れで次へ（cap 60秒）");
+    const F = room(30, {}); for (let i = 0; i < 5; i++) ans(F, "p" + i, true, 4000);
+    const fp = F.fp; run(F, 3000, 3000 + 61000, 250);
+    assert.strictEqual(F.ph, "short", "時間切れで 届いて いなければ 先へ 進まない"); assert.strictEqual(F.pub(64000).ev.t, "sh");
+    assert.strictEqual(CO.clean(F.pub(64000)).ph, "short"); assert.strictEqual(CO.clean(F.pub(64000)).tl, 2, "のこりの ちょうせん");
+    run(F, F.pe, F.pe + 100, 250); assert.strictEqual(F.ph, "play"); assert.strictEqual(F.fp, fp, "ためた ねんりょうは へらない"); assert.strictEqual(F.sg, 0);
+    run(F, F.pe, F.pe + 100, 250); run(F, F.pe, F.pe + 100, 250); assert.strictEqual(F.ph, "play", "2回目の やり直し");
+    run(F, F.pe, F.pe + 100, 250); assert.strictEqual(F.ph, "short"); assert.strictEqual(F.pub(F.pe).tl, 0);
+    run(F, F.pe, F.pe + 100, 250); assert.strictEqual(F.ph, "end", "3回 とどかないと おわり"); assert.strictEqual(F.pub(F.pe).res.st, 0);
     const W = room(30, { easy: true }); run(W, 3000, 3000 + 33000 + 100, 250); assert.strictEqual(W.wind, 1, "おいかぜ：時間の6割で45%未満"); assert.strictEqual(W.pub(30200).wd, 1);
   });
   await t("せーので はっしゃ：1の前後0.6秒に押した子の割合で判定・1ラウンド1回・2回目の救済", () => {
@@ -150,8 +181,8 @@ function run(E, from, to, step, f) { let now = from; for (; now <= to; now += st
     assert.strictEqual(E.ph, "end"); assert.strictEqual(E.pub(now).res.st, 5); assert.strictEqual(E.st, 5);
     assert.deepStrictEqual(CO.KINDS, ["sy", "st", "sy", "st", "sy"]);
     assert.ok(now < 3000 + 5 * (65000 + 30000), "5分前後で終わる " + now);
-    // だれも何もしない部屋
-    const Z = room(5, {}); const tEnd = run(Z, 3000, 20 * 60000, 250); assert.strictEqual(Z.ph, "end"); assert.ok(Z.st >= 1);
+    // だれも何もしない部屋：おわる（止まらない）が、ステージは クリアしない
+    const Z = room(5, {}); const tEnd = run(Z, 3000, 20 * 60000, 250); assert.strictEqual(Z.ph, "end"); assert.strictEqual(Z.st, 0);
     const Z2 = room(5, {}); run(Z2, 3000, 3000 + 5 * 60000, 250); console.log(`    だれも答えない部屋：${Math.round((Z2.ph === "end" ? Z2.pe : 5 * 60000) / 1000)}秒で ${Z2.st}ステージ`);
     // 先生が「ここで おわる」
     const Y = room(3, {}); Y.finish(9000); assert.strictEqual(Y.ph, "end"); assert.strictEqual(Y.pub(9000).res.st, 0);

@@ -809,7 +809,8 @@
     const ans = run.answered | 0, cor = run.correct | 0;
     if (!S.day.first && ans >= 5 && cor / ans >= 0.6) { S.day.first = 1; give(S, 1, ctx); ctx.events.push({ t: "first", gain: 1 }); }
     if (ans >= 5 && cor / ans >= 0.6) playDay(S, ctx);
-    if (run.quiz && !S.day.quiz && ans >= 3) { S.day.quiz = 1; give(S, 2, ctx); ctx.events.push({ t: "quiz", gain: 2 }); }
+    if (run.quiz && !S.day.quiz && cor >= 3) {      // 先生の クイズ・協力モード：3問 せいかいで（てきとうに おすだけでは もらえない。2026-12-04）
+      S.day.quiz = 1; give(S, 2, ctx); ctx.events.push({ t: "quiz", gain: 2 }); }
     /* ねっこボーナス（2026-12-03 ユーザー決定）：つまずいて ねっこの 単元へ 行き、もどって その 単元で 7わり 正解。単元ごとに 1回 NK_BONUS こ。
        run.nekko＝もどって ちょうせんした 単元の ID（画面が「ねっこで 7わり」を たしかめてから わたす） */
     if (run.nekko && run.nekko in IDX && !S.nk.includes(run.nekko)) {
