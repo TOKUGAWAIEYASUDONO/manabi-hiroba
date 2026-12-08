@@ -230,11 +230,12 @@
     }
     return out;
   }
-  /* 先週の どれかの 賞（はやさ賞も）で 3位までの 子（👑の 札） */
+  /* 先週の どれかの 賞（はやさ賞も）で 3位までの 子（名前の 札の メダル）。かえす値：Map（mid → いちばん よい 順位 1〜3）。
+     2026-12-08 ユーザー「先週と 今週が わかりにくい」：👑（いまの 1位と おなじ 絵）を やめ、先週の 順位の メダルに */
   async function crowns(env, code, now) {
-    const b = await awardBoards(env, code, weekOf(now) - 1), s = new Set();
-    for (const a of AWARDS) for (const r of b[a]) if (r.rank <= 3) s.add(r.mid);
-    for (const mid of (await speedLast(env, code, now)).keys()) s.add(mid);
+    const b = await awardBoards(env, code, weekOf(now) - 1), s = new Map(), add = (mid, r) => { if (!(s.get(mid) <= r)) s.set(mid, r); };
+    for (const a of AWARDS) for (const r of b[a]) if (r.rank <= 3) add(r.mid, r.rank);
+    for (const [mid, r] of await speedLast(env, code, now)) add(mid, r);
     return s;
   }
   /* のびた ランキング（その週・その種類）。d＝のばした 分（ta は 秒・sd は 問） */
@@ -242,10 +243,10 @@
     const rows = await all(env.DB, "SELECT x.mid, x.v0, x.v1, m.nick, m.emoji, t.mt, v.mk, v.mh FROM cl_wk x " + MEMJ + " WHERE x.code = ?1 AND x.wk = ?2 AND x.k = ?3 AND x.m = ?4", code, wk, k, m);
     return ranked(rows.map(r => ({ ...r, v: Math.round((m === "ta" ? r.v0 - r.v1 : r.v1 - r.v0) * 10) / 10, at: 0 })).filter(r => r.v > 0), "sd");
   }
-  const withCw = (bd, cw) => { for (const r of bd) if (cw.has(r.mid)) r.cw = 1; return bd; };
+  const withCw = (bd, cw) => { for (const r of bd) if (cw.has(r.mid)) r.cw = cw.get(r.mid); return bd; };
   async function ruleOf(db, code) { const r = await one(db, "SELECT rule FROM cl_rule WHERE code = ?1", code); try { return r ? cleanRule(JSON.parse(r.rule)) : null; } catch (e) { return null; } }
   async function pickOf(db, code) { const r = await one(db, "SELECT pick FROM cl_pick WHERE code = ?1", code); try { return r ? cleanPick(JSON.parse(r.pick)) : null; } catch (e) { return null; } }
-  const strip = r => { const o = { rank: r.rank, nick: r.nick, emoji: r.emoji, v: r.v }; if (r.mt) o.mt = r.mt; if (r.mk) { o.mk = r.mk; if (r.mh) o.mh = r.mh; } if (r.cw) o.cw = 1; if (r.v0 != null) { o.v0 = r.v0; o.v1 = r.v1; } return o; };
+  const strip = r => { const o = { rank: r.rank, nick: r.nick, emoji: r.emoji, v: r.v }; if (r.mt) o.mt = r.mt; if (r.mk) { o.mk = r.mk; if (r.mh) o.mh = r.mh; } if (r.cw) o.cw = r.cw; if (r.v0 != null) { o.v0 = r.v0; o.v1 = r.v1; } return o; };
   const MT_RE = /^t-[a-z0-9-]{1,24}$/, MH_RE = /^h-[a-z0-9-]{1,24}$/;
   /* じぶんの まわり：1位・じぶんの 1つ上・じぶん・1つ下（3人に みたなければ 下を 足す）。2026-12-01 単元カード・モードえらび・リザルト用 */
   function near(bd, mid) {
@@ -333,8 +334,14 @@
       if (a === "week") {
         const wk = weekOf(now) - (b.prev === 1 ? 1 : 0), bs = await awardBoards(env, me.code, wk), cw = await crowns(env, me.code, now), out = {};
         for (const x of AWARDS) { const bd = withCw(bs[x], cw), mine = bd.find(y => y.mid === me.mid); out[x] = { n: bd.length, top: bd.slice(0, TOP).map(y => ({ ...strip(y), me: y.mid === me.mid })), me: mine ? strip(mine) : null, near: near(bd, me.mid) }; }
+        if (b.prev === 1) {      // せんしゅうの はやさ賞（どれかの 種類で 3位まで。v＝順位）
+          const sp = await speedLast(env, me.code, now);
+          const rows = sp.size ? (await all(db, "SELECT x.mid, x.nick, x.emoji, t.mt, v.mk, v.mh FROM cl_mem x LEFT JOIN cl_mt t ON t.code = x.code AND t.mid = x.mid LEFT JOIN cl_av v ON v.code = x.code AND v.mid = x.mid WHERE x.code = ?1", me.code)).filter(r => sp.has(r.mid)) : [];
+          const bd = withCw(rows.map(r => ({ ...r, v: sp.get(r.mid), rank: sp.get(r.mid) })).sort((p, q2) => p.rank - q2.rank), cw), mine = bd.find(y => y.mid === me.mid);
+          out.sp = { n: bd.length, top: bd.slice(0, TOP).map(y => ({ ...strip(y), me: y.mid === me.mid })), me: mine ? strip(mine) : null, near: [] };
+        }
         const dl = Math.max(0, 7 - dowOf(now));      // のこり 日
-        return res(200, { wk, left: dl, aw: out, cw: cw.has(me.mid) ? 1 : 0, nick: me.nick, emoji: me.emoji, title: me.title });
+        return res(200, { wk, left: dl, aw: out, cw: cw.get(me.mid) || 0, nick: me.nick, emoji: me.emoji, title: me.title });
       }
       if (a === "leave") {
         await q(db, "DELETE FROM cl_score WHERE code = ?1 AND mid = ?2", me.code, me.mid).run();

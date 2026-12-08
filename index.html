@@ -661,6 +661,26 @@ body[data-bw="race"]{--bwc:#a9d7ee;--bwi:url(vendor/img/battle/race-map.webp)}
 .clssum .gap,.clsbody>.gap{margin-top:4px;font-weight:800;color:#c0392b;text-align:right}
 .clsaw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}.clsaw button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;border:2px solid #e0c48a;border-radius:14px;background:#fff8e1;font:inherit;cursor:pointer;color:inherit}
 .clsaw i{font-style:normal;font-size:24px}.clsaw b{font-size:14px}.clsaw small{font-size:11px;color:var(--muted)}.clsaw .on{background:#ffe7a3;border-color:#c0392b;box-shadow:0 0 0 2px #ffcf4a}
+.clscw .clsmd{width:1.25em;height:1.25em;vertical-align:-.25em}.clslastr b .clsmd{width:26px;height:26px}
+.clslist .nk,.clspod .nk,.clsnear .nk{border:0;background:none;padding:0;margin:0;border-radius:0;text-align:left}      /* ねっこの .nk（みどりの わく）が 名前に かからない ように */
+.clswk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;margin:0 0 -15px;align-items:end;position:relative;z-index:1}
+.clswkb{position:relative;display:flex;align-items:center;gap:8px;padding:10px 12px;border:3px solid;border-bottom:0;border-radius:16px 16px 0 0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:64px;transform:translateY(4px);opacity:.78;transition:transform .12s,opacity .12s}
+.clswkb>img{width:40px;height:40px;flex:none}.clswkb>span{display:flex;flex-direction:column;min-width:0;gap:2px}.clswkb b{font-size:18px}.clswkb small{font-size:12px;color:var(--muted)}
+.clswkb.on{transform:none;opacity:1;min-height:76px;z-index:1;margin-bottom:-3px;padding-bottom:13px}
+.clswkb.past{border-color:#9a7444;background:#efe1c2}.clswkb.past.on{background:#f6ead0}
+.clswkb.live{border-color:#3f8f3a;background:#e6f4dc}.clswkb.live.on{background:#f3fbec}
+.clswkb .stamp{position:absolute;right:8px;top:6px;padding:2px 7px;border:2px solid #c0392b;border-radius:8px;color:#c0392b;font-style:normal;font-weight:800;font-size:13px;transform:rotate(-10deg);background:rgba(255,255,255,.4)}
+.clswkb .dl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.clswkb .left{font-style:normal;font-weight:800;font-size:13px;color:#2f6f2a;white-space:nowrap}.clswkb b,.clswkb small{white-space:nowrap}
+@media (max-width:520px){.clswkb{padding:8px;gap:6px;min-height:58px}.clswkb.on{min-height:70px}.clswkb>img{width:28px;height:28px}.clswkb b{font-size:16px}.clswkb small{font-size:11px}.clswkb .left{font-size:11px}.clswkb .stamp{top:-9px;right:-3px;font-size:11px;padding:1px 5px;background:#fff8ec}.clsdays i{width:9px;height:9px}.clsdays{gap:2px}.clswk{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px}}
+.clsdays{display:flex;gap:3px;margin-top:2px}.clsdays i{width:12px;height:12px;border-radius:50%;border:2px solid #8fbf83;background:#fff}.clsdays i.done{background:#5aa54f;border-color:#3f8f3a}.clsdays i.now{background:#ffcf4a;border-color:#c07a00;box-shadow:0 0 0 2px #fff3c4}
+.clswkp{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}.clswkp.live{border-color:#3f8f3a;box-shadow:0 4px 0 #3f8f3a;background:#f3fbec}.clswkp.past{border-color:#9a7444;box-shadow:0 4px 0 #9a7444;background:#f6ead0 repeating-linear-gradient(0deg,transparent 0 27px,rgba(154,116,68,.08) 27px 28px)}
+.clspods{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.clspod{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.65);border:2px solid #d9c39a}.clspod h4{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:15px}.clspod h4 i{font-style:normal;font-size:20px}
+.clspod ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}.clspod li{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:10px;background:#fff}.clspod li.r1{background:#fff4c4}.clspod li.me{outline:2px solid #e8b931}
+.clspod .clsmd{width:34px;height:34px;flex:none}.clspod li.r1 .clsmd{width:42px;height:42px}.clspod .e{font-size:22px}.clspod .e .clsic .mkav,.clspod .e .clsic .mkavw{width:28px;height:28px}.clspod .nk{flex:1;min-width:0;font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis}.clspod .nk small{margin-left:4px;font-size:11px;color:var(--muted)}.clspod li b{font-size:13px;white-space:nowrap}
+.clspod .mine{display:flex;align-items:baseline;gap:6px;margin-top:6px;padding:4px 8px;border-top:2px dotted #d9c39a;font-size:14px}.clspod .mine b{color:#8a5a2b}.clspod .mine small{margin-left:auto;color:var(--muted)}
+.clstab button{display:flex;flex-direction:column;align-items:center;gap:3px}.clstab button small{font-size:11px;font-weight:700;color:var(--muted)}.clstab button.live.on{background:#d8f0cc;border-color:#3f8f3a}
+@media (prefers-reduced-motion:reduce){.clswkb{transition:none}}
 .clsprize{display:flex;gap:8px;align-items:center;margin:12px 0;padding:8px 12px;border:2px dashed #c08a2b;border-radius:14px;background:linear-gradient(#fffdf2,#fff3cc);font-size:14px}.clsprize i{font-style:normal;font-size:26px}
 .clsus{display:grid;gap:6px}.clsu{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:#f6f3ea;color:inherit;text-decoration:none}
 .clsu b{display:block;font-size:15px}.clsu small{font-size:12px;color:var(--muted)}.clsu em{font-style:normal;font-weight:800;color:#b05a00}.clsu em.g1{color:#c0392b}.clsu i{font-style:normal;color:var(--muted)}
@@ -3261,7 +3281,7 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/learnhelp.js?v=062f8140"></script>
 <script src="data/nekko.js?v=626823b1"></script><!-- ねっこの たんげん（もとに なる 単元へ あんない。表と えらびかた） --><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
-<script src="data/classlib.js?v=567d06c8"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
+<script src="data/classlib.js?v=291527e2"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
 <script src="data/collection.js?v=d31c3d00"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
@@ -3366,9 +3386,10 @@ const TX={
  "cl.aw.how.pb":["タイムアタック・サドンデス・100マスで じぶんの じこベストを こえた 回数《かいすう》。はやいこも これからのこも おなじ スタートだよ。"],
  "cl.aw.how.days":["タイムアタック・サドンデス・100マスで あそんだ 日《ひ》の 数《かず》（月曜《げつよう》〜日曜《にちよう》）。","タイムアタック・サドンデス・100マスで あそんだ ひの かず（げつよう〜にちよう）。"],
  "cl.aw.how.plays":["タイムアタック・サドンデス・100マスで あそんだ 回数《かいすう》。","タイムアタック・サドンデス・100マスで あそんだ かいすう。"],
- "cl.prize":["<b>月曜《げつよう》の あさに「せんしゅうの けっか」</b>。どれかの 賞《しょう》で 3位《い》までの こは、1週間《しゅうかん》 名前《なまえ》に 👑。じこベストを こえたこは みんな どんぐり！<br>⚡ はやさ賞《しょう》：たんげんの はやさの ランキングで 3位《い》までなら どんぐり（1位《い》5・2位《い》3・3位《い》2）。はじめて 1位《い》に なったら とくべつな きせかえ 🏆！","<b>げつようの あさに「せんしゅうの けっか」</b>。どれかの しょうで 3いまでの こは、1しゅうかん なまえに 👑。じこベストを こえたこは みんな どんぐり！<br>⚡ はやさしょう：たんげんの はやさの ランキングで 3いまでなら どんぐり（1い5・2い3・3い2）。はじめて 1いに なったら とくべつな きせかえ 🏆！"],
+ "cl.prize":["<b>月曜《げつよう》の あさに「せんしゅうの けっか」</b>。どれかの 賞《しょう》で 3位《い》までの こは、1週間《しゅうかん》 名前《なまえ》に メダル。じこベストを こえたこは みんな どんぐり！<br>⚡ はやさ賞《しょう》：たんげんの はやさの ランキングで 3位《い》までなら どんぐり（1位《い》5・2位《い》3・3位《い》2）。はじめて 1位《い》に なったら とくべつな きせかえ 🏆！","<b>げつようの あさに「せんしゅうの けっか」</b>。どれかの しょうで 3いまでの こは、1しゅうかん なまえに メダル。じこベストを こえたこは みんな どんぐり！<br>⚡ はやさしょう：たんげんの はやさの ランキングで 3いまでなら どんぐり（1い5・2い3・3い2）。はじめて 1いに なったら とくべつな きせかえ 🏆！"],
  "cl.u.t":["たんげんの じゅんい"],"cl.u.s":["ずっとの きろく"],"cl.u.time":["タイム"],
- "cl.last.t":["せんしゅうの けっか"],"cl.last.cw":["こんしゅうは 名前《なまえ》に 👑が つくよ！","こんしゅうは なまえに 👑が つくよ！"],
+ "cl.last.t":["せんしゅうの けっか"],"cl.last.cw":["こんしゅうは 名前《なまえ》に メダルが つくよ！","こんしゅうは なまえに メダルが つくよ！"],
+ "cl.wk.prev":["せんしゅう"],"cl.wk.now":["こんしゅう"],"cl.wk.done":["けっか"],"cl.lw.none":["だれも いなかったよ"],"cl.tab.all":["ずっと"],
  "cl.last.pb":[n=>`じこベストを ${n}かい こえたね！`],"cl.last.ok":["やったね！"],
  "cl.nk.btn":["ニックネームを かえる"],"cl.nk.t":["ニックネームを えらぶ"],"cl.nk.d":[n=>`ことばを えらぶと、きみの まなびっこ「${n}」と くみあわせた 名前《なまえ》に なるよ。しょうごうは きせかえで かえられるよ`,n=>`ことばを えらぶと、きみの まなびっこ「${n}」と くみあわせた なまえに なるよ。しょうごうは きせかえで かえられるよ`],
  "cl.nk.used":["その 名前《なまえ》は クラスの だれかが つかって いるよ。ほかの ことばに してね","その なまえは クラスの だれかが つかって いるよ。ほかの ことばに してね"],
@@ -11683,7 +11704,7 @@ function renderClsRank(q){
     const row=x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span class="e" aria-hidden="true">${clsIc(x)}</span><span class="nk">${clsMtH(x.mt)}${clsCw(x)}${esc(x.nick)}${x.me?`<small>${T("cl.me")}</small>`:""}</span><b>${nobi?clsNbVal(m,x):clsVal(m,x.v)}</b></li>`;
     const meOut=t.me&&!t.top.some(x=>x.me);
     body.innerHTML=head+`<label class="clsk"><b>${T("cl.pick")}</b><select id="clsK">${ks.map(x=>`<option value="${esc(x.k+"|"+x.m)}"${x.k===k&&x.m===m?" selected":""}>${esc(clsKindName(x.k))}${x.k.startsWith("m100:")?"":"・"+T("sp."+x.m)}（${T("cl.n",x.n)}）</option>`).join("")}</select></label>
-      <div class="clstab" role="tablist"><button type="button" role="tab" aria-selected="${!nobi}" class="${nobi?"":"on"}" id="clsTv0">⚡ ${T("cl.tab.v")}</button><button type="button" role="tab" aria-selected="${nobi}" class="${nobi?"on":""}" id="clsTv1">📈 ${T("cl.tab.nb")}</button></div>
+      <div class="clstab" role="tablist"><button type="button" role="tab" aria-selected="${!nobi}" class="${nobi?"":"on"}" id="clsTv0"><span>⚡ ${T("cl.tab.v")}</span><small>${T("cl.tab.all")}</small></button><button type="button" role="tab" aria-selected="${nobi}" class="live${nobi?" on":""}" id="clsTv1"><span>📈 ${T("cl.tab.nb")}</span>${clsDays(clsDow())}</button></div>
       ${nobi?`<p class="note">${T("cl.nb.how")}</p>`:""}
       ${t.top.length?`<ol class="clslist">${t.top.map(row).join("")}</ol>${meOut?`<ol class="clslist clsmeout">${row({...t.me,me:true})}</ol>`:""}`:`<p class="note">${T(nobi?"cl.nb.none":"cl.none")}</p>`}
       ${nobi&&t.me?clsGapHtml(t.near,"nb:"+m):""}
@@ -11693,34 +11714,60 @@ function renderClsRank(q){
   }).catch(e=>{ if(e&&e.status===404){ store.set(CL.KEEP,null); body.textContent=T("cl.off"); } else body.textContent=T("cl.ng.net"); });
 }
 /* 2026-12-03 ユーザー「はやい子が1位は そのまま、じこベストを のばした子も ほめたい」：のびた（こんしゅう）・がんばりの 賞・👑 */
-const clsHead=r=>`<div class="clsme"><span class="e" aria-hidden="true">${clsIcMe(r)}</span><span><small>${esc(r.title)}</small>${clsMtH(clsMt())}${r.cw?`<span class="clscw" title="${esc(rbp(T("cl.cw")))}">👑</span>`:""}<b>${esc(r.nick)}</b></span>${clsNickBtn()}</div>`;
-const clsCw=x=>x&&x.cw?`<span class="clscw" title="${esc(rbp(T("cl.cw")))}" aria-label="${esc(rbp(T("cl.cw")))}">👑</span>`:"";
+const clsHead=r=>`<div class="clsme"><span class="e" aria-hidden="true">${clsIcMe(r)}</span><span><small>${esc(r.title)}</small>${clsMtH(clsMt())}${clsCw(r)}<b>${esc(r.nick)}</b></span>${clsNickBtn()}</div>`;
+/* 2026-12-08 ユーザー「先週と 今週が わかりにくい」：先週の 賞の しるしは メダル（いまの 1位の 👑 とは べつの 絵）。こんしゅう＝みどりの カレンダー、せんしゅう＝セピアの けっか */
+const clsMedal=r=>`<img class="clsmd" src="vendor/img/fluent/medal${r===1||r===2?r:3}.webp" alt="" width="96" height="96" decoding="async">`;
+const clsCw=x=>x&&x.cw?`<span class="clscw" title="${esc(rbp(T("cl.cw")))}" aria-label="${esc(rbp(T("cl.cw")))}">${clsMedal(x.cw)}</span>`:"";
+const clsMD=ms=>{ const d=new Date(ms+9*36e5); return (d.getUTCMonth()+1)+"/"+d.getUTCDate(); };
+const clsWkRange=wk=>{ const s=CL.weekStart(wk); return clsMD(s)+"〜"+clsMD(s+6*864e5); };
+const clsDays=dow=>`<span class="clsdays" aria-hidden="true">${[0,1,2,3,4,5,6].map(i=>`<i class="${i<dow?"done":i===dow?"now":""}"></i>`).join("")}</span>`;
 const clsDiff=(m,d)=>m==="ta"?T("cl.nb.sec",spFmt(d)):T("cl.nb.q",d);
 const clsNbVal=(m,x)=>`${clsDiff(m,x.v)}${x.v0!=null?`<small class="clsft">${m==="ta"?spFmt(x.v0)+"→"+spFmt(x.v1):x.v0+"→"+x.v1}</small>`:""}`;
 const CLS_AW=[["pb","📈"],["days","📅"],["plays","🔥"]];
+const clsDow=()=>CL.dowOf(Date.now());
 function renderClsSum(c){
   app.innerHTML=`<div class="rec clsrank"><div class="topbar"><button class="back" onclick="go('#record')">${BK()}</button><b>${T("cl.t")}</b><span></span></div><div id="clsBody" class="clsbody">${T("cl.wait")}</div></div>`;
   const body=$("#clsBody");
   body.onclick=e=>{ if(e.target.closest("#clsNick")) clsNickSheet(()=>renderClsSum(clsMine()||c)); };
   let aw=store.get("mh_clsaw","pb"); if(!CLS_AW.some(x=>x[0]===aw)) aw="pb";
+  let view=clsDow()===0?"prev":"now", P=null;      // 月曜は まず せんしゅうの けっか
   Promise.all([clsApi({a:"week",...clsId(c)}),clsApi({a:"ranks",...clsId(c)})]).then(([w,r])=>{
     store.set(CL.KEEP,{...clsMine(),title:w.title,nick:w.nick,emoji:w.emoji});
-    const draw=()=>{
-      const A=w.aw[aw], row=x=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span class="e" aria-hidden="true">${clsIc(x)}</span><span class="nk">${clsMtH(x.mt)}${clsCw(x)}${esc(x.nick)}${x.me?`<small>${T("cl.me")}</small>`:""}</span><b>${T("cl.aw.u."+aw,x.v)}</b></li>`;
-      const meOut=A.me&&!A.top.some(x=>x.me);
-      const units=(r.ranks||[]).slice().sort((a,b)=>a.rank-b.rank||b.n-a.n);
-      body.innerHTML=clsHead(w)+`<section class="clssum"><h3>💪 ${T("cl.wk.t")}<small>${T("cl.wk.left",w.left)}</small></h3>
+    const units=(r.ranks||[]).slice().sort((a,b)=>a.rank-b.rank||b.n-a.n);
+    const row=(x,u)=>`<li class="${x.me?"me":""}"><span class="rk">${T("cl.rank",x.rank)}</span><span class="e" aria-hidden="true">${clsIc(x)}</span><span class="nk">${clsMtH(x.mt)}${clsCw(x)}${esc(x.nick)}${x.me?`<small>${T("cl.me")}</small>`:""}</span><b>${u}</b></li>`;
+    const tabs=()=>`<div class="clswk" role="tablist">
+      <button type="button" role="tab" aria-selected="${view==="prev"}" class="clswkb past${view==="prev"?" on":""}" data-wk="prev"><img src="vendor/img/fluent/medal1.webp" alt="" width="96" height="96"><span><b>${T("cl.wk.prev")}</b><small>${clsWkRange(w.wk-1)}</small></span><em class="stamp" aria-hidden="true">${T("cl.wk.done")}</em></button>
+      <button type="button" role="tab" aria-selected="${view==="now"}" class="clswkb live${view==="now"?" on":""}" data-wk="now"><img src="vendor/img/fluent/calendar.webp" alt="" width="96" height="96"><span><b>${T("cl.wk.now")}</b><small>${clsWkRange(w.wk)}</small><span class="dl">${clsDays(7-w.left)}<em class="left">${T("cl.wk.left",w.left)}</em></span></span></button></div>`;
+    const nowHtml=()=>{
+      const A=w.aw[aw], meOut=A.me&&!A.top.some(x=>x.me), u=x=>T("cl.aw.u."+aw,x.v);
+      return `<section class="clssum clswkp live">
         <div class="clsaw" role="tablist">${CLS_AW.map(([id,ic])=>`<button type="button" role="tab" aria-selected="${aw===id}" class="${aw===id?"on":""}" data-aw="${id}"><i aria-hidden="true">${ic}</i><b>${T("cl.aw."+id)}</b><small>${T("cl.aw.d."+id)}</small></button>`).join("")}</div>
-        ${A.top.length?`<ol class="clslist">${A.top.slice(0,5).map(row).join("")}</ol>${meOut?`<ol class="clslist clsmeout">${row({...A.me,me:true})}</ol>`:""}`:`<p class="note">${T("cl.aw.none")}</p>`}
+        ${A.top.length?`<ol class="clslist">${A.top.slice(0,5).map(x=>row(x,u(x))).join("")}</ol>${meOut?`<ol class="clslist clsmeout">${row({...A.me,me:true},u(A.me))}</ol>`:""}`:`<p class="note">${T("cl.aw.none")}</p>`}
         ${A.me?clsGapHtml(A.near,"aw:"+aw):`<div class="gap">${T("cl.aw.go."+aw)}</div>`}
-        <p class="note">${T("cl.aw.how."+aw)}</p></section>
+        <p class="note">${T("cl.aw.how."+aw)}</p></section>`;
+    };
+    const prevHtml=()=>{
+      if(!P) return `<section class="clssum clswkp past"><p class="note">${T("cl.wait")}</p></section>`;
+      const cards=[...(P.aw.sp&&P.aw.sp.n?[["sp","⚡"]]:[]),...CLS_AW].map(([id,ic])=>{
+        const A=P.aw[id]||{top:[]}, top=A.top.filter(x=>x.rank<=3).slice(0,4), meOut=A.me&&A.me.rank>3;
+        const val=x=>id==="sp"?"":T("cl.aw.u."+id,x.v);
+        return `<div class="clspod"><h4><i aria-hidden="true">${ic}</i>${T("cl.aw."+id)}</h4>
+          ${top.length?`<ol>${top.map(x=>`<li class="r${x.rank}${x.me?" me":""}">${clsMedal(x.rank)}<span class="e" aria-hidden="true">${clsIc(x)}</span><span class="nk">${esc(x.nick)}${x.me?`<small>${T("cl.me")}</small>`:""}</span><b>${val(x)}</b></li>`).join("")}</ol>`:`<p class="note">${T("cl.lw.none")}</p>`}
+          ${meOut?`<div class="mine"><span>${T("cl.me")}</span><b>${T("cl.rank",A.me.rank)}</b><small>${val(A.me)}</small></div>`:""}</div>`;
+      }).join("");
+      return `<section class="clssum clswkp past"><div class="clspods">${cards}</div></section>`;
+    };
+    const draw=()=>{
+      body.innerHTML=clsHead(w)+tabs()+(view==="prev"?prevHtml():nowHtml())+`
         <div class="clsprize"><i aria-hidden="true">🎁</i><span>${T("cl.prize")}</span></div>
         <section class="clssum"><h3>📚 ${T("cl.u.t")}<small>${T("cl.u.s")}</small></h3>
         ${units.length?`<div class="clsus">${units.map(x=>`<a class="clsu" href="#crank?k=${encodeURIComponent(x.k)}&m=${x.m}"><span><b>${esc(clsKindName(x.k))}</b><small>${x.k.startsWith("m100:")?T("cl.u.time"):T("sp."+x.m)}・${T("cl.n",x.n)}</small></span><em class="${x.rank===1?"g1":""}">${x.rank===1?"👑":""}${T("cl.rank",x.rank)}</em><i aria-hidden="true">▶</i></a>`).join("")}</div>`:`<p class="note">${T("cl.none")}</p>`}
         <p class="note">${T("cl.how")}</p></section>`;
       body.querySelectorAll("[data-aw]").forEach(b=>b.onclick=()=>{ aw=b.dataset.aw; store.set("mh_clsaw",aw); draw(); });
+      body.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{ view=b.dataset.wk; draw(); if(view==="prev"&&!P) loadP(); });
     };
-    draw();
+    const loadP=()=>clsApi({a:"week",prev:1,...clsId(c)}).then(j=>{ P=j; if(view==="prev") draw(); },()=>{});
+    draw(); if(view==="prev") loadP();
   }).catch(e=>{ if(e&&e.status===404){ store.set(CL.KEEP,null); body.textContent=T("cl.off"); } else body.textContent=T("cl.ng.net"); });
 }
 /* 月曜の「せんしゅうの けっか」：1回だけ。じこベストを こえた子に どんぐり。どれかの 賞で 3位までの 子は こんしゅう 👑 */
@@ -11737,8 +11784,8 @@ function clsLastShow(){
   const spPaid=sp?give(CL.SP_GIFT[sp]||0):0, pbPaid=L.pb>0?give(CLS_GIFT):0, paid=spPaid+pbPaid;
   const el=document.createElement("div"); el.className="sheetbg"; el.id="clslast";
   el.innerHTML=`<div class="sheet clslast" role="dialog" aria-modal="true" aria-label="${esc(rbp(T("cl.last.t")))}"><h3>🎉 ${T("cl.last.t")}</h3>
-    ${sp?`<div class="clslastr sp"><i aria-hidden="true">⚡</i><span>${T("cl.aw.sp")}<small>${T("cl.aw.d.sp")}</small></span><b>👑 ${T("cl.rank",sp)}${spPaid?` ${acornSvg()} +${spPaid}`:""}</b></div>`:""}
-    ${tops.map(([id,ic])=>`<div class="clslastr"><i aria-hidden="true">${ic}</i><span>${T("cl.aw."+id)}</span><b>👑 ${T("cl.rank",L.top[id])}</b></div>`).join("")}
+    ${sp?`<div class="clslastr sp"><i aria-hidden="true">⚡</i><span>${T("cl.aw.sp")}<small>${T("cl.aw.d.sp")}</small></span><b>${clsMedal(sp)} ${T("cl.rank",sp)}${spPaid?` ${acornSvg()} +${spPaid}`:""}</b></div>`:""}
+    ${tops.map(([id,ic])=>`<div class="clslastr"><i aria-hidden="true">${ic}</i><span>${T("cl.aw."+id)}</span><b>${clsMedal(L.top[id])} ${T("cl.rank",L.top[id])}</b></div>`).join("")}
     ${tops.length||sp?`<p class="note">${T("cl.last.cw")}</p>`:""}
     ${L.pb>0?`<div class="clslastr"><i aria-hidden="true">📈</i><span>${T("cl.last.pb",L.pb)}</span>${pbPaid?`<b>${acornSvg()} +${pbPaid}</b>`:""}</div>`:""}
     <button type="button" class="btn" id="clsLastOk">${T("cl.last.ok")}</button><button type="button" class="btn sub" id="clsLastRk">${T("cl.rkgo")}</button></div>`;
