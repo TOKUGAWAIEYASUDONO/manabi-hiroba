@@ -6792,7 +6792,7 @@ function renderTeacher(q){
         <label id="ngl">問題<select id="ng"><option value="unit">📋 単元から えらぶ（下で えらぶ）</option>${opt}${setOpt}</select></label>
         <label>学年<select id="ngr"></select></label>
         <label id="nsl" class="hidden">ステージの数<select id="nstg"><option value="5" selected>ふつう（5ステージ・約5分）</option><option value="3">みじかい（3ステージ・約3分）</option></select></label>
-        <label id="ntl">時間<select id="nt"><option value="120">2分</option><option value="180" selected>3分</option><option value="300">5分</option></select></label>
+        <label id="ntl">時間<select id="nt"><option value="60">1分</option><option value="90">1分30秒</option><option value="120">2分</option><option value="150">2分30秒</option><option value="180" selected>3分</option><option value="240">4分</option><option value="300">5分</option></select></label>
         <label id="nrl">ルール<select id="nr">${RULES.map(r=>`<option value="${r.id}">${r.t}</option>`).join("")}</select></label>
         <label>なまえのきめかた<select id="nmm"><option value="auto" selected>自動ニックネーム（動物）</option><option value="input">児童が入力する</option></select></label>
       </div>
