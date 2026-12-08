@@ -211,11 +211,16 @@
   }
   /* 2026-12-03 ユーザー「ランキングに応じた報酬」：はやさ賞＝先週の おわり（日曜の 夜）の はやさの ランキングで、どれかの 種類で 3位まで（3人 いじょうの 種類だけ）。
      先週 1回も あそんで いない 子は 入れない。こんしゅう 記録を こえた 子は、こんしゅうの はじめの ベスト（cl_wk の v0）で 数える。こんしゅう はじめて のせた 記録は 数えない。
-     かえす値：Map（mid → いちばん よい 順位 1〜3） */
+     2026-12-08 ユーザー「人の 少ない 単元で かんたんに ごほうびが とれる」→ 人数で ごほうびを かえる：
+     SP_MIN（5人）より 少ない 種類は なし、SP_MIN〜spFull は 小（SP_GIFT_S）、spFull（10人。クラスが 20人より 少なければ その 半分、5人より 下には しない）いじょうは 大（SP_GIFT）。
+     かえす値：Map（mid → {r：順位 1〜3, g：どんぐり}）。どんぐりの 多い 方、同じなら 順位の よい 方 */
   const weekStart = wk => (7 * wk - 3) * 864e5 - 9 * 36e5;
-  const SP_MIN = 3, SP_GIFT = [0, 5, 3, 2];      // はやさ賞の どんぐり（1位・2位・3位）。わたすのは 子どもの 端末
+  const SP_MIN = 5, SP_GIFT = [0, 5, 3, 2], SP_GIFT_S = [0, 2, 1, 1];      // はやさ賞の どんぐり（1位・2位・3位）。わたすのは 子どもの 端末
+  const spFull = mc => Math.min(10, Math.max(SP_MIN, Math.ceil(mc / 2)));
+  const spGift = (n, full, rank) => rank < 1 || rank > 3 || n < SP_MIN ? 0 : (n >= full ? SP_GIFT : SP_GIFT_S)[rank];
+  async function fullOf(db, code) { const r = await one(db, "SELECT COUNT(*) AS n FROM cl_mem WHERE code = ?1", code); return spFull(r ? r.n : 0); }
   async function speedLast(env, code, now) {
-    const wk = weekOf(now), t0 = weekStart(wk), out = new Map();
+    const wk = weekOf(now), t0 = weekStart(wk), out = new Map(), full = await fullOf(env.DB, code);
     const act = new Set((await all(env.DB, "SELECT mid FROM cl_wa WHERE code = ?1 AND wk = ?2 AND plays > 0", code, wk - 1)).map(r => r.mid));
     if (!act.size) return out;
     const sc = await all(env.DB, "SELECT s.mid, s.k, s.m, s.v, s.at, w.v0 FROM cl_score s JOIN cl_mem m ON m.code = s.code AND m.mid = s.mid LEFT JOIN cl_wk w ON w.code = s.code AND w.mid = s.mid AND w.k = s.k AND w.m = s.m AND w.wk = ?2 WHERE s.code = ?1", code, wk);
@@ -226,7 +231,11 @@
     }
     for (const rows of by.values()) {
       if (rows.length < SP_MIN) continue;
-      for (const r of ranked(rows, rows[0].m)) if (r.rank <= 3 && act.has(r.mid) && !(out.get(r.mid) <= r.rank)) out.set(r.mid, r.rank);
+      for (const r of ranked(rows, rows[0].m)) {
+        if (r.rank > 3 || !act.has(r.mid)) continue;
+        const g = spGift(rows.length, full, r.rank), o = out.get(r.mid);
+        if (!o || g > o.g || (g === o.g && r.rank < o.r)) out.set(r.mid, { r: r.rank, g });
+      }
     }
     return out;
   }
@@ -235,7 +244,7 @@
   async function crowns(env, code, now) {
     const b = await awardBoards(env, code, weekOf(now) - 1), s = new Map(), add = (mid, r) => { if (!(s.get(mid) <= r)) s.set(mid, r); };
     for (const a of AWARDS) for (const r of b[a]) if (r.rank <= 3) add(r.mid, r.rank);
-    for (const [mid, r] of await speedLast(env, code, now)) add(mid, r);
+    for (const [mid, x] of await speedLast(env, code, now)) add(mid, x.r);
     return s;
   }
   /* のびた ランキング（その週・その種類）。d＝のばした 分（ta は 秒・sd は 問） */
@@ -319,9 +328,9 @@
         /* last：せんしゅうの けっか（月曜に 子どもの 画面で 1回 見せる。どんぐりは 子どもの 端末で わたす） */
         const lw = weekOf(now) - 1, lb = await awardBoards(env, me.code, lw), last = { wk: lw, top: {}, pb: 0 };
         for (const x of AWARDS) { const r = lb[x].find(y => y.mid === me.mid); if (r) { if (r.rank <= 3) last.top[x] = r.rank; if (x === "pb") last.pb = r.v; } }
-        const sp = (await speedLast(env, me.code, now)).get(me.mid); if (sp) last.top.sp = sp;
-        /* r1：いま どれかの 種類（3人 いじょう）で 1位（はじめての 1位の きせかえ。100マスの 画面で 1位に なった 子にも ホームで わたす） */
-        const r1 = await one(db, "SELECT 1 AS y FROM cl_score s WHERE s.code = ?1 AND s.mid = ?2 AND (SELECT COUNT(*) FROM cl_score t WHERE t.code = s.code AND t.k = s.k AND t.m = s.m) >= ?3 AND NOT EXISTS (SELECT 1 FROM cl_score t WHERE t.code = s.code AND t.k = s.k AND t.m = s.m AND ((s.m = 'ta' AND t.v < s.v) OR (s.m = 'sd' AND t.v > s.v)))", me.code, me.mid, SP_MIN);
+        const sp = (await speedLast(env, me.code, now)).get(me.mid); if (sp) { last.top.sp = sp.r; last.spg = sp.g; }
+        /* r1：いま どれかの 種類（spFull 人 いじょう。2026-12-08 から）で 1位（はじめての 1位の きせかえ。100マスの 画面で 1位に なった 子にも ホームで わたす） */
+        const r1 = await one(db, "SELECT 1 AS y FROM cl_score s WHERE s.code = ?1 AND s.mid = ?2 AND (SELECT COUNT(*) FROM cl_score t WHERE t.code = s.code AND t.k = s.k AND t.m = s.m) >= ?3 AND NOT EXISTS (SELECT 1 FROM cl_score t WHERE t.code = s.code AND t.k = s.k AND t.m = s.m AND ((s.m = 'ta' AND t.v < s.v) OR (s.m = 'sd' AND t.v > s.v)))", me.code, me.mid, await fullOf(db, me.code));
         return res(200, { nick: me.nick, emoji: me.emoji, title: me.title, exp: me.exp, rule: await ruleOf(db, me.code), pick: await pickOf(db, me.code), last, r1: r1 ? 1 : 0 });
       }
       /* nobi：その 種類の こんしゅうの のびた ランキング */
@@ -337,7 +346,7 @@
         if (b.prev === 1) {      // せんしゅうの はやさ賞（どれかの 種類で 3位まで。v＝順位）
           const sp = await speedLast(env, me.code, now);
           const rows = sp.size ? (await all(db, "SELECT x.mid, x.nick, x.emoji, t.mt, v.mk, v.mh FROM cl_mem x LEFT JOIN cl_mt t ON t.code = x.code AND t.mid = x.mid LEFT JOIN cl_av v ON v.code = x.code AND v.mid = x.mid WHERE x.code = ?1", me.code)).filter(r => sp.has(r.mid)) : [];
-          const bd = withCw(rows.map(r => ({ ...r, v: sp.get(r.mid), rank: sp.get(r.mid) })).sort((p, q2) => p.rank - q2.rank), cw), mine = bd.find(y => y.mid === me.mid);
+          const bd = withCw(rows.map(r => ({ ...r, v: sp.get(r.mid).g, rank: sp.get(r.mid).r })).sort((p, q2) => p.rank - q2.rank || q2.v - p.v), cw), mine = bd.find(y => y.mid === me.mid);
           out.sp = { n: bd.length, top: bd.slice(0, TOP).map(y => ({ ...strip(y), me: y.mid === me.mid })), me: mine ? strip(mine) : null, near: [] };
         }
         const dl = Math.max(0, 7 - dowOf(now));      // のこり 日
@@ -355,7 +364,7 @@
       /* ranks：じぶんの 記録が ある 種類ぜんぶの 順位（単元カードに 出す。同じ 数は 同じ 順位＝ranked と おなじ） */
       if (a === "ranks") {
         const rs = await all(db, "SELECT s.k, s.m, (SELECT COUNT(*) FROM cl_score t WHERE t.code = s.code AND t.k = s.k AND t.m = s.m AND ((s.m = 'ta' AND t.v < s.v) OR (s.m = 'sd' AND t.v > s.v))) + 1 AS rank, (SELECT COUNT(*) FROM cl_score t WHERE t.code = s.code AND t.k = s.k AND t.m = s.m) AS n FROM cl_score s WHERE s.code = ?1 AND s.mid = ?2", me.code, me.mid);
-        return res(200, { title: me.title, nick: me.nick, emoji: me.emoji, ranks: rs.map(r => ({ k: r.k, m: r.m, rank: r.rank, n: r.n })) });
+        return res(200, { title: me.title, nick: me.nick, emoji: me.emoji, full: await fullOf(db, me.code), ranks: rs.map(r => ({ k: r.k, m: r.m, rank: r.rank, n: r.n })) });
       }
       if (a === "put") {
         const v = cleanScore(b.k, b.m, b.v); if (v == null) return E(400, "score");
@@ -372,16 +381,16 @@
           me.code, me.mid, wk, b.k, b.m, old.v, v).run();
         const cw = await crowns(env, me.code, now);
         const bd = withCw(await board(env, me.code, b.k, b.m), cw), mine = bd.find(x => x.mid === me.mid);
-        const out = { up, best: mine ? mine.v : v, rank: mine ? mine.rank : 0, was: up ? was : (mine ? mine.rank : 0), n: bd.length, near: near(bd, me.mid) };
+        const out = { full: await fullOf(db, me.code), up, best: mine ? mine.v : v, rank: mine ? mine.rank : 0, was: up ? was : (mine ? mine.rank : 0), n: bd.length, near: near(bd, me.mid) };
         const nb = await nobiBoard(env, me.code, wk, b.k, b.m), nm = nb.find(x => x.mid === me.mid);
         if (nm) out.nobi = { rank: nm.rank, n: nb.length, d: nm.v, v0: nm.v0, v1: nm.v1, pb: !!pb };
         return res(200, out);
       }
       /* rank：k・m が なければ 種類の 一覧 */
-      if (b.k == null) return res(200, { title: me.title, nick: me.nick, emoji: me.emoji, kinds: await kinds(env, me.code) });
+      if (b.k == null) return res(200, { title: me.title, nick: me.nick, emoji: me.emoji, full: await fullOf(db, me.code), kinds: await kinds(env, me.code) });
       if (typeof b.k !== "string" || !KEY_RE.test(b.k) || !MODES.includes(b.m)) return E(400, "k");
       const bd = withCw(await board(env, me.code, b.k, b.m), await crowns(env, me.code, now)), mine = bd.find(x => x.mid === me.mid);
-      return res(200, { title: me.title, n: bd.length, top: bd.slice(0, TOP).map(x => ({ ...strip(x), me: x.mid === me.mid })), me: mine ? strip(mine) : null, near: near(bd, me.mid) });
+      return res(200, { title: me.title, full: await fullOf(db, me.code), n: bd.length, top: bd.slice(0, TOP).map(x => ({ ...strip(x), me: x.mid === me.mid })), me: mine ? strip(mine) : null, near: near(bd, me.mid) });
     }
     /* ここから 先生（ログインが いる） */
     const who = await teacher(request, env, now); if (!who) return E(401, "login");
@@ -454,7 +463,7 @@
     return E(400, "a");
   }
 
-  const API = { weekOf, dowOf, weekStart, SP_MIN, SP_GIFT, AWARDS, SB_NAME, NICK_ADJ, PUBLIC, ENDPOINT, KEEP, MEMO, TOK, CODE_CH, CODE_LEN, cleanRule, cleanPick, inSchool, RMODES, MAX_CLASS, MAX_MEM, TOP, MODES, KEY_RE,
+  const API = { weekOf, dowOf, weekStart, SP_MIN, SP_GIFT, SP_GIFT_S, spFull, spGift, AWARDS, SB_NAME, NICK_ADJ, PUBLIC, ENDPOINT, KEEP, MEMO, TOK, CODE_CH, CODE_LEN, cleanRule, cleanPick, inSchool, RMODES, MAX_CLASS, MAX_MEM, TOP, MODES, KEY_RE,
     normCode, okCode, keyOf, cleanScore, better, cleanTitle, expOf, pickNick, ranked, verifyGoogle, handleGet, handlePost,
     _reset() { made = false; keyCache = null; } };
   if (typeof module === "object" && module.exports) module.exports = API;
