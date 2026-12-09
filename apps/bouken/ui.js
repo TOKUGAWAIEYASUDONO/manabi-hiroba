@@ -516,7 +516,7 @@
     const r = G.run, { b, ev } = bt ? { b: BK.loadBattle(r, bt.b), ev: [] } : BK.startBattle(r, node); G.b = b; G.cardQ = bt ? bt.cardQ || {} : {}; G.pick = null;
     base(node.type === "boss" ? "bg-boss-fukurou" : "bg-sougen"); topBar(floorLabel());
     const n = b.enemies.length, xs = n === 1 ? [960] : n === 2 ? [820, 1090] : [740, 940, 1140];
-    G.lay = b.enemies.map((e, i) => { const d = D.ENEMIES[e.key], boss = d.img === "boss", pc = PICS.teki.includes(e.key), w = boss ? 300 : Math.round((pc ? 206 : 176) * Math.min(d.size * (d.elite ? 1.18 : 1), n === 3 ? (pc ? 0.9 : 0.95) : d.elite ? 1.7 : 1.3)), h = boss ? 330 : Math.round(w * 1.22); return { cx: xs[i], feet: boss ? 388 : 380, w, h, boss }; });
+    G.lay = b.enemies.map((e, i) => { let d = D.ENEMIES[e.key], boss = d.img === "boss", pc = PICS.teki.includes(e.key), w = boss ? 300 : Math.round((pc ? 206 : 176) * Math.min(d.size * (d.elite ? 1.18 : 1), n === 3 ? (pc ? 0.9 : 0.95) : d.elite ? 1.7 : 1.3)); if (pc && !boss) w = Math.min(w, 236); const h = boss ? 330 : Math.round(w * (pc ? 1.04 : 1.22)); return { cx: xs[i], feet: boss ? 388 : 380, w, h, boss }; });
     const sc = el(`<div class="screen" id="bt">
       <div class="unit hero" style="left:${HERO.cx - HERO.w / 2}px;top:${HERO.feet - 282}px;width:${HERO.w}px;height:282px"><div class="shadow"></div><img src="${IMG}${heroImg()}.webp" alt="ほしの けんし"></div>
       <div class="bar" id="p-bar" style="left:${HERO.cx - 120}px;top:${HERO.feet + 14}px;width:240px"><i></i><b></b></div>
