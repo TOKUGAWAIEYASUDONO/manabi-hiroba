@@ -15,5 +15,25 @@ c016	tanken	じばくの ほのお	番の おわりに げんき −1、ぜん�
 c017	tanken	むりょうの くふう	まもり・くふうが コスト 0。出すと きえる	inventing with a toolbox, little gadgets and tools floating around him glowing, all free like magic, a gleaming wrench in hand
 c018	tanken	手ばなしの めぐみ	ふだが きえるたび 1まい 引く	letting go of a glowing card that floats away as sparkles, and a new card appears in his other hand like a gift
 c020	kenshi	ぐんぐん つよく	まいばん こうげき +2	flexing his arm with a growing glow, little upward arrows of power floating around him, getting stronger and stronger, confident grin
+c021	mamorite	ちからを うばう	てきの こうげき −2。1回きり	pointing her hand and pulling a glowing red power wisp out of a fog creature, the fog creature looking weaker and floppy
+c022	kenshi	にどうち	つぎの こうげきを 2回	making a quick double motion, two afterimages of himself swinging his wooden sword at the same time, double echo effect
+c023	kenshi	とびげり	5 ダメージ。すきだらけの てきなら ほしの ちから +1、1まい 引く	doing a flying jump kick at a fog creature, a burst of stars at the hit, a star of power and a card popping out
+c024	tanken	ふだの ふくせい	手もとの こうげきか ずっと きく ふだを 1まい ふやす	holding one glowing card and it magically copies into two identical cards side by side, sparkle copy effect, amazed face
+c025	mamorite	たての 2ばい	いまの たてを 2ばいに する	holding up her shield as it magically grows to double size with a bright glow, amazed happy face
+c026	tanken	もやの かて	もやふだを 引くたび 1まい 引く	catching purple wisps of fog that turn into glowing cards in his hands, clever grin
+c027	tanken	わすれものの ひろい	きえた ふだを 1まい 手もとへ。1回きり	reaching into a glowing swirl of lost things and pulling out a forgotten card, happy discovery face
+c028	kenshi	ちからの かて	10 ダメージ。たおすと げんきの 上 +3。1回きり	finishing off a fog creature with his wooden sword, the fog turning into a glowing heart that floats into him, healthy glow
+c029	mamorite	手ばなしの たて	ふだが きえるたび たて 3	letting cards float away as sparkles that form into a layer of light shield around her, calm stance
+c030	tanken	手もとの 大ばくはつ	手もとを ぜんぶ けす。1まいごとに 7 ダメージ。1回きり	throwing every card from his hand up into the air, each one bursting into a colorful firework explosion at the fog creatures
+c031	tanken	もやの ほのお	もやふだか おもりふだを 引くたび ぜんいんに 6 ダメージ	purple fog wisps drawn toward him turning into fire sparks that burst over all the fog creatures, flames shining
+c032	mamorite	ほのおの かべ	たて 12。この 番 たたかれるたび 4 やりかえす	standing behind a tall wall of warm flames shaped like a shield, fog creatures bouncing off the hot wall
+c033	kenshi	ちからこぶ	この 番だけ こうげき +2	flexing his biceps and showing off a big round muscle bump with a sparkle, proud grin, wooden sword on his back
+c034	mamorite	かげの ころも	その番だけ。たて 10	wrapped in a dark see-through shadow cloak that shields her, a faint glowing outline, sneaky calm face
+c035	tanken	おまかせ うち	山ふだの いちばん上を すぐ 出して けす	pulling the top card from a deck and it flies out on its own and bursts in light, surprised face, eyes wide
+c036	kenshi	ずつき	9 ダメージ。すて山の 1まいを 山ふだの 上へ	headbutting a fog creature with a bonk, stars circling, holding his forehead and grinning
+c037	kenshi	おもい つるぎ	14 ダメージ。こうげき +1 ごとに ダメージ +3	swinging a huge heavy wooden sword with both hands, so big it is hard to lift, heavy impact with a big thud
+c038	kenshi	ちを かけた 一げき	げんき −2。15 ダメージ	giving everything he has, panting with determination, a little bandage on his cheek, swinging his wooden sword in a big glowing blow
+c039	tanken	ほのおの 大波	ぜんいんに 21 ダメージ。すて山に ひのこ	sending a huge wave of warm orange flames rolling across the field over all the fog creatures, little embers flying
+c040	mamorite	鉄の まもり	たて 30。1回きり	planted firmly behind an enormous iron-looking blue shield bigger than her whole body, a solid protective glow
 dosshiri	kenshi	どっしり たたき	8 ダメージ。すきだらけ 2	slamming his wooden sword down heavily onto a fog creature with a big thud, a dust cloud and a wobbly dazed fog creature
 mamori	common	しっかり まもり	たて 5	a sturdy round wooden shield with a star emblem standing upright, a soft blue protective glow and sparkles around it
