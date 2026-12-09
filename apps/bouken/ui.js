@@ -173,9 +173,9 @@
     return e;
   }
   const plainLen = h => h.replace(/<[^>]+>/g, "").length;
-  function toast(text, ms) {
+  function toast(text, ms, y) {
     $$(".toast").forEach(x => x.remove());
-    const t = el(`<div class="toast paper" style="position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:60;padding:10px 20px;border-radius:10px;font-size:19px;font-weight:700;white-space:nowrap;box-shadow:0 5px 0 rgba(43,29,18,.5)">${text}</div>`);
+    const t = el(`<div class="toast paper" style="position:absolute;left:50%;top:${y || 76}px;transform:translateX(-50%);z-index:60;padding:10px 20px;border-radius:10px;font-size:19px;font-weight:700;white-space:nowrap;box-shadow:0 5px 0 rgba(43,29,18,.5)">${text}</div>`);
     stage.append(t); setTimeout(() => t.remove(), ms || 2200);
   }
   /* 文が わくから はみ出す 時は、入るまで 字を 小さく する（.fit を つけた ところ） */
@@ -333,7 +333,7 @@
     stage.append(el(`<div class="screen sscr typesc">${stepBar(0)}
       <div class="tstage"><div class="tglow"></div><div class="thero"></div></div>
       <div class="tinfo3 paper"><h2 class="tname"></h2><p class="ttext"></p><div class="tdeck"></div><div class="tcount"></div></div>
-      <div class="tpick">${BK_D.CLASSES.map(k => { const open = M.types.includes(k.id); return `<button class="tp ${k.id === G.cls ? "on" : ""} ${open ? "" : "lock"}" data-cls="${k.id}" aria-label="${k.name}"><span class="tpi">${PICS.hero[k.id] ? `<img src="${IMG}${PICS.hero[k.id]}.webp" alt="">` : ART(k.art)}</span>${open ? "" : `<em>${ic("acorn")}${TYPE_PRICE[k.id]}</em>`}</button>`; }).join("")}</div>
+      <div class="tpick">${BK_D.CLASSES.map(k => { const open = M.types.includes(k.id); return `<button class="tp ${k.id === G.cls ? "on" : ""} ${open ? "" : "lock"}" data-cls="${k.id}" aria-label="${k.name}"><span class="tpi">${PICS.hero[k.id] ? `<img src="${IMG}${PICS.hero[k.id]}.webp" alt="" onload="if(this.naturalHeight>this.naturalWidth*1.5)this.classList.add('tall')">` : ART(k.art)}</span>${open ? "" : `<em>${ic("acorn")}${TYPE_PRICE[k.id]}</em>`}</button>`; }).join("")}</div>
       <div class="shiren paper hide" id="shiren"></div>
       <button class="btn go next" data-a="next">つぎへ</button>${donHtml()}</div>`));
     const show = anim => {
@@ -516,7 +516,7 @@
     const r = G.run, { b, ev } = bt ? { b: BK.loadBattle(r, bt.b), ev: [] } : BK.startBattle(r, node); G.b = b; G.cardQ = bt ? bt.cardQ || {} : {}; G.pick = null;
     base(node.type === "boss" ? "bg-boss-fukurou" : "bg-sougen"); topBar(floorLabel());
     const n = b.enemies.length, xs = n === 1 ? [960] : n === 2 ? [820, 1090] : [740, 940, 1140];
-    G.lay = b.enemies.map((e, i) => { const d = D.ENEMIES[e.key], boss = d.img === "boss", w = boss ? 300 : Math.round(176 * Math.min(d.size * (d.elite ? 1.18 : 1), n === 3 ? 0.95 : d.elite ? 1.7 : 1.3)), h = boss ? 330 : Math.round(w * 1.22); return { cx: xs[i], feet: boss ? 388 : 380, w, h, boss }; });
+    G.lay = b.enemies.map((e, i) => { const d = D.ENEMIES[e.key], boss = d.img === "boss", pc = PICS.teki.includes(e.key), w = boss ? 300 : Math.round((pc ? 206 : 176) * Math.min(d.size * (d.elite ? 1.18 : 1), n === 3 ? (pc ? 0.9 : 0.95) : d.elite ? 1.7 : 1.3)), h = boss ? 330 : Math.round(w * 1.22); return { cx: xs[i], feet: boss ? 388 : 380, w, h, boss }; });
     const sc = el(`<div class="screen" id="bt">
       <div class="unit hero" style="left:${HERO.cx - HERO.w / 2}px;top:${HERO.feet - 282}px;width:${HERO.w}px;height:282px"><div class="shadow"></div><img src="${IMG}${heroImg()}.webp" alt="ほしの けんし"></div>
       <div class="bar" id="p-bar" style="left:${HERO.cx - 120}px;top:${HERO.feet + 14}px;width:240px"><i></i><b></b></div>
@@ -554,7 +554,7 @@
     G.V = { php: r.hp, pblk: b.block, e: b.enemies.map(x => ({ hp: x.hp, blk: x.block })) };
     b.enemies.forEach((x, i) => { if (x.dead) $(`.unit.enemy[data-e="${i}"]`).classList.add("dead", "hide"); });
     G.busy = true;
-    (async () => { syncBattle(true); if (!bt) await entrance(node.type); idle(); if (!bt) await banner(node.type === "boss" ? "ばんにん " + b.enemies[0].name : node.type === "elite" ? "大きな もやだ！" : "もやが あらわれた！", 900); if (bt) { syncBattle(); G.busy = false; return; } await runEvents(ev); syncBattle(); G.busy = false; save(); if (!M.tut) { M.tut = 1; saveM(); toast("ふだを えらんで、問題に 答えよう", 3600); } })();
+    (async () => { syncBattle(true); if (!bt) await entrance(node.type); idle(); if (!bt) await banner(node.type === "boss" ? "ばんにん " + b.enemies[0].name : node.type === "elite" ? "大きな もやだ！" : "もやが あらわれた！", 900); if (bt) { syncBattle(); G.busy = false; return; } await runEvents(ev); syncBattle(); G.busy = false; save(); if (!M.tut) { M.tut = 1; saveM(); toast("ふだを えらんで、問題に 答えよう", 3600, 470); } })();
   }
   /* てきの 登場：ふつうは ぽんと 出る。大きな もや・ばんにんは 画面が くらく なって、上から ずしんと おりて くる */
   function entrance(kind) {
@@ -1060,14 +1060,14 @@
   function kirokuView() {
     const H = (M.hist || []).slice().reverse(), K = BK_D.CLASSES, best = {}; (M.hist || []).forEach(h => { const b = best[h.cls] || (best[h.cls] = { kai: 0, n: 0, win: 0 }); b.kai = Math.max(b.kai, h.kai); b.n++; if (h.win) b.win++; });
     const v = el(`<div class="veil" style="z-index:50"></div>`), s = el(`<div class="sheet paper kirokuv" style="z-index:51"><div class="ribbon teal">ぼうけんの きろく</div><button class="btn sm wd x" data-a="x">とじる</button>
-      <div class="kbest">${K.map(k => { const b = best[k.id]; return `<div class="kb ${b ? "" : "none"}"><span class="kbi">${PICS.hero[k.id] ? `<img src="${IMG}${PICS.hero[k.id]}.webp" alt="">` : ART(k.art)}</span><b class="num">${b ? b.kai : "－"}</b><small>かい</small>${b ? `<i>${b.n}回</i>` : ""}</div>`; }).join("")}</div>
+      <div class="kbest">${K.map(k => { const b = best[k.id]; return `<div class="kb ${b ? "" : "none"}"><span class="kbi">${PICS.hero[k.id] ? `<img src="${IMG}${PICS.hero[k.id]}.webp" alt="" onload="if(this.naturalHeight>this.naturalWidth*1.5)this.classList.add('tall')">` : ART(k.art)}</span><b class="num">${b ? b.kai : "－"}</b><small>かい</small>${b ? `<i>${b.n}回</i>` : ""}</div>`; }).join("")}</div>
       <h3>さいきんの ぼうけん</h3><div class="khist">${H.length ? H.slice(0, 8).map(h => { const k = K.find(x => x.id === h.cls) || K[0], t = h.ok + h.ng; return `<div class="kh ${h.win ? "win" : ""}"><span class="khi">${ic(k.art)}</span><b class="num">${h.kai}かい</b><span>${h.win ? ic("crown") : ic("moya")}</span><span class="kp">${t ? Math.round(h.ok / t * 100) : 0}%</span></div>`; }).join("") : `<p class="dnone">まだ ないよ</p>`}</div></div>`);
     s.addEventListener("click", e => { if (e.target.closest("[data-a=x]")) { v.remove(); s.remove(); } }); v.addEventListener("click", () => { v.remove(); s.remove(); });
     stage.append(v, s);
   }
   function rest(n) {
-    const r = G.run, sc = sceneBase("bg-sougen"), heal = Math.min(r.maxHp - r.hp, Math.round(r.maxHp * .3)); sc.classList.add("restsc");
-    sc.append(el(`<h1 class="shead">ひとやすみ</h1>`), el(`<div class="fire"><div class="glow"></div>${scenePic("takibi", "campfire")}</div>`),
+    const r = G.run, sc = sceneBase("bg-sougen"), heal = Math.min(r.maxHp - r.hp, Math.round(r.maxHp * .3)); sc.classList.add("restsc"); if (hasScene("takibi")) { sc.classList.add("night"); const bg = $(".bg"); if (bg) { bg.style.backgroundImage = `url(${IMG}scene/takibi.webp)`; bg.classList.add("takibi"); } }
+    sc.append(el(`<h1 class="shead">ひとやすみ</h1>`), el(hasScene("takibi") ? `<div class="fire inbg"><div class="glow"></div></div>` : `<div class="fire"><div class="glow"></div>${scenePic("takibi", "campfire")}</div>`),
       el(`<div class="medals"><button class="medal heal" data-a="heal"><span class="mi">${ART("heart")}</span><b>やすむ</b><small>げんき +${heal}</small></button><button class="medal up" data-a="up"><span class="mi">${ART("bigsword")}</span><b>きたえる</b><small>ふだを 1まい 強く</small></button></div>`));
     if (window.gsap && !G.fast) gsap.from($$(".medal", sc), { scale: .4, opacity: 0, duration: .3, stagger: .1, delay: .2, ease: "back.out(2)" });
     sc.addEventListener("click", async e => {
@@ -1110,7 +1110,7 @@
   /* みせ：左に 店の 人、右の 台に タイプの ふだ 5・きょうつう 2、下の だんに おまもり・びん・ふだを へらす */
   function shop(n) {
     const r = G.run, st = BK.shopStock(r, n.id), sold = new Set(); base("bg-sougen"); topBar(floorLabel());
-    const sc = el(`<div class="screen shopsc"><div class="keeper">${hasScene("mise-hito") ? `<img src="${IMG}scene/mise-hito.webp" alt="">` : `<span class="kfb">${ART("bag")}</span>`}<div class="say">いらっしゃい！</div></div>
+    const sc = el(`<div class="screen shopsc"><div class="keeper${hasScene("mise-hito") ? " pic" : ""}">${hasScene("mise-hito") ? `<img src="${IMG}scene/mise-hito.webp" alt="">` : `<span class="kfb">${ART("bag")}</span>`}<div class="say">いらっしゃい！</div></div>
       <div class="counter"><div class="sign">ほしの みせ</div><div class="crow cards"></div><div class="crow goods"></div></div>
       <button class="btn go green out" data-a="out">出る</button></div>`);
     stage.append(sc);
