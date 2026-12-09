@@ -667,4 +667,107 @@
     if (k === 1) { const t = r.pick([-2, -1, 1, 2]), n = 100 + t, v = n * m; return R(`${n} × ${m}`, v, [v + 10, v - 10, 100 * m, v + m], [`${n} を (100 ${t < 0 ? "−" : "＋"} ${Math.abs(t)}) と 考える`, `100 × ${m} ＝ ${100 * m}、 ${Math.abs(t)} × ${m} ＝ ${Math.abs(t) * m}`, `${100 * m} ${t < 0 ? "−" : "＋"} ${Math.abs(t) * m} ＝ ${v}`]); }
     const a = r.range(11, 89), b = 100 - a, v = 100 * m; return R(`${a} × ${m} + ${b} × ${m}`, v, [a + b * m, v + m, v - m, a * m], [`同じ ${m} を かけているので まとめる`, `(${a} ＋ ${b}) × ${m} ＝ 100 × ${m}`, `答えは ${v}`]);
   };
+
+  /* 3年 分数を 図で（2026-12-09）：テープ図・1Lます・数直線・もとの 大きさ・分数と 小数・図で たし算 ひき算。
+     教科書の 流れ（1mを 等分した 1こ分 → 何こ分 → かさ → 分母・分子 → 数直線 → もとの 大きさ → 小数 → 計算）に そろえた オリジナルの 問題。
+     絵は picture（data/mathview.js の ftape・ftapes・fmasu・fline）。picture.zu=true は 図が ないと とけない 問題（先生の 部屋では 出さない） */
+  g.bunsuZu3 = (r, p) => {
+    const val = s => { const m = String(s).match(/^(\d+)\/(\d+)$/); return m ? +m[1] / +m[2] : NaN; };
+    const F = (cands, A) => {                              // 分数の 誤答：正しい 形・正解と ちがう 大きさ・たがいに ちがう 大きさ
+      const seen = new Set([val(A)]), out = [];
+      for (const c of cands) { const m = String(c).match(/^(\d+)\/(\d+)$/); if (!m || +m[1] < 1 || +m[2] < 2) continue; const v = val(c); if (seen.has(v)) continue; seen.add(v); out.push(String(c)); }
+      return out;
+    };
+    const fch = (A, w, n, d) => { const W = F(w, A), vs = new Set(W.map(val)); return ch(r, A, W, F([`${n + 1}/${d}`, `${Math.max(1, n - 1)}/${d}`, `${n}/${d + 1}`, `${n + 2}/${d}`, `${n}/${d + 2}`, `${n + 1}/${d + 1}`, `${n}/${Math.max(2, d - 1)}`, `${n + 3}/${d}`], A).filter(c => !vs.has(val(c))), { loose: true }); };
+    const Z = o => Object.assign({ zu: true }, o);
+    const kind = p.kind === "matome" ? r.pick(["ikutsu", "masu", "line", "moto", "tashi"]) : p.kind;
+    if (kind === "hitotsu") {                              // 1mを d等分した 1こ分
+      const d = r.range(2, 8), A = `1/${d}`;
+      return { q: "色を ぬった ところの 長さは 何m？", a: A, picture: Z({ kind: "ftape", m: 1, d, k: 1 }), choices: fch(A, [`1/${d - 1}`, `1/${d + 1}`, `${d - 1}/${d}`, `2/${d}`], 1, d),
+        how: [`1mを ${d}つに 同じ 長さに 分けている（${d}等分）`, "色を ぬったのは その 1こ分", `だから ${A} m`] };
+    }
+    if (kind === "ikutsu") {                               // 1mを d等分した k こ分
+      const d = r.range(3, 10), k = r.range(2, d - 1), A = `${k}/${d}`;
+      return { q: "色を ぬった ところの 長さは 何m？", a: A, picture: Z({ kind: "ftape", m: 1, d, k }), choices: fch(A, [`${k}/${d - k}`, `${d - k}/${d}`, `1/${d}`, `${k}/${d + 1}`], k, d),
+        how: [`1mを ${d}等分した 1こ分は 1/${d} m`, `色を ぬったのは その ${k}こ分`, `だから ${A} m`] };
+    }
+    if (kind === "nuru") {                                 // ア〜エから えらぶ（1mで ない テープも まぜる）
+      for (;;) {
+        const d = r.range(3, 8), k = r.range(1, d - 1), A = `${k}/${d}`, rows = [{ n: d, len: 1, k }];
+        const lens = [3, 4, 5].filter(x => x !== d);
+        const wrong = r.shuffle([
+          { n: d, len: `${r.pick(lens)}/${d + (d < 5 ? 1 : -1)}`, k, why: "len" },   // 1mより 短い・長い テープを d等分
+          { n: d, len: 1, k: d - k, why: "rest" },
+          { n: d + 1, len: 1, k, why: "n" },
+          { n: d, len: 1, k: k + 1 > d - 1 ? k - 1 : k + 1, why: "k" },
+        ]);
+        const pick = [];
+        for (const w of wrong) { const l = typeof w.len === "string" ? val(w.len) : w.len; if (Math.abs(l - 1) < 0.05 && w.why === "len") continue; if (l > 1.3 || l < 0.4) continue; if (w.k < 1 || w.k >= w.n + (w.why === "len" ? 1 : 0)) continue; const v = l * w.k / w.n; if (Math.abs(v - k / d) < 1e-9 || pick.some(x => Math.abs(x.v - v) < 1e-9)) continue; pick.push({ ...w, v }); if (pick.length === 3) break; }
+        if (pick.length < 3) continue;
+        const all = r.shuffle([...rows.map(x => ({ ...x, ok: true })), ...pick]), L = "アイウエ", a = L[all.findIndex(x => x.ok)];
+        return { q: `${A} mを ぬった テープは どれ？`, a, ans: "choice4", choices: [...L], picture: Z({ kind: "ftapes", rows: all.map(x => ({ n: x.n, len: x.len, k: x.k })) }),
+          how: ["点線の あいだが 1m", `1mを ${d}等分した 1こ分が 1/${d} m`, `その ${k}こ分を ぬったのが ${a}`] };
+      }
+    }
+    if (kind === "masu") {                                 // 1Lます
+      const d = r.range(2, 10), k = r.range(1, d - 1), A = `${k}/${d}`;
+      return { q: "水の かさは 何L？", a: A, picture: Z({ kind: "fmasu", d, ks: [k] }), choices: fch(A, [`${k}/${d - k}`, `${d - k}/${d}`, `1/${d}`, `${k}/${d + 1}`, `${k}/${d - 1}`], k, d),
+        how: [`1Lを ${d}等分した 1めもりは 1/${d} L`, `水は その ${k}こ分`, `だから ${A} L`] };
+    }
+    if (kind === "bunbo") {                                // 分母と 分子
+      const d = r.range(3, 10), k = r.range(1, d - 1), bo = r.chance(0.5), A = String(bo ? d : k), wr = S([bo ? k : d, d - k, d + 1, k + 1, d + k].filter(x => x > 0));
+      if (r.chance(0.5)) return { q: `${k}/${d} の ${bo ? "分母" : "分子"}は？`, a: A, choices: ch(r, A, wr, nf(r, +A, { min: 1, max: 12 }), { loose: true }),
+        how: [`${k}/${d} の 下の 数が 分母、上の 数が 分子`, `${bo ? "分母" : "分子"}は ${A}`] };
+      const masu = r.chance(0.5);
+      return { q: `${masu ? "水の かさ" : "色を ぬった 長さ"}を 分数で 表すと、${bo ? "分母" : "分子"}は いくつ？`, a: A, picture: Z(masu ? { kind: "fmasu", d, ks: [k] } : { kind: "ftape", m: 1, d, k }), choices: ch(r, A, wr, nf(r, +A, { min: 1, max: 12 }), { loose: true }),
+        how: [`${masu ? "1L" : "1m"}を ${d}等分している → 分母は ${d}`, `その ${k}こ分 → 分子は ${k}`, `${k}/${d} ${masu ? "L" : "m"}`] };
+    }
+    if (kind === "line") {                                 // 数直線（1を こえる 分数も）
+      for (;;) {
+        const two = r.chance(0.5), d = two ? r.range(3, 6) : r.range(3, 10), mx = two ? 2 : 1, k = r.range(1, mx * d - 1);
+        if (k % d === 0) continue;
+        const A = `${k}/${d}`;
+        return { q: "↑の めもりが 表す 分数は？", a: A, picture: Z({ kind: "fline", max: mx, d, at: [k] }), choices: fch(A, [`${k}/${mx * d}`, `${k}/${d + 1}`, `${k + 1}/${d}`, `${Math.max(1, k - 1)}/${d}`, `${k % d}/${d}`], k, d),
+          how: [`0と 1の あいだを ${d}等分 → 1めもりは 1/${d}`, `0から ${k}めもり`, `だから ${A}`] };
+      }
+    }
+    if (kind === "moto") {                                 // もとの 大きさ（2mの テープ）
+      for (;;) {
+        const d = r.range(2, 5), k = r.range(1, 2 * d - 1);
+        if (k % d === 0) continue;
+        const A = `${k}/${d}`;
+        return { q: "色を ぬった ところの 長さは 何m？", a: A, picture: Z({ kind: "ftape", m: 2, d, k }), choices: fch(A, [`${k}/${2 * d}`, `${k}/${d + 1}`, `${k + 1}/${d}`, `${Math.max(1, k - 1)}/${d}`], k, d),
+          how: ["もとに するのは 2mでは なく 1m", `1mを ${d}等分した 1こ分は 1/${d} m`, `その ${k}こ分で ${A} m`] };
+      }
+    }
+    if (kind === "shosu") {                                // 分数と 小数（分母 10）
+      const t = r.int(3), k = r.range(1, 19);
+      if (k === 10) return g.bunsuZu3(r, p);
+      const D = dec(k, 1);
+      if (t === 0) return { q: `${k}/10 を 小数で 表すと？`, a: D, ans: "dec", picture: { kind: "fline", max: 2, d: 10, at: [k], dec: true }, choices: ch(r, D, [String(k), dec(k + 1, 1), dec(Math.max(1, k - 1), 1), dec(k * 10, 1), `1.${k}`].filter(x => x !== D && +x > 0), nf(r, k, { min: 1, max: 99, fmt: x => dec(x, 1) }), { loose: true }),
+        how: ["1/10 と 0.1 は 同じ 大きさ", `${k}/10 は 0.1が ${k}こ`, `だから ${D}`] };
+      if (t === 1) { const A = `${k}/10`;
+        return { q: `${D} を 分数で 表すと？`, a: A, picture: { kind: "fline", max: 2, d: 10, at: [k], dec: true }, choices: fch(A, [`${k}/100`, `1/${k + 1}`, `${k + 1}/10`, `${Math.max(1, k - 1)}/10`], k, 10),
+          how: ["0.1 は 1/10 と 同じ", `${D} は 0.1が ${k}こ`, `だから ${A}`] }; }
+      const set = new Set([k]); while (set.size < 4) { const x = r.range(1, 19); if (x !== 10) set.add(x); }
+      const L = r.shuffle([...set]), big = r.chance(0.5), x = big ? Math.max(...L) : Math.min(...L), fm = v => r.chance(0.5) ? `${v}/10` : dec(v, 1);
+      const shown = L.map(v => v === k ? `${k}/10` : fm(v)); if (shown.every(c => c.includes("/"))) shown[L.findIndex(v => v !== k)] = dec(L.find(v => v !== k), 1);
+      return { q: `いちばん ${big ? "大きい" : "小さい"} 数は？`, a: shown[L.indexOf(x)], ans: "choice4", choices: shown, picture: { kind: "fline", max: 2, d: 10, at: [], dec: true },
+        how: ["分数も 小数も 0.1（1/10）の いくつ分に そろえる", `いちばん ${big ? "大きい" : "小さい"}のは 0.1が ${x}こ`] };
+    }
+    // tashi：図で たし算・ひき算（同じ 分母）
+    for (;;) {
+      const t = r.int(3), d = r.range(3, 10);
+      if (t === 0) { const a = r.range(1, d - 2), b = r.range(1, d - 1 - a), n = a + b, A = `${n}/${d}`;
+        const pic = r.chance(0.5) ? { kind: "fmasu", d, ks: [a, b], op: "+" } : { kind: "ftape", m: 1, d, k: a, k2: b };
+        return { q: `${a}/${d} + ${b}/${d}`, a: A, picture: pic, choices: fch(A, [`${n}/${d + d}`, `${n}/${d * 2}`, `${a * b}/${d}`, `${n + 1}/${d}`], n, d),
+          how: [`1/${d}の いくつ分で 考える`, `${a}こ ＋ ${b}こ ＝ ${n}こ`, `1/${d}が ${n}こで ${A}`] }; }
+      if (t === 1) { const a = r.range(2, d - 1), b = r.range(1, a - 1), n = a - b, A = `${n}/${d}`;
+        return { q: `${a}/${d} − ${b}/${d}`, a: A, picture: { kind: "ftape", m: 1, d, k: a, x: b }, choices: fch(A, [`${n}/0`, `${a + b}/${d}`, `${n + 1}/${d}`, `${Math.max(1, n - 1)}/${d}`, `${n}/${d - b}`], n, d),
+          how: [`1/${d}の いくつ分で 考える`, `${a}こ − ${b}こ ＝ ${n}こ`, `1/${d}が ${n}こで ${A}`] }; }
+      const b = r.range(1, d - 1), n = d - b, A = `${n}/${d}`;
+      return { q: `1 − ${b}/${d}`, a: A, picture: { kind: "ftape", m: 1, d, k: d, x: b }, choices: fch(A, [`${b}/${d}`, `${n}/${d - 1}`, `${Math.max(1, b - 1)}/${d}`, `${n + 1}/${d}`], n, d),
+        how: [`1 は ${d}/${d}`, `${d}こ − ${b}こ ＝ ${n}こ`, `1/${d}が ${n}こで ${A}`] };
+    }
+  };
 })(window.MH_GEN);

@@ -374,6 +374,18 @@ window.MH_UNITS = (function () {
   U3("m3-dec-seisu", "A", "小数", "整数と 小数の たし算・ひき算", "shosu3d", { kind: "seisu", loose: true }, "小数", 143, 20, "A(5)イ 小数の加減（整数との計算）", "3 − 0.4 は、3 を 3.0 と 考えて 2.6。\n1.4 ＋ 0.6 ＝ 2.0 は 2 と かくよ。");
   U3("m3-frac-kurabe", "A", "分数", "分数の 大小（同じ 分母）", "bunsu3d", { kind: "kurabe", loose: true }, "分数", 2, 10, "A(6)ア 分数の大小", "分母が 同じなら、分子が 大きい ほうが 大きい。\n3/7 より 5/7 の ほうが 大きい。");
   U3("m3-frac-1hiku", "A", "分数", "1から ひく 分数", "bunsu3d", { kind: "1hiku", loose: true }, "分数", 3, 10, "A(6)イ 同分母分数の減法（1−分数）", "1 を 分母と 同じ 数の 分数に するよ。\n1 − 2/5 は 5/5 − 2/5 ＝ 3/5。");
+  /* 3年 分数を 図で（2026-12-09 ユーザー：教科書の 流れに 合う 図の 小単元）。zu:true は 図が ないと とけない（先生の 部屋の 単元えらびには 出さない） */
+  const UZ = (id, kind, title, step, ex, item, zu) => U3(id, "A", item || "分数", title, "bunsuZu3", { kind, loose: true, zu: zu !== false }, "分数", step, 20, "A(6)ア 分数の意味・表し方（図）", ex);
+  UZ("m3-frac-zu-hitotsu", "hitotsu", "1mを 等分した 1こ分", 1, "1mを 3つに 同じ 長さに 分けた 1こ分は 1/3 m。\n「さんぶんの いち メートル」と 読むよ。");
+  UZ("m3-frac-zu-ikutsu", "ikutsu", "テープの 長さを 分数で", 1, "1mを 5等分した 1こ分は 1/5 m。\nその 3こ分だから 3/5 m。");
+  UZ("m3-frac-zu-nuru", "nuru", "分数の 長さの テープを えらぶ", 1, "点線から 点線までが 1m。\n1mを 何等分して、何こ ぬったかを 見よう。");
+  UZ("m3-frac-zu-masu", "masu", "水の かさを 分数で", 1, "1Lを 4等分した 1めもりは 1/4 L。\n水が 3めもりなら 3/4 L。");
+  UZ("m3-frac-zu-bunbo", "bunbo", "分母と 分子", 1, "3/4 の 下の 4が 分母、上の 3が 分子。\n分母は 何等分したか、分子は 何こ分かを 表すよ。", null, false);
+  UZ("m3-frac-zu-line", "line", "数直線の 分数", 1, "0と 1の あいだを 5等分すると 1めもりは 1/5。\n1を こえても、6めもりなら 6/5。");
+  UZ("m3-frac-zu-moto", "moto", "もとの 大きさ（2mの テープ）", 1, "もとに するのは いつも 1m。\n1mを 4等分した 3こ分なら 3/4 m、5こ分なら 5/4 m。");
+  UZ("m3-frac-zu-shosu", "shosu", "分数と 小数", 1, "1/10 と 0.1 は 同じ 大きさ。\n7/10 は 0.1が 7こで 0.7。", null, false);
+  UZ("m3-frac-zu-tashi", "tashi", "図で 考える たし算・ひき算", 3, "2/5 + 1/5 は、1/5が 2こと 1こで 3こ。\nだから 3/5。", null, false);
+  UZ("m3-frac-zu-matome", "matome", "分数の たしかめ（図）", 3, "テープ・ます・数直線、どれも\n1を 何等分した 何こ分かを 見よう。");
   U3("m3-graph-memori", "D", "表とグラフ", "1めもりの 大きさ", "graph3d", { kind: "memori", loose: true }, "ぼうグラフ", 1, 50, "D(1)ア 棒グラフの目盛り", "0から いくつまでを いくつに 分けたかを 見るよ。\n0から 10を 5つに 分けると 1めもりは 2。");
   U3("m3-graph-yomu", "D", "表とグラフ", "ぼうグラフを よむ", "graph3d", { kind: "yomu", loose: true }, "ぼうグラフ", 2, 120, "D(1)ア 棒グラフの読み", "1めもりの 大きさ × めもりの 数。\n1めもり 5人で 7めもりなら 35人。");
   U3("m3-graph-kaku", "D", "表とグラフ", "ぼうグラフに かく（何めもり）", "graph3d", { kind: "kaku", loose: true }, "ぼうグラフ", 3, 120, "D(1)ア 棒グラフのかき方", "あらわしたい 数 ÷ 1めもりの 大きさ。\n1めもり 2本で 16本なら 8めもり。");
@@ -553,8 +565,9 @@ window.MH_UNITS = (function () {
       const cnt = base + (bonus.has(i) ? 1 : 0), seen = new Set();
       for (let k = 0; k < cnt; k++) {
         let it;
-        for (let t = 0; t < 30; t++) { it = make(u, `${seed}|${u.id}|${k}|${t}`); if (!seen.has(it.q + (it.stem || ""))) break; }
-        seen.add(it.q + (it.stem || "")); out.push(it);
+        const key = x => x.q + (x.stem || "") + (x.picture ? JSON.stringify(x.picture) : "");      // 図の 問題は 文が 同じでも 図が ちがえば べつの 問題
+        for (let t = 0; t < 30; t++) { it = make(u, `${seed}|${u.id}|${k}|${t}`); if (!seen.has(key(it))) break; }
+        seen.add(key(it)); out.push(it);
       }
     });
     return mix === false ? out : R.shuffle(out);
