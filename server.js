@@ -227,7 +227,7 @@ function leader(room, me) {
 function buildGame(b) {
   const own = b.mode !== "m100" && (b.mode === "quiz" || b.game === "mine");       // 先生のもんだいを使う部屋（100マス はっぴょうは 問題を使わない）
   if (!MODES.includes(b.mode) || !(own || GAMES.includes(b.game) || b.mode === "m100")) return [400, { error: "設定が正しくありません" }];
-  const g = Math.min(6, Math.max(1, b.g | 0)), t = b.mode === "rocket" ? 300 : Math.min(300, Math.max(60, b.t | 0));
+  const g = Math.min(6, Math.max(1, b.g | 0)), t = b.mode === "rocket" ? 300 : Math.min(600, Math.max(60, b.t | 0));
   const rule = RULES.includes(b.rule) ? b.rule : "normal";
   const o = { mode: b.mode, game: b.mode === "quiz" ? "quiz" : b.mode === "m100" ? "calc" : b.game, g, t, rule, gt: "", set: null, qz: null, co: null, nh: b.nh === 0 ? 0 : 1 };      // nh：1＝児童の結果画面にひろば（どんぐり）を出さない（初期値）／0＝出す
   if (own) {
