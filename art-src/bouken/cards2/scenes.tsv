@@ -55,5 +55,24 @@ c056	kenshi	むちゃな とっしん	7 ダメージ。山ふだに ぼんやり
 c057	kenshi	きずの ちから	ふだで げんきが へるたび こうげき +1	every little scrape making him stronger, a growing golden glow around his small bandages, determined face
 c058	kenshi	なんども きたえる つるぎ	12 ダメージ。何回でも きたえられる	at a little blacksmith's anvil, hammering and sharpening his wooden sword again and again, sparks flying, the sword glowing brighter
 c059	mamorite	ひとやすみの いき	こうげき いがいを ぜんぶ けす。1まいごとに たて 5	taking a calm deep breath sitting on a rock, cards floating away as sparkles that turn into a soft shield glow around her
+c060	mahou	あかい ひらめき	ほしの ちから +2。1回きり	a bright red flash of inspiration bursting from her magic staff, two stars of power appearing, excited face
+c061	mamorite	ばんけん	たて 5。この ふだが きえると ほしの ちから +2	a loyal guard dog statue made of light standing beside her shield, the guard dog glowing, watchful stance
+c063	kenshi	しょうげきは	ぜんいんに へなへな 3、すきだらけ 3。1回きり	shouting a big shockwave that ripples outward in rings, all the fog creatures getting dizzy and wobbly
+c064	mamorite	かるく うけながし	たて 8。1まい 引く	lightly deflecting a fog creature's bump with her shield, a graceful sidestep, a card in her free hand
+c065	kenshi	すきを みぬく	こうげきの よこくなら こうげき +3	spotting a fog creature winding up to attack, a glint in his eye, finding the weak spot, an exclamation sparkle
+c067	kenshi	ぐるぐる つるぎ	だれかに 3 ダメージを 3回	spinning around three times with his wooden sword, swirling slash trails, a fog creature tumbling
+c068	kenshi	かみなりの ひびき	ぜんいんに 4 ダメージ。すきだらけ 1	slamming his wooden sword on the ground making a booming thunder echo shockwave over all the fog creatures, lightning sparkles
+c069	tanken	ふんばり	たて 7。手もとの どれか 1まいが きえる	bracing himself with both feet planted firmly, holding his ground against a strong wind of fog, gritting teeth
+c070	kenshi	二れんうち	5 ダメージを 2回	two quick swings of his wooden sword in a row, double slash marks crossing, energetic face
+c071	kenshi	つきあげ	13 ダメージ。へなへな 1。すきだらけ 1	an upward rising swing of his wooden sword launching a fog creature into the air, uppercut slash trail
+c072	mahou	ときのこえ	1まい 引く。手もとの 1まいを 山ふだの 上へ。1回きり	raising a battle cry with her staff high, a card flipping back onto the top of the deck, rallying pose
+c073	kenshi	うずまきの 風	ぜんいんに 5 ダメージを X回	spinning his wooden sword to create a big swirling whirlwind that spins all the fog creatures around
+c074	tanken	むぼうな 一げき	12 ダメージ。山ふだに きず 1まい	a wild reckless overhead swing with his tool, a little scrape on his knee, fog creature knocked back
+c075	kenshi	ちりぢりの かぜ	ふだを 出すたび ぜんいんに 1 ダメージ	scattered winds swirling around him, every move sending small gusts at all the fog creatures, leaves blowing
+c076	kenshi	とぎすました はもの	こがたなの ダメージ +4	sharpening a little wooden throwing dart on a whetstone until it gleams, sparkle on the tip
+c077	mahou	とんぼがえり	3まい 引く。1まい すてる	doing a quick backflip somersault, three cards flying into her hands and one card fluttering away
+c078	mahou	ひらめきの いき	ほしの ちから +1。2まい 引く。1回きり	taking a deep breath of inspiration, a bright star of power and two cards appearing in a sparkle around her
+c079	mamorite	のこりかげ	ふだを 出すたび たて 1	leaving glowing afterimage shadows behind her as she moves, each one leaving a little shield sparkle
+c080	common	ほしの びんづくり	ほしの びんを 1つ もらう。1回きり	a little glass star potion bottle being made on a wooden table with a funnel and a glowing star liquid, sparkles
 dosshiri	kenshi	どっしり たたき	8 ダメージ。すきだらけ 2	slamming his wooden sword down heavily onto a fog creature with a big thud, a dust cloud and a wobbly dazed fog creature
 mamori	common	しっかり まもり	たて 5	a sturdy round wooden shield with a star emblem standing upright, a soft blue protective glow and sparkles around it
