@@ -15,7 +15,7 @@
     { id: "mamorite", name: "ほしの まもりて", text: "たてを かさねて はねかえす", art: "bigshield" },
     { id: "mahou", name: "ほしの まほうつかい", text: "ほしだまを よんで はなつ", art: "stars" },
     { id: "tanken", name: "ほしの たんけんか", text: "ふだを けして 力に かえる", art: "lamp" },
-    { id: "tsurugi", name: "ほしの つるぎつかい", text: "きらめきで つるぎを みがく", art: "sword" },
+    { id: "tsurugi", name: "ほしの かじや", text: "きらめきで つるぎを みがく", art: "sword" },
     { id: "yumi", name: "ほしの ゆみつかい", text: "矢を うって ぬいて また うつ", art: "arrow" },
     { id: "otomo", name: "ほしの おともつかい", text: "ポコと いっしょに たたかう", art: "poko" },
   ];

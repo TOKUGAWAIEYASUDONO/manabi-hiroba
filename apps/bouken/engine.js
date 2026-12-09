@@ -371,7 +371,7 @@
     if (b.cap1[c.uid] && v > 1) v = 1;
     return Math.max(0, v);
   }
-  /* きらめき（ほしの つるぎつかい）：ためて つかう 2つめの ちから。番が おわっても のこる */
+  /* きらめき（ほしの かじや）：ためて つかう 2つめの ちから。番が おわっても のこる */
   function gainKira(run, b, n, ev) { if (!(n > 0)) return; b.kira += n; b.kiraGot += n; ev.push({ t: "kira", n }); if (b.pow.kiraBoom) for (const e of alive(b)) hitEnemy(run, b, e, b.pow.kiraBoom, ev, true); }
   function useKira(run, b, n, ev) { if (!(n > 0)) return; b.kira -= n; ev.push({ t: "kira", n: -n }); if (b.pow.kiraShield) gainBlock(b, b.pow.kiraShield * n, ev); if (b.pow.kiraBoom) for (const e of alive(b)) hitEnemy(run, b, e, b.pow.kiraBoom, ev, true); }
   /* ポコ（ほしの おともつかい）：おとも。じぶんの げんきを もち、たてを こえた ダメージを かわりに うける */
