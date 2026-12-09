@@ -32,6 +32,16 @@ for (const picture of [{kind:'tapes',blue:5,red:3},{kind:'cups',blue:4,red:7},{k
   assert.ok(walk(art).length>3);
 }
 assert.equal(view.pictureSVG({kind:'unknown'},doc),null);
+// 3年 分数の 図（2026-12-09）：テープ・くらべる テープ・ます・数直線。紙の 上（light）でも 出る
+for (const picture of [{kind:'ftape',m:1,d:5,k:3},{kind:'ftape',m:2,d:4,k:7},{kind:'ftape',m:1,d:6,k:2,k2:3},{kind:'ftape',m:1,d:5,k:5,x:2},{kind:'ftapes',rows:[{n:5,len:1,k:2},{n:5,len:'3/4',k:2},{n:6,len:1,k:2},{n:5,len:1,k:3}]},{kind:'fmasu',d:4,ks:[3]},{kind:'fmasu',d:10,ks:[3,2],op:'+'},{kind:'fline',max:2,d:5,at:[7]},{kind:'fline',max:2,d:10,at:[13],dec:true}]) {
+  for (const light of [false,true]) {
+    const art=view.pictureSVG(picture,doc,{light});
+    assert.equal(art.tagName,'svg'); assert.ok(art.getAttribute('aria-label'));
+    assert.equal(art.getAttribute('class'),light?'fzu zlight':'fzu');
+    assert.ok(walk(art).length>8);
+  }
+}
+assert.match(view.css,/\.fzu\.zlight \.zl\{stroke:/);
 // Generate 1,000 questions in the same two templates as sansu-12.js.
 for(let i=0;i<1000;i++) {
   const h=i%12+1, fine=i%2===1, mark=fine ? (Math.floor(i/2)%11+1) : (Math.floor(i/2)%2 ? 6 : 12);

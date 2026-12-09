@@ -2846,6 +2846,9 @@ html[data-fit="3"] #app .play.pg>.sdc{flex-wrap:nowrap;padding:0 10px;margin-bot
 .tlcap{margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--chalk);max-width:30em}
 .tllcm{margin-top:6px}
 .tl-nolcm .tl-lcm{display:none}
+.worksheet svg.fzu{max-width:320px}
+#qpic svg.fzu{padding:8px 22px 0;box-sizing:border-box}.play.pg.padmode:has(#qpic:not(:empty)) .q #qpic:has(svg.fzu){width:100%;align-self:stretch}.play.pg.padmode:has(#qpic:not(:empty)) .q #qpic svg.fzu{width:100%;max-width:580px;height:auto;max-height:34dvh}      /* テンキーの 時も 図を 小さく しすぎない */      /* 黒板の すみの きらきらと かさならない */
+#mmain .q.hasPic svg.fzu,.exq .q svg.fzu{max-height:min(26dvh,200px);width:auto;max-width:100%;margin:0 auto 6px}#mmain .q.hasPic .big{font-size:clamp(20px,2.6vw,30px);line-height:1.35}      /* バトル・たんけんの 図の 問題 */
 .tlk{border-collapse:collapse;margin:6px auto 2px;font-variant-numeric:tabular-nums}
 .tlk th{font-size:12px;font-weight:700;color:var(--chalk);padding:2px 3px;border-bottom:2px solid rgba(255,255,255,.7);line-height:1.2;vertical-align:bottom}
 .tlk td{min-width:30px;height:38px;font-size:24px;font-weight:800;color:#f6d55c;border:1px solid rgba(255,255,255,.35);padding:0 2px}
@@ -3485,11 +3488,11 @@ body[data-v="home"] #hRec{display:none}
 <script src="data/calc.js?v=68d3ad60"></script>
 <script src="data/choices.js?v=6181c790"></script>
 <script src="data/quizlib.js?v=b43d5f5f"></script>
-<script src="data/mathview.js?v=cdf1f036"></script>
+<script src="data/mathview.js?v=2afad680"></script>
 <script src="data/ngwords.js?v=8e481828"></script>
 <script src="data/cooplib.js?v=57383e39"></script>
 <!-- 単元ごとの問題の型（単元から出題） -->
-<script src="data/gen/core.js?v=78c781ba"></script>
+<script src="data/gen/core.js?v=44ddc8ad"></script>
 <script>window.RIKA_PUBLIC=true;</script>
 <script>window.BOSS_STAGE_PUBLIC=true;       // ひとりで ボスバトルの ステージ版（ステージ・ざこ・ひっさつわざ・ずかん）：false の あいだは 公開ページでは 今までの ボスバトル。手もと（localhost）では 出る。ひろばの 公開と いっしょに true に する</script>
 <script>window.TANKEN_PUBLIC=false;      // ひろばの「たんけん」と チケット：中身が まだ きまって いないので、true に するまで どこにも 出さない（手もとでも 出さない。2026-11-28 ユーザー決定）</script>
@@ -3497,18 +3500,18 @@ body[data-v="home"] #hRec{display:none}
 <script>if(window.RIKA_PUBLIC) document.write('<script src="data/gen/rika.js?v=face161e"><\/script>');</script>
 <script src="data/gen/other.js?v=0a3ecac9"></script>
 <script src="data/gen/sansu-12.js?v=6804d0aa"></script>
-<script src="data/gen/sansu-34.js?v=e3693340"></script>
+<script src="data/gen/sansu-34.js?v=6f449214"></script>
 <script src="data/gen/sansu-56.js?v=a59a9cba"></script>
 <script src="data/gen/textbook-extra.js?v=a71e349b"></script>
 <script src="data/gen/bunsho.js?v=816e2a4c"></script>
-<script src="data/units.js?v=89994373"></script>
+<script src="data/units.js?v=6d5528bc"></script>
 <script src="data/sansu-items.js?v=54e3fedb"></script>
 <script src="data/tools-viz.js?v=0582ba52"></script>
 <script src="data/learnhelp.js?v=062f8140"></script>
-<script src="data/nekko.js?v=626823b1"></script><!-- ねっこの たんげん（もとに なる 単元へ あんない。表と えらびかた） --><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
+<script src="data/nekko.js?v=d5a2957a"></script><!-- ねっこの たんげん（もとに なる 単元へ あんない。表と えらびかた） --><!-- まなびの たすけ（はやすぎる まちがい・あとで もう一度・とき方・つまずき） -->
 <script src="data/statlib.js?v=d9dababa"></script><!-- 回答スピードの あつまり（名前なしの 数字だけ。ON・先生の オフは data/statlib.js） -->
 <script src="data/classlib.js?v=dae716eb"></script><!-- クラスの とっくんランキング（じゅんびちゅう。PUBLIC は data/classlib.js） -->
-<script src="data/collection.js?v=130496b6"></script>
+<script src="data/collection.js?v=29197ebe"></script>
 <script src="data/masu100.js?v=a19d68e5"></script>
 <script>
 /* ================= 画面の文言（1つの表） =================
@@ -5385,7 +5388,7 @@ function boxValid(it){
   if(it.ans!=="choice4"&&!it.choices.length&&it.unit!=="") return false;
   try{ return JSON.stringify(it).length<=4000; }catch(e){ return false; }
 }
-const boxKey=it=>(it.unit||"c")+"|"+it.q+"|"+(it.stem||"");
+const boxKey=it=>(it.unit||"c")+"|"+it.q+"|"+(it.stem||"")+(it.picture&&it.picture.zu?"|"+JSON.stringify(it.picture):"");      // 図の 問題は 図ごとに べつ
 function boxClean(v){
   if(!Array.isArray(v)) return [];
   const seen=new Set(), out=[];
@@ -6606,7 +6609,7 @@ function exDraw(msgKey){
     :`<p class="note" style="text-align:center" role="status">${T(msgKey||"col.ex.tap")}</p>`;
   root.innerHTML=`<div class="topbar"><button class="back" onclick="go('#hiroba')">${BK()}</button><b>${T("col.ex.t")}</b><span></span></div><div class="exmap" role="group" aria-label="${esc(T("col.ex.t"))}">${cells}</div>${panel}`;
   root.querySelectorAll(".xt[data-x]").forEach(b=>b.onclick=()=>exTap(+b.dataset.x,+b.dataset.y));
-  if(q){ $("#exqq").textContent=q.c.q; $("#exqs").textContent=q.c.small; root.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>exPick(b)); }
+  if(q){ $("#exqq").textContent=q.c.q; $("#exqs").textContent=q.c.small; if(q.c.picture){ const art=MH_MATHVIEW.pictureSVG(q.c.picture,document,{light:true}); if(art) $("#exqq").before(art); } root.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>exPick(b)); }
 }
 function exPath(tx,ty,thru){      // 近道（とびら）は ふつう 目的地のときだけ（thru なら 通りぬけも考える）。とじた・かべは 通れない
   const E=EX, key=(x,y)=>x+","+y, from=key(...E.pos), prev={[from]:null}, qu=[E.pos];
@@ -6967,8 +6970,8 @@ function renderTeacher(q){
     if(has("#nm",sv.nm)&&(sv.nm!=="quiz"||qsets.length)) $("#nm").value=sv.nm;
     if(has("#ng",sv.ng)) $("#ng").value=sv.ng;
     fillG("#ng","#ngr"); if(has("#ngr",sv.ngr)) $("#ngr").value=sv.ngr; if(has("#nstg",sv.nstg)) $("#nstg").value=sv.nstg; setRule(); }
-  let roomSelected=unitPicker($("#roomUnits"),+$("#ngr").value);
-  $("#ngr").onchange=()=>{ setRule(); remember(); roomSelected=unitPicker($("#roomUnits"),+$("#ngr").value); };
+  let roomSelected=unitPicker($("#roomUnits"),+$("#ngr").value,null,{noZu:true});
+  $("#ngr").onchange=()=>{ setRule(); remember(); roomSelected=unitPicker($("#roomUnits"),+$("#ngr").value,null,{noZu:true}); };
   $("#nstg").onchange=remember;
   const syncMode=()=>{ const quiz=$("#nm").value==="quiz", rk=$("#nm").value==="rocket", m1=$("#nm").value==="m100";
     $("#ntl").classList.toggle("hidden",quiz||rk||m1); $("#nsl").classList.toggle("hidden",!rk);
@@ -6984,7 +6987,7 @@ function renderTeacher(q){
   const roomFromForm=()=>{ const mode=$("#nm").value, gv=$("#ng").value, base={mode,g:+$("#ngr").value,t:+$("#nt").value,rule:ruleOf($("#nr").value),nm:$("#nmm").value==="input"?"input":"auto",nh:$("#nnh").checked?1:0,ns:$("#nm").value==="rocket"&&$("#nstg").value==="3"?3:5};
     if(mode==="m100") return {...base,rule:"normal",game:"calc"};      // 100マス はっぴょう：問題は使わない
     if((mode==="chest"||mode==="race"||mode==="boss"||mode==="jin"||mode==="rocket")&&roomSelected().length){      // ロケットも 単元を 使う（2026-11-26：えらんでも 計算スプリントに なっていた）
-      const ids=roomSelected(), qs=unitModeQuestions(ids).map(q=>({t:"mc",q:q.q,ch:q.ch,ok:[q.ch.indexOf(q.a)],sec:20,pt:"normal"}));
+      const ids=roomSelected(), qs=unitModeQuestions(ids,true).map(q=>({t:"mc",q:q.q,ch:q.ch,ok:[q.ch.indexOf(q.a)],sec:20,pt:"normal"}));
       return {...base,game:"mine",gt:"単元《たんげん》："+ids.map(id=>UBY[id].title).join("・"),qs,unitIds:ids};
     }
     if(gv.startsWith("set:")){ const st=qsFind(gv.slice(4)); if(!st) throw new Error("セットが見つかりません");
@@ -7350,6 +7353,7 @@ function showQ(){
   $("#mmain").innerHTML=`${M.sb?"":chgHtml()}<div class="q"><div class="big${M.cur.hissan?"":qLong(M.cur.q)}">${M.cur.rich?"":M.cur.hissan?renderHissan(M.cur.hissan).outerHTML:esc(M.cur.q)}${spkBtn(M.x.id,M.cur.q)}</div><div class="small">${esc(M.cur.small||"")}</div></div>
     <div class="fb" id="fb" aria-live="polite"></div>
     <div class="choices">${M.cur.ch.map((c,i)=>`<button class="choice ${cls[i]}" data-c="${esc(c)}"><span class="kh" aria-hidden="true">${i+1}</span>${M.cur.rich?"":chLabel(c,M.cur)}</button>`).join("")}</div>`;
+  if(M.cur.picture){ const art=MH_MATHVIEW.pictureSVG(M.cur.picture,document,{light:true}), q=$("#mmain .q"); if(art&&q){ q.classList.add("hasPic"); q.prepend(art); } }      // 図の 問題（3年 分数の 図など）
   $("#mmain").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>mPick(b));
   mineFill();
 }
@@ -10606,7 +10610,7 @@ async function hostAgain(){ const a=roomArgs(HOST); await api("next",{...a,code:
 function roomArgs(H){
   const s=hostPlain(H);
   if(s.setId){ const st=qsFind(s.setId), f=st&&qsFinal(st); if(!f||!f.ok) throw new Error("もんだいのセットが見《み》つかりません（③のタブの ②「もんだいを つくる」で確認《かくにん》してください）"); s.qs=f.set.qs; s.gt=f.set.title; }
-  if(s.unitIds.length){ const ids=s.unitIds.filter(id=>UBY[id]).slice(0,UMAX); s.qs=unitModeQuestions(ids).map(q=>({t:"mc",q:q.q,ch:q.ch,ok:[q.ch.indexOf(q.a)],sec:20,pt:"normal"})); }
+  if(s.unitIds.length){ const ids=s.unitIds.filter(id=>UBY[id]).slice(0,UMAX); s.qs=unitModeQuestions(ids,true).map(q=>({t:"mc",q:q.q,ch:q.ch,ok:[q.ch.indexOf(q.a)],sec:20,pt:"normal"})); }
   return s;
 }
 
@@ -10678,7 +10682,7 @@ function unitPicker(root,grade,onChange,opt){
   let subject=fixed?opt.subj:"sansu", filter=easy?grade:gradeOf(subject); let setsOpen=false, gradesOpen=!fixed||!filter;
   const setLabel=t=>{ const m=String(t).match(/^(.*?)(（[^（）]*）)$/); return m?[h("span",{text:m[1]}),h("span",{class:"nw",text:m[2]})]:[h("span",{text:t})]; };      // 「（4〜6年）」は 1行のまま
   const draw=()=>{
-    const pool=UREADY.filter(u=>u.subj===subject&&(!easy||u.g===grade));
+    const pool=UREADY.filter(u=>u.subj===subject&&(!easy||u.g===grade)&&!(opt.noZu&&u.params&&u.params.zu));      // noZu：先生の 部屋では 図の 単元を 出さない
     const controls=h("div",{class:"upf"}), showCtl=!easy||(!fixed&&subjects.length>1);      // 教科を きめた 1・2年は 何も 出さない
     if(!fixed&&(!easy||subjects.length>1)) controls.append(h("div",{class:"pills subject-pills"},...subjects.map(s=>upill(SUBJ_JA[s],s===subject,()=>{subject=s;filter=easy?grade:gradeOf(s);draw();}))));
     if(!easy&&!gradesOpen) controls.append(h("button",{type:"button",class:"pill small ogbtn",text:T("ms.og"),onclick:()=>{gradesOpen=true;draw();}}));
@@ -10698,9 +10702,9 @@ function unitPicker(root,grade,onChange,opt){
   if(UNITS_OK) draw();
   return ()=>selected.slice();
 }
-function unitModeQuestions(ids){
-  const items=UN.unitPick(ids,40,uSeed(),true);
-  return items.map(it=>({q:(it.stem?it.stem+"　":"")+it.q,hissan:it.hissan,a:String(it.a),ch:it.choices.map(String),small:""}))
+function unitModeQuestions(ids,textOnly){      // textOnly：先生の 部屋（図を 送れない）。図が ないと とけない 問題（picture.zu）は 出さない
+  const items=UN.unitPick(ids,40,uSeed(),true).filter(it=>!(textOnly&&it.picture&&it.picture.zu));
+  return items.map(it=>({q:(it.stem?it.stem+"　":"")+it.q,hissan:it.hissan,picture:it.picture,a:String(it.a),ch:it.choices.map(String),small:""}))
     .filter(q=>q.ch.includes(q.a)&&q.ch.length>=2);
 }
 /* 単元カードを おした あと：「どれで あそぶ？」（いつもの・タイムアタック・サドンデス）。それぞれに ★と、つぎの ★の もらいかた。
@@ -10875,7 +10879,7 @@ function showWorksheet(ids,n=20){
   const close=()=>sheet.remove();
   sheet.append(h("div",{class:"worksheet-tools"},h("button",{type:"button",class:"btn sub",text:"とじる",onclick:close}),h("button",{type:"button",class:"btn",text:"印刷《いんさつ》する",onclick:()=>window.print()})),h("h1",{text:"計算《けいさん》プリント"}));
   const grid=h("div",{class:"worksheet-grid"});
-  items.forEach((it,i)=>{const q=h("div",{class:"worksheet-question"});showQuestion(q,it);grid.append(h("div",{class:"worksheet-item"},h("b",{text:`${i+1}. `}),q,h("div",{class:"worksheet-answer","aria-label":"答《こた》えを書《か》く欄《らん》"})));});
+  items.forEach((it,i)=>{const q=h("div",{class:"worksheet-question"});showQuestion(q,it);if(it.picture){ const art=MH_MATHVIEW.pictureSVG(it.picture,document,{light:true}); if(art) q.prepend(art); }grid.append(h("div",{class:"worksheet-item"},h("b",{text:`${i+1}. `}),q,h("div",{class:"worksheet-answer","aria-label":"答《こた》えを書《か》く欄《らん》"})));});
   sheet.append(grid);document.body.append(sheet);
 }
 function uCur(it,forceChoice){
