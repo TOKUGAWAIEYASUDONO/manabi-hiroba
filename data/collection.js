@@ -154,7 +154,7 @@
     /* 2026-12-04 ユーザー「きせかえや ほうしゅうを もっと ふやして。たんけんの やりこみ用に もう一段 上の レア度を」：38こ。r＝レア度を 決めて おく（5＝まぼろし。どんぐりでは 買えない）。
        un の 新しい しゅるい：["pd",n] あそんだ 日（S.pd）が n／["nka",st] まなびっこ ぜんいんが なかよしの すがた st／["sb",n] じぶんの まなびっこ（すがた）を n たい／
        ["cr",n] たんけんの n ステージで おうかん 3つ／["ra",n] 1つの 単元で n ステージの レアボスを おいはらう／["bk",…] ぼうけんたい（まだ つないで いない。見せない） */
-    { id: "h-hachi", s: "h", ch: "🎗️", im: "h-hachi", fit: [1.1, 0.5, 0, 0.93, 0.77], price: 3 }, { id: "h-nekomimi", s: "h", ch: "🐱", im: "h-nekomimi", fit: [1.0, 0.3, 0, 0.93, 0.85], price: 4 }, { id: "h-beret", s: "h", ch: "🧶", im: "h-beret", fit: [0.95, 0.2, -10, 0.93, 0.82], price: 5 },
+    { id: "h-hachi", s: "h", ch: "🎗️", im: "h-hachi", fit: [1.1, 0.5, 0, 0.93, 0.77], price: 3 }, { id: "h-nekomimi", s: "h", ch: "🐱", im: "h-nekomimi", fit: [1.1, 0.3, 0, 0.93, 0.86], price: 4 }, { id: "h-beret", s: "h", ch: "🧶", im: "h-beret", fit: [0.95, 0.2, -10, 0.93, 0.82], price: 5 },
     { id: "h-tanken", s: "h", ch: "🤠", im: "h-tanken", fit: [1.15, 0.28, -4, 0.93, 0.8], price: 7 }, { id: "h-kaizoku", s: "h", ch: "⚓", im: "h-kaizoku", fit: [1.2, 0.25, -4, 0.93, 0.75], price: 9 }, { id: "h-majo", s: "h", ch: "🧙", im: "h-majo", fit: [1.3, 0.28, -6, 0.93, 0.86], price: 12 }, { id: "h-knight", s: "h", ch: "🛡️", im: "h-knight", fit: [1.05, 0.32, -4, 0.83, 0.96], price: 20 },
     { id: "p-jouro", s: "p", ch: "🚿", im: "p-jouro", price: 4 }, { id: "p-ami", s: "p", ch: "🦋", im: "p-ami", price: 5 }, { id: "p-fusen", s: "p", ch: "🎈", im: "p-fusen", price: 6 }, { id: "p-kasa", s: "p", ch: "☂️", im: "p-kasa", price: 6 },
     { id: "p-tsuri", s: "p", ch: "🎣", im: "p-tsuri", price: 8 }, { id: "p-lantern", s: "p", ch: "🏮", im: "p-lantern", price: 10 }, { id: "p-tsue", s: "p", ch: "✨", im: "p-tsue", price: 15 },
@@ -165,7 +165,7 @@
     { id: "h-st500", s: "h", ch: "🏵️", im: "h-st500", fit: [1.1, 0.2, 0, 0.93, 0.8], un: ["st", 500], r: 4 }, { id: "b-st1000", s: "b", ch: "🌌", im: "b-st1000", un: ["st", 1000], r: 5, bg: ["#141737", "#2f6f73", "#7b5fb0"] },
     { id: "t-pd30", s: "t", ch: "📅", im: "t-pd30", un: ["pd", 30], r: 2 }, { id: "h-pd100", s: "h", ch: "🌰", im: "h-pd100", fit: [1.1, 0.27, -4, 0.93, 0.91], un: ["pd", 100], r: 3 }, { id: "t-pd200", s: "t", ch: "🏝️", im: "t-pd200", un: ["pd", 200], r: 4 },
     { id: "b-nka", s: "b", ch: "🌷", im: "b-nka", un: ["nka", 2], r: 4, bg: ["#fff2f6", "#bfe6b0"] }, { id: "t-sb5", s: "t", ch: "🐾", im: "t-sb5", un: ["sb", 5], r: 2 },
-    { id: "t-crown", s: "t", ch: "👑", im: "t-crown", un: ["cr", 6], r: 4 }, { id: "p-rk25", s: "p", ch: "🥚", im: "p-rk25", un: ["rk", 25], r: 4 }, { id: "h-rk30", s: "h", ch: "🐲", im: "h-rk30", fit: [1.25, 0.3, 0, 0.93, 0.91], un: ["rk", 30], r: 4 },
+    { id: "t-crown", s: "t", ch: "👑", im: "t-crown", un: ["cr", 6], r: 4 }, { id: "p-rk25", s: "p", ch: "🥚", im: "p-rk25", un: ["rk", 25], r: 4 }, { id: "h-rk30", s: "h", ch: "🐲", im: "h-rk30", fit: [1.15, 0.3, 0, 0.93, 0.84], un: ["rk", 30], r: 4 },
     { id: "p-rk50", s: "p", ch: "☄️", im: "p-rk50", un: ["rk", 50], r: 5 }, { id: "t-rall", s: "t", ch: "🗺️", im: "t-rall", un: ["ra", 6], r: 5 },
     { id: "p-bk10", s: "p", ch: "💠", im: "p-bk10", un: ["bk", "f10"], r: 3 }, { id: "b-bk30", s: "b", ch: "🌇", im: "b-bk30", un: ["bk", "f30"], r: 4, bg: ["#ffcf8a", "#c0556e"] },
     { id: "h-bk50", s: "h", ch: "🌠", im: "h-bk50", fit: [0.95, 0.2, -4, 0.93, 0.89], un: ["bk", "f50"], r: 5 }, { id: "b-bkt3", s: "b", ch: "🌃", im: "b-bkt3", un: ["bk", "t3"], r: 5, bg: ["#0f1433", "#2a3a7a"] }
