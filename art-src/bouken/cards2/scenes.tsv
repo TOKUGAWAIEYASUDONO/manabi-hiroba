@@ -67,17 +67,37 @@ c188	kenshi	かおに ひとあて	3 ダメージ。こうげきの よこくな
 c189	mahou	ねつ にがし	ずっと きく ふだを 出すたび 1まい 引く	fanning herself with her hat as warm steam rises off her, a card floating into her hand
 c190	mahou	ごあいさつ ふだ	まいばん ふつうの ふだを 3まいから 1まい もらう	bowing politely and holding out a greeting card, three cards floating to choose from
 c191	mahou	うつし かがみ	たて 3。すて山の 1まいを 手もとへ。1回きり	holding a round magic mirror that reflects a glowing card back into her hand
+c192	mahou	ひかりの おおなみ	ぜんいんに 26 ダメージ。まりょく −3	unleashing a huge wave of white and yellow light that washes over all the fog blobs, her hat flying back
 c193	mamorite	とびのき ガード	たて 9	jumping back quickly and raising her shield, motion lines
+c194	mahou	ぐるぐる めぐり	まいばん さいしょの ほしだまが もう 1回 はたらく	a glowing star orb spinning around her in a loop path, leaving a circular trail
+c195	mahou	くりかえし べんきょう	まいばん 1まい 多く 引く	studying at a desk with stacks of books, a card popping out of a book, determined face
 c196	kenshi	たて とかし	てきの たてを 消す。10 ダメージ	(ChatGPT で 作成)
+c197	mahou	ほしの ごうか	24 ダメージ。ひかりだま 2こ	a gorgeous shower of big golden stars crashing down on a fog blob, two white light orbs above her
+c198	mahou	れんぞく はなち	つぎの ほしだまを X回 はなつ	firing a rapid stream of star orbs from her wand one after another in a long line
+c199	mahou	ちからいっぱい	2まい 引く。すて山に ひのこ	clenching both fists with full power, small fire sparks popping around her, two cards flying up
+c200	mahou	にじいろ だま	かみなりだま・こおりだま・よるだまを 1こずつ。1回きり	three orbs orbiting her: yellow with lightning, light blue with snowflake, purple with moon, rainbow trail
+c201	mahou	やりなおし ボタン	手もとと すて山を 山ふだに まぜる。4まい 引く。1回きり	pressing a big round red reset button with a cheerful face, cards swirling back into a deck
 c202	kenshi	はねかえり	9 ダメージ。つぎに 出す ふだは 山ふだの 上へ	(ChatGPT で 作成)
+c203	mahou	くりかえしの よび	つぎの ほしだまを はなち、同じ たまを よぶ	throwing a star orb and immediately summoning an identical one in her other hand, echo sparkles
+c204	mahou	ふだ かいしゅう	手もとの 1まいを けす。その コストの 数だけ ほしの ちから +	turning a card into sparkling dust that flows into her wand as star energy
 c205	mamorite	かたく まもる	たて 7 を X回	raising her shield again and again, several shield afterimages in a row
 c207	kenshi	ひっさく れんだ	7 ダメージを 2回	(ChatGPT で 作成)
+c208	mahou	ふるいに かける	7 ダメージ。4まい 引き、コスト 0 いがいを すてる	sifting cards through a big round sieve, some cards falling through, a small beam hitting a fog blob
+c209	mahou	さがしもの	山ふだから 1まい えらんで 手もとへ。1回きり	searching through a big pile of cards with a magnifying glass, finding the glowing one
 c210	mamorite	ねむりの なおし	たたかいの あと げんき +7	sleeping peacefully on a soft cloud with her shield as a pillow, little heart sparkles of healing
+c211	mahou	ざっと みる	3まい 引く	quickly flipping through a fan of cards with a happy glance, three cards flying up
 c212	mamorite	つみかさね	すて山の まい数だけ たて	standing on a tall stack of cards like a tower, shield raised
+c213	mahou	せいでんき	ダメージを うけたら かみなりだま 1こ	her hair puffed up with static electricity, tiny yellow lightning orb crackling beside her
 c214	mamorite	ゆげの かべ	たて 6。出すたび たてが 1 へる	a wall of warm steam rising in front of her and her shield, the steam slowly fading
+c215	mahou	あらしの まえぶれ	ずっと きく ふだを 出すたび かみなりだま 1こ	dark rolling storm clouds gathering in the sky behind her with small yellow lightning orbs appearing, she holds her hat
 c216	kenshi	ちかみち	15 ダメージ。出すたび コスト −1	(ChatGPT で 作成)
 c218	kenshi	たちわり	24 ダメージ。たおすと ほしの ちから +3	(ChatGPT で 作成)
 c219	kenshi	ひろがる ひかり	ぜんいんに 6 ダメージ。1まい 引く	(ChatGPT で 作成)
+c220	mahou	からっぽの いきおい	ほしの ちから +2。すて山に からっぽ	an empty glass bottle with a puff of air, a burst of star energy flying out to her
+c221	mahou	いなずま ばらまき	かみなりだまを X こ。1回きり	tossing handfuls of small yellow lightning orbs into the air like confetti
+c222	mahou	いなずま おとし	よんだ かみなりだま 1こごとに 7 ダメージ	a big bolt of lightning striking down from the sky onto a fog blob, yellow orbs around her wand
+c223	mahou	ざわざわ ひらめき	ずっと きく ふだを 3まいから 1まい もらう。この 番 コスト 0。1回きり	her hair rustling with excited idea sparkles, three cards floating to choose from
+c224	mahou	ぱちっ	かみなりだま 1こ	a small crackling static spark between her fingertips, a tiny yellow lightning orb
 c225	common	はじまりの たね	つぼみを 山ふだに。1回きり	a tiny glowing seed sprouting a flower bud on top of a stack of cards
 c226	common	せんいの うた	まいばん ひかりの いちげきを 手もとに	a music box playing glowing notes, a small sword made of light floating out of it
 c228	kenshi	ならびうち	7 ダメージを てきの 数だけ	(ChatGPT で 作成)
