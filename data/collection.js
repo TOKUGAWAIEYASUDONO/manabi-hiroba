@@ -151,7 +151,25 @@
     /* 2026-12-03：ねこじゃらし（ユーザー「もちものに 猫じゃらしを」）。絵文字が ないので 絵（im＝vendor/img/kz/〇〇.webp。ch は 絵が 出ない ときの かわり） */
     { id: "p-neko", s: "p", ch: "🌾", im: "nekojarashi", price: 7 },
     /* 2026-12-04：レアボスを おいはらった 数（単元 × ステージ）で もらえる（["rk", 数]。BZ_RK の kz）。うしろに 足すだけ */
-    { id: "t-rk3", s: "t", ch: "⚔️", un: ["rk", 3] }, { id: "p-rk10", s: "p", ch: "🔱", un: ["rk", 10] }, { id: "h-rk20", s: "h", ch: "🌙", un: ["rk", 20] }
+    { id: "t-rk3", s: "t", ch: "⚔️", un: ["rk", 3] }, { id: "p-rk10", s: "p", ch: "🔱", un: ["rk", 10] }, { id: "h-rk20", s: "h", ch: "🌙", un: ["rk", 20] },
+    /* 2026-12-04 ユーザー「きせかえや ほうしゅうを もっと ふやして。たんけんの やりこみ用に もう一段 上の レア度を」：38こ。r＝レア度を 決めて おく（5＝まぼろし。どんぐりでは 買えない）。
+       un の 新しい しゅるい：["pd",n] あそんだ 日（S.pd）が n／["nka",st] まなびっこ ぜんいんが なかよしの すがた st／["sb",n] じぶんの まなびっこ（すがた）を n たい／
+       ["cr",n] たんけんの n ステージで おうかん 3つ／["ra",n] 1つの 単元で n ステージの レアボスを おいはらう／["bk",…] ぼうけんたい（まだ つないで いない。見せない） */
+    { id: "h-hachi", s: "h", ch: "🎗️", im: "h-hachi", fit: [1.1, 0.5, 0, 0.93, 0.77], price: 3 }, { id: "h-nekomimi", s: "h", ch: "🐱", im: "h-nekomimi", fit: [1.1, 0.3, 0, 0.93, 0.86], price: 4 }, { id: "h-beret", s: "h", ch: "🧶", im: "h-beret", fit: [0.95, 0.2, -10, 0.93, 0.82], price: 5 },
+    { id: "h-tanken", s: "h", ch: "🤠", im: "h-tanken", fit: [1.15, 0.28, -4, 0.93, 0.8], price: 7 }, { id: "h-kaizoku", s: "h", ch: "⚓", im: "h-kaizoku", fit: [1.2, 0.25, -4, 0.93, 0.75], price: 9 }, { id: "h-majo", s: "h", ch: "🧙", im: "h-majo", fit: [1.3, 0.28, -6, 0.93, 0.86], price: 12 }, { id: "h-knight", s: "h", ch: "🛡️", im: "h-knight", fit: [1.05, 0.32, -4, 0.83, 0.96], price: 20 },
+    { id: "p-jouro", s: "p", ch: "🚿", im: "p-jouro", price: 4 }, { id: "p-ami", s: "p", ch: "🦋", im: "p-ami", price: 5 }, { id: "p-fusen", s: "p", ch: "🎈", im: "p-fusen", price: 6 }, { id: "p-kasa", s: "p", ch: "☂️", im: "p-kasa", price: 6 },
+    { id: "p-tsuri", s: "p", ch: "🎣", im: "p-tsuri", price: 8 }, { id: "p-lantern", s: "p", ch: "🏮", im: "p-lantern", price: 10 }, { id: "p-tsue", s: "p", ch: "✨", im: "p-tsue", price: 15 },
+    { id: "b-tosho", s: "b", ch: "📚", im: "b-tosho", price: 8, bg: ["#fbf1df", "#d9b98a"] }, { id: "b-himawari", s: "b", ch: "🌻", im: "b-himawari", price: 10, bg: ["#d8f0ff", "#ffe27a"] },
+    { id: "b-matsuri", s: "b", ch: "🏮", im: "b-matsuri", price: 12, bg: ["#2b2350", "#c4553f"] }, { id: "b-yukiyo", s: "b", ch: "❄️", im: "b-yukiyo", price: 12, bg: ["#3b4a7a", "#c9d6ee"] },
+    { id: "b-hoshiumi", s: "b", ch: "🌌", im: "b-hoshiumi", price: 15, bg: ["#1f2d5c", "#3f8fb0"] }, { id: "t-oshare", s: "t", ch: "👗", im: "t-oshare", price: 8 },
+    { id: "b-st200", s: "b", ch: "📖", im: "b-st200", un: ["st", 200], r: 4, bg: ["#fff3d6", "#c99a5b"] }, { id: "p-st300", s: "p", ch: "🖋️", im: "p-st300", un: ["st", 300], r: 4 },
+    { id: "h-st500", s: "h", ch: "🏵️", im: "h-st500", fit: [1.1, 0.2, 0, 0.93, 0.8], un: ["st", 500], r: 4 }, { id: "b-st1000", s: "b", ch: "🌌", im: "b-st1000", un: ["st", 1000], r: 5, bg: ["#141737", "#2f6f73", "#7b5fb0"] },
+    { id: "t-pd30", s: "t", ch: "📅", im: "t-pd30", un: ["pd", 30], r: 2 }, { id: "h-pd100", s: "h", ch: "🌰", im: "h-pd100", fit: [1.1, 0.27, -4, 0.93, 0.91], un: ["pd", 100], r: 3 }, { id: "t-pd200", s: "t", ch: "🏝️", im: "t-pd200", un: ["pd", 200], r: 4 },
+    { id: "b-nka", s: "b", ch: "🌷", im: "b-nka", un: ["nka", 2], r: 4, bg: ["#fff2f6", "#bfe6b0"] }, { id: "t-sb5", s: "t", ch: "🐾", im: "t-sb5", un: ["sb", 5], r: 2 },
+    { id: "t-crown", s: "t", ch: "👑", im: "t-crown", un: ["cr", 6], r: 4 }, { id: "p-rk25", s: "p", ch: "🥚", im: "p-rk25", un: ["rk", 25], r: 4 }, { id: "h-rk30", s: "h", ch: "🐲", im: "h-rk30", fit: [1.15, 0.3, 0, 0.93, 0.84], un: ["rk", 30], r: 4 },
+    { id: "p-rk50", s: "p", ch: "☄️", im: "p-rk50", un: ["rk", 50], r: 5 }, { id: "t-rall", s: "t", ch: "🗺️", im: "t-rall", un: ["ra", 6], r: 5 },
+    { id: "p-bk10", s: "p", ch: "💠", im: "p-bk10", un: ["bk", "f10"], r: 3 }, { id: "b-bk30", s: "b", ch: "🌇", im: "b-bk30", un: ["bk", "f30"], r: 4, bg: ["#ffcf8a", "#c0556e"] },
+    { id: "h-bk50", s: "h", ch: "🌠", im: "h-bk50", fit: [0.95, 0.2, -4, 0.93, 0.89], un: ["bk", "f50"], r: 5 }, { id: "b-bkt3", s: "b", ch: "🌃", im: "b-bkt3", un: ["bk", "t3"], r: 5, bg: ["#0f1433", "#2a3a7a"] }
   ];
   const KZ_IDS = KZ.map(k => k.id), KZ_SLOT = ["h", "p", "b", "t"];
   const KZ_BY = new Map(KZ.map(k => [k.id, k]));
@@ -159,15 +177,15 @@
   /* じぶんの まなびっこ（素体。2026-11-26 ユーザー決定）：16しゅるいの 中から、はじめの 1たいは ランダムで きまる（無料・1回だけ）。
      ほかの 子は どんぐりで「この子」と えらんで 買う（くじでは ない）。買った 子は なくならず、いつでも かえられる。きせかえは この子に つける（kz.e.sb）。
      教科の 4たい（MK）は 今までどおり なかま。SB_IDS は バックアップ（HR6）の 番号なので、追加だけ・順番を かえない。
-     絵は vendor/img/soutai/{id}-{256|128}.webp（元は art-src/kisekae/soutai-b*.png を 800×800 に 切りだした物）。h＝ぼうしを のせる 頭の てっぺん、p＝もちものを もつ 右手（どちらも 絵の 幅・高さを 100 と した 位置） */
+     絵は vendor/img/soutai/{id}-{256|128}.webp（元は art-src/kisekae/soutai-b*.png を 800×800 に 切りだした物）。h＝ぼうしを のせる 頭の てっぺん、hw＝頭の はば（耳を のぞく。hy＝絵の ぼうしだけ 上に ずらす（かえるは 目が 頭の 上に ある）。絵の ぼうしの 大きさを 合わせる。2026-12-04）、p＝もちものを もつ 右手（どちらも 絵の 幅・高さを 100 と した 位置） */
   const SB_PRICE = 10;
   const SB = [
-    { id: "neko", h: [49, 14], p: [81, 63] }, { id: "kuma", h: [51, 13], p: [82, 60] }, { id: "hiyoko", h: [51, 13], p: [82, 59] },
-    { id: "obake", h: [51, 12], p: [82, 63] }, { id: "kyoryu", h: [51, 13], p: [82, 61] }, { id: "robo", h: [51, 13], p: [81, 65] },
-    { id: "usagi", h: [51, 13], p: [81, 61] }, { id: "pengin", h: [51, 13], p: [82, 63] }, { id: "kaeru", h: [52, 18], p: [84, 63] },
-    { id: "panda", h: [51, 13], p: [80, 65] }, { id: "kitsune", h: [52, 14], p: [84, 62] }, { id: "hamster", h: [51, 13], p: [82, 57] },
-    { id: "hitsuji", h: [50, 13], p: [81, 62] }, { id: "tako", h: [51, 13], p: [82, 58] }, { id: "uchujin", h: [50, 19], p: [76, 61] },
-    { id: "slime", h: [49, 17], p: [87, 75] }
+    { id: "neko", h: [49, 14], p: [81, 63], hw: 52 }, { id: "kuma", h: [51, 13], p: [82, 60], hw: 54 }, { id: "hiyoko", h: [51, 13], p: [82, 59], hw: 44 },
+    { id: "obake", h: [51, 12], p: [82, 63], hw: 50 }, { id: "kyoryu", h: [51, 13], p: [82, 61], hw: 56 }, { id: "robo", h: [51, 13], p: [81, 65], hw: 56 },
+    { id: "usagi", h: [51, 13], p: [81, 61], hw: 52 }, { id: "pengin", h: [51, 13], p: [82, 63], hw: 47 }, { id: "kaeru", h: [52, 18], p: [84, 63], hw: 52, hy: -9 },
+    { id: "panda", h: [51, 13], p: [80, 65], hw: 56 }, { id: "kitsune", h: [52, 14], p: [84, 62], hw: 52 }, { id: "hamster", h: [51, 13], p: [82, 57], hw: 48 },
+    { id: "hitsuji", h: [50, 13], p: [81, 62], hw: 50 }, { id: "tako", h: [51, 13], p: [82, 58], hw: 45 }, { id: "uchujin", h: [50, 19], p: [76, 61], hw: 54 },
+    { id: "slime", h: [49, 17], p: [87, 75], hw: 54 }
   ];
   const SB_IDS = SB.map(b => b.id), SB_BY = new Map(SB.map(b => [b.id, b]));
 
@@ -193,7 +211,7 @@
     if (Array.isArray(raw.c)) B.c = B.c.map((_, i) => int(raw.c[i], 0, 7, 0));      // c（2026-11-30）：ステージごとの おうかん（ビット 1＝クリア・2＝ハートを のこす・4＝ひっさつで とどめ）
     if (raw.u && typeof raw.u === "object" && !Array.isArray(raw.u)) { let n = 0; for (const k of Object.keys(raw.u)) { if (n >= BZ_UMAX) break; const v = int(raw.u[k], 0, 262143, 0); if (BZ_UKEY.test(k) && v) { B.u[k] = v; n++; } } }
     if (raw.k && typeof raw.k === "object" && !Array.isArray(raw.k)) { let n = 0; for (const k of Object.keys(raw.k)) { if (n >= BZ_UMAX) break; const v = int(raw.k[k], 0, 63, 0); if (BZ_UKEY.test(k) && v) { B.k[k] = v; n++; } } }
-    B.kg = int(raw.kg, 0, 63, 0);
+    B.kg = int(raw.kg, 0, 4095, 0);
     return B;
   }
   /* おいはらった：ids を ずかんに のせ、ボス（stage 番号の ならび cl）の つぎの ステージを ひらく。かえす値＝{ fresh: はじめて のった id, opened: 新しく ひらいた ステージ（なければ -1） } */
@@ -220,12 +238,18 @@
      数え方：「単元 × ステージ」ごとに 1回だけ（k＝単元の キー → ステージの ビット）。同じ 単元・同じ ステージを くり返しても ふえない（1日 1回を なくした ので、同じ ボスの くり返しで 全部 もらえない ように）。
      この しくみの 前に おいはらった 分（ずかん s に r1〜r6 が あるのに k に その ステージが 無い）も 1つずつ 数える（すでに 遊んだ 子が 損を しない）。
      BZ_RK＝ごほうびの 段。dg＝どんぐり（1日の 上限とは べつ。kg の ビットで 1回きり）。きせかえは KZ の un:["rk",n]（kzUnlocked） */
-  const BZ_RK = [{ n: 1, dg: 5 }, { n: 3, kz: "t-rk3" }, { n: 6, dg: 10 }, { n: 10, kz: "p-rk10" }, { n: 15, dg: 20 }, { n: 20, kz: "h-rk20" }];
+  const BZ_RK = [{ n: 1, dg: 5 }, { n: 3, kz: "t-rk3" }, { n: 6, dg: 10 }, { n: 10, kz: "p-rk10" }, { n: 15, dg: 20 }, { n: 20, kz: "h-rk20" }, { n: 25, kz: "p-rk25" }, { n: 30, kz: "h-rk30" }, { n: 50, kz: "p-rk50" }];      // 25・30・50 は 2026-12-04 に 足した
   function bzRareN(S) {
     const B = S.bz || {}, K = B.k || {}; let n = 0, seen = 0;
     for (const key of Object.keys(K)) { const v = K[key] | 0; seen |= v; for (let st = 0; st < BZ_N; st++) if (v & (1 << st)) n++; }
     for (let st = 0; st < BZ_N; st++) if (!(seen & (1 << st)) && (B.s || []).includes("r" + (st + 1))) n++;
     return n;
+  }
+  /* 1つの 単元で おいはらった レアボスの ステージの 数の いちばん 多い 物（まぼろしの しょうごう「まぼろしの たんけんか」） */
+  function bzRareAll(S) {
+    const K = (S.bz && S.bz.k) || {}; let m = 0;
+    for (const key of Object.keys(K)) { let n = 0; for (let st = 0; st < BZ_N; st++) if (K[key] & (1 << st)) n++; if (n > m) m = n; }
+    return m;
   }
   /* レアボスを おいはらった（key＝単元の キー、st＝ステージ）。かえす値＝数が ふえた とき true */
   function bzRareWin(S, key, st) {
@@ -593,6 +617,12 @@
     if (c === "bz") return !!(S.bz && S.bz.s.includes(n));
     if (c === "rk") return !!S.bz && bzRareN(S) >= n;                    // レアボスを おいはらった 数
     if (c === "cls") return false;                                       // クラスの 1位：もらった 時に kp.z に 入る（上で 見る）
+    if (c === "pd") return (S.pd | 0) >= n;                              // あそんだ 日
+    if (c === "sb") return !!S.sb && S.sb.o.length >= n;                 // じぶんの まなびっこ（すがた）の 数
+    if (c === "nka") return MK_IDS.every(id => S.mk.own[id] && mkStageP(S.mk.own[id].p) >= n);      // なかまの まなびっこ ぜんいん
+    if (c === "cr") return !!S.bz && S.bz.c.filter(v => (v & 7) === 7).length >= n;                 // おうかん 3つの ステージの 数
+    if (c === "ra") return bzRareAll(S) >= n;
+    if (c === "bk") return false;                                        // ぼうけんたい：つないだ 時に 書く
     if (c === "nk") return Object.keys(S.mk.own).some(id => mkStageP(S.mk.own[id].p) >= n);
     const sm = summary(S);
     return c === "can" ? sm.can >= n : c === "mst" ? sm.master >= n : false;
@@ -603,6 +633,9 @@
     const K = S.kp || (S.kp = kpFresh()); if (K.z.includes(id)) return false;
     K.z.push(id); return true;
   }
+  /* バックアップに 入らない 記録（たんけん・クラス・あそんだ 日・ぼうけんたい）で もらう物は、もらった 物（kp.z）として バックアップに 入れる。
+     rk は 2026-12-04 まで 入って いなかった（バックアップから もどすと レアボスの 数の きせかえが きえた）→ ここで なおした */
+  const KZ_KEEP = ["bz", "cls", "rk", "cr", "ra", "pd", "bk"];
   const kzHas = (S, id) => { const k = KZ_BY.get(id); return !!k && (k.price ? S.kz.o.includes(id) : kzUnlocked(S, k)); };
   const kzLeft = S => KZ.filter(k => k.price && !S.kz.o.includes(k.id)).length + (S.sb.c ? SB_IDS.length - S.sb.o.length : 0);      // まだ 買っていない（どんぐりの）きせかえと 素体の数
   /* 買う：どんぐりの品・まだ もっていない・まなびっこが 1たい以上・のこりが 足りる */
@@ -987,7 +1020,7 @@
   /* もらった物は、いまの 記録から 計算できない 物（前の 基準で もらった物）だけ 入れる。読んだ あとの keepUp が のこりを 計算する */
   function kpOnly(S) {
     const K = S.kp, P = new Map(PARTS.map(p => [p.id, p])), N = { ...S, kp: kpFresh() };      // N：もらった物を わすれた ときの 計算
-    return { p: K.p.filter(id => !partHave(N, P.get(id))), z: K.z.filter(id => KZ_BY.get(id).un[0] === "bz" || KZ_BY.get(id).un[0] === "cls" || !kzUnlocked(N, KZ_BY.get(id))), r: UNIT_IDS.filter(id => K.r[id] > yaRankNow(S, id)) };
+    return { p: K.p.filter(id => !partHave(N, P.get(id))), z: K.z.filter(id => KZ_KEEP.includes(KZ_BY.get(id).un[0]) || !kzUnlocked(N, KZ_BY.get(id))), r: UNIT_IDS.filter(id => K.r[id] > yaRankNow(S, id)) };
   }
   function kpStr(S) {
     const K = kpOnly(S);
@@ -1197,7 +1230,7 @@
   return { GB_GOLD, GB_NIJI, grpBonus, BZ_N, BZ_RARE, BZ_IDS, BZ_RK, bzKo, bzCrown, bzUnit, bzRareOk, bzRarePay, bzRareDone, bzRareN, bzRareWin, bzRareGift, TK_MAX, TK_GET, TK_STARS, TK_USE, MEMO_O, tkRoll, tkLimit, tkState, tkUse, memoCount, memoTotal, memoAdd, memoPick, explorerMap, GIFT, CELLS, UNIT_IDS, IDX, PARTS, DECOR, DECOR0, PRICE_TOTAL, TRACK_SUBJ, uGrade, dayNum, dayDate, fresh, clean, balance, sync, give, gapFull,
     MK, MK_IDS, MK_SOON, MK_STAGE, MK_CAND, MK_SHOW, MK_ART, mkFresh,
     SB, SB_IDS, SB_PRICE, sbFresh, sbStart, sbBuy, sbSet,
-    KZ, KZ_IDS, KZ_SLOT, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzGrant, kzWear, kzOf, kzHatOk, kzTtlOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
+    KZ, KZ_IDS, KZ_SLOT, bzRareAll, KZ_PRICE_TOTAL, kzFresh, kzUnlocked, kzHas, kzLeft, kzBuy, kzGrant, kzWear, kzOf, kzHatOk, kzTtlOk, mkStage, mkFree, mkAvail, mkCands, mkPick, mkShow, mkNext, mkWire, mkAvatar,
     YA_ACH, YA_SUBJ, YA_KIRA_C, YA_KIRA_K, yaFresh, yaRank, yaRankNow, yaRankOld, yaNeed, stSync, stOf, stSum, kpFresh, keepUp, yaRankCount, yaCheck, yaList,
     RV_MAX, PD_EVERY, PD_GIVE, PK_MAX, PK_ACC, pkGain, NK_BONUS, count, parts, stage, pending, recordRun, m100Run, claimGift, buy, cellOf, place, unplace, checkDone, summary, hrMake, hrParse, hrMerge, YA_BK };
 });
