@@ -3351,7 +3351,7 @@ body[data-v="home"] #hRec{display:none}
 .ks-pic img{width:68px;height:68px;max-width:none}
 .ks-nm{font-size:12.5px;line-height:1.35;text-align:center;overflow-wrap:anywhere}
 .ks-f{margin-top:auto;display:inline-flex;align-items:center;gap:3px;border-radius:99px;padding:0 9px;font-size:12px;line-height:1.7;white-space:nowrap}
-.ks-f.on{background:#1b7a4b;color:#fff}.ks-f.have{background:#e9f4e4;color:#1b5a3a}.ks-f.pr{background:rgba(48,28,4,.85);color:#ffe9a8}.ks-f.pr .art{width:15px;height:15px}.ks-f.lk img{width:22px;height:22px}.ks-f.lk.tg{background:#efe6ff;color:#4a2a8a;font-weight:700}
+.ks-f.on{background:#1b7a4b;color:#fff}.ks-f.have{background:#e9f4e4;color:#1b5a3a}.ks-f.on,.ks-f.have{font-weight:700}.ks-f .art{width:15px;height:15px}.ks-ok{font-style:normal;margin-right:2px}.ks-info small .art{width:16px;height:16px;vertical-align:-3px}.ks-act.sel.ks-info{border-color:#1b7a4b;box-shadow:0 4px 0 #145a37}.ks-f.pr{background:rgba(48,28,4,.85);color:#ffe9a8}.ks-f.pr .art{width:15px;height:15px}.ks-f.lk img{width:22px;height:22px}.ks-f.lk.tg{background:#efe6ff;color:#4a2a8a;font-weight:700}
 .ks-pgw{display:flex;align-items:center;gap:8px;margin-top:4px}.ks-pg{flex:1;max-width:180px;height:10px;border-radius:99px;background:#eadfc8;overflow:hidden}.ks-pg i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd34d,#ff9f1a)}.ks-pgw em{font-style:normal;font-size:12px;font-weight:700;color:#5a3306;white-space:nowrap}
 .btn.ks-go{background:linear-gradient(180deg,#4bb7ff,#1f7fd6);border-color:#0f4f94;color:#fff;box-shadow:0 4px 0 #0f4f94}
 .sg-kz{display:flex;flex-direction:column;align-items:center;gap:6px}.sg-kz .kzi{display:inline-flex;vertical-align:middle}
@@ -4924,7 +4924,7 @@ function renderKisekae(){
   setLG(ui.grade);
   const S=colTouch();
   if(!S.sb.c){ HS.pane=null; return go("#hiroba"); }      // はじめの 1たいは ひろばで きまる
-  KS.sel=null; KS.msg=""; KS.bg=undefined; ksDraw();
+  KS.sel=null; KS.msg=""; KS.info=null; KS.bg=undefined; ksDraw();
 }
 /* もらう きせかえの 手に入れかた：{ tag カードの 札, txt せつめい, v/need いまの 数, gl/go すぐ 行く ボタン }。ことばは 子どもに 見える しるし（★・ボス・なかま）だけ */
 function ksHow(S,k){
@@ -4949,6 +4949,7 @@ function ksDraw(keep){
   const list=t=>t==="sb"?COL.SB_IDS.map(id=>({id,sb:1})):COL.KZ.filter(k=>k.s===t&&kzVis(S,k)).sort((a,b)=>ksRare(a)-ksRare(b)||(a.price?0:1)-(b.price?0:1)||(a.price||0)-(b.price||0));      // レア度の じゅん（同じ レア度は 買う物を さきに・やすい じゅん。2026-12-03 ユーザー「ねこじゃらし レアなのに 場所が おかしい」）
   const has=x=>x.sb?S.sb.o.includes(x.id):COL.kzHas(S,x.id), on=x=>x.sb?S.sb.c===x.id:eq[x.s]===x.id;
   const nm=x=>x.sb?sbNm(x.id):kzNm(x.id), price=x=>x.sb?COL.SB_PRICE:x.price;
+  const ksSrc=x=>price(x)?`${acornSvg("ac")}${price(x)}`:(ksHow(S,x).tag||"");      // もっている 物にも もらった しるしを のこす（2026-12-09 ユーザー「入手後に 条件が わからなくなる」）
   const items=list(tab), cur=items.find(x=>x.id===KS.sel&&!has(x))||null; if(!cur) KS.sel=null;
   const pid=cur&&cur.sb?cur.id:S.sb.c, peq={...eq}; if(cur&&!cur.sb) peq[tab]=cur.id;
   const bg=peq.b&&kzC(peq.b), ttl=peq.t&&kzC(peq.t), bgPop=!!bg&&KS.bg!==undefined&&KS.bg!==bg.id; KS.bg=bg?bg.id:null;      // はいけいを かえた 時だけ まなびっこが「ぽん」
@@ -4962,13 +4963,16 @@ function ksDraw(keep){
   const tabs=KS_TABS.map(t=>{ const l=list(t), n=l.filter(has).length; return `<button type="button" class="ks-tab${t===tab?" on":""}" role="tab" aria-selected="${t===tab}" data-kstab="${t}"><span class="ks-ti" aria-hidden="true">${KS_ICO[t]}</span><b>${t==="sb"?T("ks.tab.sb"):T("col.kz.s."+t)}</b><small${n>=l.length?' class="all"':""}>${n} / ${l.length}</small></button>`; }).join("");
   const card=x=>{ const h=has(x), o=on(x), s=cur&&cur.id===x.id;
     const pic=x.sb?`<img src="vendor/img/soutai/${x.id}-128.webp" alt="" width="128" height="128" decoding="async">`:kzIcon(x);
-    const foot=o?`<span class="ks-f on">${T("ks.on")}</span>`:h?`<span class="ks-f have">${T("col.kz.have")}</span>`:price(x)?`<span class="ks-f pr">${acornSvg("ac")}${price(x)}</span>`:(hw=>hw.tag?`<span class="ks-f lk tg">${hw.tag}</span>`:`<span class="ks-f lk">${fl("lock")}</span>`)(ksHow(S,x));
+    const foot=o||h?`<span class="ks-f ${o?"on":"have"}"><i class="ks-ok" aria-hidden="true">✓</i>${ksSrc(x)}</span>`:price(x)?`<span class="ks-f pr">${acornSvg("ac")}${price(x)}</span>`:(hw=>hw.tag?`<span class="ks-f lk tg">${hw.tag}</span>`:`<span class="ks-f lk">${fl("lock")}</span>`)(ksHow(S,x));
     return `<button type="button" class="ks-it r${ksRare(x)}${o?" on":""}${h?"":" no"}${s?" sel":""}${x.sb?" sb":""}" data-ks="${x.id}" aria-pressed="${o||!!s}">${ksRb(ksRare(x))}<span class="ks-pic">${pic}</span><span class="ks-nm">${nm(x)}</span>${foot}</button>`; };
+  const info=KS.info&&items.find(x=>x.id===KS.info&&has(x)); if(!info) KS.info=null;
   let act;
   const how=cur&&!price(cur)?ksHow(S,cur):null;
   if(cur){ const p=price(cur), short=p?p-bal:0;
     act=`<div class="ks-act sel"><span class="ks-ap">${cur.sb?`<img src="vendor/img/soutai/${cur.id}-128.webp" alt="" width="64" height="64">`:kzIcon(cur)}</span><span class="ks-ab"><b>${nm(cur)} ${ksRb(ksRare(cur),true)}</b><small>${p?(short>0?T("ks.short",short):T("ks.canbuy")):how.txt}</small>${how&&how.need?`<span class="ks-pgw"><span class="ks-pg" aria-hidden="true"><i style="width:${Math.round(how.v/how.need*100)}%"></i></span><em>${T("ks.now",how.v,how.need)}</em></span>`:""}</span>
       <span class="ks-abtn">${p?`${short>0?`<button type="button" class="btn ks-buy dg-need" data-dg="1" data-dgs="${short}">${acornSvg("ac")}${T("ks.buy",p)}</button><button type="button" class="btn ks-buy ks-go" data-dg="1" data-dgs="${short}">${T("dg.r.how")} ▶</button>`:`<button type="button" class="btn ks-buy" id="ksBuy">${acornSvg("ac")}${T("ks.buy",p)}</button>`}`:how&&how.go?`<button type="button" class="btn ks-buy ks-go" id="ksGo">${how.gl} ▶</button>`:""}<button type="button" class="btn sub s" id="ksNo">${T("ks.cancel")}</button></span></div>`;
+  } else if(info&&!KS.msg){ const hw=price(info)?null:ksHow(S,info);
+    act=`<div class="ks-act sel ks-info"><span class="ks-ap">${info.sb?`<img src="vendor/img/soutai/${info.id}-128.webp" alt="" width="64" height="64">`:kzIcon(info)}</span><span class="ks-ab"><b>${nm(info)} ${ksRb(ksRare(info),true)}</b><small><i class="ks-ok" aria-hidden="true">✓</i> ${price(info)?`${acornSvg("ac")}${price(info)}`:hw.txt}</small></span></div>`;
   } else act=`<div class="ks-act">${KS.msg?`<span class="ks-msg" role="status">${fl("sparkles")}${KS.msg}</span>`:`<span class="ks-hint">${T("ks.hint")}</span>`}</div>`;
   app.innerHTML=`<div class="ksw">
     <div class="topbar"><button type="button" class="back" id="ksBk">${BK()}</button><h2 class="th2 ks-ttl">${T("ks.t")}</h2><button type="button" class="gh-cur ks-bal dgb" data-dg="1" aria-label="${esc(rbp(T("col.door.d",bal)+"・"+T("dg.t")))}">${fl("chestnut")}${bal}<i class="dgq" aria-hidden="true">?</i></button></div>
@@ -4977,8 +4981,8 @@ function ksDraw(keep){
         <div class="ks-leg" role="group" aria-label="${esc(rbp(T("ks.leg")))}">${[1,2,3,4,5].map(r=>{ const [a,n]=rsum(r); return n?`<span class="ks-lg">${ksRb(r,true)}<b>${a} / ${n}</b></span>`:""; }).join("")}</div>
         <div class="ks-grid${tab==="t"?" tt":""}" role="group">${items.map(card).join("")}</div>${act}</div></div></div>`;
   $("#ksBk").onclick=()=>go(KS.back||"#home");
-  app.querySelectorAll("[data-kstab]").forEach(b=>b.onclick=()=>{ KS.tab=b.dataset.kstab; KS.sel=null; KS.msg=""; ksDraw({tab:KS.tab}); });
-  app.querySelectorAll("[data-ks]").forEach(b=>b.onclick=()=>{ const x=items.find(y=>y.id===b.dataset.ks); if(!x) return; KS.msg="";
+  app.querySelectorAll("[data-kstab]").forEach(b=>b.onclick=()=>{ KS.tab=b.dataset.kstab; KS.sel=null; KS.msg=""; KS.info=null; ksDraw({tab:KS.tab}); });
+  app.querySelectorAll("[data-ks]").forEach(b=>b.onclick=()=>{ const x=items.find(y=>y.id===b.dataset.ks); if(!x) return; KS.msg=""; KS.info=has(x)?x.id:null;
     if(has(x)){ KS.sel=null; if(x.sb?COL.sbSet(S,x.id):COL.kzWear(S,"sb",tab,x.id)) colSave(); }
     else KS.sel=KS.sel===x.id?null:x.id;
     ksDraw({id:x.id}); });
