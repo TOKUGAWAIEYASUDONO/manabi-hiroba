@@ -173,6 +173,7 @@ c298	mahou	あつい いのり	いのり +5	praying with burning passion, warm g
 c299	kenshi	ほのおの わ	つぎの こうげきだけ +5 ダメージ	holding up one fist that glows with a friendly orange flame ring, preparing for the next strike, sparks
 c300	common	ぜんぶ きたえ	この たたかいの あいだ ふだを ぜんぶ きたえる。1回きり	a whole deck of cards glowing gold all at once with upgrade arrows and sparkles around a blacksmith hammer
 c302	common	まきもの ほうたい	げんき +4。1回きり	a rolled bandage scroll unrolling with a soft pink heart glow and little plus sparkles
+c305	common	かみつき	7 ダメージ。げんき +2	a cute toy dinosaur-shaped cookie with a bite taken out of it, a small heart floating above
 c306	common	めくらまし	へなへな 2	a burst of colorful confetti and sparkles exploding like a flash, a dizzy purple fog blob in the distance
 c307	common	さなぎの ふくろ	まもり・くふう 3まいを 山ふだに。コスト 0。1回きり	a cute cocoon pouch opening with three shield-shaped cards fluttering out like butterflies
 c308	common	くろい くさり	この 番 てきの こうげき −9。1回きり	a chain made of soft purple ribbons wrapping around a fog blob's little fist, holding it back
@@ -186,17 +187,21 @@ c317	common	あとまわし	手もとの 1まいを 山ふだの 下へ。つぎ
 c318	common	うごく かん	たて 6	a walking metal can toy with tiny legs holding up a shield, cute and clunky
 c319	common	よくばりの つるぎ	20 ダメージ。たおすと かけら +20	a greedy treasure chest with a big glowing sword sticking out and a pile of star shards spilling out
 c320	common	せっかち	手もとに こうげきが なければ 2まい 引く	a running stopwatch with motion lines and two cards zooming out of it
+c321	common	ひとすじの ひらめき	とっておける。2まい 引く。1回きり	a single bright streak of light flashing across the sky like a sudden idea, a lightbulb glowing
+c322	common	あかい くすり	げんき −3。こうげき +2	a small round potion bottle with bright red liquid and a star cork, bubbles rising
 c323	common	なんでも や	きょうつうの ふだを 1まい 手もとに。1回きり	a little general store shop shelf with many kinds of cards and one glowing card floating out
 c325	common	むちゃくちゃ	手もとの だれか 1まいが ずっと コスト 0。1回きり	a wild messy whirlwind of blank pastel cards spinning in the air
 c326	common	ひきよせの ふえ	まいばん きょうつうの ふだを 1まい 手もとに	a magic flute playing glowing notes that pull a card toward it through the air
 c327	common	さくせんの たつじん	3まい 引く。1回きり	a strategy table with a map and three cards fanned out on top
 c329	common	へんしんの ふくろ	こうげき 3まいを 山ふだに。コスト 0。1回きり	a magic bag with three attack cards jumping out with sparkles
 c330	common	あたまの いかり	さいしょから 手もとに。山ふだの まい数 ぶんの ダメージ	a glowing headband with a big angry steam puff and a tall stack of cards behind it
+c331	common	ほしの しずく	とっておける。ほしの ちから +1。1回きり	a single big glowing star-shaped droplet falling into an open palm-shaped leaf
 c333	common	まもりの おふだ	ふせぎ 1。1回きり	a paper charm talisman with a star seal glowing with a protective bubble
 c334	common	はなやかな ひとさし	ふだを 5まい 出すたび ぜんいんに 10 ダメージ	a flower with five petals, each petal a card, blooming into a burst of light
 c335	common	おおあわての ふだ	たて 30。つぎの 2番 ふだで たてを はれない。1回きり	a giant shield bubble wall popping up suddenly with flustered sweat drop sparkles around it
 c336	common	おそうじの ふだ	手もとを 3まいまで けす。1回きり	a broom sweeping away extra cards with little dust sparkles
 c338	common	いじわるの こころ	てきを よわらせるたび 5 ダメージ	a mischievous little grinning cloud with sparkles poking a weakened fog blob
+c339	common	かたい まもり	とっておける。たて 12。1回きり	a sturdy thick round shield made of stacked stone and wood with a star in the middle
 c340	common	ひみつの わざ	山ふだの まもり・くふうを 1まい 手もとに。1回きり	a secret treasure box opening to reveal a glowing shield card
 c341	common	ひみつの ぶき	山ふだの こうげきを 1まい 手もとに。1回きり	a secret treasure box opening to reveal a glowing sword card
 c344	common	はやうち	7 ダメージ	a quick star bolt zooming across the sky with speed lines
@@ -205,6 +210,10 @@ c346	common	さきよみ	2まい 引く。手もとの 1まいを 山ふだの �
 c348	common	ふしぎな かまど	きょうつうの ふだを X まい 手もとに。この 番 コスト 0。1回きり	a magic stone oven with cards baking inside and floating out glowing
 c349	common	つまずかせ	すきだらけ 2	a banana peel on the path with a dizzy purple fog blob slipping with star sparkles
 c350	common	いかりの ふくろ	山ふだの こうげきを 3まい 手もとに。1回きり	a fiery red bag with three attack cards bursting out with flame sparkles
+c353	common	ねばねば	1回きり	a sticky blob of purple goo stretching between two pebbles, gooey strands
+c354	common	からっぽ	出せない。その番だけ。引くと ほしの ちから −1	an empty open wooden box with nothing inside, a few dust motes
+c355	common	きず	出せない	a small cartoon bandage patch with a pink heart, lying on the grass
+c357	common	ぶきよう	出せない。その番だけ	a tangled knot of yarn with a dropped wooden spoon beside it
 s001	tsurugi	ひかりの ちゅうしゃ	きらめき 2 つかう。ほしの ちから +2	a glowing syringe-shaped magic wand injecting sparkles into his light-blue light sword, star energy rising
 s002	tsurugi	つくる ほど つよく	ふだを 作るたびに こうげき +1	making new glowing cards on an anvil, his light sword growing brighter with each one
 s003	tsurugi	きらめき らんだん	きらめき 3 つかう。ぜんいんに 6 ダメージを 2回	a flurry of light-blue sparkle slashes from his light sword hitting all the fog blobs twice
@@ -398,7 +407,10 @@ s218	yumi	土の下の ねっこ	番の はじめに、ひきしぼり 3	glowing
 s219	yumi	あしどめの 矢	矢を うって 13 ダメージ。へなへな 1 と すきだらけ 1	an arrow pinning a fog blob's tail to the ground, the blob dizzy
 s220	yumi	やじり みがき	矢の ダメージが 2ばいに なる	Hina sharpening soft star arrow tips on a little grindstone, sparkles
 s221	yumi	おどけて かわす	たて 15。しょんぼりふだを 1まい 手もとに 入れる	Hina dodging playfully with a silly face, a big shield bubble
+s222	yumi	ピの ささやき	山ふだの 上の 3まいから 1まいを 手もとに。のこりは すてる	a tiny piccolo floating next to her ear whispering music notes, three cards floating
 s223	yumi	ピの とびうち	7 ダメージ。てきが ささり なら、2まい 引く	Hina jumping and shooting an arrow mid-air
+s224	yumi	ピの ひといき	つぎの 番、ほしの ちから +2。ドンか ポンの ふしが あれば 手もとが のこる	she takes a deep breath and blows a flute, star energy floating out
+s225	yumi	ピの くりかえし	この番、つぎの ドンか ポンの ふだが 2回 きく	she plays a flute with echoing repeat music notes in circles
 s226	yumi	ねらいを さだめる	山ふだの 矢の ふだ 1まいを 手もとに	Hina aiming carefully with focus lines, picking an arrow
 s227	yumi	わすれられた ふえ	ふしが たまるたび、山ふだの 上の ふだを 出す（番に 3回まで）	an old forgotten flute glowing on a shelf, notes floating out, cards flipping
 s229	yumi	ねむりの 子もりうた	ふしが 3つ そろって いると、ふしが たまった 時 たて 12（番に 1回）	Hina singing a lullaby with a big soft shield glowing
@@ -439,3 +451,6 @@ s267	yumi	ドンの なぎはらい	ぜんいんに 8 ダメージ	Hina sweeping
 s268	yumi	ドンの ひびきわたり	ぜんいんに 6 ダメージ。ポンか ピの ふだ 1まいごとに +4	a booming drum echo rippling across the whole field over all the fog blobs
 s269	yumi	ドンの ひとさわり	6 ダメージ。すきだらけ 1	Hina lightly tapping a fog blob with a drumstick, it wobbles
 s270	yumi	ひゅうひゅう矢	たて 3。矢を うつたび すて山から 手もとに もどる	whistling arrows boomeranging back to Hina, a small shield
+s271	yumi	矢を もぎとる	ささった 矢を ぬいて 2まい 引く	Hina yanking an arrow free with both hands, two cards
+s272	yumi	かけごえ	番の なかで はじめて 矢を ぬくと、ほしの ちから +1	Hina shouting an encouraging call with her hand to her mouth, star energy
+zenryoku	common	ぜんりょくの いちげき	とっておける。20 ダメージ。1回きり	a huge glowing fist-shaped burst of yellow light with speed lines, full power
