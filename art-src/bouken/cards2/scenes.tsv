@@ -1,0 +1,81 @@
+id	タイプ	なまえ	こうか	場面（なまえを こう読んで 絵に した）
+c119	kenshi	かかとの ひとけり	5 ダメージ。へなへなの てきなら ほしの ちから +1、1まい 引く	(ChatGPT で 作成)
+c120	kenshi	こがたなの たば	まいばん こがたなを 1まい 手もとに	(ChatGPT で 作成)
+c122	common	よわらせの きり	てきの こうげき −X、へなへな X。1回きり	a cloud of soft lavender sleepy mist drifting out of a small glass bottle, little sleepy zzz shaped sparkles, a tiny limp fog flag
+c123	kenshi	ぎりぎりの いちげき	げんきが へるたび コスト +1。12 ダメージ	(ChatGPT で 作成)
+c126	common	どくの けむり	まいばん ぜんいんに じわじわ 2	a bubbling green-purple potion cauldron releasing soft lavender smoke clouds with sleepy swirls over a row of tiny fog blobs
+c128	kenshi	まぼろしの ひとふり	次の 番 こうげきが 2ばい	(ChatGPT で 作成)
+c129	common	かなきり ごえ	この 番 ぜんいんの こうげき −6。1回きり	a big megaphone shaped like a seashell blasting sound waves with music notes, small fog blobs covering their ears
+c130	common	どくの つき	6 ダメージ。じわじわ 3	a dart with a soft star tip and a small bubbling purple potion vial, a dripping bubble effect
+c131	kenshi	ひそむ かりて	15 ダメージ。次の 番 2まい 多く 引く	(ChatGPT で 作成)
+c135	kenshi	あなだらけ	3 ダメージを 5回	(ChatGPT で 作成)
+c137	kenshi	つらぬきの れんげき	7 ダメージを X回	(ChatGPT で 作成)
+c139	kenshi	すきを ついた 一げき	12 ダメージ。この 番 すてて いたら ほしの ちから +2	(ChatGPT で 作成)
+c140	kenshi	こがたなの あめ	手もとを ぜんぶ すてる。すてた 数だけ こがたな	(ChatGPT で 作成)
+c142	kenshi	だましうち	7 ダメージ。へなへな 1	(ChatGPT で 作成)
+c145	common	おびえの さけび	すきだらけ 10。1回きり	a cute paper mask with a funny surprised face making a loud boo sound wave, little startled sparkles
+c147	kenshi	ぜんぶ はきだす	14 ダメージ。こうげき いがいを ぜんぶ すてる	(ChatGPT で 作成)
+c156	kenshi	ちいさな ひかり	3 ダメージ。すきだらけ 1	(ChatGPT で 作成)
+c166	kenshi	かりかり つめあと	3 ダメージ。出すたび 同じ ふだ ぜんぶ +2	(ChatGPT で 作成)
+c171	kenshi	しんの ちからだし	11 ダメージ。ふせぎ 1。1回きり	(ChatGPT で 作成)
+c182	kenshi	ひかりの かけぬけ	5 ダメージ。この 番の 3まいめ までなら 1まい 引く	(ChatGPT で 作成)
+c188	kenshi	かおに ひとあて	3 ダメージ。こうげきの よこくなら へなへな 1	(ChatGPT で 作成)
+c196	kenshi	たて とかし	てきの たてを 消す。10 ダメージ	(ChatGPT で 作成)
+c202	kenshi	はねかえり	9 ダメージ。つぎに 出す ふだは 山ふだの 上へ	(ChatGPT で 作成)
+c207	kenshi	ひっさく れんだ	7 ダメージを 2回	(ChatGPT で 作成)
+c216	kenshi	ちかみち	15 ダメージ。出すたび コスト −1	(ChatGPT で 作成)
+c218	kenshi	たちわり	24 ダメージ。たおすと ほしの ちから +3	(ChatGPT で 作成)
+c219	kenshi	ひろがる ひかり	ぜんいんに 6 ダメージ。1まい 引く	(ChatGPT で 作成)
+c225	common	はじまりの たね	つぼみを 山ふだに。1回きり	a tiny glowing seed sprouting a flower bud on top of a stack of cards
+c226	common	せんいの うた	まいばん ひかりの いちげきを 手もとに	a music box playing glowing notes, a small sword made of light floating out of it
+c228	kenshi	ならびうち	7 ダメージを てきの 数だけ	(ChatGPT で 作成)
+c230	kenshi	ときの きりさき	6 ダメージ。ひかりの いちげきを 手もとに	slashing through a floating clock-shaped purple fog blob in one quick strike, a small glowing card of light appears in his other hand
+c232	kenshi	おおぶりの しめ	ぜんいんに 12 ダメージ。番が おわる	a huge wide finishing swing that hits a whole row of purple fog blobs at once, big sweeping arc of yellow light, he looks tired but proud
+c233	kenshi	きりの つるぎ	きりばらいを 山ふだに。1回きり	standing beside a big stack of cards, flicking one glowing light-blue mist card onto the top of the stack, a puff of white mist, curious face
+c235	kenshi	いかりの ともしび	とっておける。もえる かまえ。1回きり	cupping a small warm candle flame in both hands close to his chest, a soft orange fiery aura rising around his body, determined eyes
+c236	kenshi	ひざうち	8 ダメージ。前の ふだが まもり・くふうなら すきだらけ 1	jumping up with a knee strike into a purple fog blob that wobbles off balance with a dazed face
+c244	kenshi	からっぽの こぶし	9 ダメージ。かまえを ぬける	punching straight through a big glowing shield bubble around a purple fog blob with an empty open fist, the bubble pops into sparkles
+c247	common	まちぼうけの わざ	とっておくたび その ふだの コスト −1	a big alarm clock with a sleepy face sitting on a pile of cards, the cards glowing cheaper with little minus sparkles
+c249	common	はらぺこの ちかい	こうげき +3、まもり +3。まいばんの ほしの ちから −1	an empty bowl and spoon next to a glowing sword and shield emblem getting stronger, a little rumbling stomach sparkle
+c250	kenshi	おそれぬ いちげき	8 ダメージ。こうげきの よこくなら しずかな かまえ	charging forward bravely with the wooden sword raised high while a purple fog blob tries to look scary, he is calm and fearless
+c251	kenshi	つむじの こぶし	4 ダメージ。かまえを かえると 手もとに もどる	a spinning whirlwind punch with a little tornado of leaves and stars around his fist, a fog blob spins away
+c252	kenshi	とびそでの わざ	とっておける。4 ダメージを 2回	leaping with flowing cape sleeves and hitting a fog blob twice in a quick double swing, two star sparkles
+c253	kenshi	つづけ うち	7 ダメージ。前の ふだが こうげきなら ほしの ちから +1	a rapid chain of strikes with the wooden sword, several motion trails, a glowing star filling up above his head
+c254	common	よその まなび	こうげき 3まいから 1まい 手もとに。1回きり	a magic window showing three floating sword cards, one card sliding out toward the viewer
+c257	kenshi	いかりの ふうじ	もえる かまえなら ぜんいんに すきだらけ 3。ちがえば もえる かまえ	stomping the ground with one foot, a big glowing star seal stamp spreading rings of light that make three purple fog blobs wobble dizzy, flame aura on him
+c259	kenshi	さばきの ひとこと	げんき 30 いかの てきを たおす	pointing his finger forward with a serious face, a big tired purple fog blob melting into sparkling stars in front of him
+c260	common	ついてる！	山を 1まい のぞく。たて 2。3 ダメージ	a lucky four-leaf clover with sparkles, a tiny shield and a small star burst, a coin flipping in the air
+c261	kenshi	まなびの いちげき	10 ダメージ。たおすと デッキの 1まいを きたえる。1回きり	striking a fog blob and learning something new, a glowing book with a lightbulb sparkle floating beside him
+c263	common	つくる ほどの ちから	たたかいで 作られる ふだは きたえた 形に なる	a small magic workbench where newly made glowing cards come out sparkling with a gold upgrade star
+c273	kenshi	ごほうの たたかい	だれかに 5 ダメージを 5回	five fast star strikes raining on a purple fog blob, five glowing star trails in the sky above
+c274	kenshi	てんへの ひとふり	10 ダメージ。ぜんりょくの いちげきを 山ふだに	a huge upward swing that sends a beam of light up into the sky, a big glowing star coming back down
+c275	kenshi	いきおいの かまえ	もえる かまえに なるたび 2まい 引く	standing in a fiery ready stance with arms crossed, a warm orange flame aura blazing upward, two glowing cards flying into his open hand
+c277	kenshi	ときの すな	とっておける。20 ダメージ。とっておくたび コスト −1	holding a small sand hourglass in one hand and the wooden sword in the other, golden sand sparkling, a big strike charging up
+c278	kenshi	ほどく ひとふり	8 ダメージ。前の ふだが こうげきなら へなへな 1	a quick follow-up slash untangling a knot of purple fog ribbons around a dizzy fog blob
+c280	kenshi	ひとりの わざ	ほかに こうげきが ない 時 出せる。30 ダメージ	alone on a quiet hilltop, one single mighty strike with a giant arc of yellow light hitting a huge fog blob
+c281	kenshi	くすぶる いかり	次の 番 もえる かまえ。2まい 引く	crouching low with clenched fists and puffed cheeks, small embers swirling around him, two cards floating near his hand
+c283	kenshi	ほしの きりこみ	6 ダメージ	a quick little slash leaving a sparkling star-shaped cut mark in the air
+c284	common	まなびの ひ	番の おわりに ひとすじの ひらめきを 山ふだに	a sunrise over a desk with an open notebook, a single bright idea lightbulb card floating up
+c286	kenshi	やさしい てのひら	5 ダメージ。この てきを こうげきするたび たて 2。1回きり	pushing a purple fog blob back with an open palm, a soft glowing light-blue shield bubble forming around his body
+c287	kenshi	かんしゃくの こぶし	3 ダメージを 3回。もえる かまえ。山ふだに もどる	three quick angry little punches with puffed cheeks and a tiny flame on his head, comic-style impact stars
+c292	kenshi	はじきかえし	9 ダメージ。あたえた ぶん たて	knocking back a purple fog blob's attack with the wooden sword, the bounce turns into a glowing shield around him
+c294	kenshi	つづれ うち	4 ダメージ。山を のぞくと 手もとに もどる	reaching into a swirl of cards, one card flying back into his hand while he strikes a fog blob
+c295	kenshi	まわしげり	15 ダメージ。2まい 引く	a big spinning roundhouse kick hitting a purple fog blob, two cards flying out of a glowing circle
+c296	kenshi	かざぐるまの うち	とっておける。7 ダメージ。とっておくたび +4	holding a spinning paper pinwheel that glows, wind swirling, the wooden sword glowing brighter with each turn
+c297	common	ねがいごと	1つ えらぶ：よろい・ちから・かけら。1回きり	a wishing star shooting over three floating gifts: a little armor plate, a glowing fist badge and a pile of star shards
+c299	kenshi	ほのおの わ	つぎの こうげきだけ +5 ダメージ	holding up one fist that glows with a friendly orange flame ring, preparing for the next strike, sparks
+c300	common	ぜんぶ きたえ	この たたかいの あいだ ふだを ぜんぶ きたえる。1回きり	a whole deck of cards glowing gold all at once with upgrade arrows and sparkles around a blacksmith hammer
+c302	common	まきもの ほうたい	げんき +4。1回きり	a rolled bandage scroll unrolling with a soft pink heart glow and little plus sparkles
+c306	common	めくらまし	へなへな 2	a burst of colorful confetti and sparkles exploding like a flash, a dizzy purple fog blob in the distance
+c307	common	さなぎの ふくろ	まもり・くふう 3まいを 山ふだに。コスト 0。1回きり	a cute cocoon pouch opening with three shield-shaped cards fluttering out like butterflies
+c308	common	くろい くさり	この 番 てきの こうげき −9。1回きり	a chain made of soft purple ribbons wrapping around a fog blob's little fist, holding it back
+c309	common	ふかい いき	すて山を 山ふだに もどす。1まい 引く	a deep calm breath of wind blowing scattered cards back into a neat stack, one card floating up
+c310	common	ふしぎな えらびて	3まいから 1まい 手もとに。この 番 コスト 0。1回きり	three mystery cards floating face down, one glowing and flipping toward the viewer, a question mark sparkle
+c311	common	ひっさつの とうじょう	さいしょから 手もとに。ぜんいんに 8 ダメージ。1回きり	a dramatic stage curtain opening with a big spotlight and a burst of stars hitting a row of fog blobs
+c315	common	こまわし	たて 2。1まい 引く	a spinning wooden top toy with a small shield sparkle and a card flying up
+c316	common	すばやい きりつけ	3 ダメージ。1まい 引く	a quick light slash mark across the air with speed lines and a card flipping up
+c317	common	あとまわし	手もとの 1まいを 山ふだの 下へ。つぎは コスト 0	a card sliding under the bottom of a deck with a small clock and a zero sparkle
+c318	common	うごく かん	たて 6	a walking metal can toy with tiny legs holding up a shield, cute and clunky
+c319	common	よくばりの つるぎ	20 ダメージ。たおすと かけら +20	a greedy treasure chest with a big glowing sword sticking out and a pile of star shards spilling out
+c320	common	せっかち	手もとに こうげきが なければ 2まい 引く	a running stopwatch with motion lines and two cards zooming out of it
+c323	common	なんでも や	きょうつうの ふだを 1まい 手もとに。1回きり	a little general store shop shelf with many kinds of cards and one glowing card floating out
