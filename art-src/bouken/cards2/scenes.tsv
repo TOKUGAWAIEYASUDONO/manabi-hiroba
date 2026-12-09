@@ -1,4 +1,5 @@
 id	タイプ	なまえ	こうか	場面（なまえを こう読んで 絵に した）
+c000	kenshi	いかりの 二だん	6 ダメージ。すて山に もう 1まい	angrily swinging his wooden sword twice in a row, two glowing slash marks hitting a purple fog creature, puffed cheeks fiery determined face
 c001	tanken	よろいの みがき	たて 5。手もとの 1まいを この たたかいだけ きたえる	kneeling and polishing his round traveller's shield with a cloth until it sparkles, a gleaming shine on the shield
 c002	mamorite	たての とりで	たてが 番の はじめに 0に もどらない	standing behind a tall wall of big glowing blue shields stacked like a fortress, shields locking together, steady proud stance
 c004	mahou	ひらめきの しゅうちゅう	3まい 引く。この 番は もう 引けない	sitting cross-legged with eyes closed, three glowing cards of light floating up around her head, a bright lightbulb-like spark of inspiration above
@@ -35,5 +36,24 @@ c037	kenshi	おもい つるぎ	14 ダメージ。こうげき +1 ごとに ダ�
 c038	kenshi	ちを かけた 一げき	げんき −2。15 ダメージ	giving everything he has, panting with determination, a little bandage on his cheek, swinging his wooden sword in a big glowing blow
 c039	tanken	ほのおの 大波	ぜんいんに 21 ダメージ。すて山に ひのこ	sending a huge wave of warm orange flames rolling across the field over all the fog creatures, little embers flying
 c040	mamorite	鉄の まもり	たて 30。1回きり	planted firmly behind an enormous iron-looking blue shield bigger than her whole body, a solid protective glow
+c041	tanken	ひらめきの 刃	こうげきの ふだを 1まい もらう。この 番 コスト 0。1回きり	catching a sharp glowing blade of light that appears in his hand from an idea, a sparkling lightbulb spark above
+c042	kenshi	ちからが わく	こうげき +2	power welling up around his body like a rising golden aura, fists clenched, wooden sword on his back, determined
+c043	kenshi	にらみつけ	ぜんいんに へなへな 1。1回きり	glaring sharply at a row of fog creatures that shrink back nervously, intense stare lines from his eyes
+c044	mamorite	てつの なみ	たて 5。5 ダメージ	swinging her shield like a wave of iron, a blue wave of force rolling forward and bumping a fog creature
+c045	mamorite	たての とつげき	たてを はるたび だれかに 5 ダメージ	charging forward behind her shield, every new shield layer shooting a burst at a fog creature
+c046	kenshi	ちからの つきぬけ	今の こうげき + を 2ばいに。1回きり	a column of golden power shooting upward through his body and doubling, breaking through a glowing barrier
+c047	mamorite	てつの はだ	まいばん たて 3	her skin and clothes gleaming with a sturdy metallic blue shine, standing tall and tough, arms crossed
+c048	mahou	いのちの ささげもの	げんき −4。ほしの ちから +2。3まい 引く。1回きり	offering a glowing heart in both hands that transforms into stars of power and three cards, solemn kind face
+c049	kenshi	ぴったり 一げき	6 ダメージ。デッキの こうげき 1まいごとに +2	a precise single strike with his wooden sword landing exactly on target, a perfect bullseye ring of light
+c050	mahou	つかうち	9 ダメージ。1まい 引く	smacking a fog creature with the handle end of her magic staff, a little bonk, a card flying into her other hand
+c051	mamorite	きずを かくごの まもり	きずを 2まい 手もとに。たて 15	standing firm with little bandages on her arms behind a big glowing shield, brave and ready
+c052	kenshi	れんだ	2 ダメージを 4回。1回きり	striking four times in a rapid flurry with his wooden sword, four motion lines and four little stars of impact
+c053	mamorite	いかりの たて	この 番 こうげきを 出すたび たて 3	angrily stomping behind her shield, each angry stomp adding another glowing layer of shield, puffed cheeks
+c054	kenshi	つのる いかり	8 ダメージ。出すたび ダメージ +5	swinging his wooden sword with growing anger, a rising red-orange aura getting bigger and bigger behind him
+c055	kenshi	いのち すい	ぜんいんに 4 ダメージ。あたえた ぶん げんき かいふく。1回きり	a sweeping glow from his wooden sword hitting all the fog creatures, sparkles of energy flowing back into him, healing glow
+c056	kenshi	むちゃな とっしん	7 ダメージ。山ふだに ぼんやり 1まい	charging recklessly forward with his wooden sword, tripping a little, dizzy swirl over his head
+c057	kenshi	きずの ちから	ふだで げんきが へるたび こうげき +1	every little scrape making him stronger, a growing golden glow around his small bandages, determined face
+c058	kenshi	なんども きたえる つるぎ	12 ダメージ。何回でも きたえられる	at a little blacksmith's anvil, hammering and sharpening his wooden sword again and again, sparks flying, the sword glowing brighter
+c059	mamorite	ひとやすみの いき	こうげき いがいを ぜんぶ けす。1まいごとに たて 5	taking a calm deep breath sitting on a rock, cards floating away as sparkles that turn into a soft shield glow around her
 dosshiri	kenshi	どっしり たたき	8 ダメージ。すきだらけ 2	slamming his wooden sword down heavily onto a fog creature with a big thud, a dust cloud and a wobbly dazed fog creature
 mamori	common	しっかり まもり	たて 5	a sturdy round wooden shield with a star emblem standing upright, a soft blue protective glow and sparkles around it
