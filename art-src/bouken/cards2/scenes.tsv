@@ -269,3 +269,23 @@ s082	tsurugi	つみあげ いちげき	5 ダメージ。この たたかいで �
 s084	tsurugi	ちからを ためる	ためぢから 7	crouching and gathering power, glowing energy building around his fists
 s086	tsurugi	めいこうの わざ	きらめき 4 つかう。つるぎを みがく 30	a master craftsman pose at a glowing workbench polishing a gleaming light sword to perfection
 s088	tsurugi	ぜいたくな 王	番の はじめに 1まい 引き、手もとの 1まいを 手ばなす	a little king sitting on a cushion throne, tossing away a card and drawing another
+s089	tsurugi	いのりの ひかり	きらめき +2	a small prayer with hands together, two sparkles appearing
+s090	tsurugi	からっぽの かたち	その番だけ。番を おわる。まいばん はじめの 2まいが コスト 0	a hollow glowing outline of himself, two cards glowing with zero cost light
+s091	tsurugi	きたえた いちげき	7 ダメージ。つるぎを みがく 7	a strong practiced strike from his polished light sword at a fog blob
+s092	otomo	たまごの めざめ	ポコを 6 そだてる。1回きり	a round star-patterned egg cracking open, a tiny star creature peeking out, he is delighted
+s093	otomo	おおごえの ひびき	ぜんいんに 24 ダメージ。「その番だけ」を 出した 数だけ コスト −1	shouting a huge loud cheer with Poko, big sound wave rings hitting all the fog blobs
+s094	otomo	かぞえうち	8 ダメージ。あたえた 数だけ かぞえ	counting on his fingers while bopping a fog blob, little floating number-like dots without digits
+s095	otomo	おとも よびだし	ポコを 5 そだてる	calling out with a hand to his mouth, the tiny star creature Poko popping out happily and growing a bit bigger
+s096	otomo	ポコの だいかつやく	ぜんいんに 9 ダメージ。たて 9。ポコは ねむる	the tiny star creature Poko flying around heroically hitting all the fog blobs, then falling asleep on his head
+s097	otomo	かりた じかん	ほしの ちから +2。この番 ふだの コスト +1	borrowing a big pocket watch, glowing star energy flowing into him
+s098	otomo	どすん おとし	30 ダメージ	jumping and dropping down with a big thud onto a fog blob, dust cloud
+s100	otomo	ポコの ちから みがき	ポコの こうげきの ダメージが ずっと +4	polishing Poko like a shiny star with a cloth, Poko glowing stronger
+s101	otomo	まよいこむ ふだ	番の はじめに 山ふだの 上の 1まいを 手もとに。それは その番だけ	a stray card fluttering down from the sky into his hands, he looks surprised
+s102	otomo	ひかりを あつめる	てきの げんき −3。ひかりの たね 3まいを 山ふだに	gathering little lights from the air into three glowing seeds in his palm
+s103	otomo	そうじの おまじない	ポコを 3 そだてる。山ふだから 1まい えらんで 手ばなす	sweeping with a little broom while Poko grows, tossing away one card
+s104	otomo	かぞえの めざまし	番の はじめに いちばん 前の てきに かぞえ 6	an alarm clock ringing beside a fog blob, little counting marks appearing above it
+s105	otomo	おどる たて	コスト 2 いじょうの ふだを 出すたび、たて 4	a little shield dancing around him on its own
+s106	otomo	ひきぬき こうしん	8 ダメージ。この番 引いた 1まいごとに +4	pulling cards out of a deck one after another, then punching a fog blob, power arrows
+s107	otomo	かぞえの まもり	たて 6。この番 かぞえを のせて いたら 3回 はる	a shield of light with little counting marks on it, raised three times
+s108	otomo	おおきな かぞえうた	ぜんいんに かぞえ 21。へなへな 1	singing a big counting song with Poko, music notes landing on all the fog blobs
+s109	otomo	ぐらつき わざ	10 ダメージ。つぎの 2番、すきだらけと へなへなが 2ばい きく	a wobbly strike making a fog blob totter on one leg, dizzy swirls
