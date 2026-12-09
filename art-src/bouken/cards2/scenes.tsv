@@ -399,3 +399,23 @@ s244	yumi	ふしの うち	4 ダメージ。ふし 1つごとに もう 1回 あ
 s245	yumi	ごそごそ さがす	3まい 引く。しょんぼりふだを 1まい 手もとに 入れる	Hina rummaging through her bag, cards and a sad cloud card popping out
 s247	yumi	ぎざぎざの 矢	ささって いる てきへの こうげきが 半分 ふえる（10なら 15）	jagged zigzag soft arrows stuck in a dizzy fog blob
 s248	yumi	どや顔	ねらい 5。この番 てきを たおすと この ふだが ずっと +2。1回きり	Hina with a smug proud face and hands on hips, a target sparkle
+s250	yumi	そらへ はなつ 矢	さいしょから 手もとに。矢を うって 30 ダメージ。1回きり	Hina shooting a giant arrow straight up into the sky, a beam of light
+s251	yumi	ポンの 道すじ	ポンの ふしが たまる たび、たて 4	a path of drum beats lighting up the ground under Hina, shields
+s252	yumi	なみだの つき	13 ダメージ。しょんぼりふだを 1まい 手もとに 入れる	Hina stabbing a fog blob with a soft arrow, a tear drop sparkle
+s253	yumi	ちょうし よく	10 ダメージ。ふし 1つごとに 1まい 引く	Hina playing happily in rhythm, cards flying out with each beat
+s255	yumi	木たおし	20 ダメージ。たおしたら、ぜんいんに 30 ダメージ	Hina chopping a fog-covered tree that falls on all the fog blobs, a big thud
+s256	yumi	とっさの 曲がり矢	矢を うって 12 ダメージ。2まい 引く	Hina shooting an arrow that curves around a corner
+s257	yumi	ちょうりつ	ピの ふしが たまるたび、手もとの 1まいを きたえる	Hina tuning a little harp, a card glowing with an upgrade sparkle
+s258	yumi	ふたごの 矢	矢を うって 7 ダメージ、を 2回	Hina shooting two arrows at the same time
+s259	yumi	ねこそぎ	ささりなら 矢を ぬいて すきだらけ 3	Hina pulling up a fog blob's roots like a weed
+s260	yumi	あらあらしい わおん	ドンの ふしが たまる たび、ぜんいんに 7 ダメージ	Hina banging a big drum with a wild loud chord, sound waves hitting all the fog blobs
+s261	yumi	とげとげ ことば	へなへな 2。しょんぼりふだを 2まい 手もとに 入れる	prickly little words shaped like soft thorns flying at a fog blob, two sad cloud cards
+s262	yumi	ドンの ひびき	ぜんいんに 14 ダメージ。ポンか ピの ふしが あれば 2回	Hina beating a big drum with a booming sound wave over all the fog blobs
+s263	yumi	ドンポンの かけあい	たて 3。3 ダメージ	Hina playing a call-and-response on two drums with a shield
+s264	yumi	ドンポンピの 大がっそう	8 ダメージ。たて 8。1まい 引く	Hina leading a big grand concert of drums, flute and harp, shield and sparkles
+s265	yumi	ドンの 大づち	9 ダメージ。てきが ささり なら、ダメージが 2ばい	Hina swinging a big drum mallet at a fog blob
+s266	yumi	ドンピの にれん	3 ダメージを 2回。すて山の 1まいを 山ふだの 上に おく	Hina hitting two drums in a double strike
+s267	yumi	ドンの なぎはらい	ぜんいんに 8 ダメージ	Hina sweeping a big drum mallet across all the fog blobs
+s268	yumi	ドンの ひびきわたり	ぜんいんに 6 ダメージ。ポンか ピの ふだ 1まいごとに +4	a booming drum echo rippling across the whole field over all the fog blobs
+s269	yumi	ドンの ひとさわり	6 ダメージ。すきだらけ 1	Hina lightly tapping a fog blob with a drumstick, it wobbles
+s270	yumi	ひゅうひゅう矢	たて 3。矢を うつたび すて山から 手もとに もどる	whistling arrows boomeranging back to Hina, a small shield
