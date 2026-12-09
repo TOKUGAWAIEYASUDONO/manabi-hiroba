@@ -35,12 +35,13 @@ function play(E, N, acc, sec, seed, f) {
     assert.strictEqual(CO.bossHp(30, 3, false, 50), CO.bossHp(30, 3, false, 10), "ふえ方には上限");
     for (const N of [1, 2, 7, 30, 60]) assert.strictEqual(CO.bossHp(N, 4, false, 2) % 10, 0);
   });
-  await t("ダメージ：正解 10・れんぞく正解で +2 ずつ（最大 20）・まちがいは 1 で れんぞくが きれる", () => {
+  await t("ダメージ：正解 10・れんぞく正解で +2 ずつ（最大 20）・まちがいは ボスが 3 とりもどし（自分の 分まで）れんぞくが きれる", () => {
     assert.deepStrictEqual([1, 2, 3, 6, 7, 30].map(CO.bossDmg), [10, 12, 14, 20, 20, 20]);
     const E = boss(30, {}); let now = 4000; const d = [];
     for (const ok of [true, true, true, false, true]) { d.push(ans(E, "p0", ok, now)[1].dm); now += 2600; }
-    assert.deepStrictEqual(d, [10, 12, 14, 1, 10]);
-    assert.strictEqual(E.td, 47); assert.strictEqual(E.H - E.hp, 47);
+    assert.deepStrictEqual(d, [10, 12, 14, 0, 10]);
+    assert.strictEqual(E.td, 43); assert.strictEqual(E.H - E.hp, 43);
+    const r = ans(E, "p1", false, now); assert.strictEqual(r[1].heal, 0, "まだ 何も していない子の まちがいでは ほかの子の 分は もどらない"); assert.strictEqual(E.H - E.hp, 43);
   });
   await t("1人の上限：そのボスの（げんき÷人数）×2.2 まで。超えた分は数えず cap:true。つぎのボスでは また出せる", () => {
     const E = boss(20, {}); let now = 4000, cap = 0;

@@ -55,6 +55,8 @@ for (const w of Object.keys(W)) {
   bases.add(w);
   const m = w.match(/^([㐀-䶿一-鿿々〆〇ヶ]+)(.*)$/u);
   if (m && MIX.test(w) && W[w].endsWith(m[2])) bases.add(m[1]);
+  const k = w.match(/^([ぁ-ゖ]+)([㐀-䶿一-鿿々〆〇ヶ]+)$/u);   // ねん土《ど》・ちっ素《そ》：かなの後ろの漢字だけに読み
+  if (k && W[w].startsWith(k[1])) bases.add(k[2]);
 }
 for (const id of seen) {
   const [where, s] = id.split('\0');

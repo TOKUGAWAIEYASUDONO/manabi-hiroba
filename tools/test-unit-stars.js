@@ -32,7 +32,7 @@ assert.equal(S.ustN('D',12,12,1,2).stars,2,'上限 ★2（4つから えらぶ�
 assert.equal(S.ustN('D',12,12,1,2).raw,3);
 assert.deepEqual([...S.ustN('A',0,0,2,2).need],[3,5,7],'2単元を まぜると 半分');
 assert.deepEqual([...S.ustN('C',0,0,6,2).need],[2,2,2],'さいてい 2こ');
-for(const t of 'ABCD'){ const n=S.UST_N[t]; assert(n[0]<n[1]&&n[1]<n[2],'いつものの 基準は ふえていく '+t); const s=S.UST_SD[t]; assert(s[0]<s[1]&&s[1]<s[2]); const ta=S.UST_TA[t]; assert(ta[1]>ta[2]&&ta[2]>0); }
+for(const t of 'ABCDR'){ const n=S.UST_N[t]; assert(n[0]<n[1]&&n[1]<n[2],'いつものの 基準は ふえていく '+t); const s=S.UST_SD[t]; assert(s[0]<s[1]&&s[1]<s[2]); const ta=S.UST_TA[t]; assert(ta[1]>ta[2]&&ta[2]>0); }
 
 // タイムアタック
 assert.equal(S.ustTA('A',20,15,50,3),0,'16問 ○ が ないと ★なし');

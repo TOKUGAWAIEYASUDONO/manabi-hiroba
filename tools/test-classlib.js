@@ -86,8 +86,8 @@ assert.notEqual(K1.nick,K2.nick,'ニックネームは かぶらない');
 const id=k=>({code:k.code,mid:k.mid,mk:k.mk});
 assert.equal((await call({a:'put',...id(K1),mk:'0'.repeat(32),k:'calc:3',m:'sd',v:5})).s,404,'かぎが ちがう');
 assert.equal((await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:0})).s,400);
-let p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:8}); assert.deepEqual({...p.j,near:undefined},{up:true,best:8,rank:1,was:0,n:1,near:undefined}); assert.deepEqual(p.j.near.map(x=>[x.rank,x.me]),[[1,true]]);
-p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:5}); assert.deepEqual({...p.j,near:undefined},{up:false,best:8,rank:1,was:1,n:1,near:undefined},'ベストより 下は のこさない');
+let p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:8}); assert.deepEqual({...p.j,near:undefined,full:undefined},{up:true,best:8,rank:1,was:0,n:1,near:undefined,full:undefined}); assert.equal(p.j.full,5,'3人の クラスは 5人で 大'); assert.deepEqual(p.j.near.map(x=>[x.rank,x.me]),[[1,true]]);
+p=await call({a:'put',...id(K1),k:'calc:3',m:'sd',v:5}); assert.deepEqual({...p.j,near:undefined,full:undefined},{up:false,best:8,rank:1,was:1,n:1,near:undefined,full:undefined},'ベストより 下は のこさない');
 await call({a:'put',...id(K2),k:'calc:3',m:'sd',v:12},null,NOW+1);
 await call({a:'put',...id(K3),k:'calc:3',m:'sd',v:8},null,NOW+2);
 await call({a:'put',...id(K1),k:'u:m3-amari',m:'ta',v:50.25});
@@ -214,25 +214,32 @@ assert.equal((await call({a:'logout'},L3)).s,200); assert.equal((await call({a:'
   let me=(await call({a:'me',...id(ks[2])},undefined,W2)).j; assert.equal(me.last.pb,2); assert.equal(me.last.top.pb,1);
   me=(await call({a:'me',...id(ks[4])},undefined,W2)).j; assert.deepEqual(me.last.top,{}); assert.equal(me.last.pb,0,'あそんで いない 子は なし');
   nb=(await call({a:'nobi',...id(ks[0]),k:'calc:3',m:'ta'},undefined,W2)).j; assert.equal(nb.n,0,'月曜に 0から');
-  const r=(await call({a:'rank',...id(ks[0]),k:'calc:3',m:'ta'},undefined,W2)).j; assert.ok(r.top.find(x=>x.v===55).cw,'先週の 上位に 👑'); assert.ok(r.top.every(x=>x.cw),'4人とも どれかの 賞で 3位まで');
+  const r=(await call({a:'rank',...id(ks[0]),k:'calc:3',m:'ta'},undefined,W2)).j; assert.equal(r.top.find(x=>x.v===55).cw,1,'先週の 1位に 1位の メダル'); assert.ok(r.top.every(x=>x.cw),'4人とも どれかの 賞で 3位まで');
   await call({a:'leave',...id(ks[1])},undefined,W1); nb=(await call({a:'nobi',...id(ks[0]),k:'calc:3',m:'ta'},undefined,W1)).j; assert.equal(nb.n,2,'ぬけた 子は のこさない');
   await call({a:'del',code:cm.code},T1); }
-/* 2026-12-03：はやさ賞（先週の おわりの はやさで 3位まで・3人 いじょう・先週 あそんだ 子）と はじめての 1位（r1） */
+/* 2026-12-03：はやさ賞（先週の おわりの はやさで 3位まで・先週 あそんだ 子）と はじめての 1位（r1）。
+   2026-12-08：人数で どんぐりを かえる（5人 未満＝なし・5人〜spFull＝小・spFull いじょう＝大。12人の クラスは spFull＝6） */
 { const T1=(await call({a:'login',cred:await jwt(good)})).j.tok; const cm=(await call({a:'make',title:'はやさ'},T1)).j;
-  const ks=[]; for(let i=0;i<5;i++) ks.push((await call({a:'join',code:cm.code})).j); const id=k=>({code:k.code,mid:k.mid,mk:k.mk});
+  const ks=[]; for(let i=0;i<12;i++) ks.push((await call({a:'join',code:cm.code})).j); const id=k=>({code:k.code,mid:k.mid,mk:k.mk});
   const W0=Date.UTC(2026,10,23,1), W1=Date.UTC(2026,10,30,1);
+  assert.equal(CL.spFull(12),6); assert.equal(CL.spFull(30),10); assert.equal(CL.spFull(4),5); assert.equal(CL.spGift(4,5,1),0); assert.equal(CL.spGift(5,6,1),2); assert.equal(CL.spGift(6,6,1),5);
   assert.equal(CL.weekOf(CL.weekStart(CL.weekOf(W1))),CL.weekOf(W1)); assert.equal(CL.weekOf(CL.weekStart(CL.weekOf(W1))-1),CL.weekOf(W1)-1,'週の はじめ');
-  for(const [i,v] of [[0,40],[1,60],[2,80],[3,50]]) await call({a:'put',...id(ks[i]),k:'calc:3',m:'ta',v},undefined,W0);
-  await call({a:'put',...id(ks[2]),k:'calc:4',m:'sd',v:20},undefined,W0); await call({a:'put',...id(ks[3]),k:'calc:4',m:'sd',v:10},undefined,W0);      // 2人だけの 種類は 数えない
+  for(const [i,v] of [[0,40],[1,60],[2,80],[3,50],[4,70],[5,90]]) await call({a:'put',...id(ks[i]),k:'calc:3',m:'ta',v},undefined,W0);      // 6人＝大
+  for(const [i,v] of [[6,20],[7,18],[8,16],[9,14],[10,12]]) await call({a:'put',...id(ks[i]),k:'calc:4',m:'sd',v},undefined,W0);      // 5人＝小
+  await call({a:'put',...id(ks[2]),k:'calc:5',m:'sd',v:30},undefined,W0); await call({a:'put',...id(ks[3]),k:'calc:5',m:'sd',v:10},undefined,W0);      // 2人だけの 種類は 数えない
   await call({a:'put',...id(ks[2]),k:'calc:3',m:'ta',v:30},undefined,W1);      // こんしゅう 1位に なっても 先週の けっかは 80 で 数える
-  await call({a:'put',...id(ks[4]),k:'calc:3',m:'ta',v:10},undefined,W1);      // こんしゅう はじめて のせた 子は 先週に 入らない
+  await call({a:'put',...id(ks[11]),k:'calc:3',m:'ta',v:10},undefined,W1);      // こんしゅう はじめて のせた 子は 先週に 入らない
   const sp=async i=>(await call({a:'me',...id(ks[i])},undefined,W1+1000)).j;
-  let m=await sp(0); assert.equal(m.last.top.sp,1); assert.equal(m.r1,0,'いまは 1位では ない');
-  assert.equal((await sp(3)).last.top.sp,2); assert.equal((await sp(1)).last.top.sp,3);
-  m=await sp(2); assert.ok(!m.last.top.sp,'先週は 4位'); assert.equal(m.r1,0,'k4 が 10 で 1位');
-  m=await sp(4); assert.ok(!m.last.top.sp); assert.equal(m.r1,1,'3人 いじょうで 1位');
-  const r=(await call({a:'rank',...id(ks[0]),k:'calc:3',m:'ta'},undefined,W1+1000)).j; assert.ok(r.top.find(x=>x.v===50).cw,'はやさ賞の 2位に 👑');
-  await call({a:'put',...id(ks[0]),k:'calc:5',m:'sd',v:9},undefined,W1); await call({a:'put',...id(ks[1]),k:'calc:5',m:'sd',v:8},undefined,W1);
+  let m=await sp(0); assert.equal(m.last.top.sp,1); assert.equal(m.last.spg,5,'人の 多い 種類の 1位は 5'); assert.equal(m.r1,0,'いまは 1位では ない');
+  m=await sp(3); assert.equal(m.last.top.sp,2); assert.equal(m.last.spg,3); m=await sp(1); assert.equal(m.last.top.sp,3); assert.equal(m.last.spg,2);
+  m=await sp(6); assert.equal(m.last.top.sp,1); assert.equal(m.last.spg,2,'人の 少ない 種類の 1位は 2だけ'); assert.equal(m.r1,0,'spFull より 少ない 種類の 1位では きせかえなし');
+  m=await sp(7); assert.equal(m.last.spg,1);
+  m=await sp(2); assert.ok(!m.last.top.sp,'先週は 5位（2人の 種類は 数えない）');
+  m=await sp(11); assert.ok(!m.last.top.sp); assert.equal(m.r1,1,'spFull いじょうで 1位');
+  const r=(await call({a:'rank',...id(ks[0]),k:'calc:3',m:'ta'},undefined,W1+1000)).j; assert.ok(r.top.find(x=>x.v===50).cw,'はやさ賞の 2位に メダル'); assert.equal(r.full,6);
+  { const lw=(await call({a:'week',...id(ks[0]),prev:1},undefined,W1+1000)).j; assert.deepEqual(lw.aw.sp.top.map(x=>[x.rank,x.v]),[[1,5],[1,2],[2,3],[2,1],[3,2],[3,1]],'せんしゅうの はやさ賞の 一覧（v＝どんぐり）'); assert.ok(lw.aw.sp.top[0].me); assert.equal(lw.cw,1);
+    assert.ok(!(await call({a:'week',...id(ks[0])},undefined,W1+1000)).j.aw.sp,'こんしゅうには はやさ賞の 一覧なし'); }
+  await call({a:'put',...id(ks[0]),k:'calc:6',m:'sd',v:9},undefined,W1); await call({a:'put',...id(ks[1]),k:'calc:6',m:'sd',v:8},undefined,W1);
   assert.equal((await sp(0)).r1,0,'2人だけの 種類で 1位でも もらえない');
   await call({a:'del',code:cm.code},T1); }
 /* GET */
