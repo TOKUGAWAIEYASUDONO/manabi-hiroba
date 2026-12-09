@@ -344,3 +344,23 @@ s175	otomo	ぐんぐん ふくらむ いちげき	13 ダメージ。出すたび
 s176	otomo	かぞえの しあげ	てきの かぞえの 数だけ ダメージ	finishing the counting with a final strike, a tally board glowing
 s177	otomo	ふだの ふたごがえり	手もとの 1まいに「もう 1回」を つける。その コスト +1。1回きり	a card splitting into twin copies with a glow
 s178	otomo	もどってくる まもり	たて 7。この ふだの コピーを すて山に 1まい 足す	a shield of light bouncing back like a boomerang
+s180	otomo	ポコ とびだせ	ポコが 6 ダメージ。ポコの げんきを たす	Poko jumping out of his pocket to attack a fog blob
+s181	otomo	とおりぬけ ぱんち	10 ダメージ。つぎの「その番だけ」は コスト 0	punching straight through a ring of light
+s182	otomo	ふわり ひかり	ほしの ちから +1。1回きり	a soft floating light landing gently in his palm
+s183	yumi	なぐさめの かべ	しょんぼりふだが できる たび、たて 4	a comforting wall of soft light with a little tear drop sparkle, Hina standing behind it
+s184	yumi	なみだの いちげき	6 ダメージ。できた しょんぼりふだ 1まいごとに +6	Hina shooting a soft arrow while a single tear drop sparkles on her cheek, determined
+s185	yumi	まいあさの れんしゅう	番の はじめに ねらい 6	Hina practicing archery at a target at sunrise, morning light
+s186	yumi	やじりの つき	13 ダメージ。ねらい 6	Hina firing a soft star-tipped arrow into a fog blob, a target mark on it
+s187	yumi	はなびらの 矢	矢を うって 11 ダメージ。あたえた 数だけ ひきしぼり	Hina shooting an arrow trailing flower petals
+s188	yumi	矢たばの とびだし	すて山の 矢の ふだ 1まいを 手もとに。この番 コスト 0。1回きり	Hina pulling a bundle of arrows out of a quiver with a flourish
+s189	yumi	はずむ ひきしぼり	ひきしぼり 8。つぎの 番に 手もとに もどる	Hina drawing her bow string back with a bouncy springy glow, the arrow bouncing back into her quiver
+s190	yumi	ゆみで ぺしっ	8 ダメージ。てきが ささり なら、ほしの ちから +1	Hina bonking a fog blob on the head with the side of her bow, comic bonk star
+s191	yumi	足を ふんばる	ねらい 8を X回	Hina planting her feet firmly in a wide stance, aiming with one eye closed, several target sparkles
+s192	yumi	きぶん てんかん	しょんぼりふだ 2まいと にこにこふだ 2まいを 手もとに。1回きり	Hina switching moods, two sad blue cloud cards and two happy sunny cards floating around her
+s193	yumi	ポンの とげだて	たて 8。この番だけ とげ 2	Hina holding up a small drum with soft rounded spikes like a shield
+s194	yumi	ポンの がっしょう	たて 14。手もとの ドンか ピの ふだ 1まいを コスト 0で 出す	Hina clapping her hands together in a chorus pose, a big shield of musical light around her
+s195	yumi	ポンの どっしり	たて 5。矢を もって いれば もう 1回	Hina standing sturdily with a drum shield, holding an arrow
+s196	yumi	ポンピの もどし	たて 8。つかった ひきしぼりを とりもどす	Hina pulling back a glowing bowstring that returns to her, a shield of notes
+s197	yumi	ポンの のびのび	たて 5を 2回。ドンか ピの ふしが あれば コスト −2	Hina stretching her arms up with two shields of light, music notes
+s198	yumi	ポンの みがまえ	たて 7。ねらい 3	Hina in a ready stance behind a shield, aiming her bow
+s199	yumi	しめの ひとふり	40 ダメージ。ふし 1つごとに コスト 1 へる	Hina finishing a song with a final big bow swing, a burst of music notes hitting a fog blob
