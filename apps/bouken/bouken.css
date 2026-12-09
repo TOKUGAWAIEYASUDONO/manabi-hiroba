@@ -385,6 +385,7 @@ svg { display: block; width: 100%; height: 100%; }
 /* てきの わざの 演出 */
 .fxp { position: absolute; z-index: 14; pointer-events: none; } .fxp svg { display: block; width: 100%; height: 100%; overflow: visible; } .fxp.imp { z-index: 16; }
 .fxp.curse svg { filter: drop-shadow(0 0 6px #b06cff) hue-rotate(240deg) saturate(1.6); }
+.fxcv { position: absolute; left: 0; top: 0; width: 1366px; height: 768px; z-index: 14; pointer-events: none; } .fxmo { position: absolute; inset: 0; z-index: 14; pointer-events: none; }
 .fxwhite { position: absolute; inset: 0; z-index: 17; background: #fff; opacity: .55; pointer-events: none; }
 .fxglow { position: absolute; z-index: 3; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,90,60,.75), rgba(255,170,60,.35) 55%, rgba(255,170,60,0)); }
 .fxbeam { position: absolute; z-index: 15; height: 14px; margin-top: -7px; pointer-events: none; border-radius: 7px; background: linear-gradient(90deg, rgba(255,242,160,0), #fff2a0 30%, #fff); box-shadow: 0 0 14px #ffe36b; transform-origin: 100% 50%; }

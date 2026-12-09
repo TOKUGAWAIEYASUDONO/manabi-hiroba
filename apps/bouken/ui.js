@@ -45,6 +45,7 @@
   const SFX = { tap: [.5, 0, 420, 0, .02, .04, 0, 1.4], card: [.6, 0, 300, .01, .03, .09, 1, 1.6, 9], ok: [.7, 0, 660, .01, .06, .18, 0, 1.2, 0, 0, 280, .05], ng: [.5, 0, 220, .02, .06, .16, 0, 1.1, -2], hit: [.8, 0, 190, 0, .02, .1, 4, 2.2, -6], hurt: [.7, 0, 130, 0, .04, .16, 4, 1.6, -3], block: [.5, 0, 520, 0, .02, .1, 1, .6], swish: [.4, 0, 700, .01, .02, .07, 4, 1.8, -24], charge: [.4, 0, 160, .12, .2, .1, 2, 1.4, 9], heavy: [.9, 0, 85, 0, .05, .28, 4, 2.6, -2], buff: [.5, 0, 280, .03, .1, .2, 0, 1.3, 7], curse: [.45, 0, 420, .04, .14, .24, 2, 1.2, -7], win: [.7, 0, 523, .02, .2, .4, 0, 1.3, 0, 0, 262, .08, .08], lose: [.5, 0, 330, .05, .25, .5, 0, 1.2, -1.5], gone: [.6, 0, 880, .01, .1, .3, 0, 1, 0, 0, 440, .06], turn: [.4, 0, 500, .01, .03, .08, 0, 1.5] };
   let zzLoad = null;
   if (window.BK_OTO) BK_OTO.init(PATH.vendor);
+  if (window.BK_FX) BK_FX.init(PATH.vendor); /* ふだの 演出（fx.js。どの 演出かは その 表） */
   function sfx(k) {
     if (!G.snd || !k) return;
     if (window.BK_OTO && BK_OTO.play(k)) return; /* oto.js の 音。まだ 読めて いない 時は 下の 電子音 */
@@ -780,7 +781,8 @@
       if (ok && window.BK_OTO) sfx(BK_OTO.forCard(d)); /* ふだごとの 音は oto.js の CARD_* */
       for (const x of ev) if (x.t === "moyaAdd") G.cardQ[x.uid] = q;
       if (d.type !== "moya" || ok) delete G.cardQ[uid];
-      await settle(ev); syncBattle(); G.busy = false; afterAct();
+      G.pfx = ok && window.BK_FX ? { kind: BK_FX.kindOf(d), n: 0, done: {} } : null;
+      await settle(ev); G.pfx = null; syncBattle(); G.busy = false; afterAct();
     }
   }
   /* せいかいした 時：問題の 紙の ふだが、ねらった てき（または じぶん）へ とんで いく */
@@ -862,9 +864,20 @@
     const b = G.b, V = G.V, hero = $(".unit.hero"); let lunged = false, drew = false;
     for (const x of ev) {
       if (window.BK_OTO) sfx(BK_OTO.forEv(x)); /* ここで 鳴らす できごとは oto.js の EV */
+      if (G.pfx && !G.fast) { /* ふだの 演出：まもり・かいふく・つよく・よわらせる・どく など（1まいで 同じ 物は 1回） */
+        const fk = BK_FX.forEv(x);
+        if (fk && !G.pfx.done[fk]) { G.pfx.done[fk] = 1; const me = { x: HERO.cx, y: HERO.feet - 190 }, ai = b.enemies.findIndex(e => !e.dead);
+          const at = /^(block|heal|buff)$/.test(fk) ? me : typeof x.who === "number" ? ePos(x.who) : ai >= 0 ? ePos(ai) : null;
+          if (at) await BK_FX.play(fk, { stage, at, from: me }); }
+      }
       const en = typeof x.who === "number" ? $(`.unit.enemy[data-e="${x.who}"]`) : null;
       if (x.t === "hit") {
         if (!lunged && hero && window.gsap && !G.fast) { lunged = true; gsap.fromTo(hero, { x: 0 }, { x: 70, duration: .1, yoyo: true, repeat: 1, ease: "power2.out" }); await sleep(90); }
+        if (G.pfx && G.pfx.kind && !G.fast) { /* こうげきの 演出：当たる 瞬間まで まって から 数字を 出す。ぜんたいの ばくはつは 1回めだけ まつ */
+          const n = G.pfx.n++, k = G.pfx.kind, pr = BK_FX.play(k, { stage, at: ePos(x.who), from: { x: HERO.cx, y: HERO.feet - 190 }, ang: [-30, 25, -70][n % 3] });
+          if (n === 0 || k !== "boom") await pr;
+          if (k === "heavy" || (k === "boom" && n === 0)) shake(k === "heavy" ? 16 : 12);
+        }
         V.e[x.who].hp = Math.max(0, V.e[x.who].hp - x.n); V.e[x.who].blk = Math.max(0, V.e[x.who].blk - x.blocked); bars(); sfx(x.n ? "hit" : "block");
         const p = ePos(x.who); pop(x.n ? x.n : "ガード", p.x, p.y, x.n ? (x.vuln ? "vul" : "") : "blk"); if (x.vuln && x.n) pop("すきだらけ！", p.x, p.y - 44, "sm vul");
         if (en && window.gsap && !G.fast) { gsap.fromTo(en, { x: 16 }, { x: 0, duration: .32, ease: "elastic.out(1,.35)" }); gsap.fromTo($("img", en), { filter: "brightness(2.2)" }, { filter: en.querySelector("img").style.filter && en.querySelector("img").style.filter.includes("hue") ? en.querySelector("img").style.filter.replace(/brightness\([^)]*\)/, "") : "brightness(1)", duration: .25, clearProps: "" }); }

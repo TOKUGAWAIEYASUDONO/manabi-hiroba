@@ -17,6 +17,7 @@
 | `art.js` | ふだ・しるし・地図の 小さな 絵（SVG。あとで image2 の 絵に 入れかえる） |
 | `ui.js` `bouken.css` | 画面（1366×768 の ぶたいを 画面に 合わせる） |
 | `oto.js` | 効果音（`vendor/audio/bouken/` の mp3）。できごと → 音（`EV`）、ふだ → 音（`CARD_ID` → `CARD_ART` → `CARD_TYPE`）の 表 |
+| `fx.js` | ふだの 演出（Kenney Particle Pack の 光 `vendor/img/fx/kenney/` ＋ mo.js `vendor/mo-1.3.0.umd.js`）。ふだ → 演出（`FX_ID` → こうげきの 形 → `FX_ART` → `FX_NAME`）、できごと → 演出（`forEv`）。演出を 足したら oto.js にも 同じ 名前の 音を |
 
 ## 効果音を 足す
 
