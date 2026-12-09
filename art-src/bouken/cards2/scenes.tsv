@@ -94,5 +94,27 @@ c098	kenshi	こがたなの あらし	ぜんいんに 4 ダメージを 2回	a s
 c099	kenshi	なげこがたな	9 ダメージ。1まい 引く。1まい すてる	throwing a little wooden dart with a quick flick, a card flying into his other hand
 c100	kenshi	とびこみ ぎり	たて 10。10 ダメージ	diving forward with a flying lunge, wooden sword swinging, a glowing shield around him as he lands
 c101	common	ねむりの どく	じわじわ 5	a little round sleepy potion with a moon and z-shaped bubbles fizzing out of it, a soft purple glow
+c103	mamorite	そらす	たて 4	tilting her shield at an angle so a fog creature's bump slides away harmlessly, deflect sparkles
+c104	kenshi	かたっぱしから	ぜんいんに 13 ダメージ。1回きり	charging through a whole line of fog creatures one after another with his wooden sword, motion trails
+c105	mahou	きまぐれの ひとふで	まもり・くふうを 3まいから 1まい もらう。この 番 コスト 0。1回きり	a whimsical swirl of her staff drawing a glowing brushstroke in the air that turns into a new card
+c106	mamorite	ころがって よける	たて 4。つぎの 番も たて 4	rolling sideways on the grass to dodge, her shield on her arm glowing, nimble acrobatic move
+c107	mahou	じゅんびの ぶんしん	つぎの 番、つかった ほしの ちからの 数だけ 引き、ほしの ちから +。1回きり	two of her, a glowing clone and herself, getting ready together, preparing magic side by side
+c108	kenshi	ふえる きずあと	引くと 手もとに 1まい ふえる。4 ダメージ。1回きり	a little glowing scratch mark that multiplies into more cards, mischievous fog creature reacting
+c109	common	どくの はもの	こうげきが 通るたび じわじわ 1	a small wooden throwing dart coated in a sleepy purple bubbly glow, little bubbles drifting from it
+c110	mahou	にげみちの さき	1まい 引く。まもり・くふうなら たて 3	running toward an open path leading out of a forest, a card in her hand with a small shield sparkle
+c111	kenshi	ひとつきの みっつ	すてた ふだ 1まいごとに コスト −1。7 ダメージを 3回	three quick thrusts of his wooden sword in a row, three glowing stars of impact, focused face
+c112	mahou	ようい どん	手もとが 6まいに なるまで 引く	shouting ready set go and starting to run, cards flying into her hands one after another, excited
+c113	kenshi	しあげの れんだ	この 番の こうげき 1まいごとに 6 ダメージ	a finishing flurry of strikes with his wooden sword, many glowing impact stars at the end of the combo
+c114	kenshi	まもりの ぶんだけ ちくり	手もとの まもり・くふう 1まいごとに 4 ダメージ	jabbing with the tip of his wooden sword a little poke for each glowing shield charm hanging on his belt
+c115	kenshi	とびひざげり	8 ダメージ。次の 番 ほしの ちから +1	jumping with a flying knee kick, a star of impact, a star of power glowing for next time
+c116	mamorite	かるい あしどり	まもり +2	light dancing footsteps across the grass with sparkle footprints, holding her shield, cheerful face
+c117	kenshi	われやすい ナイフ	8 ダメージを 2回。出すたび ダメージ −2	two quick swings of a fragile glowing crystal knife-shaped light, little cracks appearing on the crystal light blade
+c118	kenshi	おおとりの フィナーレ	山ふだ 0まいの 時 出せる。ぜんいんに 50 ダメージ	a grand finale leap high in the air under fireworks, his wooden sword sending a giant starburst down on all the fog creatures
+c124	kenshi	ちくっと ひとさし	3 ダメージ。へなへな 1	a tiny quick poke with the tip of his wooden sword, a fog creature saying ouch with a little star
+c133	kenshi	はやぎり	8 ダメージ。1まい 引く	a super fast swing of his wooden sword with speed lines, a card flying into his other hand
+c138	kenshi	かるい ひとなで	6 ダメージ	a light gentle stroke with his wooden sword, a small sparkle on a fog creature
+c234	kenshi	ひかりの あめ	ぜんいんに 5 ダメージ	raining glowing star light drops falling from the sky over all the fog creatures, his wooden sword raised
+c246	kenshi	ほのおの めざめ	9 ダメージ。もえる かまえ	his wooden sword bursting into warm friendly flames as his fighting spirit awakens, fiery determined stance
 dosshiri	kenshi	どっしり たたき	8 ダメージ。すきだらけ 2	slamming his wooden sword down heavily onto a fog creature with a big thud, a dust cloud and a wobbly dazed fog creature
 mamori	common	しっかり まもり	たて 5	a sturdy round wooden shield with a star emblem standing upright, a soft blue protective glow and sparkles around it
+tsuki	kenshi	すばやい つき	6 ダメージ	a quick straight thrust forward with his wooden sword, speed lines, a fog creature popping back
