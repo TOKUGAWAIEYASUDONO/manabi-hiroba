@@ -44,8 +44,11 @@
   /* ---------- 音（本体の「おと」の 設定に 合わせる。はじめは 切） ---------- */
   const SFX = { tap: [.5, 0, 420, 0, .02, .04, 0, 1.4], card: [.6, 0, 300, .01, .03, .09, 1, 1.6, 9], ok: [.7, 0, 660, .01, .06, .18, 0, 1.2, 0, 0, 280, .05], ng: [.5, 0, 220, .02, .06, .16, 0, 1.1, -2], hit: [.8, 0, 190, 0, .02, .1, 4, 2.2, -6], hurt: [.7, 0, 130, 0, .04, .16, 4, 1.6, -3], block: [.5, 0, 520, 0, .02, .1, 1, .6], swish: [.4, 0, 700, .01, .02, .07, 4, 1.8, -24], charge: [.4, 0, 160, .12, .2, .1, 2, 1.4, 9], heavy: [.9, 0, 85, 0, .05, .28, 4, 2.6, -2], buff: [.5, 0, 280, .03, .1, .2, 0, 1.3, 7], curse: [.45, 0, 420, .04, .14, .24, 2, 1.2, -7], win: [.7, 0, 523, .02, .2, .4, 0, 1.3, 0, 0, 262, .08, .08], lose: [.5, 0, 330, .05, .25, .5, 0, 1.2, -1.5], gone: [.6, 0, 880, .01, .1, .3, 0, 1, 0, 0, 440, .06], turn: [.4, 0, 500, .01, .03, .08, 0, 1.5] };
   let zzLoad = null;
+  if (window.BK_OTO) BK_OTO.init(PATH.vendor);
   function sfx(k) {
-    if (!G.snd) return;
+    if (!G.snd || !k) return;
+    if (window.BK_OTO && BK_OTO.play(k)) return; /* oto.js の 音。まだ 読めて いない 時は 下の 電子音 */
+    if (!SFX[k]) return;
     if (typeof zzfx !== "function") { if (!zzLoad) zzLoad = new Promise(ok => { const s = document.createElement("script"); s.src = PATH.vendor + "zzfx-1.4.0.micro.min.js"; s.onload = ok; document.head.appendChild(s); }).then(() => { try { zzfxV = .16; } catch (e) {} }); zzLoad.then(() => sfx(k)); return; }
     try { if (zzfxX.state === "suspended") zzfxX.resume(); zzfx(...SFX[k]); } catch (e) {}
   }
@@ -772,6 +775,7 @@
       if (ce && flown) ce.remove();
       else if (ce) { if (window.gsap && !G.fast) await tw(ce, { x: 412, y: -250, rotation: 0, scale: 1.1, duration: .18 }); if (window.gsap && !G.fast) gsap.to(ce, { opacity: 0, scale: .6, duration: .2, onComplete: () => ce.remove() }); else ce.remove(); }
       const ev = BK.play(G.run, b, uid, target, ok);
+      if (ok && window.BK_OTO) sfx(BK_OTO.forCard(d)); /* ふだごとの 音は oto.js の CARD_* */
       for (const x of ev) if (x.t === "moyaAdd") G.cardQ[x.uid] = q;
       if (d.type !== "moya" || ok) delete G.cardQ[uid];
       await settle(ev); syncBattle(); G.busy = false; afterAct();
@@ -855,6 +859,7 @@
   async function runEvents(ev) {
     const b = G.b, V = G.V, hero = $(".unit.hero"); let lunged = false, drew = false;
     for (const x of ev) {
+      if (window.BK_OTO) sfx(BK_OTO.forEv(x)); /* ここで 鳴らす できごとは oto.js の EV */
       const en = typeof x.who === "number" ? $(`.unit.enemy[data-e="${x.who}"]`) : null;
       if (x.t === "hit") {
         if (!lunged && hero && window.gsap && !G.fast) { lunged = true; gsap.fromTo(hero, { x: 0 }, { x: 70, duration: .1, yoyo: true, repeat: 1, ease: "power2.out" }); await sleep(90); }
@@ -888,7 +893,7 @@
       else if (x.t === "draw" || x.t === "discardHand") { if (!drew || x.t === "discardHand") { drew = x.t === "draw"; syncHandView(); await sleep(x.t === "draw" ? 120 : 200); } }
       else if (x.t === "moyaAdd") { const m = cardEl({ id: "moya", uid: 0 }, { noUnit: true }); m.style.left = "595px"; m.style.top = "210px"; m.style.zIndex = 16; stage.append(m); if (window.gsap && !G.fast) { await tw(m, { scale: 1.05, duration: .35, ease: "back.out(2)" }); await tw(m, { x: 650, y: 400, scale: .2, rotation: 40, opacity: .4, duration: .4, ease: "power2.in" }); } m.remove(); }
       else if (x.t === "moyaGone") { pop("もやが はれた！", 683, 330, "good"); sfx("gone"); await sleep(380); }
-      else if (x.t === "potionUse") { sfx("ok"); pop(BK.POTION[x.id].name, HERO.cx, HERO.feet - 250, "good sm"); syncBins(); await sleep(260); }
+      else if (x.t === "potionUse") { sfx("potion"); pop(BK.POTION[x.id].name, HERO.cx, HERO.feet - 250, "good sm"); syncBins(); await sleep(260); }
       else if (x.t === "potion") { pop(BK.POTION[x.id].name + "を もらった", 683, 300, "good"); syncBins(); await sleep(300); }
       else if (x.t === "noBlock") { pop("たてを はれない", HERO.cx, HERO.feet - 230, "sm"); await sleep(200); }
       else if (x.t === "orb") { if (x.k) sfx(x.fire ? "hit" : "block"); syncTags(); await sleep(x.k ? 180 : 0); }
@@ -1063,7 +1068,7 @@
     if (window.gsap && !G.fast) gsap.fromTo(box, { rotation: -2 }, { rotation: 2, duration: .09, yoyo: true, repeat: 5, repeatDelay: 0, onRepeat() {}, onComplete() { gsap.to(box, { rotation: 0, duration: .1 }); } });
     const open = () => {
       if (box.dataset.open) return; box.dataset.open = 1; if (window.gsap) gsap.killTweensOf(box);
-      const id = BK.rollRelic(r, n.id); if (id) BK.gainRelic(r, id); else BK.gainKakera(r, 40); save(); syncTop(); sfx("win");
+      const id = BK.rollRelic(r, n.id); if (id) BK.gainRelic(r, id); else BK.gainKakera(r, 40); save(); syncTop(); sfx("takara");
       box.innerHTML = `<span class="rays"></span>${scenePic("takara-ake", "chestOpen")}`; box.classList.add("open");
       const R = id ? BK.RELIC[id] : null, it = el(`<div class="tgot"><span class="relicbig">${ART(R ? R.art : "kakera")}</span></div>`), inf = el(`<div class="tinfo2 paper"><h2>${R ? R.name : "かけら +40"}</h2>${R ? `<div class="sub fit">${R.text}</div>` : ""}<button class="btn green" data-a="ok">つぎへ</button></div>`);
       sc.append(it, inf);

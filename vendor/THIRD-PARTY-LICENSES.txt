@@ -654,3 +654,32 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+## ぼうけんたいの 効果音（vendor/audio/bouken/）— Lumina SFX 1.5.0（LuminaBench）
+https://github.com/LuminaBench/lumina-sfx 。2026-12-09 に 道具で 作り、モノラル 80kbps の mp3 にした（各 3しゅるい）。
+音は Lumina Open Game Audio License 1.0：ゲームでの 商用利用 可・クレジット 不要。音の 素材集（レシピ集・まとめた 音の 集まり）としての 再配布は 禁止。
+この フォルダの 音は ぼうけんたいが 鳴らす ためだけの もので、素材集として 配る ものでは ない。素材集そのもの（Lumina SFX の リポジトリ）は ここに 入れない。
+元の 録音は すべて CC0 1.0（Freesound など。くわしくは Lumina SFX の sources/recordings.json）。
+Copyright (c) 2026 LuminaBench contributors.
+- vendor/audio/bouken/tap-1〜3.mp3: wooden-rune-select
+- vendor/audio/bouken/card-1〜3.mp3: card-reveal-flips-into-focus
+- vendor/audio/bouken/deal-1〜3.mp3: loadout-card-fan-deck
+- vendor/audio/bouken/ok-1〜3.mp3: quest-accepted-chime
+- vendor/audio/bouken/ng-1〜3.mp3: disabled-control-shallow-press
+- vendor/audio/bouken/hit-1〜3.mp3: hardwood-panel-hit-by-arcade-projectile
+- vendor/audio/bouken/hurt-1〜3.mp3: flesh-impact
+- vendor/audio/bouken/block-1〜3.mp3: parry-confirmed-by-a-sharp-stop
+- vendor/audio/bouken/heavy-1〜3.mp3: rock-pile-impact
+- vendor/audio/bouken/buff-1〜3.mp3: healing-spell-bloom
+- vendor/audio/bouken/curse-1〜3.mp3: shadow-spell-cast
+- vendor/audio/bouken/gone-1〜3.mp3: blink-teleport
+- vendor/audio/bouken/kakera-1〜3.mp3: crystal-pickup-tick
+- vendor/audio/bouken/coin-1〜3.mp3: coin-pickup-chime
+- vendor/audio/bouken/potion-1〜3.mp3: potion-bottle-fizz
+- vendor/audio/bouken/takara-1〜3.mp3: reward-drawer-delivered
+- vendor/audio/bouken/turn-1〜3.mp3: card-discard-closes-a-turn
+- vendor/audio/bouken/win-1〜3.mp3: quest-completed-chime
+- vendor/audio/bouken/lose-1〜3.mp3: mana-depleted-note
+- vendor/audio/bouken/swish-1〜3.mp3: soft-air-match-cut
+- vendor/audio/bouken/charge-1〜3.mp3: frost-spell-cast（0.6秒に短く）

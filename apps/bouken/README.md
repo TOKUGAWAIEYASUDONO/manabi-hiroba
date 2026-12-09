@@ -16,6 +16,21 @@
 | `engine.js` | しくみ（画面を 知らない 計算。たねから 同じ 塔を 作る） |
 | `art.js` | ふだ・しるし・地図の 小さな 絵（SVG。あとで image2 の 絵に 入れかえる） |
 | `ui.js` `bouken.css` | 画面（1366×768 の ぶたいを 画面に 合わせる） |
+| `oto.js` | 効果音（`vendor/audio/bouken/` の mp3）。できごと → 音（`EV`）、ふだ → 音（`CARD_ID` → `CARD_ART` → `CARD_TYPE`）の 表 |
+
+## 効果音を 足す
+
+音は Lumina SFX（ゲームでの 商用利用 可・クレジット 不要、元の 録音は CC0）から 作る。素材集そのものは 再配布 禁止なので、この リポジトリの 外に 置く。
+
+```sh
+git clone --depth 1 https://github.com/LuminaBench/lumina-sfx.git ../lumina-sfx
+node ../lumina-sfx/scripts/search.mjs --intent "magic fire whoosh" --limit 8    # さがす
+sh tools/bouken-oto.sh ../lumina-sfx fire <見つけた id>                          # vendor/audio/bouken/fire-1〜3.mp3
+```
+
+そのあと `oto.js` の `NAMES` に 大きさ、`CARD_ID`（ふだ ごと）か `CARD_ART`（絵 ごと）か `EV`（できごと）に 1行、
+`vendor/THIRD-PARTY-LICENSES.txt` に 1行 足して `node tools/check-vendor-hashes.js --write`。
+正解・ごほうびには 下がる 音を 使わない（まけ など ゲームの 演出だけ）。
 
 ## たしかめ方
 
