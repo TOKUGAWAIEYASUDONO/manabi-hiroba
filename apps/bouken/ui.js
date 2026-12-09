@@ -158,13 +158,15 @@
     const d = BK.def(c), b = G.b, k = b && c.uid && !b.over ? BK.costOf(b, c) : d.cost;
     return k === "X" ? '<small class="all">ぜんぶ</small>' : k == null ? "－" : k < d.cost ? `<i class="dn">${k}</i>` : k > d.cost ? `<i class="upc">${k}</i>` : k;
   }
+  /* ふだの 絵の 場所。ためし版は ファイルの 数に 上限が あるので、絵を まとめた window.BK_CIMG（名前 → data URL）が あれば そちらを 使う */
+  const cardSrc = k => (window.BK_CIMG && window.BK_CIMG[k]) || IMG + "cards/" + k + ".webp";
   /* とっておきの ふだの うち、たて長の 絵（img/cards/full/）が ある ものは、絵が ふだ いっぱいに 広がる */
   const FULL = new Set(["c002", "c005", "c008", "c010", "c017", "c020", "c022", "c027", "c028", "c030", "c039", "c040", "c045", "c046", "c048", "c055", "c075", "c078", "c079", "c080", "c088", "c089", "c104", "c107", "c109", "c117", "c118", "c122", "c125", "c128", "c140", "c146", "c147", "c149", "c151", "c152", "c157", "c160", "c171", "c172", "c179", "c180", "c183", "c192", "c195", "c197", "c198", "c200", "c201", "c209", "c222", "c225", "c229", "c233", "c240", "c241", "c242", "c247", "c259", "c261", "c263", "c267", "c273", "c279", "c282", "c290", "c297"]);
   function cardEl(c, o) {
     o = o || {}; const d = BK.def(c), q = G.cardQ[c.uid], ty = { atk: "こうげき", skl: "まもり・くふう", pow: "ずっと きく", moya: "もういちど", sts: "もやふだ", crs: "おもり" }[d.type];
     const tx = cardTx(c, o.live);
     const e = el(`<div class="card ${d.type} k-${d.cls || "common"} r${d.rar === 2 || d.rar === 3 ? d.rar : 1} ${FULL.has(d.id) ? "full" : ""} ${c.up ? "up" : ""} ${o.static ? "static" : ""} ${q && !o.noUnit ? "" : "nounit"}" data-uid="${c.uid || 0}" role="button" tabindex="0" aria-label="${d.name}">
-      <div class="cost">${ART("i_cost")}<span>${costTx(c)}</span></div><div class="art ${d.pic ? "pic" : ""}"><div class="ai">${d.pic ? `<img src="${IMG}cards/${FULL.has(d.id) ? "full/" + d.id : d.pic === 1 ? d.id : d.pic}.webp" alt="" draggable="false">` : ART(d.art)}</div></div>
+      <div class="cost">${ART("i_cost")}<span>${costTx(c)}</span></div><div class="art ${d.pic ? "pic" : ""}"><div class="ai">${d.pic ? `<img src="${cardSrc(FULL.has(d.id) ? "full/" + d.id : d.pic === 1 ? d.id : d.pic)}" alt="" draggable="false">` : ART(d.art)}</div></div>
       <div class="nm ${d.name.length > 9 ? "long" : ""}"><span>${d.name}</span></div><div class="ty">${ty}</div>
       <div class="tx ${plainLen(tx) > 40 ? "l3" : plainLen(tx) > 24 ? "l2" : plainLen(tx) > 16 ? "long" : ""}">${tx}</div>${q && !o.noUnit ? `<div class="un">${unitName(q.unit, 12)}</div>` : ""}</div>`);
     return e;
