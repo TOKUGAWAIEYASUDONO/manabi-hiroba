@@ -325,3 +325,22 @@ s150	otomo	ふにゃふにゃ ビーム	へなへな 2。すきだらけ 2。1�
 s151	otomo	ポコの れんだ	ポコが 7 ダメージ。この番 ポコが こうげきした 数だけ もう 1回	Poko hitting a fog blob again and again in a rapid flurry
 s152	otomo	げんきの たいじゅ	ポコを 20 そだてる。1回きり	a big tree of energy, Poko growing huge and glowing
 s155	otomo	ひろいうち	10 ダメージ。ひかりの たね 1まいを 山ふだに	picking up a seed while punching a fog blob
+s156	otomo	ぶんぶん ポコ	ポコが 4 ダメージ。コスト 2いじょうを 出すと すて山から 手もとに もどる	Poko spinning around like a whirling top hitting a fog blob
+s157	otomo	ポコの ねむる まもり	ポコは ねむり、ポコの げんきの 上の 3ばいの たて。とっておける	Poko sleeping peacefully forming a huge protective shield bubble around Yuu
+s158	otomo	かぞえ ひきよせ	かぞえ 13。1まい 引く	pulling a fog blob closer with a glowing string, counting marks
+s159	otomo	ほりだし ぱんち	9 ダメージ。手もとの 1まいを えらんで「その番だけ」に する	digging up a card from the ground with a punch
+s160	otomo	たねの まほう	その番だけ。山ふだの 1まいを えらんで、ひかりの たねに かえる	casting a seed spell turning a card into a glowing seed
+s162	otomo	みっつの たね	13 ダメージ。ひかりの たねを 山ふだ・手もと・すて山に 1まいずつ 足す	three glowing seeds flying in three directions while he strikes a fog blob
+s163	otomo	はんぶんこ	じぶんの こうげき −2（ずっと）。てきの こうげき −2（ずっと）。1回きり	sharing a cookie in half with a fog blob, both calming down
+s164	otomo	ベールの たて	かぞえを のせる たび、たて 3	a veil of light forming a shield as counting marks appear
+s165	otomo	ポコ いけー	ポコが 5 ダメージ。この番 ポコが この てきに あたるたび ポコを 3 そだてる	cheering go Poko, Poko charging into a fog blob
+s166	otomo	ちくちくの しかけ	てきを よわらせるたび、その てきに 9 ダメージ	a little prickly trap of soft spikes of light under a fog blob
+s167	otomo	ポコの ぱちん	ポコが 7 ダメージ。手もとの 1まいを えらんで「とっておける」に する	Poko clapping a fog blob with a snap, a card glowing to be saved
+s170	otomo	ばらまき	とっておける。ぜんいんに 8 ダメージ	scattering a handful of sparkles over all the fog blobs
+s171	otomo	きえる ひかりの まもり	「その番だけ」の ふだを 出すたび、たて 4	a fading shield of light flickering around him
+s172	otomo	ポコに ひとくち	とっておける。ポコを 3 そだてる。ポコの げんきを 5 もどす	feeding Poko a bite of star candy, Poko growing and healing
+s173	otomo	ポコの ぎゅっと	ポコが 25 ダメージ。手もとの ポコの こうげき 1まいごとに +5	Poko giving a fog blob a big squeezing hug
+s175	otomo	ぐんぐん ふくらむ いちげき	13 ダメージ。出すたび ダメージ +5	a strike that inflates bigger and bigger like a balloon fist
+s176	otomo	かぞえの しあげ	てきの かぞえの 数だけ ダメージ	finishing the counting with a final strike, a tally board glowing
+s177	otomo	ふだの ふたごがえり	手もとの 1まいに「もう 1回」を つける。その コスト +1。1回きり	a card splitting into twin copies with a glow
+s178	otomo	もどってくる まもり	たて 7。この ふだの コピーを すて山に 1まい 足す	a shield of light bouncing back like a boomerang
