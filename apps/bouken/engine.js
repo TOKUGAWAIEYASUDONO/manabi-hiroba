@@ -74,8 +74,10 @@
   }
 
   /* ---------- ぼうけん（1そう ぶん） ---------- */
-  /* そう：10かいで 1そう、ぜんぶで 5そう。上の そうほど てきの げんきが 2わり、こうげきが 1わり ずつ ふえる */
+  /* そう：10かいで 1そう、ぜんぶで 5そう。上の そうほど てきの げんき・こうげきが ふえる（SOU_MUL。全問 せいかいでも ふだを 考えて 組まないと こえにくい） */
   const SOU_MAX = 5, souOf = run => run.sou || 1;
+  /* そうごとの てきの 強さ（げんき・こうげきの ばいりつ）。しらべる 道具（tools/test-bouken.js）が 書きかえて ためす */
+  const SOU_MUL = { hp: [1, 1.5, 1.9, 2.2, 2.4], atk: [1, 1.25, 1.55, 1.7, 1.9] };
   function setSou(run, n) {
     run.seed0 = run.seed0 || run.seed; run.sou = n; if (n > 1) run.seed = run.seed0 + "|a" + (n - 1);
     run.map = genMap(run.seed); run.at = null; run.floor = 0; run.cleared = []; run.lastEnc = ""; delete run.souEnd; delete run.souCards;
@@ -200,7 +202,7 @@
     return e.mi < first.length ? first[e.mi] : ms[(e.mi - first.length) % ms.length];
   }
   function startBattle(run, node) {
-    const keys = encounter(run, node), r = rng(run.seed + "|battle|" + node.id), sh = shOf(run), dm = (1 + (souOf(run) - 1) / 10) * (1 + (sh >= 1 ? 0.1 : 0) + (sh >= 7 ? 0.1 : 0)), hm = (1 + (souOf(run) - 1) / 5) * (1 + (sh >= 2 ? 0.1 : 0) + (sh >= 8 ? 0.1 : 0)) * (sh >= 9 && node.type === "boss" ? 1.2 : 1), sc = (run.easy ? 0.7 : 1) * dm;
+    const keys = encounter(run, node), r = rng(run.seed + "|battle|" + node.id), sh = shOf(run), dm = SOU_MUL.atk[souOf(run) - 1] * (1 + (sh >= 1 ? 0.1 : 0) + (sh >= 7 ? 0.1 : 0)), hm = SOU_MUL.hp[souOf(run) - 1] * (1 + (sh >= 2 ? 0.1 : 0) + (sh >= 8 ? 0.1 : 0)) * (sh >= 9 && node.type === "boss" ? 1.2 : 1), sc = (run.easy ? 0.7 : 1) * dm;
     const b = { cls: run.cls || "kenshi", node: node.id, kind: node.type, r, sc, turn: 0, energy: 0, maxEnergy: run.easy ? 2 : 3, handSize: run.easy ? 4 : 5, block: 0,
       st: { str: has(run, "enpitsu") ? 1 : 0, weak: 0, vuln: 0, dex: 0, frail: 0, intang: 0 }, pow: {}, free: {}, cap1: {}, noBlock: 0, bombs: [], played: 0, atkPlayed: 0, discarded: 0, hpLost: 0, combo: 0, grow: {}, gGrow: {}, costD: {}, nextUid: 9000,
       stance: "none", tempStr: 0, tempDex: 0, tempThorns: 0, rage: 0, keepBlock: 0, retainAll: false, freeAtk: false, powPlayed: 0, next: { energy: 0, draw: 0, dbl: 0, wrath: 0, block: 0, kira: 0, fetch: 0, summon: 0 }, dbl: false, last: null, rebound: 0, q: [], pend: null,
@@ -1046,6 +1048,6 @@
   /* しらべる ための 数（ふだは いつも 1つの 山に だけ ある） */
   function zoneCount(b) { const m = {}; for (const z of ["draw", "hand", "disc", "exh", "used"]) for (const c of b[z]) m[c.uid] = (m[c.uid] || 0) + 1; return m; }
 
-  root.BK = { SHIREN, SOU_MAX, souOf, nextSou, stopSou, souPickCards, takeSouPick, takeSouCard, GIFTS, takeGift, POTION, potionsOf, gainPotion, dropPotion, usePotion, rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
+  root.BK = { SHIREN, SOU_MAX, SOU_MUL, souOf, nextSou, stopSou, souPickCards, takeSouPick, takeSouCard, GIFTS, takeGift, POTION, potionsOf, gainPotion, dropPotion, usePotion, rng, def, cardText, CARD, RELIC, MOYA, FLOORS, LANES, genMap, newRun, nodeOf, choices, enter, has, heal, addCard, removeCard, upgradeCard, gainRelic, gainKakera,
     rollRelic, rollCards, shopStock, restHeal, eventOf, startBattle, saveBattle, loadBattle, canPlay, whyNot, costOf, previewDmg, play, choose, endTurn, intent, rewards, alive, zoneCount, moveOf };
 })(typeof window !== "undefined" ? window : globalThis);
