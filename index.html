@@ -11249,7 +11249,7 @@ function unitNext(){
   uDraw();
 }
 function uDraw(){
-  const c=P.cur; P.t0q=Date.now(); lhReNote(c); spcTick(P); P.inp={f:(c.len||[]).map(()=>""),at:0}; P.lock=false; P.hs=c.mode==="cells"?hsNew(c.hsL):null; tlSync();
+  const c=P.cur; P.t0q=Date.now(); lhReNote(c); spcTick(P); P.inp=uInpNew(c); P.lock=false; P.hs=c.mode==="cells"?hsNew(c.hsL):null; tlSync();
   const pg=app.querySelector(".play.pg"); if(pg){ pg.classList.toggle("cellmode",!!P.hs); pg.classList.toggle("padmode",!P.hs&&c.mode!=="choice4"); }
   const tg=$("#hstog"); if(tg) tg.replaceChildren(...(c.hsL?[upill(T("hs.on"),!!P.hs,()=>hsSwitch(true)),upill(T("hs.off"),!P.hs,()=>hsSwitch(false))]:[]));
   const ub=$("#uexb"); if(ub) ub.hidden=!UBY[c.uid];      // にがて ボックスの 計算スプリントの式には 例題が ない
@@ -11282,6 +11282,9 @@ function uDraw(){
   area.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>uUnitTap(b.dataset.u));
   uShowInp();
 }
+/* 入力の じゅんばん：分数は 分母 → 分子（帯分数は 整数 → 分母 → 分子）。授業で 分母から 書くのに そろえる（2026-12-09 ユーザー） */
+function uOrd(c,f){ const n=f.length; return c.mode==="frac"?(n===3?[0,2,1]:[1,0]):[...Array(n).keys()]; }
+function uInpNew(c){ const f=(c.len||[]).map(()=>""); return {f,at:uOrd(c,f)[0]||0}; }
 function uShowInp(){
   const c=P.cur, I=P.inp, el=$("#ans"); if(!el||!c) return;
   const box=i=>h("span",{class:"ufld"+(I.at===i?" at":""),text:I.f[i]||" "});
@@ -11296,16 +11299,17 @@ function uKey(k){
   if(!P||!P.u||P.lock||P.review||!P.cur) return;
   const c=P.cur, I=P.inp, m=c.mode; if(m==="choice4") return;
   if(m==="cells") return hsKey(k);
-  if(k==="⌫"){ if(I.f[I.at]) I.f[I.at]=I.f[I.at].slice(0,-1); else if(I.at>0) I.at--; }
+  const ord=uOrd(c,I.f), pos=ord.indexOf(I.at), nxt=ord[pos+1], prv=ord[pos-1];
+  if(k==="⌫"){ if(I.f[I.at]) I.f[I.at]=I.f[I.at].slice(0,-1); else if(prv!=null) I.at=prv; }
   else if(k==="OK") return uSubmit();
   else if(k==="あまり"){ if(m==="amari") I.at=1; }
-  else if(k==="▶"){ if(I.at<I.f.length-1) I.at++; }
+  else if(k==="▶"){ if(nxt!=null) I.at=nxt; }
   else if(k==="."){ if((m==="dec"||(m==="unit"&&c.dot))&&!I.f[I.at].includes(".")&&I.f[I.at].length<7) I.f[I.at]=(I.f[I.at]||"0")+"."; }
   else if(/^\d$/.test(k)){
     const L=c.len[I.at]; let s=I.f[I.at];
     if(s.length<L){ s+=k; I.f[I.at]=s; }
     if(m!=="unit"&&s.length>=L){          // けたが そろったら、つぎの入力へ。さいごなら自動で判定（ネットレ方式）
-      if(I.at<I.f.length-1) I.at++; else { uShowInp(); return uSubmit(); }
+      if(nxt!=null) I.at=nxt; else { uShowInp(); return uSubmit(); }
     }
   }
   uShowInp();
@@ -11348,7 +11352,7 @@ function uJudge(right){
     const again=c.tries<2&&p.sm!=="sd";      // サドンデスは やりなおしなし
     if(again&&c.mode==="cells"&&p.hs){ fb.className="fb ng"; hsRetry(fb); p.lock=false; lhHint(p,c,null); return; }
     if(again){
-      fb.className="fb ng"; fb.textContent=T("u.retry"); p.inp={f:(c.len||[]).map(()=>""),at:0}; if(c.mode!=="choice4") uShowInp(); p.lock=false;
+      fb.className="fb ng"; fb.textContent=T("u.retry"); p.inp=uInpNew(c); if(c.mode!=="choice4") uShowInp(); p.lock=false;
       lhHint(p,c,fb);      // 算数：🧰 か れいだいの 1行目
       if(c.mode==="choice4"&&LH){      // 4択：すぐ 押しなおさせず、ひと休み（もんだいを よみなおす）。はやすぎる まちがいが つづいたら もう少し
         const rest=LH.RETRY_REST+lhRest(p,fb), box=$("#area").querySelector(".choices");
