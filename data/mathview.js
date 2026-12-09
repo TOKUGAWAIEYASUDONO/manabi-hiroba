@@ -77,7 +77,7 @@
       label="数直線";
     }
     svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.setAttribute("role","img"); svg.setAttribute("aria-label",label);
-    svg.setAttribute("class","fzu"+(light?" zlight":"")); svg.setAttribute("style",`display:block;width:min(100%,${W+40}px);height:auto;margin:0 auto 8px`);
+    svg.setAttribute("class","fzu"+(light?" zlight":"")); svg.setAttribute("style",`display:block;width:min(100%,${Math.round(W*(k==="fmasu"?1.35:1.45))}px);height:auto;margin:0 auto 8px`);      // よこ長の テープ・数直線は 広い 画面で 大きく
     return svg;
   }
   function fracNodes(text, doc) {
