@@ -1,6 +1,7 @@
 id	タイプ	なまえ	こうか	場面（なまえを こう読んで 絵に した）
 c119	kenshi	かかとの ひとけり	5 ダメージ。へなへなの てきなら ほしの ちから +1、1まい 引く	(ChatGPT で 作成)
 c120	kenshi	こがたなの たば	まいばん こがたなを 1まい 手もとに	(ChatGPT で 作成)
+c121	mamorite	あしばらい	へなへな 2。たて 11	sweeping her leg low to trip a wobbling purple fog blob while holding up her big shield, the blob is dizzy with swirly eyes
 c122	common	よわらせの きり	てきの こうげき −X、へなへな X。1回きり	a cloud of soft lavender sleepy mist drifting out of a small glass bottle, little sleepy zzz shaped sparkles, a tiny limp fog flag
 c123	kenshi	ぎりぎりの いちげき	げんきが へるたび コスト +1。12 ダメージ	(ChatGPT で 作成)
 c126	common	どくの けむり	まいばん ぜんいんに じわじわ 2	a bubbling green-purple potion cauldron releasing soft lavender smoke clouds with sleepy swirls over a row of tiny fog blobs
@@ -13,8 +14,10 @@ c137	kenshi	つらぬきの れんげき	7 ダメージを X回	(ChatGPT で 作
 c139	kenshi	すきを ついた 一げき	12 ダメージ。この 番 すてて いたら ほしの ちから +2	(ChatGPT で 作成)
 c140	kenshi	こがたなの あめ	手もとを ぜんぶ すてる。すてた 数だけ こがたな	(ChatGPT で 作成)
 c142	kenshi	だましうち	7 ダメージ。へなへな 1	(ChatGPT で 作成)
+c143	mamorite	みのこなし	たて 8。1まい すてる	dodging gracefully to the side with her shield as a fog blob's attack whooshes past, one card fluttering away
 c145	common	おびえの さけび	すきだらけ 10。1回きり	a cute paper mask with a funny surprised face making a loud boo sound wave, little startled sparkles
 c147	kenshi	ぜんぶ はきだす	14 ダメージ。こうげき いがいを ぜんぶ すてる	(ChatGPT で 作成)
+c149	mamorite	すきとおる からだ	すけすけ 2。番の おわりに まもり −1	her body turning half transparent like glass with sparkles, the attack of a purple fog blob passes through her harmlessly
 c156	kenshi	ちいさな ひかり	3 ダメージ。すきだらけ 1	(ChatGPT で 作成)
 c166	kenshi	かりかり つめあと	3 ダメージ。出すたび 同じ ふだ ぜんぶ +2	(ChatGPT で 作成)
 c171	kenshi	しんの ちからだし	11 ダメージ。ふせぎ 1。1回きり	(ChatGPT で 作成)
@@ -79,3 +82,20 @@ c318	common	うごく かん	たて 6	a walking metal can toy with tiny legs hol
 c319	common	よくばりの つるぎ	20 ダメージ。たおすと かけら +20	a greedy treasure chest with a big glowing sword sticking out and a pile of star shards spilling out
 c320	common	せっかち	手もとに こうげきが なければ 2まい 引く	a running stopwatch with motion lines and two cards zooming out of it
 c323	common	なんでも や	きょうつうの ふだを 1まい 手もとに。1回きり	a little general store shop shelf with many kinds of cards and one glowing card floating out
+c326	common	ひきよせの ふえ	まいばん きょうつうの ふだを 1まい 手もとに	a magic flute playing glowing notes that pull a card toward it through the air
+c327	common	さくせんの たつじん	3まい 引く。1回きり	a strategy table with a map and three cards fanned out on top
+c329	common	へんしんの ふくろ	こうげき 3まいを 山ふだに。コスト 0。1回きり	a magic bag with three attack cards jumping out with sparkles
+c330	common	あたまの いかり	さいしょから 手もとに。山ふだの まい数 ぶんの ダメージ	a glowing headband with a big angry steam puff and a tall stack of cards behind it
+c333	common	まもりの おふだ	ふせぎ 1。1回きり	a paper charm talisman with a star seal glowing with a protective bubble
+c334	common	はなやかな ひとさし	ふだを 5まい 出すたび ぜんいんに 10 ダメージ	a flower with five petals, each petal a card, blooming into a burst of light
+c335	common	おおあわての ふだ	たて 30。つぎの 2番 ふだで たてを はれない。1回きり	a giant shield bubble wall popping up suddenly with flustered sweat drop sparkles around it
+c336	common	おそうじの ふだ	手もとを 3まいまで けす。1回きり	a broom sweeping away extra cards with little dust sparkles
+c338	common	いじわるの こころ	てきを よわらせるたび 5 ダメージ	a mischievous little grinning cloud with sparkles poking a weakened fog blob
+c340	common	ひみつの わざ	山ふだの まもり・くふうを 1まい 手もとに。1回きり	a secret treasure box opening to reveal a glowing shield card
+c341	common	ひみつの ぶき	山ふだの こうげきを 1まい 手もとに。1回きり	a secret treasure box opening to reveal a glowing sword card
+c344	common	はやうち	7 ダメージ	a quick star bolt zooming across the sky with speed lines
+c345	common	じかん ばくだん	3番 あとに ぜんいんに 40 ダメージ	a cute round bomb toy shaped like a clock with a lit sparkling fuse, three tick marks
+c346	common	さきよみ	2まい 引く。手もとの 1まいを 山ふだの 上へ。1回きり	a crystal ball showing two cards and a card being placed on top of a deck
+c348	common	ふしぎな かまど	きょうつうの ふだを X まい 手もとに。この 番 コスト 0。1回きり	a magic stone oven with cards baking inside and floating out glowing
+c349	common	つまずかせ	すきだらけ 2	a banana peel on the path with a dizzy purple fog blob slipping with star sparkles
+c350	common	いかりの ふくろ	山ふだの こうげきを 3まい 手もとに。1回きり	a fiery red bag with three attack cards bursting out with flame sparkles
