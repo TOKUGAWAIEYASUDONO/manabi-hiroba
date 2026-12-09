@@ -91,7 +91,7 @@
   /* 塔の 中の まちがい：まちがえると +1、正解で -1（さいきんの 分だけ のこる） */
   function missNote(id, ok) { if (!id || !unitOf(id)) return; M.miss = M.miss || {}; const v = Math.max(0, Math.min(9, (M.miss[id] || 0) + (ok ? -1 : 1))); if (v) M.miss[id] = v; else delete M.miss[id]; saveM(); }
   function unitGate(n) {
-    const r = G.run, take = id => { r.units = [id]; r.unitFor = n.id; r.lastUnit = id; delete r.unitPair; G.bag = []; save(); battle(n); };
+    const r = G.run, take = id => { r.units = [id]; r.unitFor = n.id; r.lastUnit = id; if (JS) JS.onUnit(r, id, !!((M.miss || {})[id]), unitOf(id).subj); delete r.unitPair; G.bag = []; save(); battle(n); };
     if (!r.unitPair || r.unitPair.node !== n.id || !r.unitPair.ids.every(unitOf)) { r.unitPair = { node: n.id, ids: unitPair(r, n) }; save(); }
     const ids = r.unitPair.ids; if (ids.length < 2) return take(ids[0]);
     base(n.type === "boss" ? "bg-boss-fukurou" : "bg-sougen"); topBar(floorLabel());
@@ -290,6 +290,8 @@
   const stepBar = i => `<button class="btn sm wd back" data-a="back" aria-label="もどる">${ic("i_back")}</button><ol class="steps">${STEPS.map((s, j) => `<li class="${j === i ? "on" : j < i ? "done" : ""}"><i>${j < i ? ART("i_check") : j + 1}</i>${s}</li>`).join("")}</ol>`;
   const donHtml = () => `<div class="don"><span id="don">${ic("acorn")}<b>${M.don}</b></span><button data-a="don">ためし用 +50</button></div>`;
   const donClick = b => { if (b.dataset.a !== "don") return false; M.don += 50; saveM(); $("#don b").textContent = M.don; return true; };
+  /* 実績「ほしの きろく」（jisseki.js）。ない 時は 何も しない */
+  const JS = window.BK_JS || null; if (JS) JS.init({ M, saveM, el, ART, sfx, stage: () => stage });
   function title() {
     G.b = null; G.V = null; G.busy = false; G.run = null; G.sky = "hiru";
     /* 前の ためし版の つづき（今は ない ふだが 入って いる）は つかわない */
@@ -302,7 +304,7 @@
       <div class="tmenu">
         <button class="btn go" data-a="new">${sv && sv.run ? "はじめから" : "ぼうけんに 出る"}</button>
         ${sv && sv.run ? `<button class="btn go teal" data-a="cont">つづきから（${kai(sv.run)}かい）</button>` : ""}
-        <div class="trow"><button class="btn wd zukan" data-a="mochi">${ic("gift")}もちふだ</button><button class="btn wd zukan" data-a="zukan">${ic("i_book")}ずかん</button><button class="btn wd zukan" data-a="kiroku">${ic("i_map")}きろく</button></div>
+        <div class="trow"><button class="btn wd zukan" data-a="mochi">${ic("gift")}もちふだ</button><button class="btn wd zukan" data-a="zukan">${ic("i_book")}ずかん</button><button class="btn wd zukan" data-a="kiroku">${ic("i_map")}きろく</button></div>${JS ? `<button class="btn wd zukan jsbtn" data-a="hoshi">${ic("i_star")}ほしの きろく<i class="num">${JS.count()}／${JS.total}</i></button>` : ""}
       </div>
       ${donHtml()}<div class="try">ためし版</div><div class="tryg"><span>ためし用 がくねん</span>${[1, 2, 3, 4, 5, 6].map(g => `<button data-g="${g}" class="${g === G.grade ? "on" : ""}">${g}</button>`).join("")}</div></div>`));
     $(".screen").addEventListener("click", e => {
@@ -310,6 +312,7 @@
       if (b.dataset.a === "mochi") return mochiView();
       if (b.dataset.a === "zukan") return zukanView();
       if (b.dataset.a === "kiroku") return kirokuView();
+      if (b.dataset.a === "hoshi") return JS.open();
       if (b.dataset.g) { G.grade = +b.dataset.g; $$(".tryg button").forEach(x => x.classList.toggle("on", x === b)); return; }
       if (b.dataset.a === "new") { G.sou = TRY_OPEN ? 1 : Math.min(BK.SOU_MAX, (M.sou || 0) + 1); return M.sou ? souScr() : typeScr(); }
       if (b.dataset.a === "cont") { G.run = sv.run; G.run.lock = lockNow(); /* とちゅうで ボックスから ひらいた とっておきも、つづきから 出る */ G.sky = sv.sky || G.sky; G.grade = sv.grade || G.grade; G.pool = Object.assign({}, sv.qn); G.cardQ = {}; resume(sv.bt); }
@@ -435,7 +438,7 @@
       const all = boxAll(), own = all.filter(id => M.own.includes(id)), rest = all.length - own.length, b = bringOf(G.cls);
       const mine = id => isRel(id) ? (!BK.RELIC[id].cls || BK.RELIC[id].cls === G.cls) : ["common", G.cls].includes(BK.CARD[id].cls);
       $(".left", s).innerHTML = `のこり <b>${rest}</b>／${all.length}`; $(".mydon b", s).textContent = M.don;
-      $(".pull", s).disabled = !rest || M.don < BOX_PRICE;
+      const kp = JS ? JS.kippu() : 0; $(".pull", s).disabled = !rest || (!kp && M.don < BOX_PRICE); $(".pull", s).innerHTML = kp ? `${ic("gift")}きっぷ ${kp}　ひく` : `${ic("acorn")}${BOX_PRICE}　ひく`;
       $(".pickbar", s).innerHTML = `もって いく　${ic("i_deck")}<b>${b.cards.filter(mine).length}／3</b>　${ic("gift")}<b>${b.relic ? 1 : 0}／1</b>`;
       const kind = id => isRel(id) ? "rel" : BK.CARD[id].cls === "common" ? "common" : "cls";
       const K = BK_D.CLASSES.find(k => k.id === G.cls), cnt = t => own.filter(mine).filter(id => kind(id) === t).length;
@@ -460,7 +463,7 @@
       if (a && a.dataset.a === "go") { sfx("ok"); return go(); }
       if (a && a.dataset.a === "pull") {
         if (a.disabled) return; const left = boxAll().filter(id => !M.own.includes(id)), id = left[Math.floor(Math.random() * left.length)];
-        M.don -= BOX_PRICE; M.own.push(id); saveM(); sfx("ok"); draw(); return gotView(id);
+        if (!(JS && JS.useKippu())) M.don -= BOX_PRICE; M.own.push(id); saveM(); sfx("ok"); draw(); return gotView(id);
       }
       if (!p) return; const id = p.dataset.id, b = bringOf(G.cls); sfx("tap");
       if (isRel(id)) b.relic = b.relic === id ? null : id;
@@ -533,7 +536,7 @@
   /* 主人公の 絵：新しい 絵が ある タイプは その 子、まだの タイプは 仮の 絵 */
   function heroImg(cls) { return PICS.hero[cls || (G.run && G.run.cls) || G.cls] || "hero"; }
   function battle(node, bt) {
-    const r = G.run, { b, ev } = bt ? { b: BK.loadBattle(r, bt.b), ev: [] } : BK.startBattle(r, node); G.b = b; G.cardQ = bt ? bt.cardQ || {} : {}; G.pick = null;
+    const r = G.run, { b, ev } = bt ? { b: BK.loadBattle(r, bt.b), ev: [] } : BK.startBattle(r, node); G.b = b; G.cardQ = bt ? bt.cardQ || {} : {}; G.pick = null; if (JS) JS.onBattleStart(r, b, !!bt);
     base(node.type === "boss" ? "bg-boss-fukurou" : "bg-sougen"); topBar(floorLabel());
     const n = b.enemies.length, xs = n === 1 ? [960] : n === 2 ? [820, 1090] : [740, 940, 1140];
     G.lay = b.enemies.map((e, i) => { let d = D.ENEMIES[e.key], boss = d.img === "boss", pc = PICS.teki.includes(e.key), w = boss ? 300 : Math.round((pc ? 206 : 176) * Math.min(d.size * (d.elite ? 1.18 : 1), n === 3 ? (pc ? 0.9 : 0.95) : d.elite ? 1.7 : 1.3)); if (pc && !boss) w = Math.min(w, 236); const h = boss ? 330 : Math.round(w * (pc ? 1.04 : 1.22)); return { cx: xs[i], feet: boss ? 388 : 380, w, h, boss }; });
@@ -797,7 +800,7 @@
       const ce = $(`#hand .card[data-uid="${uid}"]`);
       if (ce && flown) ce.remove();
       else if (ce) { if (window.gsap && !G.fast) await tw(ce, { x: 412, y: -250, rotation: 0, scale: 1.1, duration: .18 }); if (window.gsap && !G.fast) gsap.to(ce, { opacity: 0, scale: .6, duration: .2, onComplete: () => ce.remove() }); else ce.remove(); }
-      const ev = BK.play(G.run, b, uid, target, ok);
+      const ev = BK.play(G.run, b, uid, target, ok); if (JS) JS.onPlay(G.run, b, d, ok, ev);
       if (ok && window.BK_OTO) sfx(BK_OTO.forCard(d)); /* ふだごとの 音は oto.js の CARD_* */
       for (const x of ev) if (x.t === "moyaAdd") G.cardQ[x.uid] = q;
       if (d.type !== "moya" || ok) delete G.cardQ[uid];
@@ -954,7 +957,7 @@
   function syncHandView() { const b = G.b; $("#pdraw b").textContent = b.draw.length; $("#pdisc b").textContent = b.disc.length; syncHand(); }
   async function endTurn() {
     const b = G.b; if (G.busy || !b || b.over) return; clearPick(); G.busy = true; sfx("tap"); $("#end").classList.remove("glow");
-    const ev = BK.endTurn(G.run, b); await settle(ev); syncBattle(); G.busy = false; afterAct();
+    const ev = BK.endTurn(G.run, b); if (JS) JS.onTurnEnd(); await settle(ev); syncBattle(); G.busy = false; afterAct();
   }
   async function afterAct() {
     const b = G.b; if (!b) return; if (!b.over) return save(); G.busy = true;
@@ -1036,7 +1039,8 @@
     const r = G.run, b = G.b, rw = BK.rewards(r, b); G.b = null; G.V = null; G.busy = false; save(); syncTop();
     if (r.from === 1) M.toshi = Math.max(M.toshi || 0, souN(r) * 10);
     if (r.over === "win") { M.top[r.cls] = true; if (r.shiren) M.shiren[r.cls] = Math.max(M.shiren[r.cls] || 0, r.shiren); }
-    if (r.over === "win" || r.souEnd) { M.sou = Math.max(M.sou || 0, souN(r)); if (M.pity && M.pity.sou === souN(r)) M.pity = null; saveM(); }
+    if (JS) JS.onBattleWin(r, b);
+    if (r.over === "win" || r.souEnd) { M.sou = Math.max(M.sou || 0, souN(r)); if (JS) { const nx = JS.onSouClear(r, souN(r)); if (nx && !TRY_OPEN) setTimeout(() => toast(BK_D.CLASSES.find(k => k.id === nx).name + "が ひらいた！", 3000, 150), 900); } if (M.pity && M.pity.sou === souN(r)) M.pity = null; saveM(); }
     if (r.over === "win") return result(true);
     if (r.souEnd) return souEnd();
     /* もらう ものを 1つずつ 受けとる。かけらは 受けとった 時に 上の 数が ふえる */
@@ -1097,7 +1101,7 @@
       $(".zkinds", s).innerHTML = KD.map(k => `<button class="zkd ${k[0]} ${k[0] === kind ? "on" : ""}" data-kd="${k[0]}"><span>${k[1]}</span><i>${k[0] === "all" ? all.length : all.filter(c => c.type === k[0]).length}</i></button>`).join("");
       const g = $(".grid", s); g.innerHTML = ""; g.scrollTop = 0; let last = -1;
       list.forEach(c => { const ro = RO[c.rar] ?? 1; if (ro !== last) { last = ro; g.append(el(`<div class="zhead r${ro}"><span>${["はじめの ふだ", "ふつう", "めずらしい", "とっておき", "たたかいの 中で 生まれる ふだ"][ro]}</span></div>`)); }
-        const w = el(`<div class="pickc" data-id="${c.id}"></div>`); w.append(cardEl({ id: c.id, uid: 0 }, { static: true, noUnit: true })); g.append(w); });
+        const w = el(`<div class="pickc ${JS && !TRY_OPEN && ro >= 1 && ro <= 3 && !JS.seen("c", c.id) ? "unseen" : ""}" data-id="${c.id}"></div>`); w.append(cardEl({ id: c.id, uid: 0 }, { static: true, noUnit: true })); g.append(w); });
     };
     const big = id => {
       let up = false; const d = BK.CARD[id], bv = el(`<div class="veil" style="z-index:60"></div>`), bx = el(`<div class="zbig" style="z-index:61"><div class="zc"></div>${d.up ? `<button class="btn teal zup" data-a="up"><u>きたえると</u></button>` : ""}</div>`);
@@ -1208,7 +1212,7 @@
   }
   /* おわり：主人公と、のぼった 塔の 道のり（どこで つつまれたか）と、せいかいの 数 */
   function result(win) {
-    const r = G.run, st = r.stats, tot = st.ok + st.ng; try { localStorage.removeItem(SAVE); } catch (e) {}
+    const r = G.run, st = r.stats, tot = st.ok + st.ng; if (!win && JS) JS.onLose(r, souN(r)); try { localStorage.removeItem(SAVE); } catch (e) {}
     M.hist = (M.hist || []).concat([{ cls: r.cls || "kenshi", kai: win ? souN(r) * 10 : kai(r), win: !!win, ok: st.ok, ng: st.ng, t: Date.now() }]).slice(-30); saveM();
     base("bg-sougen");
     const path = []; for (let f = 1; f <= 10; f++) { const nd = r.map.filter(x => x.f === f && r.cleared.includes(x.id))[0] || (r.at && BK.nodeOf(r, r.at).f === f ? BK.nodeOf(r, r.at) : null); path.push({ f, n: nd, fell: !win && r.floor === f }); }
@@ -1233,6 +1237,7 @@
     G.run = BK.newRun(P.seed || "mihon", { units: [], easy: G.grade <= 2, cls: P.cls, sou: +P.sou || 1 }); const r = G.run; r.units = unitPair(r, { id: "mihon", f: 1 }).slice(0, 1); if (P.u && unitOf(P.u)) r.units = [P.u];
     if (key === "ugate") { if (P.miss) M.miss = { [eligUnits(G.grade)[+P.miss].id]: 3 }; const n = r.map.find(x => x.f === (+P.f || 1) && x.type === "battle") || r.map.find(x => x.type === "battle"); r.at = n.id; r.floor = n.f; return unitGate(n), true; }
     if (key === "shiren") { M.sou = 5; M.top = { kenshi: true }; M.shiren = { kenshi: (+P.n || 3) - 1 }; G.sou = 5; G.run = null; return typeScr(), true; }
+    if (key === "hoshi") { title(); if (P.demo && JS) { "sou1 sou2 sou3 again usui ichigeki rensa k_kenshi k_mahou ren20 ren50 zenmon fuda100".split(" ").forEach(id => { M.js.got[id] = 1; }); M.js.kippu = 3; } if (JS) JS.open(P.sel); return true; }
     if (key === "sous") { M.toshi = +P.toshi || 0; M.sou = +P.msou || 2; M.pity = P.pity ? { sou: M.sou + 1, n: +P.pity } : null; G.sou = M.sou + 1; G.run = null; return souScr(), true; }
     if (key === "soupick") { delete r.gift; return souPick(), true; }
     if (key === "souend") { r.floor = 10; r.souEnd = true; if (P.pick) r.souCards = ["c014", "c042", "c100"]; return souEnd(), true; }
