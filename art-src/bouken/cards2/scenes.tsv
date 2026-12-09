@@ -1,4 +1,5 @@
 id	タイプ	なまえ	こうか	場面（なまえを こう読んで 絵に した）
+c096	common	とどめの ばくはつ	じわじわ 6。たおれたら その てきの げんきの 上の 半分を ぜんいんに	a big sparkly star firework bursting in the night sky, rings of colorful star sparks spreading out
 c119	kenshi	かかとの ひとけり	5 ダメージ。へなへなの てきなら ほしの ちから +1、1まい 引く	(ChatGPT で 作成)
 c120	kenshi	こがたなの たば	まいばん こがたなを 1まい 手もとに	(ChatGPT で 作成)
 c121	mamorite	あしばらい	へなへな 2。たて 11	sweeping her leg low to trip a wobbling purple fog blob while holding up her big shield, the blob is dizzy with swirly eyes
@@ -178,6 +179,7 @@ c308	common	くろい くさり	この 番 てきの こうげき −9。1回き
 c309	common	ふかい いき	すて山を 山ふだに もどす。1まい 引く	a deep calm breath of wind blowing scattered cards back into a neat stack, one card floating up
 c310	common	ふしぎな えらびて	3まいから 1まい 手もとに。この 番 コスト 0。1回きり	three mystery cards floating face down, one glowing and flipping toward the viewer, a question mark sparkle
 c311	common	ひっさつの とうじょう	さいしょから 手もとに。ぜんいんに 8 ダメージ。1回きり	a dramatic stage curtain opening with a big spotlight and a burst of stars hitting a row of fog blobs
+c312	common	めざめの あかり	この 番 手もとの コストを 1 までに	a warm glowing lantern lighting up beside a small stack of plain blank cards
 c315	common	こまわし	たて 2。1まい 引く	a spinning wooden top toy with a small shield sparkle and a card flying up
 c316	common	すばやい きりつけ	3 ダメージ。1まい 引く	a quick light slash mark across the air with speed lines and a card flipping up
 c317	common	あとまわし	手もとの 1まいを 山ふだの 下へ。つぎは コスト 0	a card sliding under the bottom of a deck with a small clock and a zero sparkle
@@ -185,6 +187,7 @@ c318	common	うごく かん	たて 6	a walking metal can toy with tiny legs hol
 c319	common	よくばりの つるぎ	20 ダメージ。たおすと かけら +20	a greedy treasure chest with a big glowing sword sticking out and a pile of star shards spilling out
 c320	common	せっかち	手もとに こうげきが なければ 2まい 引く	a running stopwatch with motion lines and two cards zooming out of it
 c323	common	なんでも や	きょうつうの ふだを 1まい 手もとに。1回きり	a little general store shop shelf with many kinds of cards and one glowing card floating out
+c325	common	むちゃくちゃ	手もとの だれか 1まいが ずっと コスト 0。1回きり	a wild messy whirlwind of blank pastel cards spinning in the air
 c326	common	ひきよせの ふえ	まいばん きょうつうの ふだを 1まい 手もとに	a magic flute playing glowing notes that pull a card toward it through the air
 c327	common	さくせんの たつじん	3まい 引く。1回きり	a strategy table with a map and three cards fanned out on top
 c329	common	へんしんの ふくろ	こうげき 3まいを 山ふだに。コスト 0。1回きり	a magic bag with three attack cards jumping out with sparkles
@@ -228,10 +231,16 @@ s026	tsurugi	おおきな いちげき	きらめき 4 つかう。35 ダメー�
 s027	tsurugi	おちる あかい ほし	きらめき 3 つかう。その番だけ。ぜんいんに 9 ダメージ。この番だけ ぜんぶの てきの こうげき −3	a big red-pink star falling from the sky onto all the fog blobs, he shields his eyes
 s028	tsurugi	ながれぼし	きらめき 2 つかう。8 ダメージ。へなへな 1。すきだらけ 1	a quick shooting star flying from his sword tip, a fog blob wobbling dizzy
 s029	tsurugi	つぎの 番の よみ	つぎの 番、山ふだから 2まいを えらんで 手もとに 入れる	looking into a glowing crystal showing two cards for tomorrow
+s030	tsurugi	じどう みがき	番の はじめに つるぎを みがく 5	his light sword floating in the air by itself next to him, a little cloth polishing it on its own, he watches amazed
 s031	tsurugi	みんな おとも！	手もとの ふだを すきなだけ おとも ぎせいに かえる。1回きり	all his cards turning into little glowing light companions that gather around him cheerfully
 s032	tsurugi	ガンマの きょうこう	きらめき 3 つかう。13 ダメージ。へなへな 2。すきだらけ 2	a beam of bright green-white light blasting from his sword at a fog blob
+s033	tsurugi	ひかり あつめ	たてを 8 はる。きらめき +1	cupping both hands to catch floating little sparkles of light, a light shield behind him
+s034	tsurugi	はじまりの ひかり	番の はじめに きらめき +2	standing on a hill at sunrise with arms open, the first sunbeams shining on him
 s035	tsurugi	きらりの ひらめき	3まい 引く。手もとの 1まいを 山ふだの 上に おく	a twinkling idea sparkle over his head, three cards fanned in his hand
+s036	tsurugi	ひかりの ながれ	たてを 11 はる。つぎの 番、たて 5	a flowing ribbon of light swirling around him like a stream, he spreads his arms
+s037	tsurugi	ぽっと ひかる	きらめき +1。1まい 引く。つぎの 番、1まい 引く	holding a small glowing lamp up in one hand, warm light around him
 s038	tsurugi	みちびく ほし	きらめき 1 つかう。12 ダメージ。つぎの 番、2まい 引く	following a guiding star in the sky, striking a fog blob on the way
+s040	tsurugi	きらめき ドリル	8 ダメージを X回。Xが 4いじょうなら 回数 2ばい	a spinning spiral drill made of light hitting a fog blob, sparkle spirals
 s041	tsurugi	おうの いげん	15 ダメージ。つぎの 番、ほしの ちから +1	standing proudly with a regal aura and a small crown of light, striking a fog blob
 s042	tsurugi	うけつぐ ハンマー	20 ダメージ。手もとの きょうつうの ふだ 1まいを えらび、同じ ふだを 1まい 手もとに 足す	swinging a big hammer of light down on a fog blob, a card duplicating beside him
 s043	tsurugi	かくし ぐら	きらめき +2。つぎの 番、きらめき +2	opening a hidden storehouse door full of sparkles
@@ -243,6 +252,7 @@ s050	tsurugi	つきの いちげき	この番に 出した まもり・くふう
 s051	tsurugi	くりかえし ざん	6 ダメージ。まもり・くふうを 3まい 出すごとに 手もとに もどる	repeating slashes leaving several overlapping arcs of light, cards circling back to him
 s052	tsurugi	ちからの しめし	たてを 7 はる。きょうつうの ふだを どれか 1まい 手もとに 足す	showing off his strength with a raised shield of light, a card popping into his hand
 s054	tsurugi	おうの まなざし	てきを こうげきするたび、その てきの こうげきが この番だけ −1	a stern royal gaze with glowing eyes making a fog blob back away
+s055	tsurugi	ひとりごと	この番、ふだを 出すたびに この番だけ こうげき +1	practicing alone talking to himself, little sparkle bubbles, swinging his sword at the air in practice
 s056	tsurugi	ほしの よろい	きらめき 5 つかう。よろい 8	putting on a suit of glowing star armor pieces made of light
 s057	tsurugi	ぐるぐる めぐる	ほしの ちからを 4 つかうたびに、ほしの ちから +1	a ring of star energy circling around him faster and faster
 s058	tsurugi	ちいさな あおい てん	この番に ふだを 5まい いじょう 出したら、つぎの 番の はじめに 1まい 引く	a tiny blue dot of light glowing on his fingertip, a card waiting
@@ -256,8 +266,10 @@ s066	tsurugi	クエーサー	きらめき 2 つかう。どれか 3まいの き
 s067	tsurugi	ひかりの はんしゃ	この番に えた きらめき 1つごとに、ぜんいんに 3 ダメージ	light reflecting off a mirror-like surface and bouncing into all the fog blobs
 s068	tsurugi	つるぎ とぎ	つるぎを みがく 8。つぎの 番、ほしの ちから +1	sharpening his light sword on a glowing whetstone, sparks
 s069	tsurugi	はねかえしの たて	きらめき 3 つかう。たて 15。この番 ふせいだ ダメージを かえす	holding a big mirror shield that bounces a fog blob's attack right back at it
+s070	tsurugi	ひびき あう ちから	きらめき 2 つかう。こうげき +1。ぜんぶの てきの こうげき −1	his hand on his chest, rings of light pulsing out from his heart, fog blobs shrinking
 s071	tsurugi	おうの ばくち	きらめき 5 つかう。きらめき +9。1回きり	tossing a big gold coin into the air with a confident grin, sparkles everywhere
 s072	tsurugi	おまけの かけら	たたかいが おわると、ほしの かけら +30	finding a bonus pile of glowing star shards after a battle
+s073	tsurugi	さがす ひかり	つるぎを みがく 7。ひかりのつるぎが ぜんいんに ダメージを あたえる	a searchlight beam from his raised hand sweeping over the fog blobs
 s074	tsurugi	ななつぼし	きらめき 7 つかう。ぜんいんに 7 ダメージを 7回	seven stars in a line in the sky, seven beams of light hitting all the fog blobs
 s075	tsurugi	ひかる いちげき	8 ダメージ。きらめき +2。この ふだを 山ふだの 上に おく	a shining strike with sparkles, a card flipping onto a deck
 s076	tsurugi	たいように うつ	9 ダメージ。きらめき +1	slashing toward a big bright sun with a sparkle
@@ -266,6 +278,7 @@ s078	tsurugi	はしる ほまれ	つるぎを みがく 6。2まい 引く	runni
 s079	tsurugi	ほしくず	きらめきを ぜんぶ つかう。その 数だけ 5 ダメージ	all his sparkles turning into stardust rain falling on a fog blob
 s081	tsurugi	つるぎを よぶ	ひかりのつるぎを どこからでも 手もとに 入れる。つるぎを みがく 8	holding out his hand to call his light sword flying back to him
 s082	tsurugi	つみあげ いちげき	5 ダメージ。この たたかいで 作った ふだ 1まいごとに +3 ダメージ	a tower of stacked cards behind him powering a strike on a fog blob
+s083	tsurugi	つるぎの けんじゃ	ひかりの つるぎが 2回 あたる	two glowing light swords crossing in the air above his head, wise calm pose
 s084	tsurugi	ちからを ためる	ためぢから 7	crouching and gathering power, glowing energy building around his fists
 s086	tsurugi	めいこうの わざ	きらめき 4 つかう。つるぎを みがく 30	a master craftsman pose at a glowing workbench polishing a gleaming light sword to perfection
 s088	tsurugi	ぜいたくな 王	番の はじめに 1まい 引き、手もとの 1まいを 手ばなす	a little king sitting on a cushion throne, tossing away a card and drawing another
@@ -289,10 +302,12 @@ s106	otomo	ひきぬき こうしん	8 ダメージ。この番 引いた 1ま�
 s107	otomo	かぞえの まもり	たて 6。この番 かぞえを のせて いたら 3回 はる	a shield of light with little counting marks on it, raised three times
 s108	otomo	おおきな かぞえうた	ぜんいんに かぞえ 21。へなへな 1	singing a big counting song with Poko, music notes landing on all the fog blobs
 s109	otomo	ぐらつき わざ	10 ダメージ。つぎの 2番、すきだらけと へなへなが 2ばい きく	a wobbly strike making a fog blob totter on one leg, dizzy swirls
+s111	otomo	かげの いちげき	その番だけ。13 ダメージ	a quick dash from behind a tree, a soft purple shadow trail, bopping a fog blob
 s112	otomo	ひらり かわし	その番だけ。たて 6。へなへな 1	dodging lightly to the side with a flutter of his scarf
 s113	otomo	ゆっくり まもり	たて 11。つぎの 番、ほしの ちから +1	slowly raising a shield with a calm smile, a sleepy turtle-paced sparkle
 s114	otomo	かがやく おにわ	その番だけ。番の はじめに、ほしの ちから +1。1まい 多く 引く	a shining little garden full of glowing flowers around him and Poko
 s115	otomo	たねの めぐみ	ひかりの たねを 出すたび、ポコを 1 そだてる	planting glowing seeds while Poko grows bigger and happier
+s116	otomo	ゆりかごの うた	ポコを 3 そだてるを X回。ひかりの たね Xまいを 山ふだに。1回きり	rocking a tiny cradle where the little star creature sleeps, music notes, glowing seeds floating
 s117	otomo	ちからを すいとる	10 ダメージ。すて山から 2まい えらんで きたえる	a fist absorbing glowing power from a fog blob, cards glowing brighter
 s118	otomo	すくいあげ	すて山から 3まい えらんで 手もとに もどす。1回きり	scooping up three cards from a pile with both hands
 s120	otomo	ぜんぶ かぞえおわり	ぜんいんに かぞえ 29。かぞえが げんき いじょうの てきは いなくなる	finishing a counting chart with a big checkmark sparkle, fog blobs fading away
@@ -324,6 +339,8 @@ s149	otomo	つみかさね ぱんち	「その番だけ」を 出した 1まい�
 s150	otomo	ふにゃふにゃ ビーム	へなへな 2。すきだらけ 2。1回きり	a wobbly pastel beam from Poko making a fog blob limp
 s151	otomo	ポコの れんだ	ポコが 7 ダメージ。この番 ポコが こうげきした 数だけ もう 1回	Poko hitting a fog blob again and again in a rapid flurry
 s152	otomo	げんきの たいじゅ	ポコを 20 そだてる。1回きり	a big tree of energy, Poko growing huge and glowing
+s153	otomo	おおきな ひとふり	とっておける。27 ダメージ	a giant whoosh arc of wind from a huge slow arm swing
+s154	otomo	かぞえの すがた	こうげきが ダメージを あたえるたび、同じ 数の かぞえ	a fog blob covered in little tally marks of light, he points at it
 s155	otomo	ひろいうち	10 ダメージ。ひかりの たね 1まいを 山ふだに	picking up a seed while punching a fog blob
 s156	otomo	ぶんぶん ポコ	ポコが 4 ダメージ。コスト 2いじょうを 出すと すて山から 手もとに もどる	Poko spinning around like a whirling top hitting a fog blob
 s157	otomo	ポコの ねむる まもり	ポコは ねむり、ポコの げんきの 上の 3ばいの たて。とっておける	Poko sleeping peacefully forming a huge protective shield bubble around Yuu
@@ -336,6 +353,7 @@ s164	otomo	ベールの たて	かぞえを のせる たび、たて 3	a veil o
 s165	otomo	ポコ いけー	ポコが 5 ダメージ。この番 ポコが この てきに あたるたび ポコを 3 そだてる	cheering go Poko, Poko charging into a fog blob
 s166	otomo	ちくちくの しかけ	てきを よわらせるたび、その てきに 9 ダメージ	a little prickly trap of soft spikes of light under a fog blob
 s167	otomo	ポコの ぱちん	ポコが 7 ダメージ。手もとの 1まいを えらんで「とっておける」に する	Poko clapping a fog blob with a snap, a card glowing to be saved
+s168	otomo	たねの あらし	9 ダメージ。出した ひかりの たね 1まいごとに +4	a swirling storm of glowing seeds whirling around a fog blob
 s170	otomo	ばらまき	とっておける。ぜんいんに 8 ダメージ	scattering a handful of sparkles over all the fog blobs
 s171	otomo	きえる ひかりの まもり	「その番だけ」の ふだを 出すたび、たて 4	a fading shield of light flickering around him
 s172	otomo	ポコに ひとくち	とっておける。ポコを 3 そだてる。ポコの げんきを 5 もどす	feeding Poko a bite of star candy, Poko growing and healing
@@ -367,6 +385,7 @@ s199	yumi	しめの ひとふり	40 ダメージ。ふし 1つごとに コス�
 s202	yumi	ふかい のび	ひきしぼり 7。1まい 引く	Hina doing a deep stretch with her bow, a card floating
 s204	yumi	ちくりと いやみ	8 ダメージ。この番 この てきへの 矢が 半分 ふえる（10なら 15）	Hina sticking her tongue out teasingly while a soft arrow pokes a fog blob
 s206	yumi	よろこびの めざめ	番の はじめに、しょんぼりふだ 1まいを にこにこふだに かえる	Hina waking up joyfully at sunrise, a sad card turning into a smiling card
+s207	yumi	おかわりの 一曲	ほしの ちから +1。2まい 引く。この番 あと 1まいしか 出せない	she plays a little flute on a small stage with spotlights, music notes, two cards floating
 s208	yumi	ぼんやりの 日々	番の はじめに しょんぼりふだ 1まいが 手もとに。2まい 多く 引く	Hina daydreaming lazily on a cloud, cards floating around her
 s211	yumi	矢ひろいの 大わざ	15 ダメージ。ささりなら 矢を ぬいて ほしの ちから +2	Hina pulling a soft arrow back out of a fog blob with a big tug, star energy
 s212	yumi	ばくはつの 矢	てきに 矢が ささる たび、ぜんいんに 8 ダメージ	a soft arrow popping into a burst of harmless confetti fireworks over all the fog blobs
@@ -375,6 +394,7 @@ s214	yumi	はじめの 一矢	矢を うって 15 ダメージ	Hina shooting her
 s215	yumi	なみだの 芽ばえ	たて 8。手もとの しょんぼりふだ 1まいを この ふだに かえる	a tiny sprout growing from a tear drop beside Hina, a shield of leaves
 s216	yumi	ふしの たて	たて 4。ふし 1つごとに もう 1回	Hina tapping a drum rhythm that raises shields of light, music notes
 s217	yumi	おもい 矢	矢を うって 16 ダメージ。ねらいが 3回 きく	Hina pulling a big heavy arrow with effort, aiming carefully
+s218	yumi	土の下の ねっこ	番の はじめに、ひきしぼり 3	glowing roots spreading under the ground beneath her feet, she stands firm
 s219	yumi	あしどめの 矢	矢を うって 13 ダメージ。へなへな 1 と すきだらけ 1	an arrow pinning a fog blob's tail to the ground, the blob dizzy
 s220	yumi	やじり みがき	矢の ダメージが 2ばいに なる	Hina sharpening soft star arrow tips on a little grindstone, sparkles
 s221	yumi	おどけて かわす	たて 15。しょんぼりふだを 1まい 手もとに 入れる	Hina dodging playfully with a silly face, a big shield bubble
