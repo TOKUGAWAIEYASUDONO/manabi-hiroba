@@ -6,11 +6,13 @@ c004	mahou	ひらめきの しゅうちゅう	3まい 引く。この 番は も
 c005	mahou	ひっしの かまえ	じぶんに すきだらけ 2。まいばん ほしの ちから +1	standing with fists clenched and teeth set in a brave desperate stance, a glowing star energy aura rising around her, one star of power floating above
 c006	kenshi	きずの ちからわざ	げんきが へるたび コスト −1。18 ダメージ	gripping his wooden sword with bandaged hands, a little bandage on his cheek, swinging a strong powerful blow anyway, sweat drops, brave face
 c007	mahou	げんきの ひきかえ	げんき −3。ほしの ちから +2	breathing hard and tired but smiling, giving her energy as a glowing heart that turns into two bright stars of power in her hands
+c008	kenshi	どでかい 一げき	32 ダメージ	leaping high and bringing his big brown wooden sword (clearly made of wood with wood grain) down in a gigantic overhead smash on a fog creature, the grassy ground cracking with a huge burst of light, open meadow
 c009	mamorite	たて ぶつかり	いまの たての 数だけ ダメージ	charging forward and bumping a fog creature with her big round shield, the fog creature bouncing away with stars
 c010	mahou	ちからの めざめ	まいばん げんき −1、1まい 引く	eyes snapping open with a gleaming power awakening, a burst of crackling light around her, a glowing magic book opening by itself
 c011	tanken	ひきかえの ちかい	手もとの 1まいを けす。2まい 引く	tossing one old card into a small fire to vanish in sparkles while two new glowing cards fly into his hand, making a promise face
 c012	kenshi	ひとばんの 大わざ	その番だけ。20 ダメージ	raising his wooden sword high under a night sky full of stars, the sword glowing with a big one-night-only moonlight power
 c013	kenshi	ぜんぶ こうげき	手もとが こうげきだけの 時 出せる。14 ダメージ	swinging his wooden sword with all his might, every slash trail glowing, full charge forward with a battle cry
+c014	kenshi	なぎはらい	ぜんいんに 8 ダメージ	swinging his brown wooden sword (clearly made of wood with wood grain) in a wide horizontal sweep, a big glowing arc of light pushing back a whole row of fog creatures
 c015	kenshi	うでの 一げき	12 ダメージ。へなへな 2	swinging a strong arm blow with his wooden sword, the fog creature getting dizzy and droopy with swirly eyes
 c016	tanken	じばくの ほのお	番の おわりに げんき −1、ぜんいんに 5 ダメージ	standing inside a ring of bright warm flames that burst outward at all the fog creatures around him, hot sweat on his face
 c017	tanken	むりょうの くふう	まもり・くふうが コスト 0。出すと きえる	inventing with a toolbox, little gadgets and tools floating around him glowing, all free like magic, a gleaming wrench in hand
@@ -57,6 +59,7 @@ c058	kenshi	なんども きたえる つるぎ	12 ダメージ。何回でも �
 c059	mamorite	ひとやすみの いき	こうげき いがいを ぜんぶ けす。1まいごとに たて 5	taking a calm deep breath sitting on a rock, cards floating away as sparkles that turn into a soft shield glow around her
 c060	mahou	あかい ひらめき	ほしの ちから +2。1回きり	a bright red flash of inspiration bursting from her magic staff, two stars of power appearing, excited face
 c061	mamorite	ばんけん	たて 5。この ふだが きえると ほしの ちから +2	a loyal guard dog statue made of light standing beside her shield, the guard dog glowing, watchful stance
+c062	tanken	きりさく 一げき	手もとの こうげき いがいを ぜんぶ けす。16 ダメージ	sweeping his brown wooden walking staff in one huge swing that sends a pile of playing cards scattering away in the wind, determined face
 c063	kenshi	しょうげきは	ぜんいんに へなへな 3、すきだらけ 3。1回きり	shouting a big shockwave that ripples outward in rings, all the fog creatures getting dizzy and wobbly
 c064	mamorite	かるく うけながし	たて 8。1まい 引く	lightly deflecting a fog creature's bump with her shield, a graceful sidestep, a card in her free hand
 c065	kenshi	すきを みぬく	こうげきの よこくなら こうげき +3	spotting a fog creature winding up to attack, a glint in his eye, finding the weak spot, an exclamation sparkle
