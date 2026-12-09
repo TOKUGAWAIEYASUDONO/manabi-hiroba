@@ -172,6 +172,7 @@ c297	common	ねがいごと	1つ えらぶ：よろい・ちから・かけら�
 c298	mahou	あつい いのり	いのり +5	praying with burning passion, warm golden flames of light rising around her hands
 c299	kenshi	ほのおの わ	つぎの こうげきだけ +5 ダメージ	holding up one fist that glows with a friendly orange flame ring, preparing for the next strike, sparks
 c300	common	ぜんぶ きたえ	この たたかいの あいだ ふだを ぜんぶ きたえる。1回きり	a whole deck of cards glowing gold all at once with upgrade arrows and sparkles around a blacksmith hammer
+c301	common	すりぬけ ころも	その番だけ。すけすけ 1。1回きり	a soft see-through rainbow-tinted cloth floating and fluttering over a grassy meadow, sparkles, open landscape
 c302	common	まきもの ほうたい	げんき +4。1回きり	a rolled bandage scroll unrolling with a soft pink heart glow and little plus sparkles
 c305	common	かみつき	7 ダメージ。げんき +2	a cute toy dinosaur-shaped cookie with a bite taken out of it, a small heart floating above
 c306	common	めくらまし	へなへな 2	a burst of colorful confetti and sparkles exploding like a flash, a dizzy purple fog blob in the distance
@@ -210,10 +211,23 @@ c346	common	さきよみ	2まい 引く。手もとの 1まいを 山ふだの �
 c348	common	ふしぎな かまど	きょうつうの ふだを X まい 手もとに。この 番 コスト 0。1回きり	a magic stone oven with cards baking inside and floating out glowing
 c349	common	つまずかせ	すきだらけ 2	a banana peel on the path with a dizzy purple fog blob slipping with star sparkles
 c350	common	いかりの ふくろ	山ふだの こうげきを 3まい 手もとに。1回きり	a fiery red bag with three attack cards bursting out with flame sparkles
+c351	common	ひのこ	出せない。番の おわりに げんき −2	a tiny campfire on the ground with small harmless orange sparks floating up, open meadow
 c353	common	ねばねば	1回きり	a sticky blob of purple goo stretching between two pebbles, gooey strands
 c354	common	からっぽ	出せない。その番だけ。引くと ほしの ちから −1	an empty open wooden box with nothing inside, a few dust motes
 c355	common	きず	出せない	a small cartoon bandage patch with a pink heart, lying on the grass
 c357	common	ぶきよう	出せない。その番だけ	a tangled knot of yarn with a dropped wooden spoon beside it
+c359	common	さびつき	出せない。番の おわりに げんき −2	a chunky light-brown wooden toy sword made of carved wood lying on grass, covered with green moss patches and a tiny cobweb, wooden not metal
+c360	common	まよい	出せない。番の おわりに へなへな 1	a crossroads sign with arrows pointing in many directions, a wisp of fog around it
+c361	common	いたみ	出せない	a small dark cloud with a lightning zigzag raining over a little puddle
+c363	common	ひとつずつ	出せない。手もとに あると 3まいまで	a single card standing alone on a narrow plank bridge, a rope barrier
+c364	common	ずきずき	出せない。ほかの ふだを 出すたび げんき −1	a throbbing cartoon thorn with pulse marks, a small purple bramble
+c366	common	えらそうな かお	さいしょから 手もとに。番の おわりに 山ふだの 上に ふえる。1回きり	a big puffy proud purple fog cloud with its nose in the air and closed smug eyes
+c367	common	くよくよ	出せない。番の おわりに 手もとの まい数だけ げんきが へる	a small gloomy rain cloud dripping on a wilting flower, soft colors not scary
+c368	common	はずかしさ	出せない。番の おわりに ぐらぐら 1	a shy pink blushing cloud hiding behind a bush, little embarrassed sweat drops
+c369	common	ひきつり	出せない。さいしょから 手もとに	a crooked twisted wooden stick with little cramp zigzag marks
+dazed	common	ぼんやり	出せない。その番だけ	a floating swirl of little stars and spirals in the open sky above a meadow, a sleepy soft cloud
+hana	common	はな	番の おわりに ぜんいんに 30 ダメージ	a big fully bloomed glowing star-flower releasing a wave of petals
+negai1	common	よろいの ねがい	番の おわりに たて 6	a wishing star above a small glowing armor chestplate
 s001	tsurugi	ひかりの ちゅうしゃ	きらめき 2 つかう。ほしの ちから +2	a glowing syringe-shaped magic wand injecting sparkles into his light-blue light sword, star energy rising
 s002	tsurugi	つくる ほど つよく	ふだを 作るたびに こうげき +1	making new glowing cards on an anvil, his light sword growing brighter with each one
 s003	tsurugi	きらめき らんだん	きらめき 3 つかう。ぜんいんに 6 ダメージを 2回	a flurry of light-blue sparkle slashes from his light sword hitting all the fog blobs twice
@@ -453,4 +467,5 @@ s269	yumi	ドンの ひとさわり	6 ダメージ。すきだらけ 1	Hina ligh
 s270	yumi	ひゅうひゅう矢	たて 3。矢を うつたび すて山から 手もとに もどる	whistling arrows boomeranging back to Hina, a small shield
 s271	yumi	矢を もぎとる	ささった 矢を ぬいて 2まい 引く	Hina yanking an arrow free with both hands, two cards
 s272	yumi	かけごえ	番の なかで はじめて 矢を ぬくと、ほしの ちから +1	Hina shouting an encouraging call with her hand to her mouth, star energy
+tsubomi	common	つぼみ	はなを 山ふだに。1回きり	a round flower bud on a curly stem about to bloom, glowing softly
 zenryoku	common	ぜんりょくの いちげき	とっておける。20 ダメージ。1回きり	a huge glowing fist-shaped burst of yellow light with speed lines, full power
