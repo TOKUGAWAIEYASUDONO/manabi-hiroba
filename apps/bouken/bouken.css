@@ -540,7 +540,7 @@ svg { display: block; width: 100%; height: 100%; }
 .q.lite .ch { min-height: 70px; }
 .q.lite .qcard { top: -40px; }
 .q.lite .after { bottom: -34px; }
-.q.lite .moyanote { top: 40px; }
+.q.lite .moyanote { top: -70px; }
 .flyc { position: absolute; z-index: 40; margin: 0; pointer-events: none; }
 /* せってい */
 .sheet.setsh { left: 383px; top: 150px; width: 600px; padding: 50px 40px 30px; }
