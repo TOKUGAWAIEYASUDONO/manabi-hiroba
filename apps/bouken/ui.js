@@ -221,6 +221,7 @@
   function banner(text, ms) { const b = el(`<div class="banner">${text}</div>`); stage.append(b); if (window.gsap && !G.fast) gsap.fromTo(b, { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, duration: .28, ease: "back.out(2)" }); return sleep(ms || 800).then(() => b.remove()); }
   const tw = (t, v) => (window.gsap && !G.fast ? new Promise(r => gsap.to(t, Object.assign({ onComplete: r }, v))) : Promise.resolve());
   function base(bg) {
+    stopCoach(); clearInterval(G.howT);
     if (G.run) G.sky = SOU[souN(G.run)].sky;
     stage.innerHTML = `<div class="bg" style="background-image:url(${IMG}${bg || "bg-sougen"}.webp)"></div><div class="sky ${G.sky === "hiru" ? "" : G.sky}"></div>
       <svg class="stars ${G.sky === "yoru" ? "on" : ""}" viewBox="0 0 1366 200" aria-hidden="true">${[[90, 40, 5], [260, 110, 3], [420, 50, 4], [610, 90, 3], [760, 36, 5], [930, 120, 3], [1080, 60, 4], [1250, 100, 5], [1320, 30, 3], [520, 150, 3]].map(s => `<circle cx="${s[0]}" cy="${s[1]}" r="${s[2]}" fill="#fff7c9"/>`).join("")}</svg>`;
@@ -327,6 +328,22 @@
     });
   }
   /* 1. タイプえらび：えらんだ タイプの 子を 左に 大きく。下の まるで 切りかえる（スレスパの キャラえらびの 型） */
+  /* タイプごとの 戦い方：この じゅんに 出すと 強い、の 見本（代表の 札と みじかい ことば） */
+  const HOW = {
+    kenshi: [["c033", "ためる"], ["dosshiri", "すきを つくる"], ["c037", "おしきる"]],
+    mamorite: [["c143", "たてを はる"], ["c106", "かさねる"], ["c009", "はねかえす"]],
+    mahou: [["c154", "たまを よぶ"], ["c170", "ふやす"], ["c155", "はなつ"]],
+    tanken: [["c069", "けす"], ["c018", "けすと 引く"], ["c030", "ばくはつ"]],
+    tsurugi: [["s033", "きらめき＋"], ["s043", "ためる"], ["s003", "いっきに"]],
+    yumi: [["s235", "ねらう"], ["s214", "うつ"], ["s226", "また つがえる"]],
+    otomo: [["s095", "ポコを よぶ"], ["s148", "そだてる"], ["s125", "ポコが こうげき"]],
+  };
+  /* 1→2→3 の じゅんに 札を 光らせて、出す じゅんばんを 見せる */
+  function howLoop() {
+    clearInterval(G.howT); let i = 0;
+    const step = () => { const cs = $$(".tdeck.how .tdc"), ar = $$(".tdeck.how .harr"); if (!cs.length) return clearInterval(G.howT); cs.forEach((c, j) => c.classList.toggle("now", j === i)); ar.forEach((a, j) => a.classList.toggle("now", j === i - 1)); i = (i + 1) % (cs.length + 1); };
+    step(); if (!reduce) G.howT = setInterval(step, 900);
+  }
   function typeScr() {
     if (!M.types.includes(G.cls)) G.cls = "kenshi";
     base("bg-tou");
@@ -340,8 +357,9 @@
       const k = BK_D.CLASSES.find(x => x.id === G.cls), pic = PICS.hero[k.id], n = BK_D.CARDS.filter(c => c.cls === k.id && c.rar >= 1 && c.rar <= 3).length;
       $(".thero").innerHTML = pic ? `<img src="${IMG}${pic}.webp" alt="${k.name}">` : `<div class="tsil"><img src="${IMG}hero.webp" alt=""><span class="tsi">${ART(k.art)}</span></div>`;
       $(".tname").textContent = k.name; $(".ttext").textContent = k.text; $(".tcount").innerHTML = `${ic("i_deck")}${n}しゅるいの ふだ`;
-      const ids = [...new Set(BK_D.STARTERS[k.id] || [])].filter(id => BK.CARD[id]).sort((a, b) => (/^c/.test(b) ? 1 : 0) - (/^c/.test(a) ? 1 : 0)).slice(0, 3), dk = $(".tdeck"); dk.innerHTML = "";
-      ids.forEach(id => { const w = el(`<div class="tdc"></div>`); w.append(cardEl({ id, uid: 0 }, { static: true, noUnit: true })); dk.append(w); });
+      const how = (HOW[k.id] || []).filter(x => BK.CARD[x[0]]), dk = $(".tdeck"); dk.innerHTML = ""; dk.classList.add("how");
+      how.forEach(([id, w], i) => { if (i) dk.append(el(`<span class="harr" aria-hidden="true"></span>`)); const c = el(`<div class="tdc"><b class="hstep"><i>${i + 1}</i>${w}</b></div>`); c.prepend(cardEl({ id, uid: 0 }, { static: true, noUnit: true })); dk.append(c); });
+      howLoop();
       $$(".tp").forEach(x => x.classList.toggle("on", x.dataset.cls === G.cls));
       if (anim && window.gsap && !G.fast) { gsap.from(".thero > *", { x: -60, opacity: 0, duration: .28, ease: "power2.out" }); gsap.from(".tdc", { y: 30, opacity: 0, duration: .22, stagger: .05 }); }
     };
@@ -496,6 +514,7 @@
     stage.append(wrap, el(`<div class="legend vleg paper">${["battle", "elite", "event", "shop", "rest", "treasure", "boss"].map(t => `<span>${ic("n_" + t)}${NODE_NAME[t]}</span>`).join("")}</div>`));
     const y0 = cur ? py(cur) : H; wrap.scrollTop = Math.max(0, y0 - 470);
     if (go.length && window.gsap && !G.fast) { const t = Math.max(0, Math.min(...go.map(id => py(BK.nodeOf(r, id)))) - 300); gsap.to(wrap, { scrollTop: t, duration: .7, delay: .25, ease: "power2.inOut" }); }
+    if (M.tut === 1 && go.length) setTimeout(() => coach("map"), G.fast ? 50 : 1000);
     sheet.addEventListener("click", e => {
       const b = e.target.closest(".node"); if (!b) return;
       if (!b.classList.contains("go")) { const n = BK.nodeOf(r, b.dataset.id); return toast(NODE_NAME[n.type]); }
@@ -554,7 +573,7 @@
     G.V = { php: r.hp, pblk: b.block, e: b.enemies.map(x => ({ hp: x.hp, blk: x.block })) };
     b.enemies.forEach((x, i) => { if (x.dead) $(`.unit.enemy[data-e="${i}"]`).classList.add("dead", "hide"); });
     G.busy = true;
-    (async () => { syncBattle(true); if (!bt) await entrance(node.type); idle(); if (!bt) await banner(node.type === "boss" ? "ばんにん " + b.enemies[0].name : node.type === "elite" ? "大きな もやだ！" : "もやが あらわれた！", 900); if (bt) { syncBattle(); G.busy = false; return; } await runEvents(ev); syncBattle(); G.busy = false; save(); if (!M.tut) { M.tut = 1; saveM(); toast("ふだを えらんで、問題に 答えよう", 3600, 470); } })();
+    (async () => { syncBattle(true); if (!bt) await entrance(node.type); idle(); if (!bt) await banner(node.type === "boss" ? "ばんにん " + b.enemies[0].name : node.type === "elite" ? "大きな もやだ！" : "もやが あらわれた！", 900); if (bt) { syncBattle(); G.busy = false; return; } await runEvents(ev); syncBattle(); G.busy = false; save(); if (!M.tut) coach("battle"); })();
   }
   /* てきの 登場：ふつうは ぽんと 出る。大きな もや・ばんにんは 画面が くらく なって、上から ずしんと おりて くる */
   function entrance(kind) {
@@ -943,11 +962,58 @@
   }
 
   /* ---------- せってい（おと・はやさ・ぼうけんを やめる） ---------- */
+  /* チュートリアル：光の わくと 矢じるしで 1つずつ しめす。押すのは 本物の ボタン（わくは 押せる まま）。
+     M.tut：なし＝まだ、1＝たたかいは おわり（地図が まだ）、2＝ぜんぶ おわり */
+  function coach(kind) {
+    stopCoach(); if (M.tut >= 2) return;
+    const b = () => G.b, hand = () => (b() ? b().hand : []), cardOf = c => c && $(`#hand .card[data-uid="${c.uid}"]`);
+    const atk = () => hand().find(c => BK.def(c).type === "atk" && BK.canPlay(b(), c.uid)), def = () => hand().find(c => BK.def(c).type !== "atk" && (BK.def(c).ops || []).some(o => o.op === "block") && BK.canPlay(b(), c.uid));
+    const sig = () => hand().find(c => c.id !== "tsuki" && c.id !== "mamori" && (BK_D.STARTERS[(G.run && G.run.cls) || "kenshi"] || []).includes(c.id));
+    let t0 = 0;
+    const S = kind === "map" ? [
+      { sel: () => $(".node.go"), say: "つぎの 場所を えらぼう", done: () => !$(".node.go") },
+    ] : [
+      { sel: () => cardOf(atk()), say: "ふだを タップ", done: () => G.pick != null || $(".sheet.q") },
+      { sel: () => { const al = b() && BK.alive(b()); return al && al.length > 1 ? $(".unit.enemy.pick") : $("#hand .card.sel"); }, say: () => b() && BK.alive(b()).length > 1 ? "もやを タップ" : "もう いちど タップで 出す", done: () => $(".sheet.q"), back: () => G.pick == null && !$(".sheet.q") ? 0 : -1 },
+      { sel: () => $(".sheet.q .ribbon"), say: "答えが あうと ふだが はつどう", dim: false, inQ: true, done: () => !$(".sheet.q") && !G.busy },
+      { sel: () => $(".intent"), say: "もやの つぎの こうどう", time: 2600 },
+      { sel: () => $("#orb"), say: "ほしの ちから。ふだを 出すと へる", time: 2600 },
+      { sel: () => G.pick != null ? $("#hand .card.sel") : cardOf(def()), say: () => G.pick != null ? "もう いちど タップで 出す" : "たてで こうげきを ふせぐ", done: () => b() && (b().block > 0 || b().turn >= 2), skipIf: () => !def() && G.pick == null && !$(".sheet.q") },
+      { sel: () => cardOf(sig()), say: () => "とくい ふだ：" + ((BK_D.CLASSES.find(k => k.id === (G.run && G.run.cls)) || {}).text || ""), time: 3200, skipIf: () => !sig() || b().turn >= 2 },
+      { sel: () => $("#end"), say: "番を おわる", done: () => !b() || b().turn >= 2 || b().over },
+    ];
+    let i = 0;
+    const lay = el(`<div class="coach" aria-live="polite"><div class="cring"></div><div class="carrow"></div><div class="csay"></div><button class="cskip">とばす</button></div>`);
+    stage.append(lay);
+    $(".cskip", lay).addEventListener("click", e => { e.stopPropagation(); M.tut = 2; saveM(); stopCoach(); });
+    const finish = () => { M.tut = kind === "map" ? 2 : 1; saveM(); stopCoach(); };
+    const tick = () => {
+      if (!document.body.contains(lay)) return stopCoach();
+      if (kind === "battle" && (!b() || !$("#bt"))) { if (i >= 3) M.tut = Math.max(M.tut || 0, 1), saveM(); return stopCoach(); }
+      let st = S[i]; if (!st) return finish();
+      if (st.skipIf && st.skipIf()) { i++; t0 = 0; return; }
+      if (st.back && st.back() === 0 && i > 0) { i--; return; }
+      if (st.done && st.done()) { i++; t0 = 0; return; }
+      const e = st.sel(), busy = G.busy && !$(".sheet.q") || ($(".sheet.q") && !st.inQ);
+      lay.classList.toggle("off", !e || busy); if (!e || busy) return;
+      if (st.time) { if (!t0) t0 = Date.now(); else if (Date.now() - t0 > st.time) { i++; t0 = 0; return; } }
+      lay.classList.toggle("nodim", st.dim === false);
+      const sr = stage.getBoundingClientRect(), k = sr.width / 1366, r = e.getBoundingClientRect(), x = (r.left - sr.left) / k, y = (r.top - sr.top) / k, w = r.width / k, h = r.height / k, pad = 10;
+      Object.assign($(".cring", lay).style, { left: x - pad + "px", top: y - pad + "px", width: w + pad * 2 + "px", height: h + pad * 2 + "px" });
+      const say = typeof st.say === "function" ? st.say() : st.say, sy = $(".csay", lay); if (sy.textContent !== say) { sy.textContent = say; if (window.gsap && !G.fast) gsap.fromTo(sy, { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .2, ease: "back.out(2)" }); }
+      const up = y < 200, hw = sy.offsetWidth / 2 + 12, cx = Math.max(hw, Math.min(1366 - hw, x + w / 2));
+      Object.assign(sy.style, { left: cx + "px", top: (up ? y + h + pad + 64 : y - pad - 120) + "px" });
+      const ar = $(".carrow", lay); ar.classList.toggle("up", up); Object.assign(ar.style, { left: x + w / 2 + "px", top: (up ? y + h + pad + 8 : y - pad - 56) + "px" });
+    };
+    G.coachT = setInterval(tick, 120); tick();
+  }
+  function stopCoach() { clearInterval(G.coachT); $$(".coach").forEach(x => x.remove()); }
   function settings() {
     if ($(".sheet.setsh")) return; clearPick();
     const v = el(`<div class="veil" style="z-index:50"></div>`), s = el(`<div class="sheet paper setsh" style="z-index:51"><div class="ribbon teal">せってい</div>
       <div class="setrow"><span class="sl">${ic(G.snd ? "i_sound" : "i_mute")}おと</span><div class="seg"><button data-snd="1" class="${G.snd ? "on" : ""}">あり</button><button data-snd="0" class="${G.snd ? "" : "on"}">なし</button></div></div>
       <div class="setrow"><span class="sl">${ic("wind")}うごき</span><div class="seg"><button data-fast="0" class="${M.fast ? "" : "on"}">ふつう</button><button data-fast="1" class="${M.fast ? "on" : ""}">はやい</button></div></div>
+      <div class="setrow"><span class="sl">${ic("i_book")}れんしゅう</span><div class="seg"><button data-a="retut" class="${M.tut >= 2 ? "" : "on"}">もう いちど</button></div></div>
       <div class="acts"><button class="btn sm wd" data-a="title">${ic("i_back")}タイトルへ</button>${G.run && !G.run.over ? `<button class="btn sm red" data-a="quit">ぼうけんを やめる</button>` : ""}<button class="btn green" data-a="x">とじる</button></div></div>`);
     const close = () => { v.remove(); s.remove(); };
     v.addEventListener("click", close);
@@ -956,6 +1022,7 @@
       if (b.dataset.snd) { G.snd = b.dataset.snd === "1"; lsSet("mh_sound", G.snd); $$("[data-snd]", s).forEach(x => x.classList.toggle("on", x === b)); $(".sl .ic", s).innerHTML = ART(G.snd ? "i_sound" : "i_mute"); sfx("ok"); return; }
       if (b.dataset.fast) { M.fast = b.dataset.fast === "1"; saveM(); G.fast = reduce || M.fast || /[?&]fast=1/.test(location.search); $$("[data-fast]", s).forEach(x => x.classList.toggle("on", x === b)); return; }
       if (b.dataset.a === "x") return close();
+      if (b.dataset.a === "retut") { M.tut = 0; saveM(); b.classList.add("on"); sfx("ok"); if (G.b && $("#bt") && !G.busy) { close(); coach("battle"); } return; }
       if (b.dataset.a === "title") { if (G.busy && G.b) return; close(); save(); return title(); }
       if (b.dataset.a === "quit") { if (b.dataset.sure) { close(); G.b = null; G.busy = false; return result(false); } b.dataset.sure = 1; b.textContent = "ほんとうに やめる"; }
     });

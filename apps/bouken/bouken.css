@@ -720,3 +720,31 @@ svg { display: block; width: 100%; height: 100%; }
 .shopsc .keeper.pic .say { top: -92px; left: 70px; }
 .shopsc .keeper.pic .say::after { content: ""; position: absolute; left: 34px; bottom: -14px; width: 20px; height: 20px; border: 4px solid var(--ink); border-top: 0; border-left: 0; background: #fff; transform: rotate(45deg); }
 .tp .tpi img.tall, .kb .kbi img.tall { width: auto; height: 270%; top: -2%; }
+/* 12/9 タイプごとの 戦い方（1→2→3 の 札） */
+.typesc .ttext { margin-bottom: 10px; }
+.typesc .tdeck.how { gap: 0; align-items: flex-start; height: 236px; }
+.tdeck.how .tdc { position: relative; transition: transform .2s; }
+.tdeck.how .tdc .card { transition: filter .2s; }
+.tdeck.how .tdc.now { transform: translateY(-8px); }
+.tdeck.how .tdc.now .card { filter: drop-shadow(0 0 10px #ffd34d) drop-shadow(0 0 4px #ffb300); }
+.tdeck.how .hstep { position: absolute; left: 50%; top: 200px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 3px 12px 3px 4px; border: 3px solid var(--ink); border-radius: 14px; background: #fff4d6; font-family: var(--head); font-weight: 400; font-size: 17px; white-space: nowrap; box-shadow: 0 3px 0 var(--ink); }
+.tdeck.how .hstep i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-style: normal; font-size: 15px; }
+.tdeck.how .tdc.now .hstep { background: var(--gold); }
+.tdeck.how .harr { flex: none; width: 46px; height: 196px; position: relative; }
+.tdeck.how .harr::before { content: ""; position: absolute; left: 6px; top: 84px; width: 18px; height: 14px; background: var(--ink2); opacity: .45; }
+.tdeck.how .harr::after { content: ""; position: absolute; left: 22px; top: 76px; border: 15px solid transparent; border-left: 18px solid var(--ink2); border-right: 0; opacity: .45; }
+.tdeck.how .harr.now::before, .tdeck.how .harr.now::after { opacity: 1; filter: drop-shadow(0 0 4px #ffd34d); }
+.tdeck.how .harr.now::after { border-left-color: var(--ink); } .tdeck.how .harr.now::before { background: var(--ink); }
+/* 12/9 チュートリアル：光の わく・矢じるし・ひとこと */
+.coach { position: absolute; inset: 0; z-index: 70; pointer-events: none; }
+.coach.off .cring, .coach.off .carrow, .coach.off .csay { display: none; }
+.coach .cring { position: absolute; border: 5px solid #ffd34d; border-radius: 18px; box-shadow: 0 0 0 9999px rgba(30,16,6,.42), 0 0 22px 6px rgba(255,211,77,.8); animation: cpulse 1s ease-in-out infinite; transition: left .15s, top .15s, width .15s, height .15s; }
+.coach.nodim .cring { box-shadow: 0 0 22px 6px rgba(255,211,77,.8); }
+.coach .carrow { position: absolute; width: 0; height: 0; margin-left: -22px; border: 22px solid transparent; border-top: 34px solid #ffd34d; border-bottom: 0; filter: drop-shadow(0 3px 0 var(--ink)); animation: cbob .7s ease-in-out infinite; }
+.coach .carrow.up { border-top: 0; border-bottom: 34px solid #ffd34d; filter: drop-shadow(0 -3px 0 var(--ink)); }
+.coach .csay { position: absolute; transform: translateX(-50%); padding: 10px 22px; border: 4px solid var(--ink); border-radius: 16px; background: #fff; font-family: var(--head); font-size: 26px; white-space: nowrap; box-shadow: 0 5px 0 var(--ink); }
+.coach .cskip { position: absolute; right: 20px; top: 84px; pointer-events: auto; padding: 6px 16px; border: 3px solid var(--ink); border-radius: 12px; background: rgba(255,248,230,.95); font-family: var(--head); font-size: 18px; color: var(--ink); }
+@keyframes cpulse { 50% { border-color: #fff3b0; } }
+@keyframes cbob { 50% { transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .coach .cring, .coach .carrow { animation: none; } }
+.typesc .tinfo3 { height: 388px; } .typesc .tdeck.how { margin-top: 18px; }
