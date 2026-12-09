@@ -1,4 +1,5 @@
 id	タイプ	なまえ	こうか	場面（なまえを こう読んで 絵に した）
+blade	tsurugi	ひかりの つるぎ	10 ダメージ。みがくと ふえる。とっておける	the boy holding up a glowing light-blue light sword proudly, the blade shining
 c096	common	とどめの ばくはつ	じわじわ 6。たおれたら その てきの げんきの 上の 半分を ぜんいんに	a big sparkly star firework bursting in the night sky, rings of colorful star sparks spreading out
 c119	kenshi	かかとの ひとけり	5 ダメージ。へなへなの てきなら ほしの ちから +1、1まい 引く	(ChatGPT で 作成)
 c120	kenshi	こがたなの たば	まいばん こがたなを 1まい 手もとに	(ChatGPT で 作成)
@@ -226,8 +227,17 @@ c367	common	くよくよ	出せない。番の おわりに 手もとの まい�
 c368	common	はずかしさ	出せない。番の おわりに ぐらぐら 1	a shy pink blushing cloud hiding behind a bush, little embarrassed sweat drops
 c369	common	ひきつり	出せない。さいしょから 手もとに	a crooked twisted wooden stick with little cramp zigzag marks
 dazed	common	ぼんやり	出せない。その番だけ	a floating swirl of little stars and spirals in the open sky above a meadow, a sleepy soft cloud
+gareki	tsurugi	がれき	出せない	a small pile of grey rubble and pebbles with dust, a sad little card under it
 hana	common	はな	番の おわりに ぜんいんに 30 ダメージ	a big fully bloomed glowing star-flower releasing a wave of petals
+isshi	yumi	ひらめきの 一矢	矢を うって 12 ダメージ	she shoots a single shining arrow shaped like a lightbulb idea
+kamae1	common	もえる かまえ	もえる かまえに なる	a ring of warm orange-red flame energy circling on open sandy ground under the sky, sparks, open landscape, no cards
 negai1	common	よろいの ねがい	番の おわりに たて 6	a wishing star above a small glowing armor chestplate
+negai2	common	ちからの ねがい	こうげき +3	a wishing star shining above a big glowing heart-shaped crystal of strength floating over a meadow, open landscape, no cards
+negai3	common	かけらの ねがい	かけら 25	a wishing star above a pile of glowing crystal shards
+niko	yumi	にこにこふだ	たて 4。1回きり	a smiling sunny yellow cloud with sparkles, warm light
+omo1	tsurugi	おとも こうげき	7 ダメージ。1回きり	the boy's tiny glowing light companions zipping forward to bonk a fog blob
+omo2	tsurugi	おとも とっこう	12 ダメージ。1回きり	the boy's tiny glowing light companions charging together in a line at a fog blob
+omo3	tsurugi	おとも ぎせい	たて 8。1回きり	a tiny glowing light companion shielding the boy, turning into a shield of light
 s001	tsurugi	ひかりの ちゅうしゃ	きらめき 2 つかう。ほしの ちから +2	a glowing syringe-shaped magic wand injecting sparkles into his light-blue light sword, star energy rising
 s002	tsurugi	つくる ほど つよく	ふだを 作るたびに こうげき +1	making new glowing cards on an anvil, his light sword growing brighter with each one
 s003	tsurugi	きらめき らんだん	きらめき 3 つかう。ぜんいんに 6 ダメージを 2回	a flurry of light-blue sparkle slashes from his light sword hitting all the fog blobs twice
@@ -357,6 +367,7 @@ s143	otomo	ぐるぐる かぞえ	この番 ふだを 出すたび、てきに �
 s144	otomo	ひきこみの かぜ	その番だけ。「その番だけ」の ふだを 引くたび、1まい 引く	a wind pulling cards toward his hand
 s145	otomo	ささっと よみ	その番だけ。3まい 引く	speed-reading a book with flipping pages and three cards
 s146	otomo	ポコの つんつん	ポコが 6 ダメージ	Poko poking a fog blob with its pointy star tip
+s147	otomo	ポコの がんばり	ポコが 10 ダメージ。ポコの げんきの 上を たす	the little star creature trying its hardest, puffing up and bonking a fog blob, sweat drops
 s148	otomo	ポコと いっしょに ガード	ポコを 4 そだてる。たて 7	guarding together with Poko, both behind a shield
 s149	otomo	つみかさね ぱんち	「その番だけ」を 出した 1まいごとに 5 ダメージ	stacking up punches like a tower of fists on a fog blob
 s150	otomo	ふにゃふにゃ ビーム	へなへな 2。すきだらけ 2。1回きり	a wobbly pastel beam from Poko making a fog blob limp
@@ -407,6 +418,7 @@ s198	yumi	ポンの みがまえ	たて 7。ねらい 3	Hina in a ready stance b
 s199	yumi	しめの ひとふり	40 ダメージ。ふし 1つごとに コスト 1 へる	Hina finishing a song with a final big bow swing, a burst of music notes hitting a fog blob
 s202	yumi	ふかい のび	ひきしぼり 7。1まい 引く	Hina doing a deep stretch with her bow, a card floating
 s204	yumi	ちくりと いやみ	8 ダメージ。この番 この てきへの 矢が 半分 ふえる（10なら 15）	Hina sticking her tongue out teasingly while a soft arrow pokes a fog blob
+s205	yumi	天つらぬく 矢	とっておける。矢を うって 40 ダメージ	she shoots a giant glowing arrow straight up piercing through the clouds into the sky
 s206	yumi	よろこびの めざめ	番の はじめに、しょんぼりふだ 1まいを にこにこふだに かえる	Hina waking up joyfully at sunrise, a sad card turning into a smiling card
 s207	yumi	おかわりの 一曲	ほしの ちから +1。2まい 引く。この番 あと 1まいしか 出せない	she plays a little flute on a small stage with spotlights, music notes, two cards floating
 s208	yumi	ぼんやりの 日々	番の はじめに しょんぼりふだ 1まいが 手もとに。2まい 多く 引く	Hina daydreaming lazily on a cloud, cards floating around her
@@ -427,6 +439,7 @@ s224	yumi	ピの ひといき	つぎの 番、ほしの ちから +2。ドンか
 s225	yumi	ピの くりかえし	この番、つぎの ドンか ポンの ふだが 2回 きく	she plays a flute with echoing repeat music notes in circles
 s226	yumi	ねらいを さだめる	山ふだの 矢の ふだ 1まいを 手もとに	Hina aiming carefully with focus lines, picking an arrow
 s227	yumi	わすれられた ふえ	ふしが たまるたび、山ふだの 上の ふだを 出す（番に 3回まで）	an old forgotten flute glowing on a shelf, notes floating out, cards flipping
+s228	yumi	ピの むちうち	5 ダメージ。つぎの 番の はじめに、ほしの ちから +1	she flicks a little whip of music notes at a fog blob
 s229	yumi	ねむりの 子もりうた	ふしが 3つ そろって いると、ふしが たまった 時 たて 12（番に 1回）	Hina singing a lullaby with a big soft shield glowing
 s230	yumi	ふしの 矢	矢を うって 12 ダメージ。ふし 1つごとに もう 1回 あたる	an arrow made of music notes hitting a fog blob repeatedly
 s231	yumi	くちずさみ	ふしが たまる たび、1まい 引く	Hina humming a tune with music notes turning into cards
@@ -467,5 +480,8 @@ s269	yumi	ドンの ひとさわり	6 ダメージ。すきだらけ 1	Hina ligh
 s270	yumi	ひゅうひゅう矢	たて 3。矢を うつたび すて山から 手もとに もどる	whistling arrows boomeranging back to Hina, a small shield
 s271	yumi	矢を もぎとる	ささった 矢を ぬいて 2まい 引く	Hina yanking an arrow free with both hands, two cards
 s272	yumi	かけごえ	番の なかで はじめて 矢を ぬくと、ほしの ちから +1	Hina shouting an encouraging call with her hand to her mouth, star energy
+shonbo	yumi	しょんぼりふだ	出せない	a small sad blue rain cloud with a droopy face, drizzle
+smite	common	ひかりの いちげき	とっておける。12 ダメージ。1回きり	a single bright white-gold bolt of light striking down from the sky onto an open grassy hill, a starburst where it lands, open landscape, no cards
+tane	otomo	ひかりの たね	2まい 引く。1回きり	the boy holding a single glowing seed of light in his palms, two cards appear
 tsubomi	common	つぼみ	はなを 山ふだに。1回きり	a round flower bud on a curly stem about to bloom, glowing softly
 zenryoku	common	ぜんりょくの いちげき	とっておける。20 ダメージ。1回きり	a huge glowing fist-shaped burst of yellow light with speed lines, full power
