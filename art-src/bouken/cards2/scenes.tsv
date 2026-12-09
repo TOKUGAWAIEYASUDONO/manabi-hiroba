@@ -81,6 +81,7 @@ c202	kenshi	はねかえり	9 ダメージ。つぎに 出す ふだは 山ふ�
 c203	mahou	くりかえしの よび	つぎの ほしだまを はなち、同じ たまを よぶ	throwing a star orb and immediately summoning an identical one in her other hand, echo sparkles
 c204	mahou	ふだ かいしゅう	手もとの 1まいを けす。その コストの 数だけ ほしの ちから +	turning a card into sparkling dust that flows into her wand as star energy
 c205	mamorite	かたく まもる	たて 7 を X回	raising her shield again and again, several shield afterimages in a row
+c206	tanken	つくりなおし	まりょく −1。こうげき +1。まもり +1	rebuilding a little gear machine with a wrench, sparks and small sword and shield icons
 c207	kenshi	ひっさく れんだ	7 ダメージを 2回	(ChatGPT で 作成)
 c208	mahou	ふるいに かける	7 ダメージ。4まい 引き、コスト 0 いがいを すてる	sifting cards through a big round sieve, some cards falling through, a small beam hitting a fog blob
 c209	mahou	さがしもの	山ふだから 1まい えらんで 手もとへ。1回きり	searching through a big pile of cards with a magnifying glass, finding the glowing one
@@ -162,10 +163,12 @@ c289	mahou	しずかな いのり	とっておける。しずかな かまえ。
 c290	mahou	ときの かなた	もう 1番 つづけて あそぶ。番を おわる。1回きり	stepping through a glowing clock-shaped portal into another moment, clock hands spinning
 c291	mamorite	ようじんぶかい かまえ	たて 8。しずかな かまえ	peeking carefully over the top of her shield, crouched low, cautious calm eyes
 c292	kenshi	はじきかえし	9 ダメージ。あたえた ぶん たて	knocking back a purple fog blob's attack with the wooden sword, the bounce turns into a glowing shield around him
+c293	mahou	てのひらの なみ	この 番 たてを はるたび ぜんいんに へなへな 1	pushing her palm forward to send out soft ripple waves that make fog blobs wobble
 c294	kenshi	つづれ うち	4 ダメージ。山を のぞくと 手もとに もどる	reaching into a swirl of cards, one card flying back into his hand while he strikes a fog blob
 c295	kenshi	まわしげり	15 ダメージ。2まい 引く	a big spinning roundhouse kick hitting a purple fog blob, two cards flying out of a glowing circle
 c296	kenshi	かざぐるまの うち	とっておける。7 ダメージ。とっておくたび +4	holding a spinning paper pinwheel that glows, wind swirling, the wooden sword glowing brighter with each turn
 c297	common	ねがいごと	1つ えらぶ：よろい・ちから・かけら。1回きり	a wishing star shooting over three floating gifts: a little armor plate, a glowing fist badge and a pile of star shards
+c298	mahou	あつい いのり	いのり +5	praying with burning passion, warm golden flames of light rising around her hands
 c299	kenshi	ほのおの わ	つぎの こうげきだけ +5 ダメージ	holding up one fist that glows with a friendly orange flame ring, preparing for the next strike, sparks
 c300	common	ぜんぶ きたえ	この たたかいの あいだ ふだを ぜんぶ きたえる。1回きり	a whole deck of cards glowing gold all at once with upgrade arrows and sparkles around a blacksmith hammer
 c302	common	まきもの ほうたい	げんき +4。1回きり	a rolled bandage scroll unrolling with a soft pink heart glow and little plus sparkles
@@ -199,3 +202,20 @@ c346	common	さきよみ	2まい 引く。手もとの 1まいを 山ふだの �
 c348	common	ふしぎな かまど	きょうつうの ふだを X まい 手もとに。この 番 コスト 0。1回きり	a magic stone oven with cards baking inside and floating out glowing
 c349	common	つまずかせ	すきだらけ 2	a banana peel on the path with a dizzy purple fog blob slipping with star sparkles
 c350	common	いかりの ふくろ	山ふだの こうげきを 3まい 手もとに。1回きり	a fiery red bag with three attack cards bursting out with flame sparkles
+s001	tsurugi	ひかりの ちゅうしゃ	きらめき 2 つかう。ほしの ちから +2	a glowing syringe-shaped magic wand injecting sparkles into his light-blue light sword, star energy rising
+s002	tsurugi	つくる ほど つよく	ふだを 作るたびに こうげき +1	making new glowing cards on an anvil, his light sword growing brighter with each one
+s003	tsurugi	きらめき らんだん	きらめき 3 つかう。ぜんいんに 6 ダメージを 2回	a flurry of light-blue sparkle slashes from his light sword hitting all the fog blobs twice
+s004	tsurugi	おともに へんしん	手もとの ふだ 1まいを えらび、おとも こうげきに かえる	tossing a card that transforms into a small friendly light companion
+s005	tsurugi	みがきながら うつ	5 ダメージ。つるぎを みがく 5。この番 こうげきを 出した 数だけ もう 1回 みがく	polishing his glowing light-blue sword with a cloth while striking a fog blob
+s006	tsurugi	ひかりの はじまり	1まい 引く。ほしの ちから +1。きらめき +1。つるぎを みがく 5。1回きり	a sunrise behind him as he lifts his light sword, a card, a star and sparkles appearing
+s007	tsurugi	きらめき ばくはつ	きらめきを つかうか えるたびに、ぜんいんに 3 ダメージ	sparkles bursting out from him in a ring, hitting all the fog blobs around
+s009	tsurugi	みがきの たて	たてを 12 はる。つるぎを みがく 10	polishing a big shield of light with his cloth, the sword glowing beside it
+s010	tsurugi	ふくびき ぶくろ	きょうつうの ふだを どれか 3まい 手もとに 足す。1回きり	reaching into a lottery bag, three random cards popping out
+s011	tsurugi	しゅつげき だ！	山ふだから 2まいを えらび、おとも とっこうに かえる	pointing forward and shouting go, two glowing cards turning into little charging light companions
+s012	tsurugi	ほしの いちげき	6 ダメージを 3回	three quick star strikes from his light-blue light sword at a fog blob
+s013	tsurugi	ほしの こ	きらめきを つかうたびに、つかった きらめき 1つごとに たて 2	cradling a tiny glowing baby star in his hands, small shields of light forming around him
+s014	tsurugi	ほしの ほごマント	きらめき 1 つかう。たてを 7 はる	wrapping a sparkling star-patterned protective cape around himself, a glowing shield of light
+s015	tsurugi	ぶつかり もどし	10 ダメージ。手もとに がれきを 1まい 足す	charging shoulder-first into a fog blob, pebbles and rubble bouncing back, a small rock card appearing
+s016	tsurugi	すいせい	きらめき 5 つかう。33 ダメージ。へなへな 3。すきだらけ 3	a big comet streaking across the sky toward a fog blob, his light sword pointed after it, the blob dizzy
+s017	tsurugi	ごうだつ の つるぎ	つるぎを みがく 3。この番、ひかりのつるぎが てきに あたえる ダメージが 2ばい	his glowing light-blue sword growing twice as large and bright, polishing cloth in his other hand
+s019	tsurugi	つぎの 番の したく	つぎの 番、ほしの ちから +1。きらめき +1。この番は 手もとが のこる	neatly packing his bag for tomorrow, a small star and sparkle above, cards staying in his hand
