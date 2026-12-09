@@ -5,8 +5,8 @@
    hero：タイプの id → img/<名前>.webp（全身・背景なし）
    kakera：img/kakera.webp が あれば true */
 window.BK_PICS = {
-  teki: [],
-  scene: [],
-  hero: { kenshi: "hero-riku", mahou: "hero-luna" },
-  kakera: false,
+  teki: ["moyacchi", "chibi", "hatena", "kata", "nemu", "futago", "uzu", "akubi", "kagami", "dorobou", "toge", "awate", "kiri"],
+  scene: ["takibi", "takara-shime", "takara-ake", "mise-hito", "ev-izumi", "ev-otoshimono", "ev-ishi"],
+  hero: { kenshi: "hero-riku", mahou: "hero-luna", mamorite: "hero-mamorite", tanken: "hero-tanken", tsurugi: "hero-tsurugi", yumi: "hero-yumi", otomo: "hero-otomo" },
+  kakera: true,
 };
