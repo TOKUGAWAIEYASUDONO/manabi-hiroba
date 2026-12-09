@@ -307,3 +307,21 @@ s130	otomo	ひろって ぱんち	4 ダメージ。すて山から 1まい え�
 s131	otomo	ぶらさがり	10 ダメージ。出すたび この ふだの ダメージが 2ばい	hanging from a tree branch by one hand and kicking a fog blob
 s132	otomo	ひかりの みはり	ひかりの たねを 出すたび、いちばん 前の てきの げんき −7	a lookout tower of light with a seed lamp shining onto a fog blob
 s133	otomo	ポコの ハイタッチ	ポコが ぜんいんに 11 ダメージ。すきだらけ 2	Poko giving a high five that sends a sparkle shockwave over all the fog blobs
+s134	otomo	あとの おくりもの	つぎの 番、ポコを 2 そだてる。ほしの ちから +2	wrapping a present for later, Poko and stars glowing
+s136	otomo	ねらいすまし	その番だけ。番の さいしょの こうげきに、その 半分を たす（8なら 12）	aiming carefully with one eye closed, a target sparkle on a fog blob
+s137	otomo	ふくらむ まもり	たて 13。てきが いなくなるか ポコが ねむるたび コスト −1	a shield puffing up bigger and bigger like a balloon
+s138	otomo	うつし わざ	7 ダメージ。この てきの よわりを ほかの てきにも うつす	a copy beam transferring a dizzy swirl from one fog blob to the others
+s139	otomo	むすぶ きずな	ポコを 5 そだてる。ポコの げんきが へるたび、ぜんいんの げんきも 同じだけ へる	tying a glowing ribbon of friendship between himself and Poko
+s140	otomo	かぞえの なみ	たて 5。ぜんいんに かぞえ 7	a wave of counting marks washing over the fog blobs, a small shield
+s141	otomo	ひらめき ぜんかい	ほしの ちから +2。2まい 引く。番の はじめに、じぶんの げんき −1	a burst of full-power ideas, lightbulbs and cards flying, he looks a bit tired
+s142	otomo	にがさない あみ	かぞえ 10。この てきの かぞえ 10ごとに +5	throwing a glowing net over a fog blob
+s143	otomo	ぐるぐる かぞえ	この番 ふだを 出すたび、てきに かぞえ 3	spinning around counting with sparkles on a fog blob
+s144	otomo	ひきこみの かぜ	その番だけ。「その番だけ」の ふだを 引くたび、1まい 引く	a wind pulling cards toward his hand
+s145	otomo	ささっと よみ	その番だけ。3まい 引く	speed-reading a book with flipping pages and three cards
+s146	otomo	ポコの つんつん	ポコが 6 ダメージ	Poko poking a fog blob with its pointy star tip
+s148	otomo	ポコと いっしょに ガード	ポコを 4 そだてる。たて 7	guarding together with Poko, both behind a shield
+s149	otomo	つみかさね ぱんち	「その番だけ」を 出した 1まいごとに 5 ダメージ	stacking up punches like a tower of fists on a fog blob
+s150	otomo	ふにゃふにゃ ビーム	へなへな 2。すきだらけ 2。1回きり	a wobbly pastel beam from Poko making a fog blob limp
+s151	otomo	ポコの れんだ	ポコが 7 ダメージ。この番 ポコが こうげきした 数だけ もう 1回	Poko hitting a fog blob again and again in a rapid flurry
+s152	otomo	げんきの たいじゅ	ポコを 20 そだてる。1回きり	a big tree of energy, Poko growing huge and glowing
+s155	otomo	ひろいうち	10 ダメージ。ひかりの たね 1まいを 山ふだに	picking up a seed while punching a fog blob
