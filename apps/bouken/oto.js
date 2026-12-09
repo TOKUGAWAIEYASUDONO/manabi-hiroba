@@ -10,7 +10,9 @@
   const NAMES = {
     tap: .45, card: .6, deal: .5, ok: .55, ng: .5, hit: .75, hurt: .75, block: .6, heavy: .85,
     buff: .55, curse: .55, gone: .65, kakera: .5, coin: .5, potion: .6, takara: .65, turn: .5,
-    win: .65, lose: .55, swish: .5, charge: .5
+    win: .65, lose: .55, swish: .5, charge: .5,
+    /* 演出用（12/9 足した）：つき・みだれぎり・ばくはつ・かみなり・つよくなる・まほう */
+    slash: .55, swing: .6, boom: .75, spark: .6, thunder: .7, power: .55, magic: .55
   };
   const EV = {
     heal: "buff", eheal: "buff", maxHp: "buff", draw: "deal", reshuffle: "deal", make: "card",
@@ -19,7 +21,7 @@
   /* じぶんに ついて こまる しるし（それ 以外は じぶんに ついたら buff、てきに ついたら curse） */
   const BAD = new Set(["weak", "vuln", "poison", "frail", "strDown", "choke", "flyDown"]);
   const CARD_TYPE = { atk: "swish", pow: "buff" };
-  const CARD_ART = { moya: "curse", cards: "deal" };
+  const CARD_ART = { moya: "curse", cards: "deal", sword: "slash", bigsword: "swing", burst: "boom", spark: "spark" };
   const CARD_ID = {};
 
   let ctx = null, base = "", nth = {};
