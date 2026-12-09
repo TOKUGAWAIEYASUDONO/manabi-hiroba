@@ -4,24 +4,42 @@ c120	kenshi	こがたなの たば	まいばん こがたなを 1まい 手も�
 c121	mamorite	あしばらい	へなへな 2。たて 11	sweeping her leg low to trip a wobbling purple fog blob while holding up her big shield, the blob is dizzy with swirly eyes
 c122	common	よわらせの きり	てきの こうげき −X、へなへな X。1回きり	a cloud of soft lavender sleepy mist drifting out of a small glass bottle, little sleepy zzz shaped sparkles, a tiny limp fog flag
 c123	kenshi	ぎりぎりの いちげき	げんきが へるたび コスト +1。12 ダメージ	(ChatGPT で 作成)
+c125	mahou	ゆめの うつし	手もとの 1まいを えらぶ。つぎの 番 同じ ふだ 3まい。1回きり	holding up one glowing card while three dreamy copies of the same card float around it in a soft pink dream bubble
 c126	common	どくの けむり	まいばん ぜんいんに じわじわ 2	a bubbling green-purple potion cauldron releasing soft lavender smoke clouds with sleepy swirls over a row of tiny fog blobs
+c127	mahou	さきまわり	つぎの 番 ほしの ちから +2	running ahead of a purple fog blob on a path, already standing at the next star marker, two small yellow star orbs floating above her hand
 c128	kenshi	まぼろしの ひとふり	次の 番 こうげきが 2ばい	(ChatGPT で 作成)
 c129	common	かなきり ごえ	この 番 ぜんいんの こうげき −6。1回きり	a big megaphone shaped like a seashell blasting sound waves with music notes, small fog blobs covering their ears
 c130	common	どくの つき	6 ダメージ。じわじわ 3	a dart with a soft star tip and a small bubbling purple potion vial, a dripping bubble effect
 c131	kenshi	ひそむ かりて	15 ダメージ。次の 番 2まい 多く 引く	(ChatGPT で 作成)
+c132	mahou	よういしゅうとう	1まい 引く。1まい すてる	packing a little star backpack with cards before an adventure, one card going in and one coming out
+c134	mahou	とっさの かん	出せない。すてられたら 2まい 引く	a card slipping out of her hand and her eyes widening with a sudden idea sparkle as two new cards pop up
 c135	kenshi	あなだらけ	3 ダメージを 5回	(ChatGPT で 作成)
+c136	mahou	しこみ	手もとの 1まいを 山ふだの 上へ。出すまで コスト 0	secretly tucking a glowing card on top of a deck with a wink, a finger to her lips
 c137	kenshi	つらぬきの れんげき	7 ダメージを X回	(ChatGPT で 作成)
 c139	kenshi	すきを ついた 一げき	12 ダメージ。この 番 すてて いたら ほしの ちから +2	(ChatGPT で 作成)
 c140	kenshi	こがたなの あめ	手もとを ぜんぶ すてる。すてた 数だけ こがたな	(ChatGPT で 作成)
 c142	kenshi	だましうち	7 ダメージ。へなへな 1	(ChatGPT で 作成)
 c143	mamorite	みのこなし	たて 8。1まい すてる	dodging gracefully to the side with her shield as a fog blob's attack whooshes past, one card fluttering away
+c144	mahou	きしょうの ひらめき	出せない。すてられたら ほしの ちから +1	a card falling away and turning into a sudden bright star sparkle above her head
 c145	common	おびえの さけび	すきだらけ 10。1回きり	a cute paper mask with a funny surprised face making a loud boo sound wave, little startled sparkles
+c146	mahou	したくの たしなみ	まいばん 1まい 引いて 1まい すてる	sitting at a small vanity table getting ready, arranging cards neatly, morning light
 c147	kenshi	ぜんぶ はきだす	14 ダメージ。こうげき いがいを ぜんぶ すてる	(ChatGPT で 作成)
+c148	mahou	よういの いい ひと	番の おわりに 1まい とっておける	holding a neatly wrapped bento box and smiling, one card tucked safely into her hat
 c149	mamorite	すきとおる からだ	すけすけ 2。番の おわりに まもり −1	her body turning half transparent like glass with sparkles, the attack of a purple fog blob passes through her harmlessly
+c150	mahou	ほしの かぞえうた	山ふだ 4まいごとに ほしの ちから +1	counting stars in the night sky on her fingers while singing, music notes and stars forming a counting song
+c151	mahou	ぜんぶ よびもどし	10 ダメージ。すて山の コスト 0の ふだを ぜんぶ 手もとへ	raising her wand to call back a flock of little glowing cards that fly back to her like birds, a beam hitting a fog blob
+c152	mahou	ふたごの ちから	つぎの ずっと きく ふだを 2回	two identical twin ghostly images of her casting the same spell together, mirror pose
 c153	mamorite	ひとりでに たて	たてが 0なら たて 11	her big shield floating up by itself and glowing to protect her
+c154	mahou	ぱちぱち だま	7 ダメージ。かみなりだま 1こ	tossing a crackling yellow star orb with a lightning mark that pops with little sparks at a fog blob
+c155	mahou	たまの れんだ	ほしだま 1こごとに 4 ダメージ	shooting a rapid stream of small glowing star orbs from her wand at a fog blob
 c156	kenshi	ちいさな ひかり	3 ダメージ。すきだらけ 1	(ChatGPT で 作成)
+c157	mahou	かたよる ひらめき	まりょく +4。まいばん まりょく −1	a lopsided giant lightbulb idea above her head tilting to one side, purple magic energy overflowing
+c158	mahou	ゆきの うず	よんだ こおりだま 1こごとに ぜんいんに 2 ダメージ	spinning her wand to create a swirling snow whirlwind of light-blue ice orbs over several fog blobs
 c159	mamorite	めざめの たて	さいしょから 手もとに。たて 10。1回きり	waking up with a yawn while her big shield shines brightly in front of her, morning light
 c160	mamorite	みがわりの まく	つぎに うける ダメージを 1回 ふせぐ	a thin rainbow veil of light wrapping around her, a fog blob's attack bouncing off it
+c161	mahou	ねらいの しるし	8 ダメージ。まと 2	drawing a glowing target mark circle in the air on a fog blob with her wand, aiming
+c162	mahou	ほしだま ポケット	ほしだまの わく +2	pulling out a pocket from her capelet that is overflowing with glowing star orbs
+c163	mahou	えらんで よぶ	ほしだまを 1こ よぶ（どれかは おたのしみ）	reaching into a mystery box and pulling out a random glowing star orb, question mark sparkles
 c166	kenshi	かりかり つめあと	3 ダメージ。出すたび 同じ ふだ ぜんぶ +2	(ChatGPT で 作成)
 c171	kenshi	しんの ちからだし	11 ダメージ。ふせぎ 1。1回きり	(ChatGPT で 作成)
 c181	mamorite	いきを ととのえる	たて 13。この 番 手もとの ふだが のこる	breathing calmly with eyes closed, holding her shield steady, a ring of calm blue light
@@ -79,8 +97,10 @@ c281	kenshi	くすぶる いかり	次の 番 もえる かまえ。2まい 引�
 c282	mamorite	こころの まもり	手もとの ふだ 1まいごとに たて 3	surrounded by floating cards, each card turning into a small glowing shield piece around her heart
 c283	kenshi	ほしの きりこみ	6 ダメージ	a quick little slash leaving a sparkling star-shaped cut mark in the air
 c284	common	まなびの ひ	番の おわりに ひとすじの ひらめきを 山ふだに	a sunrise over a desk with an open notebook, a single bright idea lightbulb card floating up
+c285	mamorite	ひらり まもり	たて 8。つぎの こうげきが コスト 0	fluttering lightly to the side like a falling leaf with her shield, flower petals swirling
 c286	kenshi	やさしい てのひら	5 ダメージ。この てきを こうげきするたび たて 2。1回きり	pushing a purple fog blob back with an open palm, a soft glowing light-blue shield bubble forming around his body
 c287	kenshi	かんしゃくの こぶし	3 ダメージを 3回。もえる かまえ。山ふだに もどる	three quick angry little punches with puffed cheeks and a tiny flame on his head, comic-style impact stars
+c291	mamorite	ようじんぶかい かまえ	たて 8。しずかな かまえ	peeking carefully over the top of her shield, crouched low, cautious calm eyes
 c292	kenshi	はじきかえし	9 ダメージ。あたえた ぶん たて	knocking back a purple fog blob's attack with the wooden sword, the bounce turns into a glowing shield around him
 c294	kenshi	つづれ うち	4 ダメージ。山を のぞくと 手もとに もどる	reaching into a swirl of cards, one card flying back into his hand while he strikes a fog blob
 c295	kenshi	まわしげり	15 ダメージ。2まい 引く	a big spinning roundhouse kick hitting a purple fog blob, two cards flying out of a glowing circle
