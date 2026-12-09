@@ -1,7 +1,7 @@
 /* ぼうけんたいの 効果音（Lumina SFX から 作った mp3。vendor/audio/bouken/<名前>-1〜3.mp3）。
    - 音の 名前 → ファイルと 大きさ は NAMES。1つの 音に 少し ちがう 3しゅるいが あり、順に 鳴らす（同じ 音の くり返しに しない）。
    - できごと（engine の ev の t）→ 音 は EV。ui.js の その できごとで まだ 鳴らして いない 物だけ ここに 書く。
-   - ふだを 出した 時の 音は CARD_ID（ふだ ごと）→ CARD_ART（絵 ごと）→ CARD_TYPE（しゅるい ごと）の 順に さがす。
+   - ふだを 出した 時の 音は CARD_ID（ふだ ごと）→ こうげきの 札は 演出（fx.js の BK_FX.kindOf → FX_SND）→ CARD_ART（絵 ごと）→ CARD_TYPE（しゅるい ごと）の 順。
      新しい ふだの 効果や 演出を 足したら、ここに 1行 足す。新しい 音は tools/bouken-oto.sh で 作る（README）。
    - 学習の 結果（正解・ごほうび）には 下がる 音を 使わない。下がる 音は ゲームの 演出（まけ など）だけ。
    - 音の 入・切は ui.js の sfx()（本体の「おと」と 同じ キー）。読めない 時は ui.js が 前の 電子音で 鳴らす。 */
@@ -48,10 +48,17 @@
     } catch (e) { return false; }
   }
   function forEv(x) {
-    if (x.t === "status") return x.who === "p" ? (BAD.has(x.k) ? "curse" : "buff") : "curse";
+    if (x.t === "status") return x.k === "poison" ? "potion" : x.who === "p" && !BAD.has(x.k) ? "power" : "curse";
     if (x.t === "energy") return x.n > 0 ? "kakera" : null;
     return EV[x.t] || null;
   }
-  function forCard(d) { return d ? (CARD_ID[d.id] || CARD_ART[d.art] || CARD_TYPE[d.type] || null) : null; }
+  /* こうげきの 札は、演出（fx.js の BK_FX.kindOf）と 同じ 音に そろえる。表を 二重に 持たない */
+  const FX_SND = { slash: "slash", multi: "swing", heavy: "heavy", boom: "boom", magic: "magic", thunder: "thunder" };
+  function forCard(d) {
+    if (!d) return null;
+    if (CARD_ID[d.id]) return CARD_ID[d.id];
+    if (d.type === "atk" && root.BK_FX) { const k = root.BK_FX.kindOf(d); if (FX_SND[k]) return FX_SND[k]; }
+    return CARD_ART[d.art] || CARD_TYPE[d.type] || null;
+  }
   root.BK_OTO = { init, play, forEv, forCard, NAMES, EV, CARD_ID, CARD_ART, CARD_TYPE };
 })(typeof window !== "undefined" ? window : globalThis);
