@@ -40,13 +40,33 @@ c160	mamorite	みがわりの まく	つぎに うける ダメージを 1回 �
 c161	mahou	ねらいの しるし	8 ダメージ。まと 2	drawing a glowing target mark circle in the air on a fog blob with her wand, aiming
 c162	mahou	ほしだま ポケット	ほしだまの わく +2	pulling out a pocket from her capelet that is overflowing with glowing star orbs
 c163	mahou	えらんで よぶ	ほしだまを 1こ よぶ（どれかは おたのしみ）	reaching into a mystery box and pulling out a random glowing star orb, question mark sparkles
+c164	mahou	ちくでん	たて 7。つぎの 番 ほしの ちから +1	holding a little shield of crackling static electricity, her twin tails standing up with static, sparks
+c165	mahou	ひやっと	てき 1たいごとに こおりだま 1こ。1回きり	a sudden chill wave of light-blue frost spreading from her hands, a small ice orb appearing for each fog blob, the blobs shivering
 c166	kenshi	かりかり つめあと	3 ダメージ。出すたび 同じ ふだ ぜんぶ +2	(ChatGPT で 作成)
+c167	mahou	ぴりっと さむけ	6 ダメージ。こおりだま 1こ	a small shiver of cold zapping a fog blob, a light-blue ice orb floating near her
+c168	mahou	いろいろ あつめ	7 ダメージ。ほしだまの しゅるいの 数だけ 引く	collecting different colored star orbs into a basket, cards flying in
+c169	mahou	ぎゅっと あつめる	まりょく +2。ほしだまの わく −1	squeezing several star orbs together between her hands into one big bright purple magic sphere
+c170	mahou	ひんやり あたま	こおりだま 1こ。1まい 引く	holding a cold light-blue ice orb against her forehead to cool down and think, a card in the other hand
 c171	kenshi	しんの ちからだし	11 ダメージ。ふせぎ 1。1回きり	(ChatGPT で 作成)
+c172	mahou	ひらめきの たね	まいばん ずっと きく ふだを 3まいから 1まい もらう	planting a glowing seed in a flower pot, three sprouting buds shaped like cards
+c173	mahou	くらやみの よびだし	よるだま 1こ	summoning a dark-purple night orb with a crescent moon mark from a swirl of night sky
+c175	mahou	ととのえ	まりょく +1	sitting calmly with eyes closed, magic energy settling into neat glowing rings around her
+c176	mahou	くらやみの なみ	ぜんいんに 10 ダメージ。よるだま 1こ	sending a big wave of deep-purple night light with moon sparkles washing over all the fog blobs
+c177	mahou	ちから ばいがえし	ほしの ちからを 2ばいに。1回きり	her magic star energy doubling, two big glowing stars merging above her wand
+c178	mahou	ふたつ はなち	つぎの ほしだまを 2回 はなつ	shooting two star orbs at the same time from both hands
+c179	mahou	こだまの すがた	その番だけ。まいばん さいしょの ふだを 2回	her glowing echo silhouette copying her spell right behind her, sound wave rings
+c180	mahou	ひろがる いなずま	かみなりだまが ぜんいんに あたる。かみなりだま 2こ	lightning bolts branching out from a yellow star orb and hitting every fog blob at once, two yellow orbs above her
 c181	mamorite	いきを ととのえる	たて 13。この 番 手もとの ふだが のこる	breathing calmly with eyes closed, holding her shield steady, a ring of calm blue light
 c182	kenshi	ひかりの かけぬけ	5 ダメージ。この 番の 3まいめ までなら 1まい 引く	(ChatGPT で 作成)
+c183	mahou	ほしだま わり	ほしだまを ぜんぶ けす。1こごとに ほしの ちから +1、1まい 引く。1回きり	cracking open all her floating star orbs like eggs, each releasing a burst of star energy into her and a card
 c184	mamorite	ちからの かべ	ずっと きく ふだを 出すたび コスト −1。たて 12	building a wall of glowing light-blue bricks with her shield, sparkles
+c185	mahou	ひかりの ごうせい	ひかりだま 1こ	combining tiny lights in her hands into one bright white star orb of light, a gentle glow
 c186	mamorite	そだつ たて	たて 1。出すたび ずっと +2。1回きり	her shield growing bigger with each sparkle, size arrows around it
+c187	mahou	こおりの かべ	たて 7。こおりだま 2こ	raising a wall of light-blue ice crystals in front of her, two ice orbs with snowflake marks floating beside her
 c188	kenshi	かおに ひとあて	3 ダメージ。こうげきの よこくなら へなへな 1	(ChatGPT で 作成)
+c189	mahou	ねつ にがし	ずっと きく ふだを 出すたび 1まい 引く	fanning herself with her hat as warm steam rises off her, a card floating into her hand
+c190	mahou	ごあいさつ ふだ	まいばん ふつうの ふだを 3まいから 1まい もらう	bowing politely and holding out a greeting card, three cards floating to choose from
+c191	mahou	うつし かがみ	たて 3。すて山の 1まいを 手もとへ。1回きり	holding a round magic mirror that reflects a glowing card back into her hand
 c193	mamorite	とびのき ガード	たて 9	jumping back quickly and raising her shield, motion lines
 c196	kenshi	たて とかし	てきの たてを 消す。10 ダメージ	(ChatGPT で 作成)
 c202	kenshi	はねかえり	9 ダメージ。つぎに 出す ふだは 山ふだの 上へ	(ChatGPT で 作成)
