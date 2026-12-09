@@ -15,7 +15,7 @@
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const BK_D = window.BK_DATA;
   /* できて いる 画面の 絵（pics.js）。ない 絵は 今の 絵や しるしで 代わり */
-  const PICS = Object.assign({ teki: [], scene: [], hero: {}, kakera: false }, window.BK_PICS || {});
+  const PICS = Object.assign({ teki: [], scene: [], hero: { kenshi: "hero-riku", mahou: "hero-luna" }, kakera: false }, window.BK_PICS || {});
   const hasScene = k => PICS.scene.includes(k);
   const tekiPic = (key, boss) => PICS.teki.includes(key) ? "teki/" + key : boss ? "boss" : "moya";
   const tekiHue = (key, d) => PICS.teki.includes(key) || !d.hue ? "" : `filter:hue-rotate(${d.hue}deg)`;
