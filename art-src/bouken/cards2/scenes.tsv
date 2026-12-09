@@ -252,3 +252,20 @@ s061	tsurugi	ひそひそ ばなし	たてを 8 はる。ためぢから 2	whisp
 s062	tsurugi	ひかりの きりさき	10 ダメージ。1まい 引く。手もとの 1まいを 山ふだの 上に おく	a slash of light, then placing a card on top of a deck
 s063	tsurugi	つくる たて	ふだを 作るたびに たて 2	building a shield out of glowing card pieces
 s065	tsurugi	みらいを よむ	6まい 引く	looking into a starry future vision with six cards fanned out
+s066	tsurugi	クエーサー	きらめき 2 つかう。どれか 3まいの きょうつうの ふだから 1まいを えらび、手もとに 足す	a swirling distant galaxy of light behind him, three cards floating to choose from
+s067	tsurugi	ひかりの はんしゃ	この番に えた きらめき 1つごとに、ぜんいんに 3 ダメージ	light reflecting off a mirror-like surface and bouncing into all the fog blobs
+s068	tsurugi	つるぎ とぎ	つるぎを みがく 8。つぎの 番、ほしの ちから +1	sharpening his light sword on a glowing whetstone, sparks
+s069	tsurugi	はねかえしの たて	きらめき 3 つかう。たて 15。この番 ふせいだ ダメージを かえす	holding a big mirror shield that bounces a fog blob's attack right back at it
+s071	tsurugi	おうの ばくち	きらめき 5 つかう。きらめき +9。1回きり	tossing a big gold coin into the air with a confident grin, sparkles everywhere
+s072	tsurugi	おまけの かけら	たたかいが おわると、ほしの かけら +30	finding a bonus pile of glowing star shards after a battle
+s074	tsurugi	ななつぼし	きらめき 7 つかう。ぜんいんに 7 ダメージを 7回	seven stars in a line in the sky, seven beams of light hitting all the fog blobs
+s075	tsurugi	ひかる いちげき	8 ダメージ。きらめき +2。この ふだを 山ふだの 上に おく	a shining strike with sparkles, a card flipping onto a deck
+s076	tsurugi	たいように うつ	9 ダメージ。きらめき +1	slashing toward a big bright sun with a sparkle
+s077	tsurugi	にじいろの かわり	番の はじめに きょうつうの ふだを どれか 1まい 手もとに 足す	a rainbow arc behind him, a card of rainbow light landing in his hand
+s078	tsurugi	はしる ほまれ	つるぎを みがく 6。2まい 引く	running proudly with a ribbon medal, polishing his sword as he runs, two cards
+s079	tsurugi	ほしくず	きらめきを ぜんぶ つかう。その 数だけ 5 ダメージ	all his sparkles turning into stardust rain falling on a fog blob
+s081	tsurugi	つるぎを よぶ	ひかりのつるぎを どこからでも 手もとに 入れる。つるぎを みがく 8	holding out his hand to call his light sword flying back to him
+s082	tsurugi	つみあげ いちげき	5 ダメージ。この たたかいで 作った ふだ 1まいごとに +3 ダメージ	a tower of stacked cards behind him powering a strike on a fog blob
+s084	tsurugi	ちからを ためる	ためぢから 7	crouching and gathering power, glowing energy building around his fists
+s086	tsurugi	めいこうの わざ	きらめき 4 つかう。つるぎを みがく 30	a master craftsman pose at a glowing workbench polishing a gleaming light sword to perfection
+s088	tsurugi	ぜいたくな 王	番の はじめに 1まい 引き、手もとの 1まいを 手ばなす	a little king sitting on a cushion throne, tossing away a card and drawing another
