@@ -317,9 +317,9 @@
 
   /* できごと（ふしぎな マス）。2つから 1つ えらぶ */
   const EVENTS = [
-    { id: "izumi", name: "ひかる いずみ", art: "spring", a: { label: "のむ", text: "げんき +12", fx: { heal: 12 } }, b: { label: "ふだを ひたす", text: "ふだを 1まい きたえる", fx: { upgrade: 1 } } },
-    { id: "otoshimono", name: "おとしもの", art: "bagfound", a: { label: "かけらを ひろう", text: "かけら +30", fx: { kakera: 30 } }, b: { label: "おくまで さがす", text: "おまもり 1こ。げんき −6", fx: { relic: 1, hurt: 6 } } },
-    { id: "ishi", name: "ふしぎな 石", art: "stone", a: { label: "ふだを あずける", text: "ふだを 1まい へらす", fx: { remove: 1 } }, b: { label: "さわる", text: "げんきの 上が +5", fx: { maxhp: 5 } } },
+    { id: "izumi", name: "ひかる いずみ", art: "spring", story: "きらきら ひかる いずみが ある", a: { label: "のむ", text: "げんき +12", fx: { heal: 12 } }, b: { label: "ふだを ひたす", text: "ふだを 1まい きたえる", fx: { upgrade: 1 } } },
+    { id: "otoshimono", name: "おとしもの", art: "bagfound", story: "だれかの かばんが おちて いる", a: { label: "かけらを ひろう", text: "かけら +30", fx: { kakera: 30 } }, b: { label: "おくまで さがす", text: "おまもり 1こ。げんき −6", fx: { relic: 1, hurt: 6 } } },
+    { id: "ishi", name: "ふしぎな 石", art: "stone", story: "ほしの もようの 石が しずかに ひかって いる", a: { label: "ふだを あずける", text: "ふだを 1まい へらす", fx: { remove: 1 } }, b: { label: "さわる", text: "げんきの 上が +5", fx: { maxhp: 5 } } },
   ];
 
   root.BK_DATA = { STARTERS, CLASSES, POTIONS, CARDS, STARTER, ENEMIES, ENCOUNTERS, ENC_SOU, RELICS, EVENTS };

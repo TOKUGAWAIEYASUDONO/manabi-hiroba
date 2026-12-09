@@ -176,9 +176,13 @@
   }
   const PRICE = { 1: 35, 2: 55, 3: 85 };
   function shopStock(run, tag) {
-    const st = { cards: rollCards(run, "shop" + tag, "shop", 3).map(id => ({ id, price: PRICE[CARD[id].rar] })), relic: (id => id ? { id, price: 110 } : null)(rollRelic(run, "shop" + tag)), remove: 50 };
-    if (has(run, "r092")) { st.cards.forEach(c => { c.price = Math.floor(c.price / 2); }); if (st.relic) st.relic.price = 55; st.remove = 25; }
-    if (has(run, "r166")) { st.cards.forEach(c => { c.price = Math.round(c.price * 0.8); }); if (st.relic) st.relic.price = 88; }
+    /* みせ：タイプの ふだ 5・きょうつう 2・おまもり 2・ほしの びん 3・ふだを へらす（12/9 品数を ふやした） */
+    const rc = rng(run.seed + "|shopc|" + tag), com = rc.shuffle(D.CARDS.filter(c => c.cls === "common" && c.rar >= 1 && c.rar <= 3 && !locked(run, c.id))).slice(0, 2).map(c => c.id);
+    const r1 = rollRelic(run, "shop" + tag); let r2 = rollRelic(run, "shopb" + tag); if (r2 === r1) r2 = rollRelic(run, "shopc" + tag); if (r2 === r1) r2 = null;
+    const BP = { 1: 50, 2: 70, 3: 95 }, bins = []; for (let i = 0; i < 6 && bins.length < 3; i++) { const id = rollPotion(rng(run.seed + "|shopbin|" + tag + "|" + i), run.cls); if (!bins.some(x => x.id === id)) bins.push({ id, price: BP[POTION[id].rar] || 60 }); }
+    const st = { cards: rollCards(run, "shop" + tag, "shop", 5).concat(com).map(id => ({ id, price: PRICE[CARD[id].rar] + (CARD[id].cls === "common" ? 10 : 0) })), relic: r1 ? { id: r1, price: 110 } : null, relic2: r2 ? { id: r2, price: 130 } : null, bins, remove: 50 };
+    if (has(run, "r092")) { st.cards.concat(st.bins).forEach(c => { c.price = Math.floor(c.price / 2); }); [st.relic, st.relic2].forEach(x => { if (x) x.price = Math.floor(x.price / 2); }); st.remove = 25; }
+    if (has(run, "r166")) { st.cards.concat(st.bins).forEach(c => { c.price = Math.round(c.price * 0.8); }); [st.relic, st.relic2].forEach(x => { if (x) x.price = Math.round(x.price * 0.8); }); }
     return st;
   }
   function restHeal(run) { if (has(run, "r004")) run.tea = true; return heal(run, Math.round((has(run, "r034") ? 0.5 : 1) * run.maxHp * (shOf(run) >= 5 ? 0.2 : 0.3)) + (has(run, "r134") ? 15 : 0) + (has(run, "r050") ? 3 * Math.floor(run.deck.length / 5) : 0)); }

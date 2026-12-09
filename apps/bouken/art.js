@@ -87,6 +87,14 @@
     i_deck: S(card(12, 16, -10, "#c98a4b") + card(26, 14, 8, "#fff4d6"), 4),
     i_map: S('<path d="M6 14l16-6 20 6 16-6v42l-16 6-20-6-16 6z" fill="#fff4d6"/><path d="M22 8v42M42 14v42" stroke-width="3"/>', 4),
     i_sound: S('<path d="M8 24v16h10l14 12V12L18 24z" fill="#fff4d6"/><path d="M42 22c5 5 5 15 0 20" stroke-width="5"/>', 4),
+    /* 12/9 画面の 見直しで 足した しるし。かけら（お金）は ★と まちがえない ように 結晶の 形 */
+    kakera: S('<path d="M32 5 48 22 40 58H24L16 22z" fill="#8fe3f0"/><path d="M16 22h32M32 5l-6 17 6 36 6-36z" stroke-width="2.5"/><path d="M24 14l-3 6" stroke="#fff" stroke-width="3"/>', 3.5),
+    i_gear: S('<path d="M28 4h8l2 8 6 3 7-4 6 6-4 7 3 6 8 2v8l-8 2-3 6 4 7-6 6-7-4-6 3-2 8h-8l-2-8-6-3-7 4-6-6 4-7-3-6-8-2v-8l8-2 3-6-4-7 6-6 7 4 6-3z" fill="#d8c3a0"/><circle cx="32" cy="32" r="9" fill="#fff4d6"/>', 3.5),
+    crown: S('<path d="M8 48 6 18l15 12 11-20 11 20 15-12-2 30z" fill="#ffd34d"/><path d="M8 48h48v8H8z" fill="#f0a830"/><circle cx="32" cy="36" r="4" fill="#e2574c"/>', 3.5),
+    i_book: S('<path d="M6 12c10-3 18-1 26 5 8-6 16-8 26-5v40c-10-3-18-1-26 5-8-6-16-8-26-5z" fill="#fff4d6"/><path d="M32 17v40" stroke-width="3"/><path d="M12 22c6-1 10 0 14 2M12 30c6-1 10 0 14 2M38 24c4-2 8-3 14-2M38 32c4-2 8-3 14-2" stroke-width="2.5"/>', 3.5),
+    chest: S('<path d="M8 30h48v24H8z" fill="#c98a4b"/><path d="M8 30c0-12 8-18 24-18s24 6 24 18z" fill="#e0a660"/><path d="M8 30h48M20 13v41M44 13v41" stroke-width="3"/><rect x="27" y="26" width="10" height="12" rx="2" fill="#ffd34d"/>', 3.5),
+    chestOpen: S('<path d="M8 32h48v22H8z" fill="#c98a4b"/><path d="M10 30 14 6h36l4 24z" fill="#e0a660"/><path d="M14 32c6-8 30-8 36 0" fill="#ffe680" stroke="none"/><path d="M8 32h48M20 32v22M44 32v22" stroke-width="3"/>', 3.5),
+    campfire: S('<path d="M10 54 54 44M10 44l44 10" stroke="#8a5226" stroke-width="7"/><path d="M32 8c8 10 14 16 14 26a14 14 0 0 1-28 0c0-6 4-10 6-14 2 4 4 6 6 6-2-6 0-12 2-18z" fill="#ff9a3d"/><path d="M32 26c4 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z" fill="#ffe680"/>', 3.5),
     i_mute: S('<path d="M8 24v16h10l14 12V12L18 24z" fill="#fff4d6"/><path d="M42 24l14 16M56 24 42 40" stroke-width="5"/>', 4),
   };
   root.BK_ART = { get: k => A[k] || A.sword, star };
