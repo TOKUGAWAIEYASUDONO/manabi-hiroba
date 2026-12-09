@@ -219,3 +219,17 @@ s015	tsurugi	ぶつかり もどし	10 ダメージ。手もとに がれきを 
 s016	tsurugi	すいせい	きらめき 5 つかう。33 ダメージ。へなへな 3。すきだらけ 3	a big comet streaking across the sky toward a fog blob, his light sword pointed after it, the blob dizzy
 s017	tsurugi	ごうだつ の つるぎ	つるぎを みがく 3。この番、ひかりのつるぎが てきに あたえる ダメージが 2ばい	his glowing light-blue sword growing twice as large and bright, polishing cloth in his other hand
 s019	tsurugi	つぎの 番の したく	つぎの 番、ほしの ちから +1。きらめき +1。この番は 手もとが のこる	neatly packing his bag for tomorrow, a small star and sparkle above, cards staying in his hand
+s020	tsurugi	ひろいなおし	たてを 6 はる。すて山の ふだ 1まいを 山ふだの 上に おく	kneeling to pick up a fallen card, a shield of light around him
+s021	tsurugi	おちる がれき	ぜんいんに 21 ダメージ。手もとが いっぱいに なるまで がれきを 足す	rubble and pebbles of light raining down on all the fog blobs from above, he points his sword up
+s022	tsurugi	みかづきの やり	きらめき 1 つかう。8 ダメージ。コストが ある ふだ 1まいごとに +2	thrusting a crescent-moon shaped spear of light at a fog blob
+s023	tsurugi	おしつぶし	ぜんいんに 8 ダメージ。この番だけ ぜんぶの てきの こうげき −1	slamming his light sword down flat to squash a row of fog blobs, they flatten comically
+s024	tsurugi	まよいの ほうび	きらめき 6 つかう。3まい 引く。まもり・くふう 1まいを 3回 出す。1回きり	standing at a crossroads of glowing paths, a reward chest opening with three cards
+s026	tsurugi	おおきな いちげき	きらめき 4 つかう。35 ダメージ	one huge overhead swing of a giant light sword at a big fog blob
+s027	tsurugi	おちる あかい ほし	きらめき 3 つかう。その番だけ。ぜんいんに 9 ダメージ。この番だけ ぜんぶの てきの こうげき −3	a big red-pink star falling from the sky onto all the fog blobs, he shields his eyes
+s028	tsurugi	ながれぼし	きらめき 2 つかう。8 ダメージ。へなへな 1。すきだらけ 1	a quick shooting star flying from his sword tip, a fog blob wobbling dizzy
+s029	tsurugi	つぎの 番の よみ	つぎの 番、山ふだから 2まいを えらんで 手もとに 入れる	looking into a glowing crystal showing two cards for tomorrow
+s031	tsurugi	みんな おとも！	手もとの ふだを すきなだけ おとも ぎせいに かえる。1回きり	all his cards turning into little glowing light companions that gather around him cheerfully
+s032	tsurugi	ガンマの きょうこう	きらめき 3 つかう。13 ダメージ。へなへな 2。すきだらけ 2	a beam of bright green-white light blasting from his sword at a fog blob
+s035	tsurugi	きらりの ひらめき	3まい 引く。手もとの 1まいを 山ふだの 上に おく	a twinkling idea sparkle over his head, three cards fanned in his hand
+s038	tsurugi	みちびく ほし	きらめき 1 つかう。12 ダメージ。つぎの 番、2まい 引く	following a guiding star in the sky, striking a fog blob on the way
+s041	tsurugi	おうの いげん	15 ダメージ。つぎの 番、ほしの ちから +1	standing proudly with a regal aura and a small crown of light, striking a fog blob
