@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
   const list = [
-    {"id": "c000", "name": "いかりの 二だん", "cls": "kenshi", "type": "atk", "cost": 0, "rar": 1, "target": "one", "art": "sword", "ops": [{"op": "dmg", "n": 6}, {"op": "make", "id": "self", "to": "disc", "n": 1}], "text": "6 ダメージ。すて山に もう 1まい", "up": {"ops": [{"op": "dmg", "n": 8}, {"op": "make", "id": "self", "to": "disc", "n": 1}], "text": "8 ダメージ。すて山に もう 1まい"}, "pic": 1},
+    {"id": "c000", "name": "いかりの 二だん", "cls": "kenshi", "type": "atk", "cost": 0, "rar": 1, "target": "one", "art": "sword", "ops": [{"op": "dmg", "n": 6}, {"op": "make", "id": "self", "to": "disc", "n": 1}], "text": "6 ダメージ。同じ ふだを 1まい すて山に 足す", "up": {"ops": [{"op": "dmg", "n": 8}, {"op": "make", "id": "self", "to": "disc", "n": 1}], "text": "8 ダメージ。同じ ふだを 1まい すて山に 足す"}, "pic": 1},
     {"id": "c001", "name": "よろいの みがき", "cls": "tanken", "type": "skl", "cost": 1, "rar": 1, "target": "self", "art": "shield", "ops": [{"op": "block", "n": 5}, {"op": "choose", "from": "hand", "act": "upOne", "n": 1}], "text": "たて 5。手ふだの 1まいを この たたかいだけ きたえる", "up": {"ops": [{"op": "block", "n": 5}, {"op": "upHand"}], "text": "たて 5。手ふだを ぜんぶ この たたかいだけ きたえる"}, "pic": 1},
     {"id": "c002", "name": "たての とりで", "cls": "mamorite", "type": "pow", "cost": 3, "rar": 3, "target": "self", "art": "flame", "ops": [{"op": "pow", "k": "barricade", "n": 1}], "text": "たてが 番の はじめに 0に もどらない", "up": {"cost": 2}, "pic": 1},
     {"id": "dosshiri", "name": "どっしり たたき", "cls": "kenshi", "type": "atk", "cost": 2, "rar": 0, "target": "one", "art": "eye", "ops": [{"op": "dmg", "n": 8}, {"op": "st", "k": "vuln", "n": 2}], "text": "8 ダメージ。すきだらけ 2", "up": {"ops": [{"op": "dmg", "n": 10}, {"op": "st", "k": "vuln", "n": 3}], "text": "10 ダメージ。すきだらけ 3"}, "pic": 1},
