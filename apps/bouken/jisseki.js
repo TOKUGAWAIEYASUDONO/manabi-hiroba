@@ -27,7 +27,7 @@
       { id: "futsuu", name: "ふつうの ちから", text: "とっておきの ふだ なしで 3そうめ いじょうを クリア", r: "k" },
       { id: "omamori", name: "おまもり だらけ", text: "おまもりを 10こ もって クリア", r: "k" }] },
     { id: "kiwami", name: "タイプの きわみ", gift: "しょうごう と きせかえ", pts: [[60, 150], [110, 90], [170, 130], [220, 70], [270, 120], [310, 180], [200, 190]], list: [
-      { id: "k_kenshi", cls: "kenshi", name: "けんしの きわみ", text: "こうげき + を 10に する", r: "d" },
+      { id: "k_kenshi", cls: "kenshi", name: "けんしの きわみ", text: "こうげき力 + を 10に する", r: "d" },
       { id: "k_mamorite", cls: "mamorite", name: "まもりての きわみ", text: "たてを 60 ためる", r: "d" },
       { id: "k_mahou", cls: "mahou", name: "まほうつかいの きわみ", text: "1たたかいで ほしだまを 20こ はなつ", r: "d" },
       { id: "k_tanken", cls: "tanken", name: "たんけんかの きわみ", text: "1たたかいで ふだを 10まい けす", r: "d" },
