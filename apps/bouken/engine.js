@@ -213,7 +213,7 @@
         return { key, name: d.name, hp, max: hp, block: 0, st: { str: 0, weak: 0, vuln: has(run, "rupe") ? 1 : 0, poison: 0, thorns: 0, choke: 0, chokeNew: 0, mark: 0, mato: 0, shirushi: 0, doom: 0, stuck: 0 }, mi: d.first ? 0 : i % d.moves.length, stolen: 0, phase2: false, cnt: 0, dead: false, pw: Object.assign({}, d.pow || {}), uses: {}, malN: 0, slowN: 0, block0: d.block0 ? Math.round(d.block0 * sc) : 0 };
       }) };
     for (const e of b.enemies) { e.block = e.block0 || 0; e.st.thorns = e.pw.thorns || 0; }
-    /* 「さいしょから 手もとに」の ふだは 山ふだの いちばん 上へ */
+    /* 「さいしょから 手ふだに」の ふだは 山ふだの いちばん 上へ */
     b.draw.sort((x, y) => (def(x).innate ? 1 : 0) - (def(y).innate ? 1 : 0));
     run.stats.battles++;
     const ev = [];
@@ -431,7 +431,7 @@
     if (b.played >= 3 && b.hand.some(y => def(y).limit3)) return "この 番は 3まいまで";
     if ((b.playCap != null && b.played >= b.playCap) || (b.rel && b.rel.r184 && b.played >= 6)) return "この 番は もう 出せないよ";
     if (d.kira && b.kira < d.kira) return "きらめきが たりないよ";
-    if (!reqOk(b, c)) return d.req === "arrow" ? "矢が ないよ（ささった 矢を ぬこう）" : d.req === "poko" ? "ポコが いる 時だけ 出せるよ" : d.req === "drawEmpty" ? "山ふだが 0まいの 時だけ 出せるよ" : d.req === "allAtk" ? "手もとが ぜんぶ こうげきの 時だけ 出せるよ" : "ほかに こうげきの ふだが ない 時だけ 出せるよ";
+    if (!reqOk(b, c)) return d.req === "arrow" ? "矢が ないよ（ささった 矢を ぬこう）" : d.req === "poko" ? "ポコが いる 時だけ 出せるよ" : d.req === "drawEmpty" ? "山ふだが 0まいの 時だけ 出せるよ" : d.req === "allAtk" ? "手ふだが ぜんぶ こうげきの 時だけ 出せるよ" : "ほかに こうげきの ふだが ない 時だけ 出せるよ";
     return "ほしの ちからが たりないよ";
   }
   const timesOf = (b, c, o, x) => o.times === "X" ? (x != null ? x : b.energy) : o.times === "cardX" ? (c.x || 0) : o.times === "atkPlayed" ? b.atkPlayed : o.times === "sklHand" ? b.hand.filter(h => h.uid !== c.uid && def(h).type === "skl").length : o.times === "enemies" ? alive(b).length : o.times === "orbs" ? b.orbs.length : o.times === "sklPlayed" ? b.sklPlayed : o.times === "kiraGot" ? b.kiraGot : o.times === "pokoAtk1" ? 1 + (b.pokoAtk || 0) : o.times === "mel1" ? 1 + melK(b) : o.times === "melPP" ? (b.mel && (b.mel.pon || b.mel.pi) ? 2 : 1) : o.times === "X2" ? (x != null ? x : b.energy) * ((x != null ? x : b.energy) >= 4 ? 2 : 1) : (o.times || 1);
@@ -661,9 +661,9 @@
       const n = o.n === "X" ? (x.x || 0) : h(o.n), pool = poolOf(o.pool, b.cls);
       for (let i = 0; i < n && pool.length; i++) { const k = makeCard(b, b.r.pick(pool).id, o.to, !!o.up, ev); if (o.free) b.free[k.uid] = o.free; }
     }
-    /* 山ふだの 上から、その しゅるいの ふだを n まい 手もとへ */
+    /* 山ふだの 上から、その しゅるいの ふだを n まい 手ふだへ */
     else if (o.op === "fetch") { let n = h(o.n); for (let i = b.draw.length - 1; i >= 0 && n > 0; i--) if (def(b.draw[i]).type === o.type) { toHand(b, b.draw.splice(i, 1)[0], ev); n--; } }
-    /* 3まいから 1まい えらんで 手もとへ */
+    /* 3まいから 1まい えらんで 手ふだへ */
     else if (o.op === "discover") {
       const pool = poolOf(o.pool, b.cls), ids = []; for (let g = 0; ids.length < 3 && g < 200; g++) { const id = b.r.pick(pool).id; if (!ids.includes(id)) ids.push(id); }
       const cards = ids.map(id => ({ id, uid: b.nextUid++, up: !!b.pow.masterReality && !!CARD[id].up, temp: true }));
@@ -928,7 +928,7 @@
     if (b.rel.r005 && b.atkPlayed === 0) b.next.energy += 1;
     if (b.rel.r123 && b.played <= 3) b.next.draw += 3;
     if (b.rel.r157 && b.turn === 7) for (const e of alive(b)) hitEnemy(run, b, e, 52, ev, true);
-    /* 手もと：「その番だけ」は きえる、「とっておける」は のこる、ほかは すて山へ */
+    /* 手ふだ：「その番だけ」は きえる、「とっておける」は のこる、ほかは すて山へ */
     const keep = [], endFx = [], handN = b.hand.length;
     for (const c of b.hand) {
       const d = def(c);
